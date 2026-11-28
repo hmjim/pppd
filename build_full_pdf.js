@@ -58,8 +58,7 @@ async function buildPDFForLang(lang) {
         { id: '56_mental_boundaries', num: '22c', title: 'Ментальные границы: почему мозг отрицает проблему', module: 'Модуль 3: Мышление' },
         { id: '60_good_person_syndrome', num: '22d', title: 'Синдром «Хорошего человека» и аутоагрессия', module: 'Модуль 3: Мышление' },
         { id: '95_codependency_pppd', num: '22e', title: 'Созависимость и ПППГ', module: 'Модуль 3: Мышление' },
-        { id: '96_perfectionism', num: '22f', title: 'Перфекционизм и контроль', module: 'Модуль 3: Мышление' },
-        { id: '97_forgiveness_resentment', num: '22g', title: 'Хроническая обида и прощение', module: 'Модуль 3: Мышление' },
+        { id: '97_forgiveness_resentment', num: '22f', title: 'Хроническая обида и прощение', module: 'Модуль 3: Мышление' },
         { id: '20_setback_anatomy', num: '23', title: 'Анатомия отката', module: 'Модуль 4: Выход' },
         { id: '21_storm_strategy', num: '24', title: 'Стратегия «Шторм»', module: 'Модуль 4: Выход' },
         { id: '22_new_identity', num: '25', title: 'Новая личность', module: 'Модуль 4: Выход' },
@@ -111,8 +110,7 @@ async function buildPDFForLang(lang) {
         { id: '56_mental_boundaries', num: '22c', title: 'Mental Boundaries of Consciousness', module: 'Module 3: Mindset' },
         { id: '60_good_person_syndrome', num: '22d', title: 'The "Good Person" Syndrome & Boundaries', module: 'Module 3: Mindset' },
         { id: '95_codependency_pppd', num: '22e', title: 'Codependency and PPPD', module: 'Module 3: Mindset' },
-        { id: '96_perfectionism', num: '22f', title: 'Perfectionism and Control', module: 'Module 3: Mindset' },
-        { id: '97_forgiveness_resentment', num: '22g', title: 'Chronic Resentment and Forgiveness', module: 'Module 3: Mindset' },
+        { id: '97_forgiveness_resentment', num: '22f', title: 'Chronic Resentment and Forgiveness', module: 'Module 3: Mindset' },
         { id: '20_setback_anatomy', num: '23', title: 'Anatomy of a Setback', module: 'Module 4: Recovery' },
         { id: '21_storm_strategy', num: '24', title: 'The "Storm" Protocol', module: 'Module 4: Recovery' },
         { id: '22_new_identity', num: '25', title: 'The New Identity', module: 'Module 4: Recovery' },
@@ -174,8 +172,8 @@ async function buildPDFForLang(lang) {
         : 'Пошаговая система выхода из ПППГ (персистирующего постурально-перцептивного головокружения)';
     const authorText = isEn ? 'Author: Maxim' : 'Автор: Максим';
     const metaNote = isEn
-        ? '50 Chapters · 5 Modules · Evidence-Based Neuro-Vestibular Protocols'
-        : '50 глав · 5 модулей · Доказательная база и практика';
+        ? '49 Chapters · 5 Modules · Evidence-Based Neuro-Vestibular Protocols'
+        : '49 глав · 5 модулей · Доказательная база и практика';
     const tocTitle = isEn ? 'Table of Contents' : 'Оглавление';
 
     const fullBookHTML = `<!DOCTYPE html>

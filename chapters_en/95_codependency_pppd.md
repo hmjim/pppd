@@ -4,7 +4,7 @@
 
 ## 1. The Problem
 
-Let's take off the rose-colored glasses right away. When the ground has been shifting under your feet for months, having someone close step in feels like a lifeline. They walk you by the hand to the grocery store, take over the chores, drive you to every doctor's appointment, and catch every panicked glance before you even speak. I went through a stretch myself where just thinking about stepping out the front door without backup triggered panic—so I know firsthand how comforting it is to lean on someone else's shoulder.
+Let's take off the rose-colored glasses right away. When the ground has been shifting under your feet for months, having someone close step in feels like a lifeline. They walk you by the hand to the grocery store, take over the chores, drive you to every doctor's appointment, and catch every panicked glance before you even speak. When just thinking about stepping out the front door without backup triggers panic, the temptation to lean on someone else's shoulder is overwhelming.
 
 But there is a hard line between healthy care and **codependency**. Care is temporary scaffolding meant to help you find your own footing again. Codependency in chronic PPPD (Persistent Postural-Perceptual Dizziness) is a distinct clinical phenomenon—a **pathological enmeshment** where two adults stop functioning as separate individuals and merge into a single closed loop: one locked into the role of "the sick one," the other locked into the role of "the rescuer."
 
