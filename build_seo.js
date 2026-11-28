@@ -2998,6 +2998,12 @@ async function main() {
                     "@type": "Person",
                     "@id": `${SITE_URL}/#author`,
                     "name": authorName,
+                    "url": isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`,
+                    "sameAs": [
+                        "https://www.youtube.com/@_PPPD",
+                        "https://t.me/pppd_vertigo",
+                        "https://www.instagram.com/max_pppd"
+                    ],
                     "description": isEn 
                         ? "Author of the 'Point of Support' guide, researcher with personal lived experience of overcoming PPPD." 
                         : "Автор руководства «Точка Опоры», исследователь с личным опытом полного преодоления ПППГ."
@@ -3151,7 +3157,7 @@ async function main() {
     <link rel="canonical" href="${canonicalUrl}">
     <link rel="alternate" hreflang="ru" href="${ruUrl}" />
     <link rel="alternate" hreflang="en" href="${enUrl}" />
-    <link rel="alternate" hreflang="x-default" href="${ruUrl}" />
+    <link rel="alternate" hreflang="x-default" href="${enUrl}" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
@@ -3954,7 +3960,7 @@ async function main() {
     <loc>${entry.ruUrl}</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="${entry.ruUrl}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${entry.enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${entry.ruUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${entry.enUrl}"/>
     <lastmod>${dateISO}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
@@ -3965,7 +3971,7 @@ async function main() {
     <loc>${entry.enUrl}</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="${entry.ruUrl}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${entry.enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${entry.ruUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${entry.enUrl}"/>
     <lastmod>${dateISO}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>

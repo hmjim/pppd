@@ -4,7 +4,7 @@
     <loc>https://pppd.tech/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -13,7 +13,7 @@
     <loc>https://pppd.tech/en/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -22,7 +22,7 @@
     <loc>https://pppd.tech/chapters/00_introduction.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/00_introduction.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/00_introduction.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/00_introduction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/00_introduction.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -31,7 +31,7 @@
     <loc>https://pppd.tech/en/chapters/00_introduction.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/00_introduction.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/00_introduction.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/00_introduction.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/00_introduction.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -40,7 +40,7 @@
     <loc>https://pppd.tech/chapters/41_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/41_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/41_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/41_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/41_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -49,7 +49,7 @@
     <loc>https://pppd.tech/en/chapters/41_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/41_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/41_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/41_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/41_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -58,7 +58,7 @@
     <loc>https://pppd.tech/chapters/01_what_is_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/01_what_is_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/01_what_is_pppg.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/01_what_is_pppg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/01_what_is_pppg.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -67,7 +67,7 @@
     <loc>https://pppd.tech/en/chapters/01_what_is_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/01_what_is_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/01_what_is_pppg.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/01_what_is_pppg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/01_what_is_pppg.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -76,7 +76,7 @@
     <loc>https://pppd.tech/chapters/02_medical_checkup.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/02_medical_checkup.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/02_medical_checkup.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/02_medical_checkup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/02_medical_checkup.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -85,7 +85,7 @@
     <loc>https://pppd.tech/en/chapters/02_medical_checkup.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/02_medical_checkup.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/02_medical_checkup.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/02_medical_checkup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/02_medical_checkup.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -94,7 +94,7 @@
     <loc>https://pppd.tech/chapters/03_baseline_tests.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/03_baseline_tests.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/03_baseline_tests.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/03_baseline_tests.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/03_baseline_tests.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -103,7 +103,7 @@
     <loc>https://pppd.tech/en/chapters/03_baseline_tests.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/03_baseline_tests.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/03_baseline_tests.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/03_baseline_tests.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/03_baseline_tests.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -112,7 +112,7 @@
     <loc>https://pppd.tech/chapters/57_secondary_gains.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/57_secondary_gains.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/57_secondary_gains.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/57_secondary_gains.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/57_secondary_gains.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -121,7 +121,7 @@
     <loc>https://pppd.tech/en/chapters/57_secondary_gains.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/57_secondary_gains.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/57_secondary_gains.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/57_secondary_gains.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/57_secondary_gains.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -130,7 +130,7 @@
     <loc>https://pppd.tech/chapters/61_fear_of_death_insanity.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/61_fear_of_death_insanity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/61_fear_of_death_insanity.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/61_fear_of_death_insanity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/61_fear_of_death_insanity.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -139,7 +139,7 @@
     <loc>https://pppd.tech/en/chapters/61_fear_of_death_insanity.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/61_fear_of_death_insanity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/61_fear_of_death_insanity.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/61_fear_of_death_insanity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/61_fear_of_death_insanity.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -148,7 +148,7 @@
     <loc>https://pppd.tech/chapters/30_treatment_overview.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/30_treatment_overview.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/30_treatment_overview.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/30_treatment_overview.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/30_treatment_overview.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -157,7 +157,7 @@
     <loc>https://pppd.tech/en/chapters/30_treatment_overview.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/30_treatment_overview.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/30_treatment_overview.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/30_treatment_overview.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/30_treatment_overview.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -166,7 +166,7 @@
     <loc>https://pppd.tech/chapters/31_chronic_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/31_chronic_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/31_chronic_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/31_chronic_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/31_chronic_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -175,7 +175,7 @@
     <loc>https://pppd.tech/en/chapters/31_chronic_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/31_chronic_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/31_chronic_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/31_chronic_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/31_chronic_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -184,7 +184,7 @@
     <loc>https://pppd.tech/chapters/32_unsteadiness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/32_unsteadiness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/32_unsteadiness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/32_unsteadiness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/32_unsteadiness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -193,7 +193,7 @@
     <loc>https://pppd.tech/en/chapters/32_unsteadiness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/32_unsteadiness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/32_unsteadiness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/32_unsteadiness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/32_unsteadiness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -202,7 +202,7 @@
     <loc>https://pppd.tech/chapters/33_brain_fog.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/33_brain_fog.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/33_brain_fog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/33_brain_fog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/33_brain_fog.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -211,7 +211,7 @@
     <loc>https://pppd.tech/en/chapters/33_brain_fog.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/33_brain_fog.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/33_brain_fog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/33_brain_fog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/33_brain_fog.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -220,7 +220,7 @@
     <loc>https://pppd.tech/chapters/34_cbt_for_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/34_cbt_for_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/34_cbt_for_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/34_cbt_for_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/34_cbt_for_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -229,7 +229,7 @@
     <loc>https://pppd.tech/en/chapters/34_cbt_for_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/34_cbt_for_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/34_cbt_for_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/34_cbt_for_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/34_cbt_for_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -238,7 +238,7 @@
     <loc>https://pppd.tech/chapters/35_psychosomatic_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/35_psychosomatic_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/35_psychosomatic_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/35_psychosomatic_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/35_psychosomatic_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -247,7 +247,7 @@
     <loc>https://pppd.tech/en/chapters/35_psychosomatic_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/35_psychosomatic_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/35_psychosomatic_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/35_psychosomatic_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/35_psychosomatic_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -256,7 +256,7 @@
     <loc>https://pppd.tech/chapters/36_pppg_symptoms.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/36_pppg_symptoms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/36_pppg_symptoms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/36_pppg_symptoms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/36_pppg_symptoms.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -265,7 +265,7 @@
     <loc>https://pppd.tech/en/chapters/36_pppg_symptoms.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/36_pppg_symptoms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/36_pppg_symptoms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/36_pppg_symptoms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/36_pppg_symptoms.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -274,7 +274,7 @@
     <loc>https://pppd.tech/chapters/37_pppg_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/37_pppg_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/37_pppg_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/37_pppg_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/37_pppg_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -283,7 +283,7 @@
     <loc>https://pppd.tech/en/chapters/37_pppg_dizziness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/37_pppg_dizziness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/37_pppg_dizziness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/37_pppg_dizziness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/37_pppg_dizziness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -292,7 +292,7 @@
     <loc>https://pppd.tech/chapters/38_pppg_mkb.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/38_pppg_mkb.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/38_pppg_mkb.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/38_pppg_mkb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/38_pppg_mkb.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -301,7 +301,7 @@
     <loc>https://pppd.tech/en/chapters/38_pppg_mkb.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/38_pppg_mkb.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/38_pppg_mkb.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/38_pppg_mkb.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/38_pppg_mkb.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -310,7 +310,7 @@
     <loc>https://pppd.tech/chapters/39_pppg_what_is.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/39_pppg_what_is.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/39_pppg_what_is.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/39_pppg_what_is.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/39_pppg_what_is.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -319,7 +319,7 @@
     <loc>https://pppd.tech/en/chapters/39_pppg_what_is.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/39_pppg_what_is.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/39_pppg_what_is.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/39_pppg_what_is.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/39_pppg_what_is.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -328,7 +328,7 @@
     <loc>https://pppd.tech/chapters/40_derealization_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/40_derealization_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/40_derealization_pppg.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/40_derealization_pppg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/40_derealization_pppg.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -337,7 +337,7 @@
     <loc>https://pppd.tech/en/chapters/40_derealization_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/40_derealization_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/40_derealization_pppg.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/40_derealization_pppg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/40_derealization_pppg.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -346,7 +346,7 @@
     <loc>https://pppd.tech/chapters/48_can_pppg_be_cured_alone.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/48_can_pppg_be_cured_alone.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/48_can_pppg_be_cured_alone.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/48_can_pppg_be_cured_alone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/48_can_pppg_be_cured_alone.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -355,7 +355,7 @@
     <loc>https://pppd.tech/en/chapters/48_can_pppg_be_cured_alone.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/48_can_pppg_be_cured_alone.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/48_can_pppg_be_cured_alone.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/48_can_pppg_be_cured_alone.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/48_can_pppg_be_cured_alone.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -364,7 +364,7 @@
     <loc>https://pppd.tech/chapters/49_pppg_lying_down_rocking.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/49_pppg_lying_down_rocking.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/49_pppg_lying_down_rocking.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/49_pppg_lying_down_rocking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/49_pppg_lying_down_rocking.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -373,7 +373,7 @@
     <loc>https://pppd.tech/en/chapters/49_pppg_lying_down_rocking.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/49_pppg_lying_down_rocking.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/49_pppg_lying_down_rocking.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/49_pppg_lying_down_rocking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/49_pppg_lying_down_rocking.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -382,7 +382,7 @@
     <loc>https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -391,7 +391,7 @@
     <loc>https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -400,7 +400,7 @@
     <loc>https://pppd.tech/chapters/51_medications_for_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/51_medications_for_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/51_medications_for_pppg.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/51_medications_for_pppg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/51_medications_for_pppg.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -409,7 +409,7 @@
     <loc>https://pppd.tech/en/chapters/51_medications_for_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/51_medications_for_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/51_medications_for_pppg.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/51_medications_for_pppg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/51_medications_for_pppg.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -418,7 +418,7 @@
     <loc>https://pppd.tech/chapters/52_dhi_hads_niigata_tests.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/52_dhi_hads_niigata_tests.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/52_dhi_hads_niigata_tests.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/52_dhi_hads_niigata_tests.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/52_dhi_hads_niigata_tests.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -427,7 +427,7 @@
     <loc>https://pppd.tech/en/chapters/52_dhi_hads_niigata_tests.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/52_dhi_hads_niigata_tests.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/52_dhi_hads_niigata_tests.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/52_dhi_hads_niigata_tests.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/52_dhi_hads_niigata_tests.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -436,7 +436,7 @@
     <loc>https://pppd.tech/chapters/53_cawthorne_cooksey_exercises.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/53_cawthorne_cooksey_exercises.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/53_cawthorne_cooksey_exercises.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/53_cawthorne_cooksey_exercises.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/53_cawthorne_cooksey_exercises.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -445,7 +445,7 @@
     <loc>https://pppd.tech/en/chapters/53_cawthorne_cooksey_exercises.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/53_cawthorne_cooksey_exercises.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/53_cawthorne_cooksey_exercises.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/53_cawthorne_cooksey_exercises.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/53_cawthorne_cooksey_exercises.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -454,7 +454,7 @@
     <loc>https://pppd.tech/chapters/54_dppg_vs_pppg_difference.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/54_dppg_vs_pppg_difference.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/54_dppg_vs_pppg_difference.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/54_dppg_vs_pppg_difference.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/54_dppg_vs_pppg_difference.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -463,7 +463,7 @@
     <loc>https://pppd.tech/en/chapters/54_dppg_vs_pppg_difference.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/54_dppg_vs_pppg_difference.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/54_dppg_vs_pppg_difference.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/54_dppg_vs_pppg_difference.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/54_dppg_vs_pppg_difference.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -472,7 +472,7 @@
     <loc>https://pppd.tech/chapters/55_pppg_work_disability_army.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/55_pppg_work_disability_army.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/55_pppg_work_disability_army.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/55_pppg_work_disability_army.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/55_pppg_work_disability_army.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -481,7 +481,7 @@
     <loc>https://pppd.tech/en/chapters/55_pppg_work_disability_army.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/55_pppg_work_disability_army.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/55_pppg_work_disability_army.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/55_pppg_work_disability_army.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/55_pppg_work_disability_army.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -490,7 +490,7 @@
     <loc>https://pppd.tech/chapters/64_lump_in_throat.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/64_lump_in_throat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/64_lump_in_throat.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/64_lump_in_throat.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/64_lump_in_throat.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -499,7 +499,7 @@
     <loc>https://pppd.tech/en/chapters/64_lump_in_throat.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/64_lump_in_throat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/64_lump_in_throat.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/64_lump_in_throat.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/64_lump_in_throat.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -508,7 +508,7 @@
     <loc>https://pppd.tech/chapters/68_panic_attacks.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/68_panic_attacks.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/68_panic_attacks.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/68_panic_attacks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/68_panic_attacks.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -517,7 +517,7 @@
     <loc>https://pppd.tech/en/chapters/68_panic_attacks.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/68_panic_attacks.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/68_panic_attacks.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/68_panic_attacks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/68_panic_attacks.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -526,7 +526,7 @@
     <loc>https://pppd.tech/chapters/67_heart_anxiety.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/67_heart_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/67_heart_anxiety.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/67_heart_anxiety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/67_heart_anxiety.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -535,7 +535,7 @@
     <loc>https://pppd.tech/en/chapters/67_heart_anxiety.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/67_heart_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/67_heart_anxiety.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/67_heart_anxiety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/67_heart_anxiety.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -544,7 +544,7 @@
     <loc>https://pppd.tech/chapters/63_psychosomatics_symptoms.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/63_psychosomatics_symptoms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/63_psychosomatics_symptoms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/63_psychosomatics_symptoms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/63_psychosomatics_symptoms.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -553,7 +553,7 @@
     <loc>https://pppd.tech/en/chapters/63_psychosomatics_symptoms.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/63_psychosomatics_symptoms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/63_psychosomatics_symptoms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/63_psychosomatics_symptoms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/63_psychosomatics_symptoms.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -562,7 +562,7 @@
     <loc>https://pppd.tech/chapters/65_ibs_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/65_ibs_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/65_ibs_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/65_ibs_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/65_ibs_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -571,7 +571,7 @@
     <loc>https://pppd.tech/en/chapters/65_ibs_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/65_ibs_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/65_ibs_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/65_ibs_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/65_ibs_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -580,7 +580,7 @@
     <loc>https://pppd.tech/chapters/66_back_pain_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/66_back_pain_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/66_back_pain_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/66_back_pain_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/66_back_pain_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -589,7 +589,7 @@
     <loc>https://pppd.tech/en/chapters/66_back_pain_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/66_back_pain_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/66_back_pain_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/66_back_pain_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/66_back_pain_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -598,7 +598,7 @@
     <loc>https://pppd.tech/chapters/69_how_to_cure_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/69_how_to_cure_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/69_how_to_cure_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/69_how_to_cure_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/69_how_to_cure_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -607,7 +607,7 @@
     <loc>https://pppd.tech/en/chapters/69_how_to_cure_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/69_how_to_cure_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/69_how_to_cure_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/69_how_to_cure_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/69_how_to_cure_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -616,7 +616,7 @@
     <loc>https://pppd.tech/chapters/70_headache_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/70_headache_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/70_headache_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/70_headache_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/70_headache_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -625,7 +625,7 @@
     <loc>https://pppd.tech/en/chapters/70_headache_psychosomatics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/70_headache_psychosomatics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/70_headache_psychosomatics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/70_headache_psychosomatics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/70_headache_psychosomatics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -634,7 +634,7 @@
     <loc>https://pppd.tech/chapters/71_tremor_numbness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/71_tremor_numbness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/71_tremor_numbness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/71_tremor_numbness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/71_tremor_numbness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -643,7 +643,7 @@
     <loc>https://pppd.tech/en/chapters/71_tremor_numbness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/71_tremor_numbness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/71_tremor_numbness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/71_tremor_numbness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/71_tremor_numbness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -652,7 +652,7 @@
     <loc>https://pppd.tech/chapters/72_anxiety_physical_symptoms.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/72_anxiety_physical_symptoms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/72_anxiety_physical_symptoms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/72_anxiety_physical_symptoms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/72_anxiety_physical_symptoms.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -661,7 +661,7 @@
     <loc>https://pppd.tech/en/chapters/72_anxiety_physical_symptoms.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/72_anxiety_physical_symptoms.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/72_anxiety_physical_symptoms.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/72_anxiety_physical_symptoms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/72_anxiety_physical_symptoms.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -670,7 +670,7 @@
     <loc>https://pppd.tech/chapters/73_pppd_after_covid.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/73_pppd_after_covid.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/73_pppd_after_covid.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/73_pppd_after_covid.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/73_pppd_after_covid.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -679,7 +679,7 @@
     <loc>https://pppd.tech/en/chapters/73_pppd_after_covid.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/73_pppd_after_covid.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/73_pppd_after_covid.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/73_pppd_after_covid.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/73_pppd_after_covid.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -688,7 +688,7 @@
     <loc>https://pppd.tech/chapters/74_vsd_is_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/74_vsd_is_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/74_vsd_is_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/74_vsd_is_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/74_vsd_is_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -697,7 +697,7 @@
     <loc>https://pppd.tech/en/chapters/74_vsd_is_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/74_vsd_is_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/74_vsd_is_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/74_vsd_is_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/74_vsd_is_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -706,7 +706,7 @@
     <loc>https://pppd.tech/chapters/75_day_zero.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/75_day_zero.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/75_day_zero.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/75_day_zero.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/75_day_zero.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -715,7 +715,7 @@
     <loc>https://pppd.tech/en/chapters/75_day_zero.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/75_day_zero.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/75_day_zero.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/75_day_zero.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/75_day_zero.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -724,7 +724,7 @@
     <loc>https://pppd.tech/chapters/76_daily_protocol.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -733,7 +733,7 @@
     <loc>https://pppd.tech/en/chapters/76_daily_protocol.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -742,7 +742,7 @@
     <loc>https://pppd.tech/chapters/77_recovery_roadmap.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -751,7 +751,7 @@
     <loc>https://pppd.tech/en/chapters/77_recovery_roadmap.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -760,7 +760,7 @@
     <loc>https://pppd.tech/chapters/78_shortness_of_breath.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/78_shortness_of_breath.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/78_shortness_of_breath.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/78_shortness_of_breath.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/78_shortness_of_breath.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -769,7 +769,7 @@
     <loc>https://pppd.tech/en/chapters/78_shortness_of_breath.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/78_shortness_of_breath.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/78_shortness_of_breath.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/78_shortness_of_breath.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/78_shortness_of_breath.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -778,7 +778,7 @@
     <loc>https://pppd.tech/chapters/79_blood_pressure_anxiety.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/79_blood_pressure_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/79_blood_pressure_anxiety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -787,7 +787,7 @@
     <loc>https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/79_blood_pressure_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/79_blood_pressure_anxiety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -796,7 +796,7 @@
     <loc>https://pppd.tech/chapters/80_shame_of_illness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/80_shame_of_illness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/80_shame_of_illness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/80_shame_of_illness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/80_shame_of_illness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -805,7 +805,7 @@
     <loc>https://pppd.tech/en/chapters/80_shame_of_illness.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/80_shame_of_illness.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/80_shame_of_illness.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/80_shame_of_illness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/80_shame_of_illness.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -814,7 +814,7 @@
     <loc>https://pppd.tech/chapters/81_grief_healthy_life.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -823,7 +823,7 @@
     <loc>https://pppd.tech/en/chapters/81_grief_healthy_life.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -832,7 +832,7 @@
     <loc>https://pppd.tech/chapters/82_anger_at_doctors.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/82_anger_at_doctors.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/82_anger_at_doctors.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/82_anger_at_doctors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/82_anger_at_doctors.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -841,7 +841,7 @@
     <loc>https://pppd.tech/en/chapters/82_anger_at_doctors.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/82_anger_at_doctors.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/82_anger_at_doctors.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/82_anger_at_doctors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/82_anger_at_doctors.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -850,7 +850,7 @@
     <loc>https://pppd.tech/chapters/83_obsessive_thoughts.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/83_obsessive_thoughts.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/83_obsessive_thoughts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/83_obsessive_thoughts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/83_obsessive_thoughts.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -859,7 +859,7 @@
     <loc>https://pppd.tech/en/chapters/83_obsessive_thoughts.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/83_obsessive_thoughts.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/83_obsessive_thoughts.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/83_obsessive_thoughts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/83_obsessive_thoughts.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -868,7 +868,7 @@
     <loc>https://pppd.tech/chapters/84_stomach_neurosis.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/84_stomach_neurosis.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/84_stomach_neurosis.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/84_stomach_neurosis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/84_stomach_neurosis.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -877,7 +877,7 @@
     <loc>https://pppd.tech/en/chapters/84_stomach_neurosis.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/84_stomach_neurosis.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/84_stomach_neurosis.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/84_stomach_neurosis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/84_stomach_neurosis.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -886,7 +886,7 @@
     <loc>https://pppd.tech/chapters/85_asthenia.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/85_asthenia.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/85_asthenia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/85_asthenia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/85_asthenia.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -895,7 +895,7 @@
     <loc>https://pppd.tech/en/chapters/85_asthenia.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/85_asthenia.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/85_asthenia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/85_asthenia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/85_asthenia.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -904,7 +904,7 @@
     <loc>https://pppd.tech/chapters/86_skin_neurosis.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/86_skin_neurosis.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/86_skin_neurosis.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/86_skin_neurosis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/86_skin_neurosis.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -913,7 +913,7 @@
     <loc>https://pppd.tech/en/chapters/86_skin_neurosis.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/86_skin_neurosis.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/86_skin_neurosis.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/86_skin_neurosis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/86_skin_neurosis.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -922,7 +922,7 @@
     <loc>https://pppd.tech/chapters/87_chest_pain_anxiety.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/87_chest_pain_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/87_chest_pain_anxiety.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/87_chest_pain_anxiety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/87_chest_pain_anxiety.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -931,7 +931,7 @@
     <loc>https://pppd.tech/en/chapters/87_chest_pain_anxiety.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/87_chest_pain_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/87_chest_pain_anxiety.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/87_chest_pain_anxiety.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/87_chest_pain_anxiety.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -940,7 +940,7 @@
     <loc>https://pppd.tech/chapters/88_quick_anxiety_relief.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -949,7 +949,7 @@
     <loc>https://pppd.tech/en/chapters/88_quick_anxiety_relief.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -958,7 +958,7 @@
     <loc>https://pppd.tech/chapters/89_tinnitus.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/89_tinnitus.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/89_tinnitus.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/89_tinnitus.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/89_tinnitus.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -967,7 +967,7 @@
     <loc>https://pppd.tech/en/chapters/89_tinnitus.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/89_tinnitus.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/89_tinnitus.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/89_tinnitus.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/89_tinnitus.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -976,7 +976,7 @@
     <loc>https://pppd.tech/chapters/90_driving_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/90_driving_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/90_driving_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/90_driving_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/90_driving_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -985,7 +985,7 @@
     <loc>https://pppd.tech/en/chapters/90_driving_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/90_driving_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/90_driving_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/90_driving_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/90_driving_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -994,7 +994,7 @@
     <loc>https://pppd.tech/chapters/91_children_teens_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/91_children_teens_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/91_children_teens_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/91_children_teens_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/91_children_teens_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1003,7 +1003,7 @@
     <loc>https://pppd.tech/en/chapters/91_children_teens_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/91_children_teens_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/91_children_teens_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/91_children_teens_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/91_children_teens_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1012,7 +1012,7 @@
     <loc>https://pppd.tech/chapters/92_hormones_pregnancy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/92_hormones_pregnancy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/92_hormones_pregnancy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/92_hormones_pregnancy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/92_hormones_pregnancy.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1021,7 +1021,7 @@
     <loc>https://pppd.tech/en/chapters/92_hormones_pregnancy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/92_hormones_pregnancy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/92_hormones_pregnancy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/92_hormones_pregnancy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/92_hormones_pregnancy.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1030,7 +1030,7 @@
     <loc>https://pppd.tech/chapters/93_osteochondrosis_myth.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/93_osteochondrosis_myth.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/93_osteochondrosis_myth.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/93_osteochondrosis_myth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/93_osteochondrosis_myth.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1039,7 +1039,7 @@
     <loc>https://pppd.tech/en/chapters/93_osteochondrosis_myth.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/93_osteochondrosis_myth.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/93_osteochondrosis_myth.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/93_osteochondrosis_myth.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/93_osteochondrosis_myth.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1048,7 +1048,7 @@
     <loc>https://pppd.tech/chapters/94_supermarket_metro.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/94_supermarket_metro.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/94_supermarket_metro.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/94_supermarket_metro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/94_supermarket_metro.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1057,7 +1057,7 @@
     <loc>https://pppd.tech/en/chapters/94_supermarket_metro.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/94_supermarket_metro.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/94_supermarket_metro.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/94_supermarket_metro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/94_supermarket_metro.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1066,7 +1066,7 @@
     <loc>https://pppd.tech/chapters/04_muscle_armor.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/04_muscle_armor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/04_muscle_armor.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/04_muscle_armor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/04_muscle_armor.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1075,7 +1075,7 @@
     <loc>https://pppd.tech/en/chapters/04_muscle_armor.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/04_muscle_armor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/04_muscle_armor.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/04_muscle_armor.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/04_muscle_armor.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1084,7 +1084,7 @@
     <loc>https://pppd.tech/chapters/05_relaxation.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/05_relaxation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/05_relaxation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/05_relaxation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/05_relaxation.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1093,7 +1093,7 @@
     <loc>https://pppd.tech/en/chapters/05_relaxation.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/05_relaxation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/05_relaxation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/05_relaxation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/05_relaxation.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1102,7 +1102,7 @@
     <loc>https://pppd.tech/chapters/06_vestibular.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/06_vestibular.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/06_vestibular.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/06_vestibular.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/06_vestibular.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1111,7 +1111,7 @@
     <loc>https://pppd.tech/en/chapters/06_vestibular.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/06_vestibular.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/06_vestibular.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/06_vestibular.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/06_vestibular.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1120,7 +1120,7 @@
     <loc>https://pppd.tech/chapters/06b_biofeedback.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/06b_biofeedback.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/06b_biofeedback.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/06b_biofeedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/06b_biofeedback.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1129,7 +1129,7 @@
     <loc>https://pppd.tech/en/chapters/06b_biofeedback.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/06b_biofeedback.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/06b_biofeedback.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/06b_biofeedback.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/06b_biofeedback.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1138,7 +1138,7 @@
     <loc>https://pppd.tech/chapters/07_neurophysiology_basics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/07_neurophysiology_basics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/07_neurophysiology_basics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/07_neurophysiology_basics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/07_neurophysiology_basics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1147,7 +1147,7 @@
     <loc>https://pppd.tech/en/chapters/07_neurophysiology_basics.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/07_neurophysiology_basics.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/07_neurophysiology_basics.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/07_neurophysiology_basics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/07_neurophysiology_basics.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1156,7 +1156,7 @@
     <loc>https://pppd.tech/chapters/08_visual_dependence.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/08_visual_dependence.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/08_visual_dependence.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/08_visual_dependence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/08_visual_dependence.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1165,7 +1165,7 @@
     <loc>https://pppd.tech/en/chapters/08_visual_dependence.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/08_visual_dependence.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/08_visual_dependence.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/08_visual_dependence.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/08_visual_dependence.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1174,7 +1174,7 @@
     <loc>https://pppd.tech/chapters/26_sleep.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/26_sleep.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/26_sleep.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/26_sleep.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/26_sleep.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1183,7 +1183,7 @@
     <loc>https://pppd.tech/en/chapters/26_sleep.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/26_sleep.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/26_sleep.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/26_sleep.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/26_sleep.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1192,7 +1192,7 @@
     <loc>https://pppd.tech/chapters/44_attention_training.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/44_attention_training.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/44_attention_training.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/44_attention_training.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/44_attention_training.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1201,7 +1201,7 @@
     <loc>https://pppd.tech/en/chapters/44_attention_training.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/44_attention_training.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/44_attention_training.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/44_attention_training.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/44_attention_training.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1210,7 +1210,7 @@
     <loc>https://pppd.tech/chapters/47_meditation.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/47_meditation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/47_meditation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/47_meditation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/47_meditation.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1219,7 +1219,7 @@
     <loc>https://pppd.tech/en/chapters/47_meditation.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/47_meditation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/47_meditation.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/47_meditation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/47_meditation.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1228,7 +1228,7 @@
     <loc>https://pppd.tech/chapters/09_adrenaline_loop.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/09_adrenaline_loop.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/09_adrenaline_loop.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/09_adrenaline_loop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/09_adrenaline_loop.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1237,7 +1237,7 @@
     <loc>https://pppd.tech/en/chapters/09_adrenaline_loop.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/09_adrenaline_loop.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/09_adrenaline_loop.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/09_adrenaline_loop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/09_adrenaline_loop.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1246,7 +1246,7 @@
     <loc>https://pppd.tech/chapters/10_cas_trap.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/10_cas_trap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/10_cas_trap.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/10_cas_trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/10_cas_trap.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1255,7 +1255,7 @@
     <loc>https://pppd.tech/en/chapters/10_cas_trap.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/10_cas_trap.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/10_cas_trap.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/10_cas_trap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/10_cas_trap.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1264,7 +1264,7 @@
     <loc>https://pppd.tech/chapters/11_hypochondria.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/11_hypochondria.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/11_hypochondria.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/11_hypochondria.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/11_hypochondria.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1273,7 +1273,7 @@
     <loc>https://pppd.tech/en/chapters/11_hypochondria.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/11_hypochondria.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/11_hypochondria.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/11_hypochondria.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/11_hypochondria.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1282,7 +1282,7 @@
     <loc>https://pppd.tech/chapters/12_exposure.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/12_exposure.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/12_exposure.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/12_exposure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/12_exposure.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1291,7 +1291,7 @@
     <loc>https://pppd.tech/en/chapters/12_exposure.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/12_exposure.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/12_exposure.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/12_exposure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/12_exposure.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1300,7 +1300,7 @@
     <loc>https://pppd.tech/chapters/59_safety_crutches.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/59_safety_crutches.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/59_safety_crutches.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/59_safety_crutches.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/59_safety_crutches.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1309,7 +1309,7 @@
     <loc>https://pppd.tech/en/chapters/59_safety_crutches.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/59_safety_crutches.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/59_safety_crutches.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/59_safety_crutches.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/59_safety_crutches.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1318,7 +1318,7 @@
     <loc>https://pppd.tech/chapters/13_sport.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/13_sport.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/13_sport.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/13_sport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/13_sport.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1327,7 +1327,7 @@
     <loc>https://pppd.tech/en/chapters/13_sport.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/13_sport.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/13_sport.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/13_sport.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/13_sport.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1336,7 +1336,7 @@
     <loc>https://pppd.tech/chapters/42_vestibular_migraine.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/42_vestibular_migraine.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/42_vestibular_migraine.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/42_vestibular_migraine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/42_vestibular_migraine.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1345,7 +1345,7 @@
     <loc>https://pppd.tech/en/chapters/42_vestibular_migraine.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/42_vestibular_migraine.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/42_vestibular_migraine.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/42_vestibular_migraine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/42_vestibular_migraine.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1354,7 +1354,7 @@
     <loc>https://pppd.tech/chapters/27_depersonalization.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/27_depersonalization.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/27_depersonalization.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/27_depersonalization.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/27_depersonalization.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1363,7 +1363,7 @@
     <loc>https://pppd.tech/en/chapters/27_depersonalization.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/27_depersonalization.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/27_depersonalization.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/27_depersonalization.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/27_depersonalization.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1372,7 +1372,7 @@
     <loc>https://pppd.tech/chapters/43_ptsd_emdr.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/43_ptsd_emdr.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/43_ptsd_emdr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/43_ptsd_emdr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/43_ptsd_emdr.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1381,7 +1381,7 @@
     <loc>https://pppd.tech/en/chapters/43_ptsd_emdr.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/43_ptsd_emdr.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/43_ptsd_emdr.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/43_ptsd_emdr.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/43_ptsd_emdr.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1390,7 +1390,7 @@
     <loc>https://pppd.tech/chapters/58_symptom_migration.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/58_symptom_migration.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/58_symptom_migration.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/58_symptom_migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/58_symptom_migration.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1399,7 +1399,7 @@
     <loc>https://pppd.tech/en/chapters/58_symptom_migration.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/58_symptom_migration.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/58_symptom_migration.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/58_symptom_migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/58_symptom_migration.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1408,7 +1408,7 @@
     <loc>https://pppd.tech/chapters/14_neuroplasticity.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/14_neuroplasticity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/14_neuroplasticity.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/14_neuroplasticity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/14_neuroplasticity.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1417,7 +1417,7 @@
     <loc>https://pppd.tech/en/chapters/14_neuroplasticity.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/14_neuroplasticity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/14_neuroplasticity.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/14_neuroplasticity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/14_neuroplasticity.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1426,7 +1426,7 @@
     <loc>https://pppd.tech/chapters/15_metacognition.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/15_metacognition.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/15_metacognition.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/15_metacognition.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/15_metacognition.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1435,7 +1435,7 @@
     <loc>https://pppd.tech/en/chapters/15_metacognition.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/15_metacognition.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/15_metacognition.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/15_metacognition.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/15_metacognition.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1444,7 +1444,7 @@
     <loc>https://pppd.tech/chapters/16_cognitive_distortions.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/16_cognitive_distortions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/16_cognitive_distortions.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/16_cognitive_distortions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/16_cognitive_distortions.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1453,7 +1453,7 @@
     <loc>https://pppd.tech/en/chapters/16_cognitive_distortions.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/16_cognitive_distortions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/16_cognitive_distortions.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/16_cognitive_distortions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/16_cognitive_distortions.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1462,7 +1462,7 @@
     <loc>https://pppd.tech/chapters/17_root_causes.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/17_root_causes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/17_root_causes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/17_root_causes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/17_root_causes.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1471,7 +1471,7 @@
     <loc>https://pppd.tech/en/chapters/17_root_causes.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/17_root_causes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/17_root_causes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/17_root_causes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/17_root_causes.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1480,7 +1480,7 @@
     <loc>https://pppd.tech/chapters/18_ego.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/18_ego.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/18_ego.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/18_ego.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/18_ego.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1489,7 +1489,7 @@
     <loc>https://pppd.tech/en/chapters/18_ego.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/18_ego.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/18_ego.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/18_ego.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/18_ego.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1498,7 +1498,7 @@
     <loc>https://pppd.tech/chapters/19_inner_child.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/19_inner_child.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/19_inner_child.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/19_inner_child.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/19_inner_child.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1507,7 +1507,7 @@
     <loc>https://pppd.tech/en/chapters/19_inner_child.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/19_inner_child.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/19_inner_child.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/19_inner_child.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/19_inner_child.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1516,7 +1516,7 @@
     <loc>https://pppd.tech/chapters/28_suppressed_emotions.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/28_suppressed_emotions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/28_suppressed_emotions.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/28_suppressed_emotions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/28_suppressed_emotions.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1525,7 +1525,7 @@
     <loc>https://pppd.tech/en/chapters/28_suppressed_emotions.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/28_suppressed_emotions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/28_suppressed_emotions.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/28_suppressed_emotions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/28_suppressed_emotions.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1534,7 +1534,7 @@
     <loc>https://pppd.tech/chapters/46_victim_state.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/46_victim_state.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/46_victim_state.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/46_victim_state.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/46_victim_state.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1543,7 +1543,7 @@
     <loc>https://pppd.tech/en/chapters/46_victim_state.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/46_victim_state.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/46_victim_state.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/46_victim_state.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/46_victim_state.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1552,7 +1552,7 @@
     <loc>https://pppd.tech/chapters/45_shadow_work.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/45_shadow_work.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/45_shadow_work.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/45_shadow_work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/45_shadow_work.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1561,7 +1561,7 @@
     <loc>https://pppd.tech/en/chapters/45_shadow_work.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/45_shadow_work.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/45_shadow_work.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/45_shadow_work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/45_shadow_work.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1570,7 +1570,7 @@
     <loc>https://pppd.tech/chapters/56_mental_boundaries.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/56_mental_boundaries.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/56_mental_boundaries.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/56_mental_boundaries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/56_mental_boundaries.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1579,7 +1579,7 @@
     <loc>https://pppd.tech/en/chapters/56_mental_boundaries.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/56_mental_boundaries.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/56_mental_boundaries.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/56_mental_boundaries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/56_mental_boundaries.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1588,7 +1588,7 @@
     <loc>https://pppd.tech/chapters/60_good_person_syndrome.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/60_good_person_syndrome.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/60_good_person_syndrome.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/60_good_person_syndrome.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/60_good_person_syndrome.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1597,7 +1597,7 @@
     <loc>https://pppd.tech/en/chapters/60_good_person_syndrome.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/60_good_person_syndrome.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/60_good_person_syndrome.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/60_good_person_syndrome.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/60_good_person_syndrome.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1606,7 +1606,7 @@
     <loc>https://pppd.tech/chapters/95_codependency_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/95_codependency_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/95_codependency_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/95_codependency_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/95_codependency_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1615,7 +1615,7 @@
     <loc>https://pppd.tech/en/chapters/95_codependency_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/95_codependency_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/95_codependency_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/95_codependency_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/95_codependency_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1624,7 +1624,7 @@
     <loc>https://pppd.tech/chapters/97_forgiveness_resentment.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/97_forgiveness_resentment.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/97_forgiveness_resentment.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/97_forgiveness_resentment.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/97_forgiveness_resentment.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1633,7 +1633,7 @@
     <loc>https://pppd.tech/en/chapters/97_forgiveness_resentment.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/97_forgiveness_resentment.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/97_forgiveness_resentment.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/97_forgiveness_resentment.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/97_forgiveness_resentment.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1642,7 +1642,7 @@
     <loc>https://pppd.tech/chapters/20_setback_anatomy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/20_setback_anatomy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/20_setback_anatomy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/20_setback_anatomy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/20_setback_anatomy.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1651,7 +1651,7 @@
     <loc>https://pppd.tech/en/chapters/20_setback_anatomy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/20_setback_anatomy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/20_setback_anatomy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/20_setback_anatomy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/20_setback_anatomy.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1660,7 +1660,7 @@
     <loc>https://pppd.tech/chapters/21_storm_strategy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/21_storm_strategy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/21_storm_strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/21_storm_strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/21_storm_strategy.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1669,7 +1669,7 @@
     <loc>https://pppd.tech/en/chapters/21_storm_strategy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/21_storm_strategy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/21_storm_strategy.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/21_storm_strategy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/21_storm_strategy.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1678,7 +1678,7 @@
     <loc>https://pppd.tech/chapters/22_new_identity.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/22_new_identity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/22_new_identity.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/22_new_identity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/22_new_identity.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1687,7 +1687,7 @@
     <loc>https://pppd.tech/en/chapters/22_new_identity.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/22_new_identity.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/22_new_identity.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/22_new_identity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/22_new_identity.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1696,7 +1696,7 @@
     <loc>https://pppd.tech/chapters/62_recovery_plateau.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/62_recovery_plateau.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/62_recovery_plateau.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/62_recovery_plateau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/62_recovery_plateau.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1705,7 +1705,7 @@
     <loc>https://pppd.tech/en/chapters/62_recovery_plateau.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/62_recovery_plateau.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/62_recovery_plateau.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/62_recovery_plateau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/62_recovery_plateau.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1714,7 +1714,7 @@
     <loc>https://pppd.tech/chapters/98_sexuality_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/98_sexuality_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/98_sexuality_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/98_sexuality_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/98_sexuality_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1723,7 +1723,7 @@
     <loc>https://pppd.tech/en/chapters/98_sexuality_pppd.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/98_sexuality_pppd.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/98_sexuality_pppd.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/98_sexuality_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/98_sexuality_pppd.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1732,7 +1732,7 @@
     <loc>https://pppd.tech/chapters/99_return_to_work.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/99_return_to_work.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/99_return_to_work.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/99_return_to_work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/99_return_to_work.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1741,7 +1741,7 @@
     <loc>https://pppd.tech/en/chapters/99_return_to_work.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/99_return_to_work.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/99_return_to_work.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/99_return_to_work.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/99_return_to_work.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1750,7 +1750,7 @@
     <loc>https://pppd.tech/chapters/23_farewell.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/23_farewell.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/23_farewell.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/23_farewell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/23_farewell.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1759,7 +1759,7 @@
     <loc>https://pppd.tech/en/chapters/23_farewell.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/23_farewell.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/23_farewell.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/23_farewell.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/23_farewell.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1768,7 +1768,7 @@
     <loc>https://pppd.tech/chapters/29_loved_ones.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/29_loved_ones.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/29_loved_ones.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/29_loved_ones.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/29_loved_ones.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1777,7 +1777,7 @@
     <loc>https://pppd.tech/en/chapters/29_loved_ones.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/29_loved_ones.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/29_loved_ones.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/29_loved_ones.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/29_loved_ones.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1786,7 +1786,7 @@
     <loc>https://pppd.tech/chapters/24_case_studies.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/24_case_studies.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/24_case_studies.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/24_case_studies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/24_case_studies.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1795,7 +1795,7 @@
     <loc>https://pppd.tech/en/chapters/24_case_studies.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/24_case_studies.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/24_case_studies.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/24_case_studies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/24_case_studies.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1804,7 +1804,7 @@
     <loc>https://pppd.tech/chapters/25_appendix.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/25_appendix.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/25_appendix.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/25_appendix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/25_appendix.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1813,7 +1813,7 @@
     <loc>https://pppd.tech/en/chapters/25_appendix.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/25_appendix.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/25_appendix.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/chapters/25_appendix.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/25_appendix.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
