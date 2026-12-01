@@ -49,7 +49,7 @@ On the early rungs, it's okay to dial down the sensory noise a bit so you don't 
 - **Music or a podcast.** Familiar background audio absorbs part of your attention and breaks **CAS**, keeping you from micromanaging every sensation in your head.
 - **A calm passenger early on.** Having a grounded loved one in the passenger seat takes the edge off the fear of being alone. Agree on the ground rules beforehand: no backseat coaching and no asking *"How are you feeling?"* every two minutes.
 
-Just remember: these are temporary scaffolding, not permanent **safety crutches**. As soon as you feel comfortable on a rung, start dismantling the props—drive solo, turn off the audio, take off the sunglasses on overcast days. Your brain needs to learn that *you* are the one driving, not your rescue rituals.
+Just remember: think of these as temporary support for the early stages, not permanent **safety crutches**. As soon as you feel steady at a given step, start dropping the extra backup—drive solo, turn off the audio, take off the sunglasses on overcast days. Your brain needs proof that *you* are the one in control of the car, not your safety rituals.
 
 ### Read also:
 - [Visual Dependence: Why Grocery Stores and Screens Make Everything Swim](08_visual_dependence.html)
