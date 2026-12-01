@@ -53,19 +53,12 @@ Complete this routine **twice a day** (morning and evening). Stand next to a wal
 
 ---
 
-### Homework:
-1. Perform this vestibular exercise routine **twice a day for 5 minutes**.
-2. Track your sessions in your recovery log. Your goal for the first 2 weeks is holding the eyes-closed Romberg stance confidently for **30 seconds** without panic.
-3. Stop looking down at your feet when walking outdoors. Lift your chin, look out at the horizon, and let your feet do their job.
-
----
-
-## Level 4: Advanced Exercises (Add After 2–3 Weeks)
+## Level 4: Advanced Exercises (Weeks 7–8, Once Levels 1–3 Feel Solid)
 
 Once Levels 1–3 feel comfortable and routine, add these progressions:
 
 1. **Walking on Uneven Surfaces:** Step onto a dirt park trail, gravel path, or grass lawn. Walk at an easy pace while looking out at the horizon (not down at your shoes). Your feet and ankles have to adapt to uneven terrain without visual micromanagement. Start with 5 minutes and build up to 15.
-2. **Cushion Stance:** Stand with both feet on a sofa cushion or thick foam pad. Hold your balance for **30 seconds with your eyes open**, then **15 seconds with your eyes closed**. An unstable surface forces your brain to recruit proprioception and inner-ear vestibular signals.
+2. **Cushion Stance:** Stand with both feet on a sofa cushion or thick foam pad. Hold your balance for **30 seconds with your eyes open**, then practice **building from 15 up to 30 seconds with eyes closed**. An unstable surface forces your brain to recruit proprioception and inner-ear vestibular signals.
 3. **Walking with Head Turns + Counting:** Walk at a normal pace turning your head left and right every second step—while counting backward from 100 (100, 99, 98...). Loading working memory keeps your conscious mind from obsessing over balance control, forcing autopilot circuits back online.
 
 ## Week-by-Week Progression Schedule
@@ -84,3 +77,10 @@ Vestibular calibration isn't limited to 5-minute sessions morning and night. You
 * **In line at the store:** Instead of standing rigid and bracing every muscle, shift your weight onto one leg for 20 seconds, then switch—an invisible single-leg balance rep.
 * **In the kitchen:** While washing dishes, close your eyes for 15 seconds and feel your feet hold your balance—a quick micro-Romberg.
 * **While walking:** Consciously break the habit of staring at the pavement. Every time you catch yourself looking down at the asphalt, lift your chin and focus on the farthest building ahead. Within a week, it becomes second nature.
+
+---
+
+### Homework:
+1. Perform your current level's vestibular routine **twice a day for 5 minutes**.
+2. Track your sessions in your recovery log. Your goal for the first 2 weeks is holding the eyes-closed Romberg stance confidently for **30 seconds** without panic.
+3. Stop looking down at your feet when walking outdoors. Lift your chin, look out at the horizon, and let your feet do their job.

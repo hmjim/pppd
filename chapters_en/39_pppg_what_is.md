@@ -65,7 +65,7 @@ Detailed [PPPD treatment guide](30_treatment_overview.html).
 
 ## Where to Read More
 
-The book "[Point of Support](../)" — a step-by-step system for overcoming PPPD. 64 chapters, 5 modules. Written by someone who went through PPPD themselves and fully recovered. First 16 chapters — free.
+The book "[Point of Support](../)" — a step-by-step system for overcoming PPPD. 49 chapters, 5 modules. Written by someone who went through PPPD themselves and fully recovered. First 16 chapters — free.
 
 [PPPD Telegram community →](https://t.me/pppd_vertigo)
 

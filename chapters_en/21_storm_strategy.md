@@ -79,7 +79,7 @@ Here is a concrete, step-by-step checklist for Day 1 of the storm:
 **Daytime (10:00 a.m.–6:00 p.m.):**
 * Step outside for a slow, unhurried 20- to 30-minute walk. Apply the Horizon Rule. No headphones.
 * Stick to simple, grounding tasks (cook a meal, tidy one shelf, watch a movie).
-* For every wave of anxiety, use your Emergency Grounding Card from Appendix A.
+* For every wave of anxiety, use your Emergency Pocket Card from [Appendix A](25_appendix.html).
 * Refuse to argue with intrusive thoughts. Practice "Detached Observation."
 
 **Evening (6:00–10:00 p.m.):**
@@ -102,7 +102,7 @@ Here is a sample letter—rewrite it in your own words right now, while you feel
 >
 > *I believe in you. Because I am you. And I know what we are capable of."*
 
-Open the template [4.2_setback_letter.pdf](../materials/4.2_setback_letter.pdf) and rewrite your version by hand. Save a photo of it to your Favorites folder on your phone.
+Take a clean sheet of paper and write out your own version by hand. Save a photo of it to your Favorites folder on your phone.
 
 The exact moment your mind tells you *"everything is broken again,"* pull out your phone and read that letter **out loud**. Trust Calm You—not Panicking You.
 

@@ -1,36 +1,40 @@
 # Medications for PPPD: What Works and What's a Waste of Money
 
-*Phenibut, Mexidol, Phenazepam, Teraligen, "vascular drips"... Familiar list? Let's sort out which pills actually help with PPPD, which are placebo, and which are downright dangerous.*
+*SSRIs, benzodiazepines, hydroxyzine, betahistine—plus post-Soviet staples like Mexidol, Actovegin, Cavinton, Phenibut, and Teraligen... Let's sort out which medications actually help with PPPD, which are expensive placebos, and which can trap your recovery.*
 
-## Nootropics and "Vascular" Drugs: Mexidol, Cavinton, Cerebrolysin, Eltacin
+## Nootropics and "Vascular" Drugs: Mexidol, Actovegin, Cavinton, Cerebrolysin
 
 **Effectiveness for PPPD: zero.**
 
-I know this is hard to hear. Especially if you've already sat through a couple of Cerebrolysin IV courses, 10 vials at a time. Or popped three boxes of Mexidol. Or shelled out serious money for IV drips "to improve cerebral blood flow."
+In Eastern Europe and post-Soviet neurology (and on international supplement sites), dizzy patients are routinely put on "nootropics" and "cerebral blood-flow boosters" like **Mexidol, Actovegin, Cavinton (vinpocetine), and Cerebrolysin**, or sent for IV "vascular drips"—none of which are approved by the FDA or EMA for dizziness. In Western clinics, people often spend just as much on over-the-counter "brain circulation" supplements with the exact same result.
 
-But here's the fact: PPPD is **not a brain circulation disorder**. It's not a "pinched artery in the neck." Not "dyscirculatory encephalopathy." Not a "vascular spasm." All those diagnoses you were given — garbage.
+I know this is frustrating to hear—especially if you've already sat through IV courses or bought stacks of boxes "to improve blood flow to the brain."
 
-PPPD is a software bug. The software is glitching, not the hardware. You wouldn't replace the graphics card when you have a virus on your computer, right? Well, Mexidol is basically trying to "replace the graphics card." Pointless.
+But here's the fact: PPPD is **not a brain circulation disorder**. It's not a "pinched artery in the neck." Not "cerebrovascular insufficiency." Not a "vascular spasm." Every one of those labels misses the mark.
 
-Nootropics have no evidence base for PPPD. There isn't a single randomized clinical trial confirming their effectiveness for functional dizziness. Not one. Period.
+PPPD is a software bug. The software is glitching, not the hardware. You wouldn't replace your graphics card because of a software bug—and pouring fuel stabilizer into the gas tank won't clear a glitch in your car's onboard computer.
 
-If you "felt a bit better" after Mexidol — that's the placebo effect. A powerful thing, by the way. But you don't need to pay a fortune for a placebo.
+Nootropics and "vascular" boosters have zero evidence base for PPPD. Not a single randomized controlled trial shows they work for functional dizziness. Not one. Period.
 
-## Tranquilizers: Phenazepam, Clonazepam, Hydroxyzine
+If you "felt a bit better" after a course of drips or supplements, that's the placebo effect—powerful, sure, but not worth paying a fortune for.
 
-**Dangerous territory. Read carefully.**
+## Benzodiazepines vs. Sedating Antihistamines (Hydroxyzine)
 
-Benzodiazepines (Phenazepam, Clonazepam) are like pressing "Mute" on your speakers. One press — silence. Anxiety gone, unsteadiness reduced, the world becomes soft and fuzzy. Bliss.
+**Read this distinction carefully—clinics and forums constantly mix these two up.**
 
-But there are three problems:
+**Benzodiazepines**—such as **clonazepam, alprazolam, and lorazepam** (or **phenazepam** in post-Soviet countries)—feel like hitting the "Mute" button on your speakers. One pill and the room goes quiet: anxiety drops, swaying fades, the edges soften. Instant relief.
 
-**First** — they are **vestibular suppressants**. They suppress the vestibular nuclei in the brain. This means that while you're taking them, your brain **cannot relearn**. [Neuroplasticity](14_neuroplasticity.html) is blocked. You're stuffing antifreeze into a broken window — you don't feel the cold, but the hole is still there.
+But benzodiazepines carry three serious traps:
 
-**Second** — tolerance. After 2–4 weeks of regular use, your brain adapts, and you need a higher dose for the same effect. Classic tolerance. And then comes withdrawal: rebound anxiety, insomnia, unsteadiness **far worse** than before you started.
+**First** — they are **central vestibular suppressants**. They directly dampen the vestibular nuclei in your brainstem and suppress central vestibular compensation. While you're on them, your brain **cannot recalibrate**—[neuroplasticity](14_neuroplasticity.html) is put on hold. It's like putting black tape over a blinking check-engine light: the dashboard stops bothering you, but the fault under the hood is still right there.
 
-**Third** — a false sense of control. You're not learning to cope with anxiety. You're learning to swallow a pill. And when the pills run out — you're left face-to-face with panic that's only gotten stronger in the meantime.
+**Second** — tolerance and dependence. Within 2–4 weeks of regular use, your brain adapts and demands a higher dose for the same calm. Then comes withdrawal: rebound anxiety, insomnia, and unsteadiness **far worse** than what you started with.
 
-Phenazepam is acceptable **only** as emergency relief during a severe panic attack — a single dose, not a course. Like a fire extinguisher — for emergencies, not for daily heating.
+**Third** — a false sense of safety. Instead of teaching your nervous system that motion is safe, you train yourself to reach for a pill. When the bottle runs out, the underlying panic is stronger than ever.
+
+Benzodiazepines are acceptable **only** as rare emergency relief during an acute crisis—a single rescue dose, never a daily schedule. Like a fire extinguisher: meant for emergencies, not for heating your house.
+
+A separate note on **hydroxyzine (Atarax / Vistaril)**. People often lump hydroxyzine in with benzodiazepines, which isn't accurate. Hydroxyzine is a sedating H1-antihistamine, **not** a benzodiazepine—it does **not** cause benzo addiction or dangerous withdrawal. Used occasionally as a short-term rescue for acute insomnia or a panic spike (or briefly while onboarding onto an SSRI), it's a reasonable option. Even so, taking hydroxyzine every day for months works against you: chronic sedation dulls your nervous system and slows down vestibular retraining.
 
 ## SSRIs and SNRIs: The Gold Standard
 
@@ -59,28 +63,31 @@ Yes. Many people recover without SSRIs — through [vestibular exercises](06_ves
 
 Think of it like pain relief during physical therapy. You can do it without. But with it — it's more bearable.
 
-## What About Phenibut and Teraligen?
+## What About Post-Soviet Prescriptions Like Phenibut and Teraligen?
 
-**Phenibut** — a nootropic with mild tranquilizer properties. Popular in Russia and some post-Soviet countries but not approved as a medication in most of the world. Evidence base — weak. Risk of dependence — real. Verdict: not recommended for ongoing PPPD treatment.
+If you saw neurologists in Eastern Europe or Central Asia—or browsed international dizziness forums—you've probably come across two more names:
 
-**Teraligen** (alimemazine) — an antipsychotic with sedative effects. Sometimes prescribed "for anxiety." But for PPPD, it suppresses vestibular compensation just like benzodiazepines. Plus side effects: drowsiness, weight gain, extrapyramidal disorders.
+**Phenibut** — a GABA-mimetic prescribed in post-Soviet clinics as a "nootropic tranquilizer" and sold online in the West as an unregulated supplement. It is not approved by the FDA or EMA, lacks solid clinical evidence for PPPD, and carries a real risk of tolerance, dependence, and rebound anxiety. Verdict: skip it.
+
+**Teraligen** (alimemazine / trimeprazine) — a sedating phenothiazine derivative and potent H1-antihistamine widely prescribed in post-Soviet neurology for anxiety and insomnia (rather than a major antipsychotic at low anxiolytic doses; in Western countries it's used mainly for severe itching or pediatric sedation). While it isn't a benzo, taking it daily still blankets your brain in sedation, blunting vestibular compensation and causing daytime grogginess, brain fog, and weight gain.
 
 ## Bottom Line: What to Take and What to Skip
 
 | Category | For PPPD | Notes |
 |----------|----------|-------|
-| **SSRIs / SNRIs** | ✅ Works | The only group with an evidence base |
-| **Nootropics** | ❌ Doesn't work | Mexidol, Cavinton, Cerebrolysin — placebo |
-| **Benzodiazepines** | ⚠️ Emergency only | Block neuroplasticity, cause dependence |
-| **Phenibut** | ❌ Not recommended | Weak evidence, dependence risk |
-| **Betahistine** | ❌ Doesn't work | For Ménière's disease, not PPPD |
-| **Antipsychotics** | ❌ Not recommended | Inhibit compensation, heavy side effects |
+| **SSRIs / SNRIs** | ✅ Works | First-line treatment backed by clinical evidence |
+| **Nootropics & "Vascular" Drugs** | ❌ Doesn't work | Mexidol, Actovegin, Cavinton, Cerebrolysin — placebo |
+| **Benzodiazepines** | ⚠️ Emergency only | Suppress vestibular compensation, cause dependence |
+| **Hydroxyzine (Atarax)** | ⚠️ Occasional rescue | Non-benzo antihistamine; fine short-term, but daily sedation slows retraining |
+| **Phenibut** | ❌ Not recommended | Unapproved in US/EU, weak evidence, dependence risk |
+| **Betahistine** | ❌ Doesn't work | For Ménière's disease, ineffective for PPPD |
+| **Teraligen (alimemazine)** | ❌ Not for daily courses | Sedating phenothiazine/antihistamine; dulls compensation and causes grogginess |
 
 ## Pills Are 30% of Success. At Most.
 
 Without [vestibular exercises](06_vestibular.html), without [exposure](12_exposure.html), without addressing the [muscle armor](04_muscle_armor.html) and anxiety — pills will give you a temporary effect. Stop them — and everything comes back.
 
-Pills are scaffolding while you build a new foundation. The foundation is built through practice. Daily. No days off. The full protocol is in the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+Pills are scaffolding while you build a new foundation. The foundation is built through practice. Daily. No days off. The full protocol is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 

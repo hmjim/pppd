@@ -16,7 +16,7 @@ For many people, the sound shifts when they clench their jaw or turn their head.
 
 The moment you get scared by the ringing ("What if I'm going deaf? What if it's a tumor?"), the **adrenaline loop** kicks in. Your **autonomic nervous system** dumps a surge of adrenaline, your blood vessels constrict, and your sensory filter switches to red alert. Your brain starts straining to hear the "threat"—and subjectively, the ringing doubles in volume.
 
-Next comes **CAS (Cognitive Attentional Syndrome)**—the trap of constant monitoring from **MCT (Metacognitive Therapy)**. You check your ears every ten minutes: Has it quieted down or gotten louder? Is it ringing on the left or right down the middle? The harder you keep that spotlight of attention locked onto it, the deeper you carve the neural pathway that keeps the sound front and center.
+Next comes **CAS (Cognitive Attentional Syndrome)**—the trap of constant monitoring from **MCT (Metacognitive Therapy)**. You check your ears every ten minutes: Has it quieted down or gotten louder? Is it ringing in the left ear, in the right ear, or dead center? The harder you keep that spotlight of attention locked onto it, the deeper you carve the neural pathway that keeps the sound front and center.
 
 ## Why Your ENT Tells You to "Just Get Used to It"—And What Actually Helps
 

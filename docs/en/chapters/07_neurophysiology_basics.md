@@ -40,22 +40,15 @@ Lock these three rules into your daily life without compromise. Your brain needs
 ### 1. Morning Cortisol-Reset Ritual
 * **Hydration:** Right after waking up, drink a full glass of plain warm water. This lowers blood viscosity after overnight dehydration and eases the workload on your heart.
 * **Contrast shower:** Step into the shower and set the water to comfortably warm. Switch to cool (refreshingly cool — never freezing ice water!) for 15 seconds. Return to warm water for 30 seconds. Repeat for 3 cycles, ending on cool water. This immediately tones blood vessels and flushes out stagnant morning adrenaline.
-* **Morning meditation (10 minutes):** Practice strictly according to the vestibular-safe protocol in [Chapter 47: Meditation for PPPD](47_meditation.html) (with half-open eyes and external audio guidance, so shutting off vision doesn't trigger a surge of unsteadiness). Harvard research (Hölzel, 2011) showed that 8 weeks of consistent practice physically thickens the **prefrontal cortex** (rational executive control) and reduces gray-matter density in the **amygdala** (the fear center). You are literally growing physical brakes for panic. Slow, rhythmic breathing stimulates the **vagus nerve**, switching your autonomic nervous system out of "fight-or-flight" and into recovery mode. It also quiets the **Default Mode Network** — the brain network where rumination and "mental chewing gum" live. 10 minutes a day, every morning, with zero phone screens during the first 30 minutes of your day.
+* **Morning meditation (10 minutes):** Practice strictly according to the vestibular-safe protocol in "[Meditation in PPPD & Anxiety](47_meditation.html)" (with half-open eyes and external audio guidance, so shutting off vision doesn't trigger a surge of unsteadiness). Harvard research (Hölzel, 2011) showed that 8 weeks of consistent practice physically thickens the **prefrontal cortex** (rational executive control) and reduces gray-matter density in the **amygdala** (the fear center). You are literally growing physical brakes for panic. Slow, rhythmic breathing stimulates the **vagus nerve**, switching your autonomic nervous system out of "fight-or-flight" and into recovery mode. It also quiets the **Default Mode Network** — the brain network where rumination and "mental chewing gum" live. 10 minutes a day, every morning, with zero phone screens during the first 30 minutes of your day.
 
 ### 2. Burning Off Adrenaline Physically (10,000 Steps)
 * Get a fitness tracker or use the pedometer on your phone.
-* Your daily mission is **10,000 steps outdoors** at a moderate pace. If you feel unsteady, keep your posture tall and apply the **Horizon Rule** (look out ahead, not down at your shoes). Moving your legs is your body's built-in physiological stress incinerator.
+* Your daily mission is **10,000 steps outdoors** at a moderate pace. If you feel unsteady, keep your posture tall and apply **the Horizon Rule** — look out ahead, not down at your shoes (which we'll master in the very next chapter, "[Visual Dependence](08_visual_dependence.html)"). Moving your legs is your body's built-in physiological stress incinerator.
 
 ### 3. Circadian Hygiene (The Darkness Rule)
 * **1 hour before bed:** No phones, tablets, or TVs. Blue-spectrum screen light tricks your pineal gland into thinking it is still daytime.
 * **Bedroom:** Hang true blackout curtains or wear a sleep mask. Your room should be pitch-dark and cool.
-
----
-
-### Homework:
-1. Lock in the **morning protocol**: contrast shower → 10 minutes of meditation (using the technique in [Chapter 47](47_meditation.html)) → breakfast. Do it for 7 straight days without skipping. Log your morning unsteadiness score right upon waking (before the protocol) and 30 minutes afterward.
-2. Start walking **at least 10,000 steps a day**. It doesn't have to be a single long walk — cumulative daily steps count.
-3. Read the breakdown on caffeine, alcohol, and nicotine below. If you currently drink more than 2 cups of coffee a day, cut down to 1 cup for a week and notice the difference.
 
 ---
 
@@ -78,3 +71,10 @@ Alcohol hijacks your brain's GABA system — for the first hour it sedates you, 
 Nicotine is a sympathomimetic stimulant — it directly triggers surges of adrenaline and norepinephrine. Every cigarette is a mini panic response you're inflicting on yourself. On top of that, nicotine constricts blood vessels in the neck (already clamped tight in people with PPPD), impairing cerebral blood flow.
 
 **Recommendation:** Quit. Not "someday" — now. If you can't quit cold turkey, step down with nicotine patches (which provide a steady baseline dose without the sharp adrenaline spikes of smoking). Vapes are not a safe workaround: they deliver the exact same nicotine plus airway-irritating glycerin.
+
+---
+
+### Homework:
+1. Lock in the **morning protocol**: contrast shower → 10 minutes of meditation (using the technique in "[Meditation in PPPD & Anxiety](47_meditation.html)") → breakfast. Do it for 7 straight days without skipping. Log your morning unsteadiness score right upon waking (before the protocol) and 30 minutes afterward.
+2. Start walking **at least 10,000 steps a day**. It doesn't have to be a single long walk — cumulative daily steps count.
+3. Put the caffeine, alcohol, and nicotine rules above into practice: if you currently drink more than 2 cups of coffee a day, cut down to 1 cup for a week and notice the difference.

@@ -25,7 +25,7 @@ Here's exactly what happens in your body during those hellish 5–10 minutes.
 - **Vision** narrows to tunnel vision → **everything goes dark** → you think "I'm going to faint!" → no, it's adrenaline-driven focus for threat detection
 - **Muscles** tense up → **shaking, tremor** → you think "something neurological!" → no, your muscles are coiled and ready to spring
 
-**1–3 minutes — plateau.** If you stop feeding it new frightening thoughts, your body activates monoamine oxidase (MAO), an enzyme that starts breaking down adrenaline.
+**1–3 minutes — plateau.** If you stop feeding the fire with new frightening thoughts, circulating adrenaline is rapidly cleared via tissue uptake and enzymatic breakdown (COMT and MAO) within 3–5 minutes.
 
 **3–5 minutes — decline.** Adrenaline is 80% metabolized. Heart rate drops. Muscles relax. You feel weak — that's normal, it's the "spent fuel" leaving your muscles.
 
@@ -41,7 +41,7 @@ This isn't some feel-good line for the faint-hearted. This is physiology:
 
 **"I'll pass out!"** → Fainting happens when blood pressure **drops**. During panic, blood pressure **rises**. These are opposite processes. Panic and fainting are physiologically incompatible. More details: [Fear of Death and Fainting in PPPD](61_fear_of_death_insanity.html).
 
-**"I'll suffocate!"** → You won't suffocate. During panic, you're breathing **too much**, not too little. The problem is hyperventilation (excess oxygen), not lack of air. The feeling of "I can't inhale" is a diaphragm spasm, not blocked airways.
+**"I'll suffocate!"** → You won't suffocate. During panic, you're breathing **too much**, not too little. The problem is hyperventilation (blowing off too much carbon dioxide, CO₂, while your blood oxygen stays at 98–99%), not lack of air. The feeling of "I can't inhale" comes from diaphragm tension and low CO₂—not blocked airways.
 
 **"I'll lose my mind!"** → Panic is not psychosis. People who "lose their minds" don't realize anything is wrong with them. If you're worrying about your sanity — your sanity is just fine.
 
@@ -75,7 +75,7 @@ If you're shaking so hard you can't sit still — 30 seconds of squats or push-u
 
 ---
 
-## When Will Panic Attacks Go Away
+## When Will Panic Attacks Go Away?
 
 Panic attacks are not a life sentence. They go away when you:
 - Stop being afraid of the attacks themselves (the paradox: fear of panic causes panic)
@@ -86,18 +86,13 @@ Average timeline: 2–4 months with daily exposure work and CBT.
 
 ---
 
-> **Panic attacks are a frequent companion of PPPD. If you're also swaying, rocking, and feeling foggy on top of the panic — start with the chapter [What Is PPPD](01_what_is_pppg.html). The complete treatment system is in the book "Pivot Point," 16 chapters free.**
+> **Panic attacks are a frequent companion of PPPD. If you're also swaying, rocking, and feeling foggy on top of the panic — start with the chapter [What Is PPPD](01_what_is_pppg.html). The complete treatment system is in the book "Point of Support," 16 chapters free.**
 
-### Also Read:
-
+### See also:
 - [The Adrenaline Loop — Breaking the Panic Cycle](09_adrenaline_loop.html)
 - [Fear of Death and Fainting](61_fear_of_death_insanity.html)
 - [Psychosomatics — All Symptoms From One Mechanism](41_psychosomatics.html)
 - [PPPD Treatment — The Complete Plan](30_treatment_overview.html)
-
----
-
-### See also:
 - [Nervous Tachycardia: Why Your Heart Pounds, Ectopic Beats, and "Skipped" Heartbeats](67_heart_anxiety.html)
 - [Quick Anxiety Relief: A First-Aid Kit for Your Nervous System](88_quick_anxiety_relief.html)
 - [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)

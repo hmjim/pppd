@@ -73,7 +73,7 @@ Two days later, everything comes right back. Sometimes it hits even harder than 
 
 Why? Because **the command to tense your muscles keeps streaming down from your frightened processor (the brain)**. You cleared the local port, sure — but the malicious code of anxiety is still blasting endless data packets telling your neck to brace. It's like mopping up a puddle on the floor without turning off the leaking faucet.
 
-Does that mean needling and massage are useless? Not at all. They are great for taking the edge off an acute flare-up and restoring circulation to starved, knotted muscles. But they work **only as prep work for Progressive Muscle Relaxation (Jacobson's PMR) and brain retraining**. Unless you reflash the anxiety generator itself, visits to massage therapists become an endless subscription to 48-hour relief.
+Does that mean needling and massage are useless? Not at all. They are great for taking the edge off an acute flare-up and restoring circulation to starved, knotted muscles. But they work **only as prep work for [Jacobson Progressive Relaxation](05_relaxation.html) (which we'll master in the very next chapter) and brain retraining**. Unless you reflash the anxiety generator itself, visits to massage therapists become an endless subscription to 48-hour relief.
 
 ## Why the Armor Rebuilds Overnight
 
@@ -83,7 +83,7 @@ First, **anxious sleep is not real rest**. When you fall asleep with elevated co
 
 Second, **the Cortisol Awakening Response (CAR)**. Within the first 30–45 minutes after waking, your cortisol levels physiologically spike by 50–75%. In a healthy nervous system, this is simply the "power button" gearing the body up for an active day. When your limbic system is already running hot, though, that surge lands on raw wires, and your brain misreads it as an alarm bell. Cue morning stiffness, a foggy "cotton" head, and your internal symptom scanner booting up on contact.
 
-**What to do:** Never lie in bed after waking up "listening to your body." Within the first 60 seconds, get on your feet, splash cold water on your face, and take 5 slow belly breaths. That flips your brain out of internal monitoring mode and into the external world. Doing a quick morning round of Jacobson's PMR (3–5 minutes) right after getting up is one of the most powerful weapons against morning muscle armor.
+**What to do:** Never lie in bed after waking up "listening to your body." Within the first 60 seconds, get on your feet, splash cold water on your face, and take 5 slow belly breaths. That flips your brain out of internal monitoring mode and into the external world. Once you learn "[Jacobson Progressive Relaxation](05_relaxation.html)" in the very next chapter, adding its 5-minute morning Express version right after getting up becomes one of your most powerful weapons against morning muscle armor.
 
 ## Right Now: A 30-Second Body Audit
 
@@ -98,15 +98,6 @@ Sit comfortably. Close your eyes for 30 seconds and run a quick scan:
 Open your eyes.
 
 For a split second, you just cracked your armor. Your brain received a clear physical signal: *"Muscles are loose → no immediate threat → safe to dial down anxiety."* In neuroscience, this is **bottom-up feedback**. We are going to use it as a weapon.
-
----
-
-> **Homework for Chapter 4:**
->
-> 1. Set a recurring phone reminder every 2 hours with the text: **"Where are my shoulders? Are my teeth clenched?"**
-> 2. Every time it goes off, drop the tension from your jaw and shoulders on the exhale. 3 seconds. No more.
-> 3. Do this for 7 days straight without skipping. Within a week, you'll start catching the spasm automatically.
-> 4. Bonus: Press firmly into your upper traps (the muscle ridge between your neck and shoulders). If it hurts, remember those exact spots — we'll put them to work right below and in upcoming chapters.
 
 ---
 
@@ -129,7 +120,7 @@ If pressing into your upper traps made you wince, you've got active trigger poin
 * **How to find it:** Turn your head to the left — a prominent muscular "cable" will pop out on the right side of your neck. That's your SCM.
 * **What to do:** Gently pinch the muscle belly between your thumb and index finger, lifting it slightly, and softly roll it between your fingers from bottom to top. Do not press straight inward — your carotid arteries run right underneath. Spend 30 seconds on each side.
 
-**Consistency:** Do this self-massage every evening right before Jacobson's PMR. Within 2 weeks, baseline muscle tension typically drops by 40–60%.
+**Consistency:** Do this self-massage every evening (and starting in the next chapter, pair it right before "[Jacobson Progressive Relaxation](05_relaxation.html)"). Within 2 weeks, baseline muscle tension typically drops by 40–60%.
 
 ## Fascial Chains: Why Your Legs Ache When Your Neck Is Tight
 
@@ -154,7 +145,7 @@ Buy a standard foam roller or use an ordinary 1.5-liter plastic water bottle fil
 3. **Hamstrings:** Position the roller under the backs of your thighs and roll slowly from just above your knees to your glutes. 1 minute.
 4. **Lower-to-upper back:** Lie with the roller across your back, interlace your hands behind your head for support, and roll slowly from your lower back up to your shoulder blades. 2 minutes.
 
-**When:** Every evening, right before neck self-massage and Jacobson's PMR. Takes 5 minutes. Within a week, you'll notice your "lead legs" feeling lighter — because you released tension across the entire chain instead of just the top link.
+**When:** Every evening, right before neck self-massage (and the progressive relaxation routine we'll learn in the [next chapter](05_relaxation.html)). Takes 5 minutes. Within a week, you'll notice your "lead legs" feeling lighter — because you released tension across the entire chain instead of just the top link.
 
 ## Diaphragmatic Lock: How Breathing Fuels Dizziness
 
@@ -216,9 +207,9 @@ Why this connects directly to dizziness:
 
 ## Desk Ergonomics: "Text Neck" and 8 Hours of Spasm
 
-You do Jacobson's PMR morning and night. You work out your trigger points. And then you sit at a computer for 8 straight hours with your neck craned forward toward the screen — and wonder why your shoulders feel like concrete again by evening.
+Suppose you work out your trigger points every night and master deep muscle relaxation (which we'll cover in the [next chapter](05_relaxation.html)) — and then sit at a computer for 8 straight hours with your neck craned forward toward the screen, wondering why your shoulders feel like concrete again by evening.
 
-Biomechanically, this is **forward head posture** — **"text neck."** Every inch (2.5 cm) your head juts forward ahead of your spine's vertical axis adds **roughly 11 lbs (5 kg) of leverage load** onto your cervical muscles. The average office worker's head sits 2 to 3 inches (5–7 cm) forward. That puts **22 to 33 lbs (10–15 kg)** of relentless static load on your already clamped-down upper traps. Eight hours a day. Five days a week. No evening PMR session can out-train that math.
+Biomechanically, this is **forward head posture** — **"text neck."** Every inch (2.5 cm) your head juts forward ahead of your spine's vertical axis adds **roughly 11 lbs (5 kg) of leverage load** onto your cervical muscles. The average office worker's head sits 2 to 3 inches (5–7 cm) forward. That puts **22 to 33 lbs (10–15 kg)** of relentless static load on your already clamped-down upper traps. Eight hours a day. Five days a week. No evening relaxation session can out-train that math.
 
 ### 5-Minute Workspace Checklist (Set It Up Once)
 
@@ -239,10 +230,19 @@ Takes 15 seconds. Ten micro-breaks across a workday add up to 150 seconds of tar
 
 ## Thermal Contrast Therapy for the Neck
 
-A simple yet potent nightly tool for shedding your muscle armor using alternating heat and cold across your neck and upper traps:
+A simple yet potent tool for shedding your muscle armor using alternating heat and cool across your neck and upper traps:
 
 1. **Warm compress:** Soak a towel in hot water (comfortably hot — never boiling!), wring it out, and wrap it around your neck and shoulders for **3 minutes**. Heat dilates blood vessels, boosts local blood flow, and relaxes spasmed muscle fibers.
-2. **Cool compress:** Swap to a towel wrung out in cold water for **1 minute**. Cold tones vessel walls and calms localized swelling in irritated trigger points.
-3. **Repeat for 3 full cycles**, finishing on **warm**.
+2. **Cool compress:** Swap to a towel wrung out in cool water for **1 minute**. Cool tones vessel walls and calms localized swelling in irritated trigger points.
+3. **Repeat for 3 full cycles** (`3 min warm → 1 min cool`, 12 minutes). If you run this in the **morning**, finish right on the cool cycle to wake up vascular tone. If you do it in the **evening**, add a final **2-minute warm rinse/compress** (**14 minutes total**) so your muscles stay loose and you don't spike alertness right before bed.
 
-**When:** Every evening, **right before** self-massage and Jacobson's PMR. Thermal contrast primes the muscles — your massage reaches deeper afterward, and progressive relaxation works far more effectively. Total time: 12 minutes.
+**When:** In the evening, **right before** self-massage (and starting in the next chapter, right before "[Jacobson Progressive Relaxation](05_relaxation.html)"). Thermal contrast primes the muscles — your massage reaches deeper afterward, and progressive relaxation works far more effectively.
+
+---
+
+> **Homework:**
+>
+> 1. Set a recurring phone reminder every 2 hours with the text: **"Where are my shoulders? Are my teeth clenched?"**
+> 2. Every time it goes off, drop the tension from your jaw and shoulders on the exhale. 3 seconds. No more.
+> 3. Do this for 7 days straight without skipping. Within a week, you'll start catching the spasm automatically.
+> 4. Press firmly into your upper traps to locate active trigger points and work them with the self-massage above — starting in the very next chapter, we'll pair this directly with progressive muscle relaxation.

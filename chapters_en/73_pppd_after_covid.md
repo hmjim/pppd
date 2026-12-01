@@ -18,7 +18,7 @@ COVID-19 has been one of the main triggers of PPPD since 2020. There are three m
 
 ## Why Doctors Aren't Helping
 
-You go from neurologist to neurologist, and you hear: "It's post-COVID syndrome, just wait, it'll pass." Or: "Try some Mexidol." Or: "It's VSD" (vegetovascular dystonia — a diagnosis that only exists in Russian-speaking countries and has no international recognition).
+You bounce from neurologist to neurologist and hear: "It's post-COVID syndrome—just wait, it'll pass." Or, in Eastern Europe and post-Soviet clinics: "Take some Mexidol" (an unapproved post-Soviet "nootropic") or "It's VSD" (vegetovascular dystonia—a Soviet-era catch-all label with no international recognition).
 
 The problem is that most neurologists **don't know the abbreviation PPPD**. The ICD-11 code (AB32.0) appeared recently. The doctor sees "dizziness after COVID" — and treats a nonexistent injury, instead of addressing anxiety and neuroplasticity.
 

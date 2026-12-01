@@ -124,13 +124,13 @@ Take a red pen and cross out every belief that failed the test. Right next to it
 
 ---
 
-> **Homework for Chapter 18:**
+> **Tip:** The flip side of your polished, ideal Ego (your social Persona) is everything you forbade yourself to express and shoved down into your system basement. How that repressed part wrecks your autonomic nervous system — and how to reclaim it — is what we explore in **[Shadow Work: Integrating What You Repressed](45_shadow_work.html)**.
+
+---
+
+> **Homework:**
 >
 > 1. Fill out your Core Beliefs Table — uncover **at least 10 bricks**.
 > 2. Run the **"Mine vs. Implanted" test** on every single brick. Be ruthlessly honest.
 > 3. Cross out the bricks that aren't yours, and write **your own** version right beside each one.
 > 4. Pick the single belief that triggers the strongest inner resistance. That specific brick is your main handbrake. Start with it.
-
----
-
-> **Tip:** The flip side of your polished, ideal Ego (your social Persona) is everything you forbade yourself to express and shoved down into your system basement. How that repressed part wrecks your autonomic nervous system — and how to reclaim it — is what we explore in **[Shadow Work: Integrating What You Repressed](45_shadow_work.html)**.

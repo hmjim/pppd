@@ -29,7 +29,7 @@ Your brain clings to this illusion of exceptionalism with fanatic devotion. Beca
 
 ---
 
-## 2. The Anatomy of "Pigeon Vision": Why You Keep Bashing into Closed Doors
+## 2. The Anatomy of Tunnel Vision: Why You Keep Bashing into Closed Doors
 
 You feel trapped in an inescapable labyrinth not because there is no exit, but because **you are attempting to solve the problem using the exact same thinking that created it**.
 
@@ -83,7 +83,7 @@ Yet if he had the capacity to look upward into the third dimension (3D), he woul
 
 | Perceptual Dimension | Focus of Attention & Cognitive Pattern | Actions & Outcome |
 | :--- | :--- | :--- |
-| **Flatland (2D)**<br>*(The Impasse Trap)* | **“How do I eliminate dizziness? What pill should I take? Who is to blame?”**<br>Constant body scanning, chasing organic damage, self-pity, belief in an "unprecedented severe case." | Running endless loops: doctors $\rightarrow$ neck scans $\rightarrow$ doom-scrolling $\rightarrow$ despair.<br><br>**Outcome:** Chronification of symptoms. |
+| **Flatland (2D)**<br>*(The Impasse Trap)* | **“How do I eliminate dizziness? What pill should I take? Who is to blame?”**<br>Constant body scanning, chasing organic damage, self-pity, belief in an "unprecedented severe case." | Running endless loops: doctors → neck scans → doom-scrolling → despair.<br><br>**Outcome:** Chronification of symptoms. |
 | **The Third Dimension (3D)**<br>*(Meta-Position & Exit)* | **“Why did I corner myself here? What is the symptom shielding me from? How do I reclaim my life?”**<br>Accepting the ordinary biology of nervous exhaustion, shedding the tragic martyr identity. | Shifting life context, dismantling hypercontrol, somatic exposure, and metacognitive therapy.<br><br>**Outcome:** Full and lasting recovery. |
 
 Your cognitive boundaries have locked you in Flatland:

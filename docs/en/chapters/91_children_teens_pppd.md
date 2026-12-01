@@ -25,7 +25,7 @@ The truth is, with PPPD, the body's hardware is completely intact—only the sof
 
 A kid's nervous system is adaptable, but during puberty it's already running at redline. Often, it only takes a few overlapping factors to lock in a balance glitch and **visual dependence**:
 
-- **Screens and rapid-fire feeds.** Hours spent glued to a phone or gaming overloads the visual cortex. The eyes get conditioned to a flat, fast-moving stream of pixels and lose their bearings in real, three-dimensional space.
+- **Screens and rapid-fire feeds.** Hours spent glued to a phone or gaming overload the visual cortex. The eyes get conditioned to a flat, fast-moving stream of pixels and lose their bearings in real, three-dimensional space.
 - **Hormonal shifts.** Growth spurts, blood pressure fluctuations, and an unstable **autonomic nervous system** trigger brief waves of lightheadedness—which an anxious brain immediately logs as a threat.
 - **Bullying and exam pressure.** Being targeted at school or terrified of failing exams keeps the body locked in survival mode. Chronic stress clamps the neck and shoulders into **muscle armor**, distorting signals from the muscles and amplifying that off-balance feeling.
 

@@ -104,11 +104,11 @@ Spot yourself in three or four rows at once? There is your answer. You don't hav
 
 ## Why Every Tool in This Book Hits the Same Bullseye
 
-Now for the payoff. Let's walk through every core technique in this book and see why it works on **any** psychosomatic symptom—not just dizziness.
+Now for the payoff. Let's preview the core techniques waiting for you in the modules ahead and see why every single one works on **any** psychosomatic symptom—not just dizziness.
 
 ### 1. Progressive Muscle Relaxation (Jacobson) → Any Chronic Muscle Spasm
 
-Earlier, we practiced releasing your neck and shoulders to stop corrupting proprioceptive balance signals. But Jacobson's technique works across **your entire body**. If protective muscle armor locks down your diaphragm, you feel like you can't get a full breath. If it clamps your throat muscles, you get a persistent lump in your throat. If it tightens your pelvic floor, you're running to the bathroom every hour. Same exact loop: tension → deliberate release → bottom-up feedback telling the brain, *"Stand down, there is no threat."*
+In Module 1 ([Progressive Muscle Relaxation](05_relaxation.html)), we'll practice releasing your neck and shoulders to stop corrupting proprioceptive balance signals. And Jacobson's technique works across **your entire body**. If protective muscle armor locks down your diaphragm, you feel like you can't get a full breath. If it clamps your throat muscles, you get a persistent lump in your throat. If it tightens your pelvic floor, you're running to the bathroom every hour. Same exact loop: tension → deliberate release → bottom-up feedback telling the brain, *"Stand down, there is no threat."*
 
 Bernstein & Borkovec (1973) demonstrated that a single session of progressive muscle relaxation drops circulating cortisol by 25–30%. Your bloodstream doesn't care whether your head hurts or your gut cramps—cortisol is cortisol.
 
@@ -116,29 +116,29 @@ Bernstein & Borkovec (1973) demonstrated that a single session of progressive mu
 
 The adrenaline loop isn't a "dizziness loop." It is a **universal amplifier circuit**: *symptom → fear → adrenaline → louder symptom*. Swap out "dizziness" for "chest tightness," and you get cardiophobia. Swap it for "nausea," and you get emetophobia. Swap it for "tingling fingers," and you get severe health anxiety.
 
-The kill-switch is identical every time: label the loop → set a 5-minute timer → don't bolt → let the adrenaline burn off → watch the symptom recede. It works for **every** psychosomatic flare-up because the half-life of adrenaline doesn't change from organ to organ.
+In Module 2 ([The Adrenaline Loop](09_adrenaline_loop.html)), you'll master the exact same kill-switch: label the loop → set a 5-minute timer → don't bolt → let the adrenaline burn off → watch the symptom recede. It works for **every** psychosomatic flare-up because the half-life of adrenaline doesn't change from organ to organ.
 
 ### 3. Metacognitive Therapy → Any Symptom Rumination
 
-You've learned to watch anxious thoughts about dizziness roll past like commuter trains without boarding them. That exact skill dismantles any mental chewing gum: *"What if they missed cancer?"*, *"What if my heart just stops?"*, *"Why does my stomach ache—could it be an ulcer?"* A thought is just an electrical firing in cortex—nothing more. You are under zero obligation to obey it. That single realization starves any health-anxiety spiral, regardless of which organ your fear latched onto this week.
+In Module 3 ([Metacognitive Therapy](15_metacognition.html)), you'll learn to watch anxious thoughts about dizziness roll past like commuter trains without boarding them. That exact skill dismantles any mental chewing gum: *"What if they missed cancer?"*, *"What if my heart just stops?"*, *"Why does my stomach ache—could it be an ulcer?"* A thought is just an electrical firing in cortex—nothing more. You are under zero obligation to obey it. That single realization starves any health-anxiety spiral, regardless of which organ your fear latched onto this week.
 
 ### 4. Graded Exposure → Any Avoidance Behavior
 
-With PPPD, you avoided supermarkets and subways. Someone with cardiophobia avoids flights of stairs and workouts. Someone with IBS avoids restaurants and long road trips. Someone with globus sensation avoids swallowing solid food.
+With PPPD, people start avoiding supermarkets and subways. Someone with cardiophobia avoids flights of stairs and workouts. Someone with IBS avoids restaurants and long road trips. Someone with globus sensation avoids swallowing solid food.
 
-Graded exposure is a **universal neurobiological retraining protocol**. Every time you walk into the avoided situation, stay put, and survive, you hand your amygdala hard proof: *"Look—we walked into the 'danger zone' and nothing happened. Stand down."* Every time you refuse to flee, you weaken the old fear circuit and pave a wider safety highway over it. **Extinction learning** runs on the exact same cellular rules no matter what the trigger is.
+In Module 2 ([Graded Exposure](12_exposure.html)), we'll use graded exposure—a **universal neurobiological retraining protocol**. Every time you walk into the avoided situation, stay put, and survive, you hand your amygdala hard proof: *"Look—we walked into the 'danger zone' and nothing happened. Stand down."* Every time you refuse to flee, you weaken the old fear circuit and pave a wider safety highway over it. **Extinction learning** runs on the exact same cellular rules no matter what the trigger is.
 
 ### 5. Neuroplasticity → Overwriting Any Neural "Glitch"
 
-Just as your brain accidentally "learned" chronic dizziness through hypervigilance and manual balance control, it can "learn" chronic pain, tremor, psychogenic itching, or daily nausea. And by the exact same biology, it can **unlearn** them. Neural circuits you stop feeding wither away (**synaptic pruning**). New circuits you practice daily wire in stronger (**long-term potentiation**). That is basic brain physics—and physics doesn't care whether a pathway carries dizziness or lower-back pain.
+Just as your brain accidentally "learned" chronic dizziness through hypervigilance and manual balance control, it can "learn" chronic pain, tremor, psychogenic itching, or daily nausea. And by the exact same biology ([Neuroplasticity](14_neuroplasticity.html)), it can **unlearn** them. Neural circuits you stop feeding wither away (**synaptic pruning**). New circuits you practice daily wire in stronger (**long-term potentiation**). That is basic brain physics—and physics doesn't care whether a pathway carries dizziness or lower-back pain.
 
 ### 6. Tackling Root Causes → Shutting Off the Heat Source
 
-Auditing your life domains, uncovering secondary gains, processing bottled-up anger, healing old emotional wounds—none of that is specifically about your inner ear. It is about **shutting off the chronic stress furnace** that keeps overheating your nervous system in the first place. If you refuse to address a dead-end marriage, stay trapped in a toxic job, or keep swallowing rage every day, your brain will keep pulling the emergency brake. Shut down one dashboard light, and it will simply wire up another. Clear PPPD, and IBS flares up. Clear IBS, and chronic back pain flares up. Because the engine underneath is still running red-hot.
+Auditing your life domains, uncovering secondary gains, processing bottled-up anger, healing old emotional wounds—none of that work ahead in Modules 3 and 4 is specifically about your inner ear. It is about **shutting off the chronic stress furnace** that keeps overheating your nervous system in the first place. If you refuse to address a dead-end marriage, stay trapped in a toxic job, or keep swallowing rage every day, your brain will keep pulling the emergency brake. Shut down one dashboard light, and it will simply wire up another. Clear PPPD, and IBS flares up. Clear IBS, and chronic back pain flares up. Because the engine underneath is still running red-hot.
 
 ### 7. The Information Diet → Starving Any Health Anxiety
 
-Maybe you finally quit googling *"PPPD symptoms."* Great—except if you turned around and started googling *"chest twinge dangerous,"* *"why did my left hand go numb,"* or *"nausea plus headache causes,"* you didn't get clean; you just switched needles. The Information Diet (our Cold Turkey protocol) has to cover **every** bodily sensation, zero exceptions. Every symptom search is a fresh shot of adrenaline pumped straight out of your adrenal glands.
+Even if you quit googling *"PPPD symptoms,"* turning around and googling *"chest twinge dangerous,"* *"why did my left hand go numb,"* or *"nausea plus headache causes"* doesn't mean you got clean—you just switched needles. The Information Diet (the Cold Turkey protocol we'll set up in [Health Anxiety](11_hypochondria.html)) has to cover **every** bodily sensation, zero exceptions. Every symptom search is a fresh shot of adrenaline pumped straight out of your adrenal glands.
 
 ---
 
@@ -180,7 +180,7 @@ This entire book is the manual for Option 2.
 
 There is a classic trap in recovery that almost nobody warns you about ahead of time. Clinicians call it **symptom migration** (or *symptom shifting* / *symptom substitution*). Here is how it plays out in real life.
 
-You put in six solid months of daily work using this book. Your dizziness fades out. You celebrate. Two weeks later, out of nowhere, your stomach starts cramping every afternoon. Or a tight lump parks itself in your throat. Or your left eyelid starts twitching nonstop. Instant panic: *"A brand-new disease! Back to the clinic!"*
+Picture what can happen a few months down the road: you put in six solid months of daily work using this book, and your dizziness fades out. You celebrate. Two weeks later, out of nowhere, your stomach starts cramping every afternoon. Or a tight lump parks itself in your throat. Or your left eyelid starts twitching nonstop. Your gut reaction is instant panic: *"A brand-new disease! Back to the clinic!"*
 
 Hold on. That isn't a new disease. It is **the exact same overheated engine** routing voltage to a new dashboard bulb. You successfully shut down one output channel for chronic stress (dizziness), without yet cooling down the **source** of the stress. So your brain simply hunted around for an open backup channel.
 
@@ -203,7 +203,7 @@ You don't have to *feel* consciously anxious for your autonomic nervous system t
 
 ### Trap #2: "Yeah, well a friend of mine had the exact same symptoms and doctors found a real disease"
 
-Sure—that happens. Which is precisely why Step 1 is **always** a proper medical workup to rule out structural disease. Once. Thoroughly. Following the checklist in Chapter 2. Once those tests come back clean, though, put down the shovel. You are not your friend. You have your own test results and your own history. Every "just-in-case" repeat appointment is another fresh shot of cortisol dumped straight into an already overheated system.
+Sure—that happens. Which is precisely why Step 1 is **always** a proper medical workup to rule out structural disease. Once. Thoroughly. Following the exact checklist ahead in ["Closing the Door on the Clinic"](02_medical_checkup.html). Once those tests come back clean, though, put down the shovel. You are not your friend. You have your own test results and your own history. Every "just-in-case" repeat appointment is another fresh shot of cortisol dumped straight into an already overheated system.
 
 ### Trap #3: "This book's techniques are built for dizziness—I need a different specialist for my other symptoms"
 
@@ -213,7 +213,7 @@ No, you need the exact same toolkit. CBT, progressive muscle relaxation, graded 
 
 ## Point of Support: Core Insight
 
-> You thought you were just fixing dizziness. In reality, you have been rehabilitating something far bigger: an overheated nervous system that spent years screaming in the only language it knew how to speak. Now you speak that language fluently. You know its grammar (the adrenaline loop), its vocabulary (physical symptoms), and its message (*stop running on fumes and deal with your life*). Whatever warning light your brain tries to flick on tomorrow, you won't sprint to urgent care in a blind panic. You will pop the hood and check the engine.
+> You came here thinking you just needed to fix dizziness. In reality, we are going to rehabilitate something far bigger: an overheated nervous system that spent years screaming in the only language it knew how to speak. Step by step in this book, you will learn that language fluently—its grammar (the adrenaline loop), its vocabulary (physical symptoms), and its message (*stop running on fumes and deal with your life*). Whatever warning light your brain tries to flick on down the road, you won't sprint to urgent care in a blind panic. You will pop the hood and check the engine.
 
 ---
 
@@ -243,13 +243,13 @@ List every place, food, or movement you have started dodging because of this sym
 
 ### Step 6. Dig Beneath the Hood
 
-Flip back to the chapter *"Where We Took a Wrong Turn"* and review your life-domain audit. Ask yourself with brutal honesty: *"What part of my life is still unresolved? What hard conversation am I dodging? What emotion am I swallowing every day?"* As long as the engine stays overheated, dashboard lights will keep flickering on.
+In Module 3 ("[Where We Took a Wrong Turn](17_root_causes.html)"), you will run a full life-domain audit—and you can start asking yourself right now with brutal honesty: *"What part of my life is still unresolved? What hard conversation am I dodging? What emotion am I swallowing every day?"* As long as the engine stays overheated, dashboard lights will keep flickering on.
 
 ---
 
-> **Homework for This Chapter:**
+> **Homework:**
 >
 > 1. Write down **every** physical symptom you currently notice—not just your main headliner, all the "minor" sidekicks too (eyelid twitches, throat tightness, gut rumbling, skin itching, jaw clenching). Step back and look at the page. That isn't ten separate illnesses. That is one overloaded nervous system.
 > 2. Next to each item on your list, write down its physiological mechanism from the tables above (central sensitization, protective muscle armor, adrenaline surge, vagus nerve dysregulation).
 > 3. Pick **one secondary symptom** (deliberately *not* your main one!) and practice the **5-Minute Rule** on it over the next 3 days. Log what happens in your recovery journal.
-> 4. Revisit your Wheel of Life scores. Which life domain sagged the lowest? Write down one tiny, concrete micro-step you will take this week to move it forward. That single step treats **all** your symptoms at once—because it takes load off the engine.
+> 4. Right now, rate your core areas of life from 1 to 10—work, relationships, rest, personal boundaries, and finances. Spot the one sagging the lowest, and write down one tiny, concrete step you will take for it this week. That single step treats **all** your symptoms at once—because it takes load off the engine.

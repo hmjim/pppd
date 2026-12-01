@@ -19,7 +19,7 @@ Out of that perceptual gap grow two classic family scripts—and both of them wr
 Your partner doesn't buy it. *"Quit working yourself up. Just go to work. Every single scan came back clean—just stop obsessing about it."* Left feeling unseen and utterly alone, you either start unconsciously **amplifying** how bad you feel just so someone finally takes your distress seriously, or you clam up altogether—swallowing hurt and resentment straight into another layer of muscle spasm.
 
 **Scenario 2: "Poor Thing, Stay Right Here—I'll Handle Everything"**
-Your partner believes the danger *too* much and wraps you in bubble wrap: *"Don't go near the grocery store, I'll pick everything up. Stay home today in case a wave hits. Let's just cancel our trip."* Looks like devotion on the surface, right? Clinically, it's **loving sabotage**—enabling that pours wet concrete right over your PPPD. Without meaning to, your partner becomes a **human crutch** you're terrified to take three steps without. Worse, graded **exposure** (Chapter 12) grinds to a halt because a rescuer is always standing right beside you ready to bail you out.
+Your partner believes the danger *too* much and wraps you in bubble wrap: *"Don't go near the grocery store, I'll pick everything up. Stay home today in case a wave hits. Let's just cancel our trip."* Looks like devotion on the surface, right? Clinically, it's **loving sabotage**—enabling that pours wet concrete right over your PPPD. Without meaning to, your partner becomes a **human crutch** you're terrified to take three steps without. Worse, [graded exposure](12_exposure.html) grinds to a halt because a rescuer is always standing right beside you ready to bail you out.
 
 ## 2. The Physiology: Mirror Neurons and Emotional Contagion
 
@@ -45,19 +45,19 @@ Your partner takes over **everything**: grocery runs, driving, errands, social l
 
 Your partner dismisses, lectures, or shames you. *"Enough whining already. Toughen up. People out there are fighting cancer, and you're falling apart over a little dizziness."*
 
-**Why it backfires:** Shaming someone out of a nervous system disorder isn't "tough love"—it's a **sledgehammer to an already overwhelmed ANS**. You're left drowning in shame, guilt, and isolation while swallowing rage (Chapter 28). Your neck armor clamps tighter, cortisol surges higher, and the rocking gets worse.
+**Why it backfires:** Shaming someone out of a nervous system disorder isn't "tough love"—it's a **sledgehammer to an already overwhelmed ANS**. You're left drowning in shame, guilt, and isolation while swallowing rage ([Suppressed Emotions](28_suppressed_emotions.html)). Your neck armor clamps tighter, cortisol surges higher, and the rocking gets worse.
 
 ### Pattern 3: "The Therapist"
 
 Every single evening turns into a two-hour bedside symptom postmortem. *"Around 9:00 AM it was a 7 out of 10, then after lunch it eased down to a 5, and then I stepped into the office elevator and boom—straight to an 8..."*
 
-**Why it backfires:** You're feeding your CAS (Chapter 10) gourmet meals. Nightly symptom debriefs are just rumination performed in front of a captive audience. Your partner ends the night drained, you gain zero lasting relief, and both of you turn off the lights with elevated cortisol.
+**Why it backfires:** You're feeding your internal symptom scanner ([The CAS Trap](10_cas_trap.html)) gourmet meals. Nightly symptom debriefs are just rumination performed in front of a captive audience. Your partner ends the night drained, you gain zero lasting relief, and both of you turn off the lights with elevated cortisol.
 
 ### Pattern 4: "The Hostage"
 
 The entire household's calendar shrinks to fit PPPD's demands. Canceled vacations. No friends over for dinner. Zero restaurants, movie theaters, or weekend getaways—*"just in case I feel awful."* Your partner and kids learn to tiptoe through the house on eggshells around your nervous system.
 
-**Why it backfires:** It supercharges secondary gain (Chapter 17). Deep beneath conscious awareness, your brain registers a powerful reward loop: *"As long as I'm unwell, the whole family revolves around keeping me comfortable, nobody expects hard things from me, and I never have to take risks."* Recovery gets unconsciously sabotaged because getting well means stepping back into full adult responsibility.
+**Why it backfires:** It supercharges [secondary gains](57_secondary_gains.html) (and the root imbalances unpacked in [Where We Took a Wrong Turn](17_root_causes.html)). Deep beneath conscious awareness, your brain registers a powerful reward loop: *"As long as I'm unwell, the whole family revolves around keeping me comfortable, nobody expects hard things from me, and I never have to take risks."* Recovery gets unconsciously sabotaged because getting well means stepping back into full adult responsibility.
 
 ## 4. Cognitive Traps
 
@@ -172,7 +172,7 @@ If you have kids at home, trust me: they **already** know something is off. Chil
 
 * **Ages 3–6:** *"Sometimes Mommy's/Daddy's head feels a little spinny, like stepping off a merry-go-round. It isn't dangerous and you can't catch it. My doctor knows all about it and gave me exercises to make it go away. And nothing about it is ever your fault."*
 * **Ages 7–12:** *"I'm dealing with a condition called PPPD—basically a harmless software bug where my brain mixes up balance signals and makes the floor feel wobbly. It's annoying, not dangerous. I'm doing daily training exercises to recalibrate my brain, and over the next few months it's going to get way better."*
-* **Teens:** You can hand them Chapter 1 to read—teenagers appreciate straight mechanics without baby talk. The key message they need from you is clear: *"I'm actively retraining this. I don't need you to worry about me or tiptoe around me—I need you living your normal life: school, friends, sports, music. Seeing you do your thing actually helps my brain calm down faster."*
+* **Teens:** You can hand them [What Is PPPD](01_what_is_pppg.html) to read—teenagers appreciate straight mechanics without baby talk. The key message they need from you is clear: *"I'm actively retraining this. I don't need you to worry about me or tiptoe around me—I need you living your normal life: school, friends, sports, music. Seeing you do your thing actually helps my brain calm down faster."*
 
 ---
 

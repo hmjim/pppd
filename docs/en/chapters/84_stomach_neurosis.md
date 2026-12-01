@@ -1,4 +1,4 @@
-# Stomach Neurosis and IBS from Anxiety: When Your Gut Is a Second Brain
+# Functional Gut & "Nervous Stomach": Nausea, Spasms, and Loss of Appetite from Anxiety
 
 You've done every test. Gastroscopy, colonoscopy, ultrasound. The doctor looked at the results, shrugged, and said: "Everything's normal. Try some digestive enzymes."
 
@@ -60,11 +60,11 @@ Your gut is a monitor displaying the state of your nervous system. It isn't sick
 
 Treating the gut separately from the anxiety is like covering the blinking "check engine" light on the dashboard with duct tape. You can't see the light anymore, but the engine keeps overheating.
 
-How to rebuild the whole system — from dizziness to gut problems — I described in detail in the book ["Point of Support"](/). It's not about diets and not about pills. It's about how to return your nervous system to normal operating mode, after which your stomach calms down on its own.
+I break down how to reset the whole system—from dizziness to gut symptoms—in ["Point of Support"](../). It's not about diets or pills; it's about returning your nervous system to normal operating mode so your stomach can settle down on its own.
 
 ---
 
 ### See also:
 - [IBS and Your Nerves: When Your Gut Hurts but the Gastroenterologist Shrugs](65_ibs_psychosomatics.html)
 - [Psychosomatics: Symptoms That Doctors "Can't Find"](63_psychosomatics_symptoms.html)
-- [Asthenia and Chronic Fatigue in Neurosis: Battery Full, Charger Broken](85_asthenia.html)
+- [Asthenia and Chronic Fatigue in Anxiety: Battery Intact, Draining in the Background](85_asthenia.html)

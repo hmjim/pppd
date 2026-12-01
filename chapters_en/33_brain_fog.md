@@ -36,7 +36,7 @@ Research shows: people with chronic anxiety experience a 20–30% drop in workin
 
 If on top of the fog you feel like the world has become **unreal** — washed out, distant, dreamlike, or like looking through glass — that's a separate mechanism. It's called **derealization**.
 
-Your brain decided: "The boss is on the edge. Anxiety is off the charts. If I don't dial down sensitivity, he'll break." And it turns the brightness of perception down to minimum. Like a circuit breaker in the fuse box — it cuts a circuit so the whole wiring doesn't burn out.
+Your brain decided: "We're right on the edge — anxiety is off the charts. If I don't dial down sensitivity, this person is going to break." And it turns the brightness of perception down to minimum. Like a circuit breaker in the fuse box — it cuts a circuit so the whole wiring doesn't burn out.
 
 This isn't psychosis. This isn't schizophrenia. It's protection. Unpleasant, scary — but protection. More details — [Derealization in PPPD](40_derealization_pppg.html).
 
@@ -51,7 +51,7 @@ No. A neck vessel ultrasound (Doppler) during cognitive fog from anxiety comes b
 Osteochondrosis is found in 90% of people over 25. It doesn't cause mental fog. It's a radiological finding, not a diagnosis.
 
 **❌ "You need nootropics — to nourish the brain"**
-Mexidol, Actovegin, Cerebrolysin, Cortexin — not a single one of them has an evidence base for treating cognitive fog. You can't "nourish" a brain that's overloaded with anxiety. It doesn't need food — it needs relief.
+Post-Soviet "brain-boosting" nootropics like Mexidol, Actovegin, Cerebrolysin, and Cortexin — not a single one of them has rigorous clinical evidence for treating anxiety-driven cognitive fog. You can't "nourish" a brain that's overloaded with anxiety. It doesn't need food — it needs relief.
 
 **❌ "I'm losing my mind"**
 No. People who are actually losing their minds don't notice anything is wrong. If you're worried about your thinking — your thinking is fine. You're just scared.
@@ -97,5 +97,5 @@ For most people, the fog begins to clear within 4–8 weeks of work. First, "win
 - [Derealization in PPPD — The World Behind Glass](40_derealization_pppg.html)
 - [Sleep and PPPD — Morning Unsteadiness](26_sleep.html)
 - [The Adrenaline Loop — The Vicious Cycle of Panic](09_adrenaline_loop.html)
-- [Asthenia and Chronic Fatigue in Neurosis: Battery Full, Charger Broken](85_asthenia.html)
+- [Asthenia and Chronic Fatigue in Anxiety: Battery Intact, Draining in the Background](85_asthenia.html)
 - [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)

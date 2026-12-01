@@ -45,7 +45,7 @@ Muscles relaxed — the brain reads this as a safety signal: "Body is relaxed �
 
 ## What NOT to Do
 
-**Benzodiazepines "just in case."** Phenazepam, alprazolam, clonazepam — yes, they kill anxiety in 15 minutes. But every dose teaches the brain: "No need to cope on your own, there's a pill." After a month, without the pill you're more anxious than before you started. This isn't treatment — it's a loan at insane interest rates. Sooner or later you'll have to pay it back with interest.
+**Rescue pills and sedative drops "just in case."** Fast-acting benzodiazepines like Xanax (alprazolam), Ativan (lorazepam), or Klonopin (clonazepam)—as well as post-Soviet rescue staples like Phenazepam, Corvalol or Valocordin drops, and OTC "nerve" tablets—can blunt anxiety in 15 minutes or sit in your pocket as a safety crutch. But every rescue dose teaches your brain: "No need to handle this on my own, there's a pill." Within a month of leaning on benzos, your baseline anxiety without the pill is worse than before you started. That isn't treatment—it's a loan at predatory interest rates. Sooner or later, you have to pay it back with interest.
 
 **Alcohol.** "I'll have a drink and relax" — works exactly until morning. Then the hangover anxiety (hangxiety) hits twice as hard. Alcohol wrecks the already fragile GABA balance in the brain. You're literally pouring gasoline on a fire. In the morning the fire is bigger.
 
@@ -63,7 +63,7 @@ You now have four tools that work right now: grounding, cold, breathing, muscle 
 
 But remember: this is first aid, not treatment. A band-aid, not surgery.
 
-The complete recovery system — from emergency techniques to rewiring the nervous system — I put together in the book ["Point of Support"](/). Everything I needed to stop putting out fires and start living without them.
+I put together the complete recovery system—from emergency resets to rewiring your nervous system—in ["Point of Support"](../). It covers everything I needed to stop putting out daily fires and start living without them.
 
 ---
 

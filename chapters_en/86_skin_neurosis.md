@@ -64,11 +64,11 @@ Skin is a screen onto which the nervous system displays its errors. Itching, ras
 
 For the skin to calm down, you need to calm what's irritating it — a brain stuck in constant anxiety mode.
 
-How to do this step by step — in the book ["Point of Support"](/). It's not about creams and antihistamines, but about rebooting the entire system, after which the skin no longer needs to scream.
+I walk through how to do this step by step in ["Point of Support"](../). It isn't about creams or antihistamines—it's about resetting the entire nervous system so your skin no longer has to scream for help.
 
 ---
 
 ### See also:
 - [Psychosomatics: Symptoms That Doctors "Can't Find"](63_psychosomatics_symptoms.html)
 - [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)
-- [Asthenia and Chronic Fatigue in Neurosis: Battery Full, Charger Broken](85_asthenia.html)
+- [Asthenia and Chronic Fatigue in Anxiety: Battery Intact, Draining in the Background](85_asthenia.html)

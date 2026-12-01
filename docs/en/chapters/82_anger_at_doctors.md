@@ -2,11 +2,11 @@
 
 ## "You're Fine, Go Home"
 
-You're sitting in a neurologist's office. The third one in six months. You've brought a folder of test results two fingers thick. Brain MRI, cervical MRI, Doppler ultrasound, audiogram, blood work for everything under the sun. The doctor flips through it for thirty seconds, closes the folder, and says: "Everything's normal. Take some Mexidol and go for more walks. Next!"
+You're sitting in a neurologist's office. The third one in six months. You've brought a folder of test results two fingers thick. Brain MRI, cervical MRI, Doppler ultrasound, audiogram, blood work for everything under the sun. The doctor flips through it for thirty seconds, closes the folder, and says: "Everything's normal. Take some Mexidol — a popular post-Soviet 'vascular' pill — and go for more walks. Next!"
 
 And you walk into the hallway with that folder in your hands and fury in your throat. Because you are NOT fine. You're dizzy every single day. You can't work, sleep, or live normally. But the person in the white coat, the one you entrusted your life to, just told you: you're making it up.
 
-I went through twelve doctors in two years. Twelve. Each one had their own diagnosis: VSD, cervical osteochondrosis, "burnout," "nerves," "have you tried seeing a psychiatrist?" One prescribed Actovegin for three months. Another — Betaserc for six months. A third — "take some vitamins and don't stress." Not a single one said the word PPPD.
+In my first six months, I went through nearly a dozen doctors. Every single one handed me a different label: VSD, cervical osteochondrosis, "burnout," "nerves," "have you tried seeing a psychiatrist?" One prescribed Actovegin. Another put me on Betaserc (betahistine) for three months. A third told me to "take some vitamins and stop stressing." Almost none of them even knew the acronym PPPD—until I finally made it to a specialized neuro-otologist.
 
 I remember one especially well. He looked at my scans, raised an eyebrow, and said: "Young man, you have cervical osteochondrosis. Everyone over twenty-five has it. Exercise more, it'll go away." I was exercising. It didn't go away. But he never found that out — because patient number thirty-one was more interesting than patient number thirty.
 
@@ -18,7 +18,7 @@ Research by psychologist Judith Herman shows that betrayal by an authority figur
 
 And the anger you feel is absolutely justified. You weren't heard. You were dismissed. You were treated for something you don't have, and not treated for what you do. You have every right to be furious.
 
-And on top of that — you lost time. Months. Years. While they fed you Mexidol and "vitamins," the illness was digging in. Anxiety-driven neural pathways were growing deeper. And that loss of time — that's what infuriates you most. Because time can't be returned.
+And on top of that — you lost time. Months—for many patients, years. While they fed you Mexidol and "vitamins," the illness was digging in. Anxiety-driven neural pathways were growing deeper. And that loss of time — that's what infuriates you most. Because time can't be returned.
 
 ## A System Bug, Not Malice
 
@@ -28,7 +28,7 @@ PPPD as a diagnosis was only ratified in the International Classification in 201
 
 VSD — vegetovascular dystonia — doesn't even exist as a diagnosis in the international classification. But in post-Soviet medicine, it's a junk drawer where they toss everything they can't explain. Convenient? For the doctor — yes. For you — a catastrophe.
 
-Mexidol, Actovegin, Cerebrolysin — drugs with unproven efficacy, prescribed out of inertia. "Well, you have to prescribe something." This isn't treatment. It's a ritual. Like rebooting a computer when you don't know what's wrong — maybe it'll help.
+Mexidol, Actovegin, Cerebrolysin — post-Soviet "nootropic" and "vascular" prescriptions with zero clinical evidence behind them, handed out purely out of inertia. ("Well, you have to prescribe *something*.") This isn't treatment. It's a ritual. Like rebooting a computer when you don't know what's wrong — maybe it'll help.
 
 And Betaserc? Betahistine works for Ménière's disease. For PPPD — there's no evidence base. But they prescribe it to everyone because "well, it's for dizziness." It's like running antivirus software during a hardware failure: software won't fix a bent memory stick.
 
@@ -56,14 +56,6 @@ Specific questions worth asking a new doctor: "Are you familiar with the diagnos
 
 Look for doctors who know what functional disorders are. Otoneurologists, vestibular specialists, neurologists who've done training on PPPD. They exist. There aren't many, but they exist. And one right doctor is worth twenty wrong ones.
 
-
----
-
-### See also:
-- [The Shame of Illness: Why You Hide Your Dizziness](80_shame_of_illness.html)
-- [Grieving Your Healthy Life: How to Mourn the Person You Used to Be](81_grief_healthy_life.html)
-- [You Were Told "VSD"? Here's What's Actually Happening to Your Body](74_vsd_is_pppd.html)
-
 ## Homework: A Letter to Your Worst Doctor
 
 Write a letter. To that very doctor who didn't hear you. The one after whom you walked out with a lump in your throat and the feeling you were losing your mind.
@@ -81,3 +73,10 @@ If you can't burn it — tear it into tiny pieces. Or delete the file from your 
 Don't send the letter. This isn't about them. It's about you finally killing that hung process and freeing up resources for living.
 
 And one more thing. If the anger doesn't fully leave after the letter — that's fine. It doesn't have to leave all at once. Write another one in a month. And another in two. Each time there'll be fewer letters and more free RAM. The process will complete when it completes. Your job isn't to suppress the anger but to give it an outlet that doesn't poison you from the inside.
+
+---
+
+### See also:
+- [The Shame of Illness: Why You Hide Your Dizziness](80_shame_of_illness.html)
+- [Grieving Your Healthy Life: How to Mourn the Person You Used to Be](81_grief_healthy_life.html)
+- [You Were Told "VSD"? Here's What's Actually Happening to Your Body](74_vsd_is_pppd.html)

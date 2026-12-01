@@ -1,4 +1,4 @@
-# PPPD and Dizziness — Why Your Head Is Constantly Spinning
+# Dizziness in PPPD: Why Your Head Feels Constantly Unsteady and Floating
 
 *You feel unsteady. Every day. You wake up — and you're already swaying. You walk to the kitchen — the floor is "floating." You step outside — your legs are like cotton wool. All your tests come back normal. But the dizziness — it's very real. Let's figure out what's going on.*
 
@@ -37,7 +37,7 @@ Plus: the brain switches to [visual control](08_visual_dependence.html) of balan
 
 Not every "I'm dizzy" means PPPD. Here are the key differences:
 
-| Feature | PPPD | BPPV | Meniere's Disease | Vestibular Neuritis |
+| Feature | PPPD | BPPV | Ménière's Disease | Vestibular Neuritis |
 |---------|------|------|-------------------|-------------------|
 | **Type** | Non-spinning (swaying, unsteadiness) | Spinning ("carousel") | Spinning | Spinning |
 | **Duration** | Hours–days–months (background) | 5–60 seconds when turning head | 20 min – 12 hours | Days–weeks |
@@ -69,7 +69,7 @@ PPPD is a **fully reversible condition**. The dizziness goes away. Not in 3 days
 4. **Working with anxiety** — [metacognitive therapy](15_metacognition.html), [cognitive distortions](16_cognitive_distortions.html). Lower the anxiety — lower the unsteadiness.
 5. **[Exercise](13_sport.html)** — physical activity reduces cortisol and stimulates [neuroplasticity](14_neuroplasticity.html).
 
-A detailed [guide to PPPD treatment](30_treatment_overview.html). The complete step-by-step system — the "[Point of Support](../)" book. 64 chapters. The first 16 are free.
+A detailed [guide to PPPD treatment](30_treatment_overview.html). The complete step-by-step system — the "[Point of Support](../)" book. 49 chapters. The first 16 are free.
 
 ---
 

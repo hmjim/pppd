@@ -16,7 +16,7 @@ These obsessive thoughts aren't a sign of insanity. They're a bug in the monitor
 
 Your heart beats a little harder — "heart attack." Your head gets slightly foggy — "stroke." Your stomach gurgles — "cancer." A muscle twitches — "multiple sclerosis."
 
-I remember sitting up at night googling "cerebellar tumor symptoms" for the third time that week. Every time I found a new symptom that "matched." Every time I convinced myself the doctors had missed it. In the morning I'd go to work with bloodshot eyes, feeling like I was living my last days.
+I remember sitting up at night Googling "cerebellar tumor symptoms" for the third time that week. Every time I found a new symptom that "matched." Every time I convinced myself the doctors had missed it. In the morning I'd go to work with bloodshot eyes, feeling like I was living my last days.
 
 ## Is This OCD or Just Anxiety?
 
@@ -26,7 +26,7 @@ With PPPD, the mechanism is different. You're not afraid of something abstract �
 
 But the loop is similar: obsessive thought → anxiety → checking (Google, doctor, blood pressure measurement) → temporary relief → new thought. This isn't OCD in the classic sense. It's anxious rumination — your brain is chewing the same gum over and over because it hasn't gotten an answer that satisfies it.
 
-As the saying goes, you can't bless every sneeze — but your brain sure tries.
+You can't bubble-wrap yourself against every "what if" — yet your brain keeps trying.
 
 ## Why "Just Don't Think About It" Doesn't Work
 
@@ -34,7 +34,7 @@ Try not thinking about a white bear. Did it work? Exactly.
 
 Thought suppression is the worst strategy. Research shows: the harder you push a thought away, the more often it comes back. This is called the "rebound effect."
 
-The brain works like this: if you're actively fighting a thought, it flags the thought as important. "If the boss is this stressed about it — the threat must be real. Better send more reminders." And it does. Again and again. Every day. Like an annoying push notification you swipe away, but it keeps coming back.
+The brain works like this: if you're actively fighting a thought, it flags the thought as important. *"If we're fighting this hard against it, the threat must be real—better send more reminders."* And it does. Again and again. Every day. Like an annoying push notification you swipe away, but it keeps coming back.
 
 ## What Actually Helps: The Metacognitive Approach
 
@@ -64,7 +64,7 @@ Obsessive thoughts in PPPD don't mean you're losing your mind. It means your ner
 
 You don't have to believe every thought your brain generates. A thought is just an electrical impulse, not a verdict. I spent months fighting them before I realized: you don't need to fight. You need to stop taking them at face value.
 
-More about how to recalibrate that internal scanner and break out of the anxiety loop — in the book ["Point of Support"](/). There I broke down the entire journey from endless symptom-Googling to a normal life free of obsessive thoughts.
+I explain how to recalibrate that internal scanner and break out of the anxiety loop in ["Point of Support"](../), walking through the entire path from endless symptom-Googling back to a normal life free of obsessive thoughts.
 
 ---
 

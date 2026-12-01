@@ -40,7 +40,7 @@ Recognize that [adrenaline loop](09_adrenaline_loop.html)? It's here too.
 
 If your neck hurts and at the same time:
 - You feel unsteady when walking — that's classic PPPD. A locked-up neck → distorted proprioceptive signals from neck muscles to the cerebellum → the brain "miscalculates coordinates" → a sensation of unsteadiness.
-- Your head feels heavy — [muscle armor](04_muscle_armor.html) compresses venous outflow → congestion → heaviness, "fog."
+- Your head feels heavy — [muscle armor](04_muscle_armor.html) drives pericranial muscle spasm, occipital nerve irritation, and central sensitization → band-like heaviness and "fog."
 - [Lump in your throat](64_lump_in_throat.html) — spasm of neck and laryngeal muscles — part of the same armor.
 
 It's all the same thing. One overloaded nervous system. Different "error screens."
@@ -67,11 +67,11 @@ When the nervous system stops being in "combat readiness" mode, muscles relax. Y
 
 My back pain went away right alongside my PPPD. One cause — one outcome.
 
-The complete system is in the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+The complete system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 
 ### See also:
 - [Psychosomatics: Symptoms That Doctors "Can't Find"](63_psychosomatics_symptoms.html)
 - [Tremor and Numbness from Anxiety: Why Your Hands Shake and Your Limbs Go Numb](71_tremor_numbness.html)
-- [Asthenia and Chronic Fatigue in Neurosis: Battery Full, Charger Broken](85_asthenia.html)
+- [Asthenia and Chronic Fatigue in Anxiety: Battery Intact, Draining in the Background](85_asthenia.html)

@@ -48,12 +48,6 @@ Stop avoiding grocery stores. Instead, we are going to use them as a live traini
 
 ---
 
-### Homework:
-1. **Apply the "Horizon Rule" for 7 straight days** whenever you walk outdoors. Catch yourself automatically staring down at your feet and deliberately bring your gaze back up to the horizon.
-2. Complete **one dedicated training session in a store**: walk inside for 10 minutes strictly to practice anchoring your gaze on distant signs. Log your anxiety score before and after the session on a 1–10 scale in your notebook.
-
----
-
 ## Screen-Work Protocol
 
 If you work at a computer, you're sitting right in the risk zone. A monitor generates intense optic flow inside a confined space: scrolling text, snapping between tabs, interface animations. For a brain with **Visual Dependence**, that acts as a continuous vestibular trigger.
@@ -74,3 +68,9 @@ This is an advanced drill for anyone with strong **Visual Dependence** (heavy sy
 4. Practice once a day for 2 weeks.
 
 **Why it works:** You are training your brain to ignore a moving visual background by relying on vestibular and proprioceptive signals instead. Essentially, it is Graded Exposure directly for your visual cortex.
+
+---
+
+### Homework:
+1. **Apply the "Horizon Rule" for 7 straight days** whenever you walk outdoors. Catch yourself automatically staring down at your feet and deliberately bring your gaze back up to the horizon.
+2. Complete **one dedicated training session in a store**: walk inside for 10 minutes strictly to practice anchoring your gaze on distant signs. Log your anxiety score before and after the session on a 1–10 scale in your notebook.

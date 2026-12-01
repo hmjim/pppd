@@ -57,13 +57,6 @@ Your assignment this week is to carry out one real-world boundary defense:
 
 ---
 
-### Homework
-1. In your notebook, write down **5 traits of your "Old Identity"** and **5 traits of your "New Identity."** Next to each trait, write a concrete daily action that reinforces the new identity.
-2. Complete the Wheel of Balance assessment below.
-3. Establish one clear boundary in every major area of your life.
-
----
-
 ## Manifesto of a New Identity
 
 Write a one-page document—not a fluffy affirmation or a wish list, but an **engineering specification for the new you**. Use this format:
@@ -128,3 +121,10 @@ For every "caving-in" sector on your Wheel of Balance, install **one concrete bo
 * **Finances:** *"I stop spending money on yet more 'miracle supplements' and 'healers.'"*
 
 Boundaries are not selfishness. They are infrastructure. Without it, every system eventually crashes.
+
+---
+
+### Homework:
+1. In your notebook, write down **5 traits of your "Old Identity"** and **5 traits of your "New Identity."** Next to each trait, write a concrete daily action that reinforces the new identity.
+2. Complete the New Identity Manifesto and the Wheel of Balance assessment above.
+3. Establish one clear boundary in every major area of your life.

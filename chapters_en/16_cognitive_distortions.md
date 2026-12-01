@@ -63,7 +63,7 @@ That's completely normal. Knowledge lives in your cerebral cortex. Fear fires in
 Your body is not a monitoring station that needs manual checks every 5 minutes. It has a built-in emergency alert system — acute pain and unmistakable deficits. If a true medical emergency strikes (a heart attack or stroke), you will know immediately and unmistakably: crushing chest pain, sudden numbness or paralysis down half your body, loss of speech. Nobody misses those symptoms. Murky "swaying," "cotton wool in the head," and a vague feeling that *"something's off,"* on the other hand, are the classic signature of anxiety — not structural disease.
 
 **"I feel like all 8 distortions are firing in my head at once. Is that normal?"**
-100% normal. Most anxious people have 4–6 distortions active simultaneously, and they feed into one another: catastrophizing triggers emotional reasoning, which gets reinforced by tunnel vision. Don't try to tackle all eight at once. Pick your top 2 repeat offenders (usually catastrophizing and mind reading) and start tracking just those two in your CBT Thought Record (ABC Diary: Situation → Thought → Emotion → Response). Once those loosen up, the rest will follow.
+100% normal. Most anxious people have 4–6 distortions active simultaneously, and they feed into one another: catastrophizing triggers emotional reasoning, which gets reinforced by tunnel vision. Don't try to tackle all eight at once. Pick your top 2 repeat offenders (usually catastrophizing and mind reading) and start tracking just those two in your **CBT Thought Record (S–T–E–R Diary: Situation → Thought → Emotion → Response)**. Once those loosen up, the rest will follow.
 
 ---
 
@@ -77,7 +77,7 @@ Your body is not a monitoring station that needs manual checks every 5 minutes. 
 
 We will use three practical tools to dismantle Overachiever Syndrome.
 
-### 1. Keeping a CBT Thought Record (ABC Diary: Situation → Thought → Emotion → Response)
+### 1. Keeping a CBT Thought Record (S–T–E–R Diary: Situation → Thought → Emotion → Response)
 Every time your anxiety spikes or your unsteadiness intensifies, log the episode across four columns:
 * **S (Situation):** Pure facts, zero drama. *"Standing in the checkout line at the supermarket."*
 * **T (Thought):** Your verbatim interpretation. *"I'm about to fall right here, and everyone will see how weak I am."*
@@ -110,6 +110,6 @@ Referring to yourself in the third person ("he," "she," or your name) activates 
 ---
 
 ### Homework:
-1. Log **at least 3 episodes in your CBT Thought Record (ABC Diary: Situation → Thought → Emotion → Response)** this week.
+1. Log **at least 3 episodes in your CBT Thought Record (S–T–E–R Diary: Situation → Thought → Emotion → Response)** this week.
 2. Complete **2 acts of Deliberate Imperfection** and write down the emotions they bring up.
 3. Every time you catch yourself reaching for a wall, checking your pupils, or panicking over unsteadiness, **narrate the situation in the third person** (record at least 3 entries in your phone's Notes app this week). Did it shift you into the seat of an outside observer?

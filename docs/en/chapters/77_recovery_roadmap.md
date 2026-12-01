@@ -11,7 +11,7 @@
 **What's actually changing:** You've stopped running from doctor to doctor. You understand that the hardware is fine. You know the word "PPPD" and you know it won't kill you. That's already a lot — you've exited the "unknown disease" phase.
 
 **Common traps:**
-- "I've been doing the exercises for 3 days and I'm not better" — the exercises start working in 2–4 weeks. This isn't paracetamol.
+- "I've been doing the exercises for 3 days and I'm not better" — the exercises start working in 2–4 weeks. This isn't acetaminophen (Tylenol).
 - "After exercises the wobbling is worse!" — that's normal. The vestibular system is calibrating. Increased symptoms after training = proper workload.
 - The urge to read the whole book in one night — don't. One chapter a day. Absorb it, do the homework, then move on.
 
@@ -64,7 +64,7 @@
 
 ## Month 6+: The Exit
 
-**What's happening:** You forget the last time you thought about PPPD. There's no unsteadiness — or it's so background that you only notice it when someone asks. You're living. Just living.
+**What's happening:** You forget the last time you thought about PPPD. There's no unsteadiness — or it fades so far into the background that you only notice it when someone asks. You're living. Just living.
 
 **What actually happened:** Neuroplasticity worked. The new trail became a highway. The old fear highway — an overgrown path. The vestibular system is calibrated. The muscle armor has relaxed. The CAS trap has closed.
 
@@ -81,8 +81,8 @@
 |---|---|---|---|---|---|
 | DHI (points) | 50–70 | 35–55 | 45–60* | 15–30 | 0–10 |
 | Good days/week | 1–2 | 3–4 | 2–3* | 5–6 | 7 |
-| Exposure | Entrance hall | Store | — * | Mall, subway | Everything |
-| Main enemy | Fear | Impatience | Setback panic | Dropped practices | Tail hypochondria |
+| Exposure | Outside your front door / building entryway | Store | — * | Mall, subway | Everything |
+| Main enemy | Fear | Impatience | Setback panic | Dropped practices | Residual health anxiety |
 
 *\* Month 3 — setback. This is normal. It passes.*
 

@@ -58,13 +58,6 @@ Sometimes adrenaline spikes so hard that standing still feels physically impossi
 
 ---
 
-### Homework:
-1. Map out your personal **adrenaline loop** on paper: what exact bodily sensation do you notice first → what automatic thought fires → what emotion hits → how your body reacts.
-2. For the next 3 days, pull out your phone's stopwatch during every wave of anxiety and watch the symptoms crest and subside within 3 to 5 minutes.
-3. Practice the **physical adrenaline burnoff** (the 30-second burst protocol) at least 3 times.
-
----
-
 ## Anatomy of an Adrenaline Surge: Minute by Minute
 
 So panic waves never blindside you again, here is the exact physiological timeline of what happens inside your body:
@@ -75,11 +68,11 @@ Your brain flags a "threat" (a stray thought, a bodily sensation, a memory). The
 **10–60 Seconds (The Surge):**
 Adrenaline hits its peak. Your heart rate jumps by 20 to 40 beats per minute. The muscles in your neck and shoulders clamp down (bracing for impact). Your peripheral vision narrows into tunnel vision. Blood is shunted away from your skin and digestive tract straight into your leg muscles. You might feel a wave of nausea, a tight lump in your throat, or a sudden sense of unreality. **This is the ceiling. From here on out, it only goes down.**
 
-**1–3 Minutes (The Plateau):**
-As long as you don't feed the fire with fresh catastrophic thoughts, circulating adrenaline starts dropping. Your body deploys an enzyme called **monoamine oxidase (MAO)** to break down adrenaline in the bloodstream. You still feel uncomfortable, sure, but the intensity stops climbing.
+**1–3 Minutes (Plateau & Half-Life):**
+Circulating adrenaline has a plasma half-life of roughly **2 to 3 minutes**. As long as you don't pump a second wave with fresh catastrophic thoughts, adrenaline is rapidly cleared from the blood by tissue uptake and broken down by **COMT and mitochondrial MAO enzymes** within 3 to 5 minutes. You still feel uncomfortable, sure, but the intensity stops climbing.
 
 **3–5 Minutes (Clearance):**
-Roughly 80% of the adrenaline has now been metabolized. Your pulse starts drifting back toward baseline. Clenched muscles let go. You might notice mild weakness or shaky legs—that is 100% normal; it's just "spent rocket fuel" clearing out of your muscle tissue.
+Most of that initial adrenaline burst has now been cleared and metabolized. Your pulse starts drifting back toward baseline. Clenched muscles let go. You might notice mild weakness or shaky legs—that is 100% normal; it's just "spent rocket fuel" clearing out of your muscle tissue.
 
 **5–15 Minutes (Recovery):**
 Your parasympathetic nervous system takes the wheel. A wave of drowsiness may wash over you—that's your body broadcasting, *"System switched to recovery mode."* Don't fight it; if you can, sit quietly for a few minutes and let the reset finish.
@@ -105,3 +98,10 @@ Studied and popularized by neuroscientist Andrew Huberman, this is the fastest r
 * Repeat 2–3 times.
 
 **Why it works:** Shallow, anxious breathing causes tiny air sacs in your lungs (alveoli) to collapse and stick together. The double inhale pops those alveoli back open, while the extended exhale immediately stimulates the vagus nerve to slow your heart rate.
+
+---
+
+### Homework:
+1. Map out your personal **adrenaline loop** on paper: what exact bodily sensation do you notice first → what automatic thought fires → what emotion hits → how your body reacts.
+2. For the next 3 days, pull out your phone's stopwatch during every wave of anxiety and watch the symptoms crest and subside within 3 to 5 minutes.
+3. Practice the **physical adrenaline burnoff** (the 30-second burst protocol) at least 3 times.

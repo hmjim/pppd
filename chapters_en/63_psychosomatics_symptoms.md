@@ -21,7 +21,7 @@ Here's what an overloaded nervous system can do. Not necessarily all at once —
 - **[Brain fog](33_brain_fog.html)** — "cotton wool" feeling, heaviness, inability to concentrate
 - **[Derealization](40_derealization_pppg.html)** — the world feels "behind glass," "like a movie"
 - **Tension headache** — band-like pressure, squeezing in the temples, heaviness in the back of the head
-- **[Lump in the throat](64_lump_in_throat.html)** — a sensation of constriction, inability to swallow
+- **[Lump in the throat](64_lump_in_throat.html)** — tightness or feeling of an obstacle when swallowing saliva (while food and water go down normally)
 
 ### Heart and Chest
 - **[Tachycardia](67_heart_anxiety.html)** — heart "pounding" without physical exertion
@@ -95,14 +95,14 @@ Bad news: it's not treatable with nootropics, herbal supplements, or "just take 
 
 Every symptom listed above is reversible. Every single one. Dizziness, lump in the throat, tachycardia, tremor, IBS, pain — it all goes away when your nervous system stops operating in "red alert" mode.
 
-The complete system is in the book "[Point of Support](../)." 64 chapters. The first 16 are free. Written by someone who went through all of this himself — and recovered.
+The complete system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free. Written by someone who went through all of this himself — and recovered.
 
 [Telegram community: PPPD and psychosomatics →](https://t.me/pppd_vertigo)
 
 ---
 
 ### See also:
-- [Lump in the Throat from Nerves: Why It Presses, Won't Go Down, and What Anxiety Has to Do with It](64_lump_in_throat.html)
+- [Lump in the Throat from Stress and Anxiety: Why It Presses, Won't Go Down, and What Anxiety Has to Do with It](64_lump_in_throat.html)
 - [IBS and Your Nerves: When Your Gut Hurts but the Gastroenterologist Shrugs](65_ibs_psychosomatics.html)
 - [Stress-Related Back and Neck Pain: When "Osteochondrosis" Is Actually Psychosomatics](66_back_pain_psychosomatics.html)
 - [How to Treat Psychosomatics: A Step-by-Step Recovery Plan](69_how_to_cure_psychosomatics.html)

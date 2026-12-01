@@ -132,14 +132,6 @@ Once your baseline anxiety drops, derealization switches off on its own. We'll g
 
 PPPD isn't a life sentence, and it isn't permanent. It's a concrete problem with a concrete engineering solution—and we start solving it right now.
 
----
-
-> **Homework:**
->
-> 1. Re-read what PPPD actually is until you truly grasp it: this is not a medical sentence, it's a brain configuration error that responds to retraining.
-> 2. Write down your **Top 3 symptoms** in your recovery log. Mark whichever ones trigger the strongest fear—we will target those directly.
-> 3. If you have a habit of Googling symptoms, set your phone lock screen right now to display: **"I am healthy. This is PPPD. It is reversible."**
-
 ## PPPD Subtypes: Which One Do You Have?
 
 PPPD isn't a single uniform experience—it shows up differently from person to person. Clinicians generally see three main patterns:
@@ -153,7 +145,7 @@ Your primary trigger is complex visual motion: supermarkets, patterned tile floo
 **3. Mixed:**
 A combination of both patterns: standing upright feels unsteady *and* busy visual environments throw you off balance. Roughly 60% of people with PPPD have this mixed presentation.
 
-Pinpoint your pattern now so you can prioritize your daily practice. If visual environments trigger you most, focus heavily on Chapter 8 (**Visual Dependence**) and VOR gaze-stabilization exercises. If upright posture hits hardest, prioritize Chapter 6 (**Vestibular Calibration**) and proprioceptive retraining.
+Pinpoint your pattern now so you can prioritize your daily practice. If visual environments trigger you most, focus heavily on "[Visual Dependence](08_visual_dependence.html)" and VOR gaze-stabilization exercises. If upright posture hits hardest, prioritize "[Vestibular Calibration](06_vestibular.html)" and proprioceptive retraining.
 
 ## Is It Definitely PPPD? Differential Diagnosis
 
@@ -180,8 +172,16 @@ No. Routine age-related neck wear ("cervical osteochondrosis") appears on imagin
 **"What if I have impaired blood flow to my brain?"**
 If you're under 60 and don't have uncontrolled high blood pressure, diabetes, or advanced atherosclerosis, the probability of chronic vascular dizziness is virtually zero. A neck-vessel duplex ultrasound will come back normal—or report an "S-shaped curve / tortuosity of the vertebral artery," a harmless congenital variant found in roughly 40% of healthy adults.
 
-**"My doctor prescribed a stack of nootropics. Will they cure this?"**
-Mexidol, Actovegin, Cerebrolysin, vinpocetine (Cavinton), betahistine—not one of these medications has proven efficacy for PPPD. That doesn't mean you should stop prescribed drugs without speaking to your doctor, of course—just don't expect them to resolve PPPD. The only medications with solid clinical evidence in PPPD are **SSRIs/SNRIs** (covered in Chapter 13), and even those serve as a support tool alongside behavioral rehabilitation, never a replacement for it.
+**"My doctor prescribed dizziness pills or a stack of nootropics. Will they cure this?"**
+Routine dizziness or "brain circulation" medications (including betahistine, cinnarizine, or post-Soviet "vascular/nootropic" prescriptions like Mexidol, Actovegin, Cerebrolysin, and Cavinton) have zero proven efficacy for PPPD. That doesn't mean you should stop prescribed drugs without speaking to your doctor, of course—just don't expect them to resolve PPPD. The only medications with solid clinical evidence in PPPD are **SSRIs/SNRIs** (covered in "[PPPD Treatment: 5 Evidence-Based Methods, Medications, and Timelines](30_treatment_overview.html)"), and even those serve as a support tool alongside behavioral rehabilitation, never a replacement for it.
+
+---
+
+> **Homework:**
+>
+> 1. Re-read what PPPD actually is until you truly grasp it: this is not a medical sentence, it's a brain configuration error that responds to retraining.
+> 2. Write down your **Top 3 symptoms** in your recovery log. Mark whichever ones trigger the strongest fear—we will target those directly.
+> 3. If you have a habit of Googling symptoms, set your phone lock screen right now to display: **"I am healthy. This is PPPD. It is reversible."**
 
 ---
 

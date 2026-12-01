@@ -1,6 +1,6 @@
 # BPPV and PPPD: Why You're Still Dizzy After the Crystals Were Fixed
 
-*Your doctor treated your BPPV with an Epley maneuver. They said — "all done, the crystals are back in place." But a week went by, a month, three — and you're still unsteady. The spinning attack ended, but your body never forgot. Sound familiar? Welcome to PPPD.*
+*Your doctor treated your BPPV with an Epley maneuver and told you, "All done—the crystals are back in place." Yet weeks turn into months, and past the three-month mark you're still unsteady. What begins in weeks 1–12 as post-BPPV residual dizziness gets pulled into an anxious alarm loop—and once symptoms persist beyond three months, it locks in as clinical PPPD. Sound familiar? Let's break it down.*
 
 ## BPPV and PPPD Are Different Conditions
 
@@ -10,7 +10,7 @@ Let's lay this out clearly, because the confusion here is rampant.
 |---|---|---|
 | **What it is** | Calcium crystals (otoconia) that drifted into the semicircular canal of the inner ear | The brain is "stuck" in a mode of anxious hypervigilance |
 | **What you feel** | Violent spinning — the room rotates | Unsteadiness, "rocking," brain fog, jelly legs |
-| **When** | 10–60 seconds when turning your head or rolling over in bed | Constantly: for hours, days, months |
+| **When** | 10–60 seconds when turning your head or rolling over in bed | Most days for months (clinical threshold: ≥3 months) |
 | **Nystagmus** | Present — clear, visible on Dix-Hallpike test | Absent — all tests come back normal |
 | **Treatment** | Epley / Sémont / Barbecue maneuver — 1–3 sessions | [Vestibular exercises](06_vestibular.html) + [CBT](34_cbt_for_dizziness.html) + [exposure therapy](12_exposure.html) — 2–6 months |
 
@@ -34,7 +34,7 @@ Here's how it happens. Step by step.
 
 **Step 6.** Constant anxious scanning — "is it spinning again?" — feeds the [adrenaline loop](09_adrenaline_loop.html). Adrenaline → neck muscle spasm → distorted proprioception → feeling of unsteadiness → even more anxiety.
 
-**Step 7.** Weeks go by, months. BPPV was cured long ago. But the unsteadiness remains. This is PPPD.
+**Step 7.** During weeks 1–12 after a successful Epley maneuver, post-BPPV residual dizziness transitions into the PPPD alarm loop—and once symptoms persist **beyond 3 months** (the Bárány Society and ICD-11 criterion), it becomes full clinical PPPD. That's why early mobilization right after the Epley maneuver is crucial: moving normally from week one keeps the loop from ever locking in.
 
 According to research, up to **30% of PPPD cases** develop after BPPV. It's one of the most common triggers.
 
@@ -57,7 +57,7 @@ From here, it's about treating PPPD:
 3. **Releasing the [muscle armor](04_muscle_armor.html)** — unlocking the neck and shoulders
 4. **Working on anxiety** — [metacognitive therapy](15_metacognition.html), stopping [body scanning](10_cas_trap.html)
 
-The full step-by-step system — in the book "[Point of Support](../)". Written by someone whose PPPD started after BPPV — and who fully recovered. 64 chapters. The first 16 are free.
+The full step-by-step system is in the book "[Point of Support](../)" — written by someone whose PPPD started right after BPPV, and who made a complete recovery. 49 chapters. The first 16 are free.
 
 ---
 

@@ -24,7 +24,7 @@ See the pattern? These aren't three different diseases. This is **one mechanism*
 
 Under stress, the body braces for impact — and tenses up the muscles. One of the first casualties is the diaphragm. The main breathing muscle turns into a board. Instead of deep diaphragmatic breathing, you breathe with the "tops" of your lungs — with your chest and shoulders. That's enough for survival, but the brain decides there's "not enough air."
 
-Add the muscle armor of the neck and traps (Chapter 04) — and you get the full package: neck is rock-hard, throat is clenched, diaphragm isn't moving, breathing is shallow, CO₂ drops, head spins, and you feel like you're dying.
+Add the muscle armor of the neck and traps (see "[Muscle Armor](04_muscle_armor.html)") — and you get the full package: neck is rock-hard, throat is clenched, diaphragm isn't moving, breathing is shallow, CO₂ drops, head spins, and you feel like you're dying.
 
 ---
 
@@ -44,7 +44,7 @@ Deep breaths are a trap. You're already breathing too much. Every panicked inhal
 
 **Focus on the EXHALE.** A long, slow exhale. The inhale will take care of itself — it's a reflex, you don't need to control it. Exhale 6–8 seconds → pause 2 seconds → the inhale will come on its own.
 
-### 2. "Box" Breathing (Box Breathing)
+### 2. Box Breathing (4-4-4-4)
 
 - Inhale — 4 seconds
 - Hold — 4 seconds
@@ -56,7 +56,7 @@ The hold after inhaling raises CO₂ → blood vessels dilate → head clears �
 
 ### 3. Unlocking the Diaphragm
 
-Lie on your back. Place one hand on your chest, the other on your belly. Breathe so that ONLY the hand on your belly moves. Chest — stays still. This is diaphragmatic breathing. 5 minutes morning and evening. After 2 weeks the diaphragm will start to "wake up" and your breathing will become deeper automatically.
+Lie on your back. Place one hand on your chest and the other on your belly. Breathe so that ONLY the hand on your belly moves, while your chest stays completely still. This is diaphragmatic breathing. Practice for 5 minutes morning and evening. Within two weeks, your diaphragm will start waking up, and your breathing will deepen automatically.
 
 ---
 

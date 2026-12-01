@@ -144,7 +144,7 @@ async function main() {
             id: '34_cbt_for_dizziness',
             title: 'КПТ при головокружении',
             seoTitle: 'КПТ при головокружении и ПППГ — как работает метод | Точка Опоры',
-            description: 'Когнитивно-поведенческая терапия (КПТ) при головокружении и ПППГ. Как работы с тревогой, катастрофизацией и избеганием помогают выздороветь.',
+            description: 'Когнитивно-поведенческая терапия (КПТ) при головокружении и ПППГ. Как работа с тревогой, катастрофизацией и избеганием помогает выздороветь.',
             keywords: 'КПТ при головокружении, когнитивно поведенческая терапия ПППГ, психотерапия головокружение, лечение тревожного головокружения',
             module: 'Модуль 0: База',
             hidden: true,
@@ -162,7 +162,7 @@ async function main() {
             id: '36_pppg_symptoms',
             title: 'Симптомы ПППГ',
             seoTitle: 'Симптомы и лечение ПППГ — признаки психогенного головокружения | Точка Опоры',
-            description: 'Все симптомы ПППГ и психогенного головокружения: шаткость, туман в голове, ватные ноги, дереализация, тревога. Диагностические критерии Barany Society и методы снятия симптомов.',
+            description: 'Все симптомы ПППГ и психогенного головокружения: шаткость, туман в голове, ватные ноги, дереализация, тревога. Диагностические критерии Bárány Society и методы снятия симптомов.',
             keywords: 'ПППГ симптомы, симптомы ПППГ, ПППГ симптомы и лечение, пппг психогенное головокружение симптомы, пппг психогенное головокружение симптомы и лечение, признаки ПППГ, PPPD симптомы, шаткость симптомы, постоянное головокружение симптомы, функциональное головокружение признаки',
             module: 'Модуль 0: База',
             hidden: true,
@@ -828,9 +828,9 @@ async function main() {
         {
             id: '95_codependency_pppd',
             title: 'Созависимость и ПППГ',
-            seoTitle: 'Созависимость при ПППГ — как чужая боль стала твоей болезнью | Точка Опоры',
-            description: 'Созависимость и ПППГ: как растворение в чужих проблемах, гиперконтроль и подавление своих потребностей вызывают хроническое головокружение.',
-            keywords: 'созависимость, созависимость и ПППГ, созависимые отношения, гиперконтроль невроз, головокружение от отношений',
+            seoTitle: 'Созависимость при ПППГ — когда близкий становится костылём безопасности | Точка Опоры',
+            description: 'Созависимость и ПППГ: как гиперопека партнёра, тревожное слияние и привычка опираться на близкого как на «живой костыль» тормозят восстановление.',
+            keywords: 'созависимость, созависимость и ПППГ, созависимые отношения, гиперопека при неврозе, костыли безопасности ПППГ',
             module: 'Модуль 3: Мышление',
             paid: true,
         },
@@ -891,8 +891,8 @@ async function main() {
         {
             id: '99_return_to_work',
             title: 'Возвращение на работу',
-            seoTitle: 'Возвращение на работу после ПППГ — пошаговый план | Точка Опоры',
-            description: 'Как вернуться на работу после ПППГ: пошаговый план, работа за компьютером, переговоры с руководством, юридические аспекты больничного.',
+            seoTitle: 'Возвращение на работу при ПППГ — пошаговый план | Точка Опоры',
+            description: 'Как вернуться на работу при ПППГ: пошаговый план адаптации, работа за монитором и в опенспейсе, переговоры с руководством без выгорания.',
             keywords: 'возвращение на работу ПППГ, ПППГ и работа, работа за компьютером ПППГ, больничный ПППГ, как работать с головокружением',
             module: 'Модуль 4: Выход',
             paid: true,
@@ -1051,7 +1051,7 @@ async function main() {
             id: '36_pppg_symptoms',
             title: 'PPPD Symptoms Checklist',
             seoTitle: 'PPPD Symptoms List — Full Diagnostic Checklist | Point of Support',
-            description: 'All primary and secondary symptoms of PPPD: unsteadiness, brain fog, visual vertigo, derealization, muscle tension. Barany Society diagnostic criteria.',
+            description: 'All primary and secondary symptoms of PPPD: unsteadiness, brain fog, visual vertigo, derealization, muscle tension. Bárány Society diagnostic criteria.',
             keywords: 'PPPD symptoms checklist, 3PD signs, persistent dizziness symptoms, visual motion sensitivity, Barany society criteria',
             module: 'Module 0: Foundation',
             hidden: true,
@@ -1094,9 +1094,9 @@ async function main() {
         },
         {
             id: '48_can_pppg_be_cured_alone',
-            title: 'Can PPPD Be Cured on Your Own',
-            seoTitle: 'Can PPPD Be Cured on Your Own and Does It Go Away | Point of Support',
-            description: 'Can PPPD be cured independently and does it resolve spontaneously. Recovery timeline, neuroplastic reversibility, and home rehabilitation protocols.',
+            title: 'Can PPPD Be Cured on Your Own?',
+            seoTitle: 'Can PPPD Be Cured on Your Own and Does It Go Away? | Point of Support',
+            description: 'Can PPPD be cured independently, and does it resolve spontaneously? Recovery timeline, neuroplastic reversibility, and home rehabilitation protocols.',
             keywords: 'can PPPD be cured alone, does PPPD go away, how to recover from PPPD, PPPD prognosis, home vestibular rehabilitation',
             module: 'Module 0: Foundation',
             hidden: true,
@@ -1175,8 +1175,8 @@ async function main() {
         },
         {
             id: '64_lump_in_throat',
-            title: 'Lump in the Throat from Nerves',
-            seoTitle: 'Lump in Throat from Nerves — Psychosomatics, Causes and How to Get Rid of It | Point of Support',
+            title: 'Lump in the Throat from Anxiety',
+            seoTitle: 'Lump in Throat from Anxiety — Globus Sensation Causes & Relief | Point of Support',
             description: 'Lump in the throat from anxiety and stress: why it feels like something is stuck, the globus sensation mechanism, connection to suppressed emotions and PPPD.',
             keywords: 'lump in throat psychosomatics, lump in throat anxiety, globus sensation, throat tightness anxiety, lump in throat stress, nervous lump throat',
             module: 'Module 0: Foundation',
@@ -1373,7 +1373,7 @@ async function main() {
         },
         {
             id: '86_skin_neurosis',
-            title: 'Itching and Skin from Stress',
+            title: 'Itching and Skin Symptoms from Stress',
             seoTitle: 'Stress Itching and Skin Rashes from Anxiety — Psychosomatic Dermatology | Point of Support',
             description: 'Psychosomatic itching, hives, eczema from stress: histamine release, mast cell activation. When the dermatologist is right that "it\'s your nerves."',
             keywords: 'itching from stress, skin rash anxiety, hives stress, eczema anxiety, psychosomatic skin, nervous itching, neurodermatitis anxiety',
@@ -1717,9 +1717,9 @@ async function main() {
         {
             id: '95_codependency_pppd',
             title: 'Codependency and PPPD',
-            seoTitle: 'Codependency in PPPD — When Someone Else\'s Pain Becomes Your Illness | Point of Support',
-            description: 'Codependency and PPPD: how dissolving into others\' problems, hypercontrol, and suppressing your own needs drives chronic dizziness.',
-            keywords: 'codependency PPPD, codependent relationships dizziness, hypercontrol anxiety, people pleasing dizziness, codependency recovery',
+            seoTitle: 'Codependency in PPPD — When a Partner Becomes a Safety Crutch | Point of Support',
+            description: 'Codependency and PPPD: how partner overprotection, anxious enabling, and using a loved one as a living safety crutch stall vestibular recovery.',
+            keywords: 'codependency PPPD, codependent relationships dizziness, partner safety crutch, overprotection anxiety, codependency recovery',
             module: 'Module 3: Mindset',
             paid: true,
         },
@@ -1779,9 +1779,9 @@ async function main() {
         },
         {
             id: '99_return_to_work',
-            title: 'Returning to Work',
-            seoTitle: 'Returning to Work After PPPD — Step-by-Step Plan | Point of Support',
-            description: 'How to return to work after PPPD: step-by-step plan, working at a computer, negotiating with management, gradual reintegration protocol.',
+            title: 'Returning to Work with PPPD',
+            seoTitle: 'Returning to Work with PPPD — Step-by-Step Plan | Point of Support',
+            description: 'How to return to work with PPPD: step-by-step reintegration plan, handling screens and open-plan offices, and pacing your workday without crashing.',
             keywords: 'returning to work PPPD, PPPD and work, computer work PPPD, back to work dizziness, work reintegration plan',
             module: 'Module 4: Recovery',
             paid: true,
@@ -2242,7 +2242,7 @@ async function main() {
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">${isEn ? '$99' : '5 000 ₽'}</span>
                             </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Lifetime access to all 45 chapters + PDF' : '✓ Бессрочный доступ ко всем 45 главам + PDF'}</div>
+                            <div class="paywall-tier-note">${isEn ? '✓ Lifetime access to all 49 chapters + PDF' : '✓ Бессрочный доступ ко всем 49 главам + PDF'}</div>
                             <p class="paywall-tier-desc">${isEn
                                 ? 'Step-by-step protocol for dismantling the Adrenaline Loop, CAS trap, visual vertigo, and supermarket exposure.'
                                 : 'Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS и таблицы экспозиции.'}</p>
@@ -2386,10 +2386,10 @@ async function main() {
                 var keys = Object.keys(state.dhi);
                 document.getElementById('prog-txt-dhi').textContent = keys.length + ' / 25';
                 document.getElementById('prog-bar-dhi').style.width = Math.round((keys.length / 25) * 100) + '%';
-                if (!keys.length) return;
+                if (!keys.length) { totals.dhi = null; return; }
                 var c = [0, 0, 0], total = 0, maxes = [28, 36, 36];
                 keys.forEach(function(k){ c[state.dhi[k].cat] += state.dhi[k].val; total += state.dhi[k].val; });
-                totals.dhi = total;
+                totals.dhi = keys.length === 25 ? total : null;
                 document.getElementById('dhi-result').style.display = 'block';
                 document.getElementById('dhi-total').textContent = total + ' / 100' + (keys.length < 25 ? ' (' + keys.length + '/25)' : '');
                 for (var i = 0; i < 3; i++) {
@@ -2398,7 +2398,12 @@ async function main() {
                 }
                 var st = document.getElementById('dhi-stage');
                 var sm = document.getElementById('dhi-summary');
-                if (total >= 61) {
+                if (keys.length < 25) {
+                    st.textContent = isEn ? 'In Progress (' + keys.length + ' / 25)' : 'Заполнено ' + keys.length + ' из 25';
+                    sm.textContent = isEn
+                        ? 'Answer all 25 questions to calculate your validated clinical DHI severity and save it to Point A.'
+                        : 'Ответь на все 25 вопросов, чтобы получить точную клиническую оценку DHI и сохранить результат в Точку А.';
+                } else if (total >= 61) {
                     st.textContent = isEn ? 'Severe Handicap (61–100)' : 'Тяжёлая степень (61–100)';
                     sm.textContent = isEn
                         ? 'Dizziness significantly restricts mobility and triggers avoidance. Structured VRT + graded exposure + breaking the adrenaline loop is essential.'
@@ -2415,7 +2420,7 @@ async function main() {
                         : 'Лёгкая степень. Жизнь почти не ограничена — ты либо в начале, либо уже на финишной прямой.';
                 }
                 var pill = document.getElementById('pill-dhi');
-                pill.textContent = (keys.length === 25 ? '✓ ' : '') + total + ' / 100';
+                pill.textContent = (keys.length === 25 ? '✓ ' + total + ' / 100' : keys.length + ' / 25');
                 pill.classList.toggle('done', keys.length === 25);
             }
 
@@ -2423,11 +2428,11 @@ async function main() {
                 var keys = Object.keys(state.hads);
                 document.getElementById('prog-txt-hads').textContent = keys.length + ' / 14';
                 document.getElementById('prog-bar-hads').style.width = Math.round((keys.length / 14) * 100) + '%';
-                if (!keys.length) return;
+                if (!keys.length) { totals.hadsA = null; totals.hadsD = null; return; }
                 var c = [0, 0];
                 keys.forEach(function(k){ c[state.hads[k].cat] += state.hads[k].val; });
-                totals.hadsA = c[0];
-                totals.hadsD = c[1];
+                totals.hadsA = keys.length === 14 ? c[0] : null;
+                totals.hadsD = keys.length === 14 ? c[1] : null;
                 document.getElementById('hads-result').style.display = 'block';
                 document.getElementById('hads-a-score').textContent = c[0] + ' / 21';
                 document.getElementById('hads-d-score').textContent = c[1] + ' / 21';
@@ -2441,20 +2446,31 @@ async function main() {
                     if (v >= 8) return { txt: isEn ? 'Subclinical / Borderline (8–10)' : 'Субклинический уровень (8–10)', col: '#d29922' };
                     return { txt: isEn ? 'Normal Range (0–7)' : 'Норма (0–7)', col: '#3fb950' };
                 }
-                var la = labelLevel(c[0]), ld = labelLevel(c[1]);
                 var ba = document.getElementById('hads-a-badge'), bd = document.getElementById('hads-d-badge');
-                ba.textContent = la.txt; ba.style.color = la.col;
-                bd.textContent = ld.txt; bd.style.color = ld.col;
+                if (keys.length < 14) {
+                    var progTxt = isEn ? 'In Progress (' + keys.length + '/14)' : 'Заполнено ' + keys.length + '/14';
+                    ba.textContent = progTxt; ba.style.color = 'var(--text-secondary)';
+                    bd.textContent = progTxt; bd.style.color = 'var(--text-secondary)';
+                    document.getElementById('hads-summary').textContent = isEn
+                        ? 'Answer all 14 questions to receive your complete HADS-A / HADS-D interpretation.'
+                        : 'Ответь на все 14 вопросов, чтобы получить точную клиническую расшифровку HADS-A и HADS-D.';
+                } else {
+                    var la = labelLevel(c[0]), ld = labelLevel(c[1]);
+                    ba.textContent = la.txt; ba.style.color = la.col;
+                    bd.textContent = ld.txt; bd.style.color = ld.col;
 
-                var msg = c[0] >= 11
-                    ? (isEn ? 'Anxiety (A=' + c[0] + ') is fueling balance hyper-vigilance. Start with Jacobson PMR (Ch. 5) and dismantling the Adrenaline Loop (Module 2).' : 'Тревога (A=' + c[0] + ') выступает главным топливом шаткости. Начинай с релаксации по Джекобсону (Глава 5) и разрыва Адреналиновой петли (Модуль 2).')
-                    : (isEn ? 'Anxiety is in a manageable range — ideal ground for VRT and active exposure.' : 'Тревога в рабочей зоне — отличная база для вестибулярной гимнастики и активной экспозиции.');
-                if (c[1] > 14) {
-                    msg += isEn ? ' HADS-D > 14 indicates heavy exhaustion — consider discussing SSRI support with a physician.' : ' HADS-D > 14 говорит о сильном истощении — имеет смысл обсудить с врачом поддержку СИОЗС.';
+                    var msg = c[0] >= 11
+                        ? (isEn ? 'Anxiety (A=' + c[0] + ') is fueling balance hyper-vigilance. Start with Jacobson PMR (Module 1) and dismantling the Adrenaline Loop (Module 2).' : 'Тревога (A=' + c[0] + ') выступает главным топливом шаткости. Начинай с релаксации по Джекобсону (Модуль 1) и разрыва Адреналиновой петли (Модуль 2).')
+                        : (isEn ? 'Anxiety is in a manageable range — solid ground for VRT and active exposure.' : 'Тревога в рабочей зоне — отличная база для вестибулярной гимнастики и активной экспозиции.');
+                    if (c[1] >= 11) {
+                        msg += isEn
+                            ? ' Clinically elevated HADS-D (' + c[1] + '/21) signals significant nervous exhaustion or depressive symptoms — consider discussing medical support (such as SSRIs) and psychotherapy with a physician.'
+                            : ' Клинически повышенный балл HADS-D (' + c[1] + '/21) указывает на выраженное истощение или депрессивную симптоматику — стоит обсудить с врачом психотерапию и медикаментозную поддержку (СИОЗС).';
+                    }
+                    document.getElementById('hads-summary').textContent = msg;
                 }
-                document.getElementById('hads-summary').textContent = msg;
                 var pill = document.getElementById('pill-hads');
-                pill.textContent = (keys.length === 14 ? '✓ ' : '') + 'A:' + c[0] + ' D:' + c[1];
+                pill.textContent = (keys.length === 14 ? '✓ A:' + c[0] + ' D:' + c[1] : keys.length + ' / 14');
                 pill.classList.toggle('done', keys.length === 14);
             }
 
@@ -2462,10 +2478,10 @@ async function main() {
                 var keys = Object.keys(state.npq);
                 document.getElementById('prog-txt-npq').textContent = keys.length + ' / 12';
                 document.getElementById('prog-bar-npq').style.width = Math.round((keys.length / 12) * 100) + '%';
-                if (!keys.length) return;
+                if (!keys.length) { totals.npq = null; return; }
                 var c = [0, 0, 0], total = 0;
                 keys.forEach(function(k){ c[state.npq[k].cat] += state.npq[k].val; total += state.npq[k].val; });
-                totals.npq = total;
+                totals.npq = keys.length === 12 ? total : null;
                 document.getElementById('npq-result').style.display = 'block';
                 document.getElementById('npq-total').textContent = total + ' / 72' + (keys.length < 12 ? ' (' + keys.length + '/12)' : '');
                 for (var i = 0; i < 3; i++) {
@@ -2474,29 +2490,43 @@ async function main() {
                 }
                 var stageEl = document.getElementById('npq-stage');
                 var sumEl = document.getElementById('npq-summary');
-                if (total >= 45) {
-                    stageEl.textContent = isEn ? 'Severe PPPD Pattern (≥45)' : 'Выраженная стадия ПППГ (≥45)';
-                    sumEl.textContent = isEn ? 'Strong central sensitization across triggers. Daily VRT + graded exposure + somatic reset (Modules 1–3) is required.' : 'Сильная центральная сенситизация. Нужна связка: снятие мышечного панциря + ВРТ + выход из адреналиновой петли и экспозиция (Модули 1–3).';
-                } else if (total >= 27) {
-                    stageEl.textContent = isEn ? 'Clinical PPPD Threshold (≥27)' : 'Клинический порог ПППГ (≥27)';
-                    sumEl.textContent = isEn ? 'Crosses the clinical Niigata PPPD cutoff (27 pts). Hardware is healthy; software filter is stuck on manual threat control.' : 'Балл выше клинического порога Ниигаты (27 баллов). Железо здорово, но мозг застрял на ручном контроле равновесия.';
+                if (keys.length < 12) {
+                    stageEl.textContent = isEn ? 'In Progress (' + keys.length + ' / 12)' : 'Заполнено ' + keys.length + ' из 12';
+                    sumEl.textContent = isEn
+                        ? 'Rate all 12 items to compare against the clinical Niigata PPPD threshold (27 pts).'
+                        : 'Оцени все 12 ситуаций, чтобы сравнить результат с клиническим порогом опросника Ниигаты (27 баллов).';
+                    document.getElementById('npq-advice').textContent = '';
                 } else {
-                    stageEl.textContent = isEn ? 'Below Cutoff (<27)' : 'Лёгкая / остаточная стадия (<27)';
-                    sumEl.textContent = isEn ? 'Mild sensitization or recovery plateau. Removing safety crutches and consistent VRT will finish the job.' : 'Умеренная сенситизация или выход на плато. Отказ от костылей безопасности и регулярная практика доведут балл до нуля.';
+                    if (total >= 45) {
+                        stageEl.textContent = isEn ? 'Severe PPPD Pattern (≥45)' : 'Выраженная стадия ПППГ (≥45)';
+                        sumEl.textContent = isEn ? 'Strong central sensitization across triggers. Daily VRT + graded exposure + somatic reset (Modules 1–3) is required.' : 'Сильная центральная сенситизация. Нужна связка: снятие мышечного панциря + ВРТ + выход из адреналиновой петли и экспозиция (Модули 1–3).';
+                    } else if (total >= 27) {
+                        stageEl.textContent = isEn ? 'Clinical PPPD Threshold (≥27)' : 'Клинический порог ПППГ (≥27)';
+                        sumEl.textContent = isEn ? 'Crosses the clinical Niigata PPPD cutoff (27 pts). Hardware is healthy; software filter is stuck on manual threat control.' : 'Балл выше клинического порога Ниигаты (27 баллов). Железо здорово, но мозг застрял на ручном контроле равновесия.';
+                    } else {
+                        stageEl.textContent = isEn ? 'Below Cutoff (<27)' : 'Ниже клинического порога (<27)';
+                        sumEl.textContent = isEn ? 'Mild sensitization or recovery plateau. Removing safety crutches and consistent VRT will finish the job.' : 'Умеренная сенситизация или выход на плато. Отказ от костылей безопасности и регулярная практика доведут балл до нуля.';
+                    }
+                    if (total === 0) {
+                        document.getElementById('npq-advice').textContent = isEn
+                            ? 'No active PPPD triggers reported (0 / 72).'
+                            : 'Активных триггеров ПППГ не отмечено (0 / 72).';
+                    } else {
+                        var maxCat = c[2] >= c[0] && c[2] >= c[1] ? 2 : (c[0] >= c[1] ? 0 : 1);
+                        var adviceMap = isEn ? [
+                            'Dominant trigger: Upright Posture → Focus on Muscle Armor, Vestibular Rehabilitation (Module 1), and Safety Crutches (Module 2).',
+                            'Dominant trigger: Motion Sensitivity → Focus on VOR drills & Simulators (Module 1) and breaking the Adrenaline Loop (Module 2).',
+                            'Dominant trigger: Visual Dependence → Focus on Visual Dependence & Simulators (Module 1) and Graded Supermarket Exposure (Module 2).'
+                        ] : [
+                            'Ведущий триггер: Поза и опора → Упор на главы «Мышечный панцирь», «Вестибулярная гимнастика» (Модуль 1) и «Костыли безопасности» (Модуль 2).',
+                            'Ведущий триггер: Движение → Перекалибровка VOR и тренажёры (Модуль 1) + разрыв Адреналиновой петли (Модуль 2).',
+                            'Ведущий триггер: Зрительная нагрузка → Главы «Зрительная зависимость», «Тренажёры» (Модуль 1) и «Экспозиция» (Модуль 2).'
+                        ];
+                        document.getElementById('npq-advice').textContent = adviceMap[maxCat];
+                    }
                 }
-                var maxCat = c[2] >= c[0] && c[2] >= c[1] ? 2 : (c[0] >= c[1] ? 0 : 1);
-                var adviceMap = isEn ? [
-                    'Dominant trigger: Upright Posture → Focus on Chapter 4 (Muscle Armor), Chapter 6 (VRT), and Module 2 (Safety Crutches).',
-                    'Dominant trigger: Motion Sensitivity → Focus on VOR drills (Chapters 6 & 6b) and breaking the Adrenaline Loop (Chapter 10).',
-                    'Dominant trigger: Visual Dependence → Focus on Chapter 8 (Visual Dependence), 6b simulators, and Supermarket Exposure (Chapter 13).'
-                ] : [
-                    'Ведущий триггер: Поза и опора → Разбери Главу 4 (Мышечный панцирь), Главу 6 (Гимнастика) и Модуль 2 (Костыли безопасности).',
-                    'Ведущий триггер: Движение → Перекалибровка VOR (Главы 6 и 6b) + разрыв Адреналиновой петли (Глава 10).',
-                    'Ведущий триггер: Зрительная нагрузка → Глава 8 (Зрительная зависимость), тренажёры 6b и Экспозиция (Глава 13).'
-                ];
-                document.getElementById('npq-advice').textContent = adviceMap[maxCat];
                 var pill = document.getElementById('pill-npq');
-                pill.textContent = (keys.length === 12 ? '✓ ' : '') + total + ' / 72';
+                pill.textContent = (keys.length === 12 ? '✓ ' + total + ' / 72' : keys.length + ' / 12');
                 pill.classList.toggle('done', keys.length === 12);
             }
 
@@ -2537,7 +2567,7 @@ async function main() {
                         'HADS-A: ' + (totals.hadsA !== null ? totals.hadsA : '—') + ' / 21',
                         'HADS-D: ' + (totals.hadsD !== null ? totals.hadsD : '—') + ' / 21',
                         'NPQ: ' + (totals.npq !== null ? totals.npq : '—') + ' / 72',
-                        'https://pppd.tech/'
+                        (isEn ? 'https://pppd.tech/en/' : 'https://pppd.tech/')
                     ].join(nl);
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(txt);
@@ -2743,21 +2773,25 @@ async function main() {
             });
 
             function updateDeltaBanner() {
+                var el = document.getElementById('tracker-delta-banner');
+                var defaultTxt = isEn
+                    ? 'Fill in your starting scores today and revisit every 30 days. Everything stays saved locally on your device.'
+                    : 'Заполни стартовую строку сегодня и возвращайся раз в 30 дней. Все цифры сохраняются прямо на твоём устройстве.';
                 var startDhi = parseInt(trData[0] && trData[0].dhi, 10);
                 var latestDhi = null;
                 for (var i = 3; i >= 1; i--) {
                     var v = parseInt(trData[i] && trData[i].dhi, 10);
                     if (!isNaN(v)) { latestDhi = v; break; }
                 }
-                if (!isNaN(startDhi) && latestDhi !== null) {
+                if (!isNaN(startDhi) && latestDhi !== null && (startDhi - latestDhi) > 0) {
                     var diff = startDhi - latestDhi;
-                    var el = document.getElementById('tracker-delta-banner');
-                    if (diff > 0) {
-                        el.textContent = isEn
-                            ? '✓ Verified Progress: Your DHI dropped by ' + diff + ' points (from ' + startDhi + ' to ' + latestDhi + ')' + (diff >= 18 ? ' — Clinically Significant Recovery!' : '!')
-                            : '✓ Подтверждённый прогресс: твой DHI снизился на ' + diff + ' б. (с ' + startDhi + ' до ' + latestDhi + ')' + (diff >= 18 ? ' — клинически значимый прорыв!' : '!');
-                        el.style.color = '#3fb950';
-                    }
+                    el.textContent = isEn
+                        ? '✓ Verified Progress: Your DHI dropped by ' + diff + ' points (from ' + startDhi + ' to ' + latestDhi + ')' + (diff >= 18 ? ' — Clinically Significant Recovery!' : '!')
+                        : '✓ Подтверждённый прогресс: твой DHI снизился на ' + diff + ' б. (с ' + startDhi + ' до ' + latestDhi + ')' + (diff >= 18 ? ' — клинически значимый прорыв!' : '!');
+                    el.style.color = '#3fb950';
+                } else if (el) {
+                    el.textContent = defaultTxt;
+                    el.style.color = '';
                 }
             }
 
@@ -2870,7 +2904,7 @@ async function main() {
                                 <span class="paywall-tier-price">$99</span>
                             </div>
                             <div class="paywall-tier-note">✓ Lifetime access + all future updates</div>
-                            <p class="paywall-tier-desc">All 45 chapters (Modules 0–4), downloadable full PDF book, printable DHI/HADS worksheets & daily protocols.</p>
+                            <p class="paywall-tier-desc">All 49 chapters (Modules 0–4), downloadable full PDF book, printable DHI/HADS worksheets & daily protocols.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Get Full Access via Telegram →</a>
@@ -2910,7 +2944,7 @@ async function main() {
                             <span class="paywall-tier-price">5 000 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ Бессрочный доступ + все обновления</div>
-                        <p class="paywall-tier-desc">Все 45 глав книги (Модули 0–4), полная PDF-версия для чтения офлайн, рабочие тетради СМЭР и шкалы DHI/HADS.</p>
+                        <p class="paywall-tier-desc">Все 49 глав книги (Модули 0–4), полная PDF-версия для чтения офлайн, рабочие тетради СМЭР и шкалы DHI/HADS.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать доступ в Telegram (СБП) →</a>
@@ -3059,7 +3093,7 @@ async function main() {
         // Build TOC nav for sidebar
         const visibleChapters = chaptersList.filter(ch => !ch.hidden);
         const tocHTML = visibleChapters.map((ch, i) => {
-            const chUrl = ch.id === '00_introduction' ? (isEn ? '../' : '../') : `${ch.id}.html`;
+            const chUrl = `${ch.id}.html`;
             const isActive = ch.id === chapter.id;
             const moduleHeader = (ch.module && (i === 0 || visibleChapters[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
@@ -3540,7 +3574,7 @@ async function main() {
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>45 глав книги (Модули 0–4)</span>
+                            <span>49 глав книги (Модули 0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -3564,7 +3598,7 @@ async function main() {
                                     <span class="paywall-tier-price">5 000 ₽</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Навсегда + скачиваемый PDF</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 45 главам на сайте, полная PDF-книга и все рабочие таблицы.</p>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам на сайте, полная PDF-книга и все рабочие таблицы.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -3736,7 +3770,7 @@ async function main() {
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>45 In-Depth Chapters</span>
+                            <span>49 In-Depth Chapters</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -3760,7 +3794,7 @@ async function main() {
                                     <span class="paywall-tier-price">$99</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Lifetime access + offline PDF</div>
-                                <p class="paywall-tier-desc">Instant key to unlock all 45 chapters online, complete downloadable PDF book, and all clinical worksheets.</p>
+                                <p class="paywall-tier-desc">Instant key to unlock all 49 chapters online, complete downloadable PDF book, and all clinical worksheets.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -3788,11 +3822,21 @@ async function main() {
                         </div>
                     </div>
                     <div class="paywall-methods-row" style="margin-bottom:16px;">
+                        <span class="paywall-method-badge" title="Visa">
+                            <svg width="34" height="11" viewBox="0 0 34 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 0.5L8.9 10.5H6.2L3.8 2.3C3.6 1.7 3.2 1.2 2.6 0.9C1.6 0.4 0.7 0.2 0 0.1L0.1 0.1H4.8C5.4 0.1 6 0.5 6.1 1.2L7.3 7.3L10.3 0.5H13.5ZM25.2 6.9C25.2 4.3 21.6 4.2 21.6 3C21.6 2.6 22 2.2 22.8 2.1C23.2 2.1 24.3 2 25.3 2.5L25.8 0.4C25.1 0.2 24.3 0 23.2 0C20.4 0 18.4 1.4 18.4 3.4C18.4 5 19.9 5.8 21 6.3C22.1 6.8 22.5 7.2 22.5 7.6C22.5 8.3 21.6 8.7 20.7 8.7C19.3 8.7 18.5 8.3 17.8 8L17.3 10.2C18 10.5 19.3 10.8 20.6 10.8C23.6 10.8 25.2 9.4 25.2 6.9ZM32.8 10.5H35.3L33.1 0.5H30.8C30.2 0.5 29.8 0.8 29.6 1.3L25.3 10.5H28.1L28.7 8.9H32.2L32.8 10.5ZM29.5 6.9L31 2.9L31.8 6.9H29.5ZM17.6 0.5L15.4 10.5H12.7L14.9 0.5H17.6Z" fill="#1A1F71"/></svg>
+                        </span>
+                        <span class="paywall-method-badge" title="Mastercard">
+                            <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
+                            <span style="color:#222;font-size:0.72rem;">Mastercard</span>
+                        </span>
                         <span class="paywall-method-badge" title="USDT (TRC20 / ERC20)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
                             <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
                         </span>
-                        <span class="paywall-method-badge" title="Crypto"><span style="color:#1f2328;font-size:0.72rem;">BTC / ETH / TON</span></span>
+                        <span class="paywall-method-badge" title="PayPal">
+                            <svg width="13" height="15" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 23.5l1.2-7.5h3.8c4.2 0 7.4-2.1 8-6.1.4-2.6-.7-4.5-2.6-5.7C15.7 3.5 13.9 3 11.5 3H3.2L0 23.5h6.3z" fill="#003087"/><path d="M7.5 16l1.3-8.3h4.7c3 0 5.3 1.2 5.8 4.2.5 3.3-1.6 5.6-4.9 5.6H10l-1 5.5H5.8L7.5 16z" fill="#0079C1"/></svg>
+                            <span style="color:#003087;font-size:0.72rem;">PayPal</span>
+                        </span>
                     </div>
 
                     <div class="paywall-key-section">
@@ -3908,7 +3952,7 @@ async function main() {
         const updatedHtml = templateHtml
             .replace(/<style>\*,\s*\*::before[\s\S]*?<\/style>/, `<style>${minifiedCss}</style>`)
             .replace(/<nav id="toc" class="toc" aria-label="Оглавление"><\/nav>/g, `<nav id="toc" class="toc" aria-label="Оглавление">${indexTocHTML}</nav>`)
-            .replace(/r_015744dc3f28b49e\.pdf/g, `r_015744dc3f28b49e.pdf?v=${pdfVersion}`);
+            .replace(/r_015744dc3f28b49e\.pdf(?!\?)/g, `r_015744dc3f28b49e.pdf?v=${pdfVersion}`);
 
         fs.writeFileSync(path.join(DOCS_DIR, 'index.html'), updatedHtml, 'utf8');
     }
@@ -3928,7 +3972,7 @@ async function main() {
         const updatedHtml = templateHtml
             .replace(/<style>\*,\s*\*::before[\s\S]*?<\/style>/, `<style>${minifiedCss}</style>`)
             .replace(/<nav id="toc" class="toc" aria-label="Table of Contents"><\/nav>/g, `<nav id="toc" class="toc" aria-label="Table of Contents">${indexTocHTML}</nav>`)
-            .replace(/e_8b3a9c72d1f40e56\.pdf/g, `e_8b3a9c72d1f40e56.pdf?v=${pdfVersion}`);
+            .replace(/e_8b3a9c72d1f40e56\.pdf(?!\?)/g, `e_8b3a9c72d1f40e56.pdf?v=${pdfVersion}`);
 
         fs.writeFileSync(path.join(DOCS_DIR, 'en', 'index.html'), updatedHtml, 'utf8');
     }

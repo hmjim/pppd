@@ -18,7 +18,7 @@ Psychosomatics is treated by lowering the tension in your nervous system. When t
 
 This is the first and most important step.
 
-Every time you tune in — "is my heart racing? am I dizzy? is my throat tight?" — you activate the [CAS trap](10_cas_trap.html). The brain gets the signal: "The boss is looking for a threat → the threat must be real → activate anxiety → amplify symptoms."
+Every time you tune in — "is my heart racing? am I dizzy? is my throat tight?" — you activate the [CAS trap](10_cas_trap.html). The brain gets the signal: "You're scanning for a threat → the threat must be real → activate anxiety → amplify symptoms."
 
 What to do: **redirect your attention to the external world**. Not to your body. To the sounds outside the window. The color of the walls. A coworker's conversation. The texture of the keyboard under your fingers.
 
@@ -66,7 +66,7 @@ Without answering these questions, you risk clearing the symptoms — only to ha
 
 SSRIs aren't mandatory. Many people recover without them. But if your anxiety is so severe that you can't function — an antidepressant opens a window for doing the work. Prescribed by a doctor.
 
-## How Long Will This Take
+## How Long Will This Take?
 
 Honestly:
 - **1 month** — first changes. Muscles start to relax. Sleep improves.
@@ -87,11 +87,11 @@ Do three things right now:
 
 Congratulations — you've started.
 
-The complete system is in the book "[Point of Support](../)." 64 chapters, 5 modules. The first 16 are free. Written by someone who cured his own psychosomatics.
+The complete system is in the book "[Point of Support](../)." 49 chapters, 5 modules. The first 16 are free. Written by someone who cured his own psychosomatics.
 
 ---
 
 ### See also:
 - [Psychosomatics: Symptoms That Doctors "Can't Find"](63_psychosomatics_symptoms.html)
 - [Your Day from Wake-Up to Sleep: The Complete Protocol](76_daily_protocol.html)
-- [Psychosomatics: why everything you will learn here works not only for PPPD](41_psychosomatics.html)
+- [Psychosomatics: Why Everything You Learn Here Works Beyond PPPD](41_psychosomatics.html)

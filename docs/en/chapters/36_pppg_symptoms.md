@@ -60,7 +60,7 @@ If you have any of the following — get further testing:
 
 - **Loss of consciousness** (fainting) — with PPPD you don't faint. Ever. If you lose consciousness — it's not PPPD
 - **True spinning vertigo** (episodes lasting 5–60 seconds when turning your head) — that's more likely [BPPV](54_dppg_vs_pppg_difference.html)
-- **Hearing loss in one ear** — may indicate Meniere's disease
+- **Hearing loss in one ear** — may indicate Ménière's disease
 - **Double vision** — a neurological issue, needs an MRI
 - **Speech or swallowing difficulties** — requires urgent evaluation
 
@@ -68,11 +68,11 @@ If you have any of the following — get further testing:
 
 Every symptom listed above is a manifestation of a functional glitch, not structural damage. The hardware is fine. It's the software that's bugging out. With the right approach ([PPPD treatment](30_treatment_overview.html), [vestibular rehabilitation](06_vestibular.html), [CBT](34_cbt_for_dizziness.html), [exposure therapy](12_exposure.html)), symptoms resolve within 2–6 months.
 
-A detailed step-by-step system — the "[Point of Support](../)" book. 64 chapters, 5 modules. The first 16 are free.
+A detailed step-by-step system — the "[Point of Support](../)" book. 49 chapters, 5 modules. The first 16 are free.
 
 ---
 
 ### See also:
 - [Unsteadiness While Walking: Why the Ground Disappears Under Your Feet and Your Legs Feel Like Jelly](32_unsteadiness.html)
-- [PPPD and Dizziness — Why Your Head Is Constantly Spinning](37_pppg_dizziness.html)
+- [Dizziness in PPPD: Why Your Head Feels Constantly Unsteady and Floating](37_pppg_dizziness.html)
 - [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)

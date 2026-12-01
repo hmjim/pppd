@@ -57,54 +57,54 @@ const CHAPTERS_RU = [
 
 const CHAPTERS_EN = [
     { id: '00_introduction',           title: 'Introduction',                        module: null },
-    { id: '41_psychosomatics',         title: 'Psychosomatics: Universal Key',       module: 'Module 0: Foundation' },
+    { id: '41_psychosomatics',         title: 'Psychosomatics: The Universal Key',   module: 'Module 0: Foundation' },
     { id: '01_what_is_pppg',           title: 'What is PPPD',                        module: 'Module 0: Foundation' },
     { id: '02_medical_checkup',        title: 'Closing the Clinic Door',             module: 'Module 0: Foundation' },
     { id: '03_baseline_tests',         title: 'Point A & Progress Tracker',          module: 'Module 0: Foundation' },
     { id: '57_secondary_gains',        title: 'Secondary Gains of Illness',          module: 'Module 0: Foundation' },
     { id: '61_fear_of_death_insanity', title: 'Fear of Death & Insanity',            module: 'Module 0: Foundation' },
-    { id: '04_muscle_armor',           title: 'Muscle Armor',                        module: 'Module 1: Body' },
-    { id: '05_relaxation',             title: 'Jacobson Progressive Relaxation',     module: 'Module 1: Body' },
-    { id: '06_vestibular',             title: 'Vestibular Rehabilitation',           module: 'Module 1: Body' },
-    { id: '06b_biofeedback',           title: 'Simulators & Brain Recalibration',    module: 'Module 1: Body' },
-    { id: '07_neurophysiology_basics', title: 'Neurophysiology Basics',              module: 'Module 1: Body' },
-    { id: '08_visual_dependence',      title: 'Visual Dependence',                   module: 'Module 1: Body' },
-    { id: '26_sleep',                  title: 'Sleep & PPPD',                        module: 'Module 1: Body' },
-    { id: '44_attention_training',     title: 'Attention Focus in Anxiety',          module: 'Module 1: Body' },
-    { id: '47_meditation',             title: 'Meditation in PPPD & Anxiety',        module: 'Module 1: Body' },
-    { id: '09_adrenaline_loop',        title: 'The Adrenaline Loop',                 module: 'Module 2: Battery', paid: true },
-    { id: '10_cas_trap',               title: 'The CAS Trap',                        module: 'Module 2: Battery', paid: true },
-    { id: '11_hypochondria',           title: 'Health Anxiety & Hypochondria',       module: 'Module 2: Battery', paid: true },
-    { id: '12_exposure',               title: 'Graded Exposure',                     module: 'Module 2: Battery', paid: true },
-    { id: '59_safety_crutches',        title: 'Safety Crutches',                     module: 'Module 2: Battery', paid: true },
-    { id: '13_sport',                  title: 'Physical Activity & Reset',           module: 'Module 2: Battery', paid: true },
-    { id: '42_vestibular_migraine',    title: 'Vestibular Migraine',                 module: 'Module 2: Battery', paid: true },
-    { id: '27_depersonalization',      title: 'Derealization & Depersonalization',   module: 'Module 2: Battery', paid: true },
-    { id: '43_ptsd_emdr',              title: 'PTSD & EMDR Therapy',                 module: 'Module 2: Battery', paid: true },
-    { id: '58_symptom_migration',      title: 'Symptom Migration',                   module: 'Module 2: Battery', paid: true },
-    { id: '14_neuroplasticity',        title: 'Neuroplasticity & Rewiring',          module: 'Module 3: Cognition', paid: true },
-    { id: '15_metacognition',          title: 'Metacognitive Therapy (MCT)',         module: 'Module 3: Cognition', paid: true },
-    { id: '16_cognitive_distortions',  title: 'Cognitive Distortions',               module: 'Module 3: Cognition', paid: true },
-    { id: '17_root_causes',            title: 'Where Did We Go Wrong?',              module: 'Module 3: Cognition', paid: true },
-    { id: '18_ego',                    title: 'The Ego: The False Identity',         module: 'Module 3: Cognition', paid: true },
-    { id: '19_inner_child',            title: 'The Inner Child & Trauma',            module: 'Module 3: Cognition', paid: true },
-    { id: '28_suppressed_emotions',    title: 'Suppressed Emotions',                 module: 'Module 3: Cognition', paid: true },
-    { id: '46_victim_state',           title: 'Exiting the Victim Role',             module: 'Module 3: Cognition', paid: true },
-    { id: '45_shadow_work',            title: 'Shadow Work & Integration',           module: 'Module 3: Cognition', paid: true },
-    { id: '56_mental_boundaries',      title: 'Mental Boundaries',                   module: 'Module 3: Cognition', paid: true },
-    { id: '60_good_person_syndrome',   title: 'The "Good Person" Syndrome',          module: 'Module 3: Cognition', paid: true },
-    { id: '95_codependency_pppd',      title: 'Codependency and PPPD',               module: 'Module 3: Cognition', paid: true },
-    { id: '97_forgiveness_resentment', title: 'Chronic Resentment and Forgiveness',   module: 'Module 3: Cognition', paid: true },
-    { id: '20_setback_anatomy',        title: 'Anatomy of a Setback',                module: 'Module 4: Breakthrough', paid: true },
-    { id: '21_storm_strategy',         title: 'The Storm Protocol',                  module: 'Module 4: Breakthrough', paid: true },
-    { id: '22_new_identity',           title: 'New Identity & Integration',          module: 'Module 4: Breakthrough', paid: true },
-    { id: '62_recovery_plateau',       title: 'Breaking the Recovery Plateau',       module: 'Module 4: Breakthrough', paid: true },
-    { id: '98_sexuality_pppd',         title: 'Sex and Intimacy with PPPD',          module: 'Module 4: Breakthrough', paid: true },
-    { id: '99_return_to_work',         title: 'Returning to Work after PPPD',        module: 'Module 4: Breakthrough', paid: true },
-    { id: '23_farewell',               title: 'Return to Full Life',                 module: 'Module 4: Breakthrough', paid: true },
-    { id: '29_loved_ones',             title: 'Loved Ones & PPPD Support',           module: 'Module 4: Breakthrough', paid: true },
-    { id: '24_case_studies',           title: 'Clinical Case Studies',               module: 'Case Studies', paid: true },
-    { id: '25_appendix',              title: 'Clinical Protocols & Exercises',      module: 'Appendix', paid: true },
+    { id: '04_muscle_armor',           title: 'Muscle Armor',                        module: 'Module 1: The Body' },
+    { id: '05_relaxation',             title: 'Jacobson Progressive Relaxation',     module: 'Module 1: The Body' },
+    { id: '06_vestibular',             title: 'Vestibular Rehabilitation Exercises', module: 'Module 1: The Body' },
+    { id: '06b_biofeedback',           title: 'Simulators: Recalibrating the Brain', module: 'Module 1: The Body' },
+    { id: '07_neurophysiology_basics', title: 'Neurophysiology: Factory Settings',   module: 'Module 1: The Body' },
+    { id: '08_visual_dependence',      title: 'Visual Dependence',                   module: 'Module 1: The Body' },
+    { id: '26_sleep',                  title: 'Sleep and PPPD',                      module: 'Module 1: The Body' },
+    { id: '44_attention_training',     title: 'Attentional Focus Training',          module: 'Module 1: The Body' },
+    { id: '47_meditation',             title: 'Meditation & Vagal Protocols',        module: 'Module 1: The Body' },
+    { id: '09_adrenaline_loop',        title: 'The Adrenaline Loop',                 module: 'Module 2: The Battery', paid: true },
+    { id: '10_cas_trap',               title: 'The CAS Trap',                        module: 'Module 2: The Battery', paid: true },
+    { id: '11_hypochondria',           title: 'Health Anxiety & Hypochondria',       module: 'Module 2: The Battery', paid: true },
+    { id: '12_exposure',               title: 'Graded Exposure Therapy',             module: 'Module 2: The Battery', paid: true },
+    { id: '59_safety_crutches',        title: 'Safety Crutches',                     module: 'Module 2: The Battery', paid: true },
+    { id: '13_sport',                  title: 'Exercise & Cardiovascular Reset',     module: 'Module 2: The Battery', paid: true },
+    { id: '42_vestibular_migraine',    title: 'Vestibular Migraine & PPPD',          module: 'Module 2: The Battery', paid: true },
+    { id: '27_depersonalization',      title: 'Derealization and Depersonalization', module: 'Module 2: The Battery', paid: true },
+    { id: '43_ptsd_emdr',              title: 'Medical PTSD & EMDR Protocols',       module: 'Module 2: The Battery', paid: true },
+    { id: '58_symptom_migration',      title: 'Symptom Migration',                   module: 'Module 2: The Battery', paid: true },
+    { id: '14_neuroplasticity',        title: 'Neuroplasticity in Practice',         module: 'Module 3: Mindset', paid: true },
+    { id: '15_metacognition',          title: 'Metacognitive Therapy',               module: 'Module 3: Mindset', paid: true },
+    { id: '16_cognitive_distortions',  title: 'Cognitive Distortions',               module: 'Module 3: Mindset', paid: true },
+    { id: '17_root_causes',            title: 'Root Causes & Perfectionism',         module: 'Module 3: Mindset', paid: true },
+    { id: '18_ego',                    title: 'Ego & The Patient Identity',          module: 'Module 3: Mindset', paid: true },
+    { id: '19_inner_child',            title: 'The Inner Child & Somatic Safety',    module: 'Module 3: Mindset', paid: true },
+    { id: '28_suppressed_emotions',    title: 'Suppressed Emotions & TMS',           module: 'Module 3: Mindset', paid: true },
+    { id: '46_victim_state',           title: 'Exiting the Victim State',            module: 'Module 3: Mindset', paid: true },
+    { id: '45_shadow_work',            title: 'Shadow Work & Healthy Boundaries',    module: 'Module 3: Mindset', paid: true },
+    { id: '56_mental_boundaries',      title: 'Mental Boundaries of Consciousness',  module: 'Module 3: Mindset', paid: true },
+    { id: '60_good_person_syndrome',   title: 'The "Good Person" Syndrome',          module: 'Module 3: Mindset', paid: true },
+    { id: '95_codependency_pppd',      title: 'Codependency and PPPD',               module: 'Module 3: Mindset', paid: true },
+    { id: '97_forgiveness_resentment', title: 'Chronic Resentment and Forgiveness',  module: 'Module 3: Mindset', paid: true },
+    { id: '20_setback_anatomy',        title: 'Anatomy of a Setback',                module: 'Module 4: Recovery', paid: true },
+    { id: '21_storm_strategy',         title: 'The "Storm" Protocol',                module: 'Module 4: Recovery', paid: true },
+    { id: '22_new_identity',           title: 'The New Identity',                    module: 'Module 4: Recovery', paid: true },
+    { id: '62_recovery_plateau',       title: 'Breaking the Recovery Plateau',       module: 'Module 4: Recovery', paid: true },
+    { id: '98_sexuality_pppd',         title: 'Sex and Intimacy with PPPD',          module: 'Module 4: Recovery', paid: true },
+    { id: '99_return_to_work',         title: 'Returning to Work with PPPD',         module: 'Module 4: Recovery', paid: true },
+    { id: '23_farewell',               title: 'Stepping Out Into the World',         module: 'Module 4: Recovery', paid: true },
+    { id: '29_loved_ones',             title: 'Loved Ones & PPPD',                   module: 'Module 4: Recovery', paid: true },
+    { id: '24_case_studies',           title: 'Recovery Case Studies',               module: 'Case Studies', paid: true },
+    { id: '25_appendix',              title: 'Appendices & Scales',                 module: 'Appendices', paid: true },
 ];
 
 const isEn = document.documentElement.lang === 'en' || window.location.pathname.includes('/en/');
@@ -246,13 +246,13 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Unlock the Complete Protocol</h2>
                 <p class="paywall-text">
                     The chapter "${ch.title || 'Protected Chapter'}" is part of the advanced modules. 
-                    The first 16 foundational chapters are <strong>completely free</strong>. Get full 1-year access to all clinical modules, advanced protocols, worksheets, and the complete PDF book edition.
+                    The first 16 foundational chapters are <strong>completely free</strong>. Get <strong>lifetime access</strong> to all clinical modules, advanced protocols, worksheets, and the complete PDF book edition.
                 </p>
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>45 In-Depth Chapters</span>
+                        <span>49 In-Depth Chapters</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -268,32 +268,57 @@ function renderPaywall(chapterEl, index) {
                     </div>
                 </div>
 
-                <div class="paywall-cta-box">
-                    <div class="paywall-price-tag">
-                        <span>$99</span>
-                        <span class="paywall-price-sub">/ lifetime access</span>
+                <div class="paywall-tiers">
+                    <div class="paywall-tier">
+                        <div>
+                            <div class="paywall-tier-name">Self-Paced (Full Guide + PDF)</div>
+                            <div class="paywall-tier-price-row">
+                                <span class="paywall-tier-price">$99</span>
+                            </div>
+                            <div class="paywall-tier-note">✓ Lifetime access + offline PDF</div>
+                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters online, complete downloadable PDF book, and all clinical worksheets.</p>
+                        </div>
+                        <div class="paywall-tier-actions">
+                            <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20full%20lifetime%20access%20to%20the%20Point%20of%20Support%20guide%20%2B%20PDF%20(%2499)." target="_blank" rel="noopener" class="paywall-tier-btn primary">
+                                <span>Get Access via Telegram</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                            </a>
+                            <a href="mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Full%20Guide%20(%2499)" class="paywall-tier-btn secondary">Request Key via Email</a>
+                        </div>
                     </div>
-                    <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20lifetime%20access%20to%20the%20Point%20of%20Support%20guide%20(%2499)." target="_blank" rel="noopener" class="paywall-buy-btn">
-                        <span>Get Instant Access via Telegram</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <div class="paywall-methods-row">
-                        <span class="paywall-method-badge" title="Visa">
-                            <svg width="34" height="11" viewBox="0 0 34 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 0.5L8.9 10.5H6.2L3.8 2.3C3.6 1.7 3.2 1.2 2.6 0.9C1.6 0.4 0.7 0.2 0 0.1L0.1 0.1H4.8C5.4 0.1 6 0.5 6.1 1.2L7.3 7.3L10.3 0.5H13.5ZM25.2 6.9C25.2 4.3 21.6 4.2 21.6 3C21.6 2.6 22 2.2 22.8 2.1C23.2 2.1 24.3 2 25.3 2.5L25.8 0.4C25.1 0.2 24.3 0 23.2 0C20.4 0 18.4 1.4 18.4 3.4C18.4 5 19.9 5.8 21 6.3C22.1 6.8 22.5 7.2 22.5 7.6C22.5 8.3 21.6 8.7 20.7 8.7C19.3 8.7 18.5 8.3 17.8 8L17.3 10.2C18 10.5 19.3 10.8 20.6 10.8C23.6 10.8 25.2 9.4 25.2 6.9ZM32.8 10.5H35.3L33.1 0.5H30.8C30.2 0.5 29.8 0.8 29.6 1.3L25.3 10.5H28.1L28.7 8.9H32.2L32.8 10.5ZM29.5 6.9L31 2.9L31.8 6.9H29.5ZM17.6 0.5L15.4 10.5H12.7L14.9 0.5H17.6Z" fill="#1A1F71"/></svg>
-                        </span>
-                        <span class="paywall-method-badge" title="Mastercard">
-                            <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
-                            <span style="color:#222;font-size:0.72rem;">Mastercard</span>
-                        </span>
-                        <span class="paywall-method-badge" title="USDT (TRC20 / ERC20)">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
-                            <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
-                        </span>
-                        <span class="paywall-method-badge" title="PayPal">
-                            <svg width="13" height="15" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 23.5l1.2-7.5h3.8c4.2 0 7.4-2.1 8-6.1.4-2.6-.7-4.5-2.6-5.7C15.7 3.5 13.9 3 11.5 3H3.2L0 23.5h6.3z" fill="#003087"/><path d="M7.5 16l1.3-8.3h4.7c3 0 5.3 1.2 5.8 4.2.5 3.3-1.6 5.6-4.9 5.6H10l-1 5.5H5.8L7.5 16z" fill="#0079C1"/></svg>
-                            <span style="color:#003087;font-size:0.72rem;">PayPal</span>
-                        </span>
+                    <div class="paywall-tier featured">
+                        <div>
+                            <span class="paywall-tier-badge">VIP · Save $30</span>
+                            <div class="paywall-tier-name">Full Guide + 1-on-1 Call (1h)</div>
+                            <div class="paywall-tier-price-row">
+                                <span class="paywall-tier-price">$219</span>
+                                <span class="paywall-tier-old">$249</span>
+                            </div>
+                            <div class="paywall-tier-note">✓ Private review with Maxim + Book</div>
+                            <p class="paywall-tier-desc">Lifetime access to the full book & PDF plus a 60-minute private call to audit your case and build a tailored roadmap.</p>
+                        </div>
+                        <div class="paywall-tier-actions">
+                            <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20PAID%20Full%20Guide%20%2B%201-on-1%20Consultation%20bundle%20(%24219)." target="_blank" rel="noopener" class="paywall-tier-btn accent">Get VIP Bundle ($219) →</a>
+                            <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%20PAID%201-on-1%20PPPD%20consultation%20(%24150%20%2F%20hour)." target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only ($150)</a>
+                        </div>
                     </div>
+                </div>
+                <div class="paywall-methods-row" style="margin-bottom:16px;">
+                    <span class="paywall-method-badge" title="Visa">
+                        <svg width="34" height="11" viewBox="0 0 34 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 0.5L8.9 10.5H6.2L3.8 2.3C3.6 1.7 3.2 1.2 2.6 0.9C1.6 0.4 0.7 0.2 0 0.1L0.1 0.1H4.8C5.4 0.1 6 0.5 6.1 1.2L7.3 7.3L10.3 0.5H13.5ZM25.2 6.9C25.2 4.3 21.6 4.2 21.6 3C21.6 2.6 22 2.2 22.8 2.1C23.2 2.1 24.3 2 25.3 2.5L25.8 0.4C25.1 0.2 24.3 0 23.2 0C20.4 0 18.4 1.4 18.4 3.4C18.4 5 19.9 5.8 21 6.3C22.1 6.8 22.5 7.2 22.5 7.6C22.5 8.3 21.6 8.7 20.7 8.7C19.3 8.7 18.5 8.3 17.8 8L17.3 10.2C18 10.5 19.3 10.8 20.6 10.8C23.6 10.8 25.2 9.4 25.2 6.9ZM32.8 10.5H35.3L33.1 0.5H30.8C30.2 0.5 29.8 0.8 29.6 1.3L25.3 10.5H28.1L28.7 8.9H32.2L32.8 10.5ZM29.5 6.9L31 2.9L31.8 6.9H29.5ZM17.6 0.5L15.4 10.5H12.7L14.9 0.5H17.6Z" fill="#1A1F71"/></svg>
+                    </span>
+                    <span class="paywall-method-badge" title="Mastercard">
+                        <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
+                        <span style="color:#222;font-size:0.72rem;">Mastercard</span>
+                    </span>
+                    <span class="paywall-method-badge" title="USDT (TRC20 / ERC20)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
+                        <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
+                    </span>
+                    <span class="paywall-method-badge" title="PayPal">
+                        <svg width="13" height="15" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 23.5l1.2-7.5h3.8c4.2 0 7.4-2.1 8-6.1.4-2.6-.7-4.5-2.6-5.7C15.7 3.5 13.9 3 11.5 3H3.2L0 23.5h6.3z" fill="#003087"/><path d="M7.5 16l1.3-8.3h4.7c3 0 5.3 1.2 5.8 4.2.5 3.3-1.6 5.6-4.9 5.6H10l-1 5.5H5.8L7.5 16z" fill="#0079C1"/></svg>
+                        <span style="color:#003087;font-size:0.72rem;">PayPal</span>
+                    </span>
                 </div>
 
                 <div class="paywall-key-section">
@@ -319,13 +344,13 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
                     Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые 16 глав доступны <strong>бесплатно</strong>. 
-                    Получи полный доступ на 1 год ко всем клиническим протоколам, практическим тетрадям и PDF-версии руководства.
+                    Получи <strong>бессрочный доступ</strong> ко всем клиническим протоколам, практическим тетрадям и PDF-версии руководства.
                 </p>
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>45 глав книги (Модули 0–4)</span>
+                        <span>49 глав книги (Модули 0–4)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>

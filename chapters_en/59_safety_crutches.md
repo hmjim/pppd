@@ -82,7 +82,7 @@ Being willing to walk anywhere — provided you are holding your partner’s arm
 
 ## 4. Why the Final 20% of Dizziness Clings to Your Crutches
 
-Recall the fundamental law of neuroplasticity from Module 3: **a neural fear circuit extinguishes only when a “Prediction Error” occurs**.
+Here is the fundamental law of neuroplasticity—which we'll unpack in depth in Module 3: **a neural fear circuit extinguishes only when a “Prediction Error” occurs**.
 
 Your amygdala predicts: *“If we stand in the middle of a bright, crowded hypermarket without a cart, without water, and without a pill in our pocket, we will lose control and collapse onto the floor.”*
 

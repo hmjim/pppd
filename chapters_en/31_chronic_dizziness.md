@@ -28,7 +28,7 @@ Not all dizziness is PPPD. Here is how to tell them apart:
 - Resolved in 1–2 sessions with the Epley maneuver
 
 ### Vestibular Migraine
-- Episodes of dizziness or vertigo + **headache**
+- Episodes of dizziness or vertigo where headache may be moderate, mild, or **completely absent during the dizzy episodes themselves**
 - Lasts minutes to hours, then clears between episodes
 - Treated with targeted migraine prevention
 

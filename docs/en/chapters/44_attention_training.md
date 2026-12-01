@@ -35,7 +35,7 @@ The moment you issue a top-down command—*"Stop paying attention to the dizzine
 
 To run that check, the supervisor has to keep a live template of the symptom loaded in active RAM! As a result, white-knuckle suppression **cements the symptom** dead-center in your awareness. You are trying to put out a grease fire with gasoline.
 
-If you've already read the chapter on the [CAS trap](10_cas_trap.html), you'll recognize this exact machinery: symptom monitoring, rumination, and thought suppression are three interlocking gears of one engine. This chapter hands you the wrench to jam the primary gear—symptom monitoring.
+In Module 2 ([The CAS Trap](10_cas_trap.html)), we'll unpack this entire mechanism in detail: symptom monitoring, rumination, and thought suppression are three interlocking gears of one engine. Right now, this chapter hands you the wrench to jam the primary gear—symptom monitoring.
 
 To stop being held hostage by sensations, you have to quit wrestling with them and learn the actual hardware physics of how attention operates inside your skull.
 
@@ -132,7 +132,7 @@ Below are the four highest-yield, clinically validated protocols for retraining 
 
 ### Technique #1: ATT (Attention Training Technique) by Adrian Wells
 
-Developed by Professor Adrian Wells at the University of Manchester, ATT is the clinical gold standard in [Metacognitive Therapy](15_metacognition.html) for dismantling [Cognitive Attentional Syndrome (CAS)](10_cas_trap.html).
+Developed by Professor Adrian Wells at the University of Manchester, ATT is the clinical gold standard in [Metacognitive Therapy](15_metacognition.html) for dismantling your internal symptom scanner (which we'll unpack in Module 2, [The CAS Trap](10_cas_trap.html)).
 
 Understand this upfront: **ATT is neither mindfulness meditation nor [Jacobson's progressive muscle relaxation](05_relaxation.html).** Your goal during ATT is *not* to bliss out, relax, or empty your mind. Your goal is to put your prefrontal cortex through a crisp, demanding workout in attentional aiming and switching.
 
@@ -248,27 +248,6 @@ When the timer goes off, stand up and walk straight into your next real-world ta
 
 ---
 
-## 7. Practice and Homework
-
-Reading about neuroplasticity rewires zero synapses. Neural circuits remodel exclusively through daily physical reps.
-
-Here is your non-negotiable **14-day attention training block**:
-
-### Daily Training Checklist (15–20 minutes total):
-
-| Time of Day | Protocol | Duration | Neurological Target |
-| :--- | :--- | :--- | :--- |
-| **Morning (soon after waking)** | **Wells' ATT Protocol** | 10–12 minutes | Build dorsolateral prefrontal strength and attentional switching speed |
-| **Daytime (outdoors / in stores)** | **360° Exteroceptive Radar** | 3–5 minutes (2–3x/day) | Peel attention off bodily sensations in real-world motion environments |
-| **Evening (before bed)** | **Fehmi's Open Focus** | 5 minutes | Discharge daytime sympathetic lock-up and shift cortex into alpha rhythm |
-
-### Ground Rules for Execution:
-1. **Zero self-flagellation.** If halfway through ATT you realize you spent two full minutes thinking about an email or checking your neck tension—good! Catching the drift *is* the rep. Calmly steer the spotlight back to the target sound. Every single redirect is one clean bicep curl for your prefrontal cortex.
-2. **Strict ban on "did it help?" body checks.** Do not grade your dizziness before and right after ATT (*"Wait, am I steadier yet?"*). That check *is* the disorder talking. Your job right now isn't to force symptoms to zero—it's to build executive steering power. Quieter symptoms follow automatically.
-3. **Log your reps on paper:** check off each completed session in a notebook. Around Day 7 to Day 10, you'll catch yourself effortlessly snapping out of somatic spirals mid-stride without having to think twice.
-
----
-
 ### Scientific References
 
 1. Wegner, D.M. (1994). *Ironic processes of mental control.* Psychological Review, 101(1), 34–52.
@@ -288,10 +267,31 @@ Because of Daniel Wegner's ironic process theory: ordering yourself *"don't thin
 ATT is a structured 12-minute auditory protocol created by Professor Adrian Wells as a core pillar of Metacognitive Therapy (MCT). It cycles through three distinct phases—selective attention, rapid attention switching, and divided panoramic attention—and has strong clinical trial backing for panic disorder, generalized anxiety, health anxiety, and PPPD.
 
 ### Does meditation help with PPPD and chronic anxiety?
-Standard eyes-closed, breath-focused mindfulness can actually worsen interoceptive hyperfocus early in PPPD because it directs your spotlight straight back inside your body. ATT deliberately trains focus *outward* onto external sounds. That said, targeted non-interoceptive protocols—such as NSDR, eyes-soft acoustic grounding, and Open Focus—are phenomenal for calming autonomic arousal. For the full clinical breakdown and guided audio protocols, head to [Chapter 47: Meditation for PPPD and Anxiety](47_meditation.html).
+Standard eyes-closed, breath-focused mindfulness can actually worsen interoceptive hyperfocus early in PPPD because it directs your spotlight straight back inside your body. ATT deliberately trains focus *outward* onto external sounds. That said, targeted non-interoceptive protocols—such as NSDR, eyes-soft acoustic grounding, and Open Focus—are phenomenal for calming autonomic arousal. For the full clinical breakdown and guided audio protocols, head to [Meditation in PPPD & Anxiety](47_meditation.html).
 
 ### How long does attention training take to make a noticeable difference?
 With 15–20 minutes of consistent daily reps, most people notice their first real shift within 7–10 days: you start catching the exact second your attention glues onto a sensation and unhooking it on the spot. Deep, durable remodeling of prefrontal-thalamic circuits takes 4–6 weeks of daily practice.
 
 ### What is Open Focus, and how does it calm the nervous system so fast?
 Open Focus is an EEG-validated attentional method developed by Dr. Lester Fehmi. Shifting out of narrow, hard-staring tunnel vision into wide peripheral spatial awareness triggers synchronous cortical alpha waves (8–12 Hz) within seconds—engaging parasympathetic vagal pathways and releasing jaw, eye, and suboccipital neck tension.
+
+---
+
+## 7. Practice and Homework
+
+Reading about neuroplasticity rewires zero synapses. Neural circuits remodel exclusively through daily physical reps.
+
+Here is your non-negotiable **14-day attention training block**:
+
+### Daily Training Checklist (15–20 minutes total):
+
+| Time of Day | Protocol | Duration | Neurological Target |
+| :--- | :--- | :--- | :--- |
+| **Morning (soon after waking)** | **Wells' ATT Protocol** | 10–12 minutes | Build dorsolateral prefrontal strength and attentional switching speed |
+| **Daytime (outdoors / in stores)** | **360° Exteroceptive Radar** | 3–5 minutes (2–3x/day) | Peel attention off bodily sensations in real-world motion environments |
+| **Evening (before bed)** | **Fehmi's Open Focus** | 5 minutes | Discharge daytime sympathetic lock-up and shift cortex into alpha rhythm |
+
+### Ground Rules for Execution:
+1. **Zero self-flagellation.** If halfway through ATT you realize you spent two full minutes thinking about an email or checking your neck tension—good! Catching the drift *is* the rep. Calmly steer the spotlight back to the target sound. Every single redirect is one clean bicep curl for your prefrontal cortex.
+2. **Strict ban on "did it help?" body checks.** Do not grade your dizziness before and right after ATT (*"Wait, am I steadier yet?"*). That check *is* the disorder talking. Your job right now isn't to force symptoms to zero—it's to build executive steering power. Quieter symptoms follow automatically.
+3. **Log your reps on paper:** check off each completed session in a notebook. Around Day 7 to Day 10, you'll catch yourself effortlessly snapping out of somatic spirals mid-stride without having to think twice.

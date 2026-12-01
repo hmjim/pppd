@@ -41,7 +41,7 @@ Now look at what happens when you **choke that reaction back down**:
 
 The adrenaline already hit your veins—yet nobody moved. Your muscles coiled—yet no boundary was set. Your vocal cords tightened—yet your mouth smiled politely. Every joule of that mobilized survival energy stays trapped **inside the system**, like live steam inside a welded boiler.
 
-Left with nowhere to put it, your nervous system does the only thing it can: it **locks that unspent charge straight into your musculature**. That is the exact engine behind the chronic muscular armor we broke down in Chapter 4. Now you see where that rock-hard neck actually comes from—not "bad desk posture," and not a "sedentary job." It comes from **years—often decades—of swallowed rage** warehoused inside your own tissue.
+Left with nowhere to put it, your nervous system does the only thing it can: it **locks that unspent charge straight into your musculature**. That is the exact engine behind the chronic muscular armor we broke down in [Muscle Armor](04_muscle_armor.html). Now you see where that rock-hard neck actually comes from—not "bad desk posture," and not a "sedentary job." It comes from **years—often decades—of swallowed rage** warehoused inside your own tissue.
 
 ### Body Map of Suppressed Anger
 
@@ -160,16 +160,16 @@ Seven days of honest tracking hands you a crystal-clear **personal suppression m
 
 ---
 
-### Homework:
-1. **Write one 20-minute Anger Letter** directed at the person or situation tied to your deepest unspoken resentment. Zero censorship. Destroy it immediately after reading it once.
-2. **Keep your "Red Warning Light" Log** for 7 consecutive days. Review the full list on day 7—the pattern will stare right back at you.
-3. **Test one Somatic Discharge tool** from the list above (followed by 2 minutes of slow 4–8 breathing). Jot down how your neck and shoulders feel before, during, and afterward.
-4. Answer one question with ruthless honesty: **who** is the single person in your life you are most afraid of telling the unvarnished truth? Write down their name. You're looking at the chief architect of your muscular armor.
-
----
-
 ## Next Level: Uninstalling the Root Programs
 
 Chronic emotional suppression doesn't appear out of thin air. It builds up over decades on top of two deep-seated psychological operating scripts:
 1. **Learned helplessness:** the conditioned habit of feeling like a powerless hostage to your symptoms while waiting for someone else to rescue you. Read: **[Stepping Out of the Victim Role](46_victim_state.html)**.
 2. **"Nice Person" Syndrome:** the terror of owning your healthy aggression, strength, and self-interest. Read: **[Embracing the Shadow: Integrating What You Repressed](45_shadow_work.html)**.
+
+---
+
+### Homework:
+1. **Write one 20-minute Anger Letter** directed at the person or situation tied to your deepest unspoken resentment. Zero censorship. Destroy it immediately after reading it once.
+2. **Keep your "Red Warning Light" Log** for 7 consecutive days. Review the full list on day 7—the pattern will stare right back at you.
+3. **Test one Somatic Discharge tool** from the list above (followed by 2 minutes of slow 4–8 breathing). Jot down how your neck and shoulders feel before, during, and afterward.
+4. Answer one question with ruthless honesty: **who** is the single person in your life you are most afraid of telling the unvarnished truth? Write down their name. You're looking at the chief architect of your muscular armor.

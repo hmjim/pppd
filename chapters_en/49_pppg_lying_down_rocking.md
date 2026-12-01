@@ -27,7 +27,7 @@ But that's not all. There's a second layer.
 
 You lie down — and what's the first thing you do? You listen in. "So, is it rocking? Is it about to start? Come on, come on..."
 
-This is the [CAS trap](10_cas_trap.html) in its purest form. You direct your attention inward and wait for the symptom. The brain gets the command: "The boss is looking for danger → it must exist → activate alarm."
+This is the [CAS trap](10_cas_trap.html) in its purest form. You direct your attention inward and wait for the symptom. The brain gets the signal: "You're looking for danger → it must be real → activate the alarm."
 
 What happens next:
 - The limbic system fires up
@@ -73,7 +73,7 @@ It will go away. Not instantly — but it will. When your baseline anxiety drops
 
 For me, it went away around the third month of doing the work. One evening I just lay down — and silence. No rocking, no waves. Just lying there. And falling asleep like a normal person.
 
-You can get there. The step-by-step system is in the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+You can get there. The step-by-step system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 

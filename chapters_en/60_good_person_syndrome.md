@@ -119,7 +119,7 @@ Treat guilt the exact same way you treat dizziness during exposure therapy!
 Write down a list of responsibilities you are currently carrying for capable, grown adults (your spouse, adult children, coworkers, parents). Start systematically handing their backpacks back to them. Every capable adult has two hands, two legs, and a brain — stop playing Atlas while your own nervous system is in flames.
 
 ### Step 4. One Daily Hour of “Sacred Selfishness”
-Carve out at least 60 minutes every single day where you are officially off-duty to work, chores, and other people’s needs. Spend that hour doing what genuinely restores you, with zero obligation to be “productive.”
+Carve out at least 60 minutes every single day where you are officially off-duty from work, chores, and other people’s needs. Spend that hour doing what genuinely restores you, with zero obligation to be “productive.”
 
 ---
 

@@ -16,7 +16,7 @@ Here is what's happening under the hood at the neurochemical level:
 
 2. **The reticular formation won't shut down.** This ancient brainstem network controls your baseline arousal and wakefulness. In a chronically anxious nervous system, it stays redlined. Picture trying to shut down your computer while 47 background programs pop up *"Are you sure you want to quit?"* dialog boxes—and every single one blocks the system from powering off.
 
-3. **Vestibular sensations intensify in the dark.** The moment you lie down and close your eyes, your brain loses its visual anchor. For someone with PPPD, that feels catastrophic—because your brain has adapted by developing **Visual Dependence** (Chapter 8), leaning way too heavily on eyesight to gauge balance. Strip away that visual crutch, and raw vestibular noise rushes to the foreground: your head starts "floating," the mattress feels like a boat on open water, and you get that stomach-dropping sensation of sinking through the bed.
+3. **Vestibular sensations intensify in the dark.** The moment you lie down and close your eyes, your brain loses its visual anchor. For someone with PPPD, that feels catastrophic—because your brain has adapted by developing **[Visual Dependence](08_visual_dependence.html)**, leaning way too heavily on eyesight to gauge balance. Strip away that visual crutch, and raw vestibular noise rushes to the foreground: your head starts "floating," the mattress feels like a boat on open water, and you get that stomach-dropping sensation of sinking through the bed.
 
 ---
 
@@ -26,7 +26,7 @@ If you've noticed that your swaying and unsteadiness feel way worse first thing 
 
 * **The Cortisol Awakening Response (CAR).** Even in healthy people, cortisol surges sharply during the first 30–45 minutes after waking—it's nature's built-in ignition switch to raise blood pressure and fire up your metabolism. In chronically anxious people, that morning CAR spike is **2 to 3 times stronger than normal**. The result: you wake up with a heart rate of 100, jelly legs, and the visceral conviction that you're about to collapse.
 
-* **Overnight muscle rigidity.** While you sleep, your neck and upper trapezius muscles clamp down like concrete (remember the muscular armor from Chapter 4?). Locked-up neck muscles corrupt your proprioceptive feedback—feeding your brain "glitched data" about where your head actually is in space.
+* **Overnight muscle rigidity.** While you sleep, your neck and upper trapezius muscles clamp down like concrete (remember [Muscle Armor](04_muscle_armor.html)?). Locked-up neck muscles corrupt your proprioceptive feedback—feeding your brain "glitched data" about where your head actually is in space.
 
 * **Orthostatic load.** Shifting from lying flat to standing upright is a miniature vestibular stress test. A calm brain handles the transition seamlessly in the background. For an overheated PPPD brain, standing up in the morning is like launching a heavy 3D app on a computer whose CPU is already pegged at 99%.
 
@@ -41,7 +41,7 @@ Not all insomnia runs on the same mechanism. Pinpoint your pattern so you know w
 ### 1. Sleep-Onset Insomnia (Trouble Falling Asleep)
 You lie awake for one hour, two hours, three. Your thoughts spin like a hamster on a wheel. You try to *force* yourself to fall asleep—which only wires you further. The harder you chase sleep, the faster it retreats.
 
-**Mechanism:** Trying to force sleep is the exact same CAS hypercontrol trap we unpacked in Chapter 10. Monitoring whether you're falling asleep yet makes falling asleep physiologically impossible. Sleep is the one biological process that happens **only when you stop trying to manage it**.
+**Mechanism:** Trying to force sleep is the exact hypercontrol trap we'll unpack in Module 2 ([The CAS Trap](10_cas_trap.html)). Monitoring whether you're falling asleep yet makes falling asleep physiologically impossible. Sleep is the one biological process that happens **only when you stop trying to manage it**.
 
 ### 2. Sleep-Maintenance Insomnia (Frequent Nighttime Awakenings)
 You drift off fine, then bolt awake 3–5 times a night. Every wakeup comes with a micro-jolt of panic: *"Where am I? What's wrong? Why is my heart pounding?"*
@@ -71,7 +71,7 @@ Your brain keeps chewing on incoming data for 2–3 hours after you think you've
 
 * ✅ Paper fiction (actual ink on paper, not a backlit screen)
 * ✅ Calm instrumental or ambient music
-* ✅ Gentle stretching or Progressive Muscle Relaxation (Chapter 5)
+* ✅ Gentle stretching or [Progressive Muscle Relaxation](05_relaxation.html)
 * ✅ 4-7-8 breathing (inhale for 4 sec, hold for 7 sec, slow exhale for 8 sec)
 * ✅ A warm shower (the drop in core body temperature afterward acts as a biological sleep trigger)
 
@@ -105,7 +105,7 @@ These aren't fluffy lifestyle-magazine tips. Every single item below is a direct
 
 ## Paradoxical Intention for Sleep
 
-Remember Viktor Frankl from Chapter 12? His paradoxical intention technique works like magic on insomnia.
+Austrian psychiatrist Viktor Frankl developed a powerful tool called paradoxical intention (which we'll unpack in Module 2, in [Graded Exposure](12_exposure.html))—and it works like magic on insomnia.
 
 Instead of lying there thinking: *"I HAVE to fall asleep right now, I need sleep, why am I still awake?!"*
 

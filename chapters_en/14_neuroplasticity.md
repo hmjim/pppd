@@ -43,7 +43,7 @@ Pain Reprocessing Therapy (PRT), developed by Alan Gordon, flips the script with
 
 *"Come on, dizziness — spin me even harder! Right here, right now! Drop me to the floor, I'm waiting! Wait, you haven't killed me yet? Why are you hitting so weak?"*
 
-When you genuinely **mock** the symptom, you disarm the amygdala of its only weapon: your fear. Your brain receives an unmistakable status update: *"If the boss is actively asking to crank up the dizziness, this sensation must be completely safe."* The neural threat loop begins to fade. That isn't empty bravado — it is deliberate neuroplastic firmware reprogramming.
+When you genuinely **mock** the symptom, you disarm the amygdala of its only weapon: your fear. Your brain receives an unmistakable status update: *"If we're actively asking to crank up the dizziness, this sensation must be completely safe."* The neural threat loop begins to fade. That isn't empty bravado — it is deliberate neuroplastic firmware reprogramming.
 
 ---
 
@@ -62,12 +62,6 @@ Our objective is to build clear alternative routes for brain signals so you stop
 | **Waking up locked in morning tension** | Lie in bed monitoring your head sensations and cursing your fate. | Get out of bed immediately, drink warm water, and step into a contrast shower. |
 
 2. **Hold Focus for 60 Days:** Tape this table somewhere you will see it every day. Your single mission over the next two months is to catch yourself at that split-second fork in the road and consciously route the signal down the right-hand column. Even if it feels mechanical, forced, and awkward at first — keep going. We are building physical neural bridges inside your skull.
-
----
-
-### Homework:
-1. **Write out your personal Pathway Map** (at least 5 real-life trigger situations).
-2. Every time you catch yourself choosing a "New Path" instead of automatic fear, put a plus sign (`+`) in your notebook. Your target is to rack up **50 pluses in one week**.
 
 ---
 
@@ -102,7 +96,7 @@ Find something that sparks a light, genuine pleasant feeling — look at sunligh
 BDNF (Brain-Derived Neurotrophic Factor) is a protein that acts like biological fertilizer for your neurons. The higher your BDNF levels, the faster new synaptic connections form and the faster your brain remodels itself.
 
 What boosts BDNF:
-* **Aerobic exercise** (running, swimming, brisk walking) — the single most powerful boost. Just 30 minutes a day elevates BDNF by 200–300%.
+* **Aerobic exercise** (running, swimming, brisk walking) — the single strongest trigger: boosts circulating human BDNF by **20–60%** from a single 30-minute brisk walk or cardio session.
 * **Sleep** (7–8 hours). BDNF is synthesized primarily during deep sleep.
 * **Meditation** (10+ minutes daily).
 * **Omega-3 fatty acids** (fatty fish, flaxseed oil, walnuts).
@@ -114,3 +108,9 @@ What tanks BDNF:
 * Sugar and ultra-processed foods.
 * A sedentary lifestyle.
 * Sleep deprivation.
+
+---
+
+### Homework:
+1. **Write out your personal Pathway Map** (at least 5 real-life trigger situations).
+2. Every time you catch yourself choosing a "New Path" instead of automatic fear, put a plus sign (`+`) in your notebook. Your target is to rack up **50 pluses in one week**.

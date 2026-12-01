@@ -10,7 +10,7 @@ Here's a typical morning for someone dealing with this thing. You get out of bed
 
 You go outside — and it's even worse. The pavement "bounces." You're drifting. You don't fall — but you feel like you're about to. In the grocery store, surrounded by colorful shelves, total chaos breaks out: your knees buckle, your head swims, you want to sit right down on the floor and close your eyes.
 
-And the most frustrating part — you go to a neurologist, and they say: "Reflexes are normal. Gait is steady. MRI is clean. Try some Mexidol." But you're SWAYING. Every. Single. Day.
+And the most frustrating part — you go to a neurologist, and they say: "Reflexes are normal. Gait is steady. MRI is clean. Try some Mexidol" — a post-Soviet "vascular/nootropic" pill routinely prescribed when doctors have no real answers. Meanwhile, you're SWAYING. Every. Single. Day.
 
 ---
 
@@ -36,7 +36,7 @@ And the neurologist can't see anything because **the hardware is fine**. The ear
 
 Not every "swaying" is PPPD. It's important to tell them apart:
 
-| What you feel | What it most likely is | Is it dangerous |
+| What you feel | What it most likely is | Is it dangerous? |
 |:---|:---|:---|
 | Rocking, "floating floor," legs like jelly. Worse standing, goes away lying down. Stores are hell. No actual falls | **PPPD** — functional glitch | No. Treatable |
 | Sudden spinning for 10 seconds when turning over in bed | **BPPV** — otoliths | No. Fixed in 1-2 sessions with the Epley maneuver |
@@ -80,16 +80,11 @@ You're not unsteady because you have "bad circulation," "osteochondrosis," or a 
 
 > **Start with the chapter [What Is PPPD](01_what_is_pppg.html) — it has the full picture of the mechanism and an action plan. Or go straight to [PPPD Treatment](30_treatment_overview.html).**
 
-### Also Read:
+### See also:
 
-- [Constant Dizziness — When It's PPPD](31_chronic_dizziness.html)
+- [Constant Dizziness: Causes, When It's PPPD, and What to Do](31_chronic_dizziness.html)
 - [Brain Fog — Why Your Head Feels "Stuffed with Cotton"](33_brain_fog.html)
 - [Muscle Armor — Tension and Unsteadiness](04_muscle_armor.html)
 - [Psychosomatic Dizziness](35_psychosomatic_dizziness.html)
-
----
-
-### See also:
-- [Constant dizziness: reasons, when it is PPPD and what to do](31_chronic_dizziness.html)
 - [PPPD Symptoms — The Complete Checklist](36_pppg_symptoms.html)
 - [Recovery Roadmap: What to Expect Each Month](77_recovery_roadmap.html)

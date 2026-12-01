@@ -47,7 +47,7 @@ The second trap is trying to "fix yourself immediately" right in the middle of a
 
 ## 4. Point of Support: Core Insight
 
-<blockquote>A setback is not your enemy—it is your ally. Think of it as a biological litmus test warning you that your system has hit overload. When unsteadiness flares back up, your brain hasn't broken. It's simply telling you: "Hey, human—we're overheating. Pull over to the shoulder, kill the engine, and let us cool down." Thank the symptom for the warning light and ease off the gas.</blockquote>
+> A setback is not your enemy—it is your ally. Think of it as a biological litmus test warning you that your system has hit overload. When unsteadiness flares back up, your brain hasn't broken. It's simply telling you: "Hey, human—we're overheating. Pull over to the shoulder, kill the engine, and let us cool down." Thank the symptom for the warning light and ease off the gas.
 
 ---
 
@@ -62,13 +62,6 @@ Whenever a setback hits, open your notebook and run a written audit of the past 
 4. **Practice:** Did I quietly abandon Jacobson's relaxation and vestibular exercises after deciding I was "already better"?
 
 Connect the dots explicitly: *"This setback is the predictable consequence of [overwork / sleep debt / a viral bug]. My body is responding normally. I'm giving it time to recover."*
-
----
-
-### Homework
-1. **Read "The Spiral Model of Recovery" section below** and sketch your own spiral: map the setbacks you've already weathered and the improvements that followed each one.
-2. Think back to your last rough patch. How long did it actually last? Compare that against the length of your good stretches, and write down the ratio.
-3. Make a personal list of the 5 triggers most likely to spark a setback for you. Write a clear action protocol next to each one.
 
 ---
 
@@ -128,3 +121,10 @@ Setbacks never happen "out of thin air." Every single one has a trigger. Here is
 * **Weather.** A drop in barometric pressure. Yes, this genuinely affects symptoms, even though the exact physiological mechanism isn't fully mapped yet.
 * **Seasonal transitions.** Fall and spring are peak seasons for heightened autonomic sensitivity.
 * **Sitting indoors all day.** Physical inactivity + low vitamin D + zero natural vestibular stimulation.
+
+---
+
+### Homework:
+1. **Using "The Spiral Model of Recovery" above**, sketch your own spiral: map the setbacks you've already weathered and the improvements that followed each one.
+2. Think back to your last rough patch. How long did it actually last? Compare that against the length of your good stretches, and write down the ratio.
+3. Make a personal list of the 5 triggers most likely to spark a setback for you. Write a clear action protocol next to each one.

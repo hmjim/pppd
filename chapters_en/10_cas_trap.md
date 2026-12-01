@@ -73,11 +73,11 @@ We cannot simply order the brain to "stop thinking about symptoms" (try *not* pi
 *Think of this tool as your emergency hotfix. It deliberately floods your working memory with external sensory streams, starving the amygdala of the RAM it needs to generate panic.*
 
 The instant you catch yourself scanning your neck or staring down at the asphalt, snap a firm mental command: **"STOP. Log buffer full. Switching channels."** Then look out into the real world and lock onto:
-1. 👁 **5 objects of different textures or colors** (wood grain, glass, brushed metal, a blue street sign, red brick). Mentally trace their shapes.
-2. 👂 **4 distinct sound sources** (the hum of an AC unit, tires rolling past, a snippet of a passerby's conversation, the sound of your own footsteps).
-3. ✋ **3 physical touch sensations** (the pressure of a bag strap on your shoulder, your foot pressing into the insole of your shoe, cool wind against your face).
-4. 👃 **2 scents** (roasting coffee, dust, your own soap or cologne).
-5. 👅 **1 taste** (take a sip of water, or simply notice the taste of the air).
+1. 👁 **5 things you can see** of different textures or colors (wood grain, glass, brushed metal, a blue street sign, red brick). Mentally trace their shapes.
+2. ✋ **4 things you can physically feel or touch** (the pressure of a bag strap on your shoulder, cool metal under your fingers, the weave of your jacket sleeve, your foot pressing into the insole of your shoe).
+3. 👂 **3 distinct sounds you can hear** (the hum of an AC unit, tires rolling past, a snippet of a passerby's conversation, or your own footsteps).
+4. 👃 **2 scents you can smell** (roasting coffee, fresh air, your own soap or cologne).
+5. 👅 **1 taste** (take a sip of water, or simply notice the taste in your mouth).
 
 This sequence pulls your brain out of the **Default Mode Network** (where anxious rumination loops endlessly) and engages the **Central Executive Network**. Biologically, your brain is incapable of sustaining panic while actively processing 15 distinct streams of external sensory data.
 

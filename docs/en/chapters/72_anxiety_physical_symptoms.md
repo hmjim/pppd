@@ -78,7 +78,7 @@ The same things that work for all psychosomatic conditions. Because "VSD" is psy
 
 "VSD" is not a disease. It's a symptom of chronic anxiety expressing itself through the body. You don't need IV drips of dubious "vascular supplements." You need to sort out your nervous system.
 
-And that's completely achievable. The complete system is in the book "[Point of Support](../)." 64 chapters, 5 modules. The first 16 chapters are free.
+And that's completely achievable. The complete system is in the book "[Point of Support](../)." 49 chapters, 5 modules. The first 16 chapters are free.
 
 [Telegram community: PPPD and Psychosomatics →](https://t.me/pppd_vertigo)
 

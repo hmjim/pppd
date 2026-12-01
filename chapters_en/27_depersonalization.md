@@ -101,15 +101,15 @@ Here is the liberating truth: **both symptoms draw power from the exact same out
 * Stomp your heel firmly against the floor. Feel the unyielding ground push back.
 * Inhale a sharp, unmistakable scent: roasted coffee beans, smelling salts, peppermint oil, or freshly peeled orange rind.
 
-**Step 3: Drop the tug-of-war.** Remember paradoxical intention from Chapter 12? It works brilliantly here too. Instead of begging *"Please make this weird feeling stop!"*, shrug and say: *"Fine—the world looks like a movie set right now. Let it. I'm still going to finish what I was doing. The world can look as fake as it wants while I get on with my day."*
+**Step 3: Drop the tug-of-war.** Remember paradoxical intention from [Graded Exposure](12_exposure.html)? It works brilliantly here too. Instead of begging *"Please make this weird feeling stop!"*, shrug and say: *"Fine—the world looks like a movie set right now. Let it. I'm still going to finish what I was doing. The world can look as fake as it wants while I get on with my day."*
 
 ### Long-Term Strategy
 
 Treat derealization like a **dashboard temperature gauge**, much like a low-grade fever during infection. To clear it for good, cool down the engine:
 
-1. **Lower your baseline cortisol load:** consistent movement (Chapter 13), Jacobson's Progressive Muscle Relaxation (Chapter 5), and strict sleep hygiene (Chapter 26).
+1. **Lower your baseline cortisol load:** consistent movement ([Exercise & Affirmations](13_sport.html)), [Jacobson's Progressive Muscle Relaxation](05_relaxation.html), and strict sleep hygiene ([Sleep & PPPD](26_sleep.html)).
 
-2. **Quit reality-checking.** Every single time you glance around a room asking *"Do things still look weird right now?"*, you feed fresh kindling straight into your amygdala. Apply the metacognitive rule from Chapter 15: the thought *"everything looks unreal"* is just neural chatter. Don't debate it, don't test it, don't inspect the walls. Let it roll past like a train through a station you aren't getting off at.
+2. **Quit reality-checking.** Every single time you glance around a room asking *"Do things still look weird right now?"*, you feed fresh kindling straight into your amygdala. Use the principle we'll unpack in Module 3 ([Metacognitive Therapy](15_metacognition.html)): the thought *"everything looks unreal"* is just neural chatter. Don't debate it, don't test it, don't inspect the walls. Let it roll past like a train through a station you aren't getting off at.
 
 3. **Practice graded exposure to the sensation itself.** Yes—lean right into it. Don't bolt home when the glass wall drops down. **Give it permission to hang around.** Check your watch and test it: when you refuse to panic over it, an acute wave typically crests and recedes within 10–30 minutes.
 
@@ -137,4 +137,4 @@ Here is the straight answer:
 
 > **3. Paradoxical Surrender.** Next time the world looks flat or unreal, say out loud instead of fighting it: *"So what? Everything looks unreal right now—and I'm still walking into the grocery store. Or taking my walk. Or cooking dinner. I don't need the scenery to feel 100% crisp in order to live my life."* Note what happens to the sensation 15 minutes later.
 
-> **4. Life Stress Audit.** Revisit Chapter 17 and ask yourself with brutal honesty: what real-life conflict, boundary, or decision am I avoiding right now? Derealization is your nervous system saying *"I'm tired of carrying this load."* Look past the symptom and face the stressor underneath.
+> **4. Life Stress Audit.** Ahead in Module 3 ([Where We Took a Wrong Turn](17_root_causes.html)), we'll run a full root-cause audit—but right now, ask yourself with brutal honesty: what real-life conflict, boundary, or decision am I avoiding? Derealization is your nervous system saying *"I'm tired of carrying this load."* Look past the symptom and face the stressor underneath.

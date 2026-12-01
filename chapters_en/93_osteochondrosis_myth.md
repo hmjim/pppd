@@ -1,6 +1,6 @@
 # Cervical Degenerative Disc Disease and Dizziness: The Myth Blocking Your Recovery
 
-*You probably know your cervical MRI report by heart—every last disc bulge—and you've already spent a small fortune on chiropractors and manual therapists, yet the ground still feels like it's shifting beneath your feet. I spent years chasing relief through massages and neck "adjustments" myself before it finally clicked: we were treating the wrong thing.*
+*You probably know your cervical MRI report by heart—every last disc bulge—and you've already spent a small fortune on chiropractors and manual therapists, yet the ground still feels like it's shifting beneath your feet. I spent months chasing relief through massages and neck "adjustments" myself before it finally clicked: we were treating the wrong thing.*
 
 ## Why "Cervical Degenerative Disc Disease" Isn't Causing Your Dizziness
 

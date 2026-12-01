@@ -56,7 +56,7 @@ To keep your anxious brain from discounting how far you've come, translate your 
 
 ## Appendix D. Graded Exposure Log
 
-Every time you climb a rung on your fear ladder (Chapter 12), log the outcome:
+Every time you climb a rung on your fear ladder ([Graded Exposure](12_exposure.html)), log the outcome:
 
 | Date | Situation | Anxiety BEFORE (1–10) | What I Did | Anxiety AFTER (1–10) | Escaped? | Notes |
 | :--- | :--- | :---: | :--- | :---: | :---: | :--- |
@@ -74,23 +74,23 @@ Every time you climb a rung on your fear ladder (Chapter 12), log the outcome:
 
 Every core tool from this book in one place for fast lookup:
 
-| Technique | Chapter | When to Use It | Duration |
-| :--- | :---: | :--- | :---: |
-| Progressive Muscle Relaxation (Jacobson) | 5 | Daily, morning/evening | 20 min |
-| VOR Exercises (Gaze Stabilization) | 6 | Daily, twice a day | 5 min |
-| Romberg Stance | 6 | Daily | 2 min |
-| Contrast Shower | 7 | Morning, right after waking up | 3 min |
-| Morning Meditation (NSDR / Audio) | 47 | Morning, after your shower | 10 min |
-| The Horizon Rule | 8 | Whenever walking outdoors | — |
-| Box Breathing | App. A | During an acute anxiety spike | 2 min |
-| 5-4-3-2-1 Grounding | 10 | Whenever your internal scanner switches on | 2 min |
-| Paradoxical Intention | 12 | During panic or graded exposure | 1 min |
-| CBT Thought Record (ABC Diary) | 16 | After an anxious episode | 10 min |
-| Third-Person Framing (Cognitive Defusion) | 16 | When fused with a symptom | 2 min |
-| The Worry Timer | 15 | Daily, at a scheduled time | 15 min |
-| Affirmations | 13 | Morning, in front of the mirror | 5 min |
-| Life Domains Audit | 17 | Once initially + monthly review | 30 min |
-| The "Storm" Protocol | 21 | During a severe setback | 3 days |
+| Technique | Where Covered | When to Use It | Duration |
+| :--- | :--- | :--- | :---: |
+| Progressive Muscle Relaxation (Jacobson) | [Jacobson's Progressive Relaxation](05_relaxation.html) | Daily, morning/evening | 20 min |
+| VOR Exercises (Gaze Stabilization) | [Vestibular Rehabilitation](06_vestibular.html) | Daily, twice a day | 5 min |
+| Romberg Stance | [Vestibular Rehabilitation](06_vestibular.html) | Daily | 2 min |
+| Contrast Shower | [Neurophysiology Basics](07_neurophysiology_basics.html) | Morning, right after waking up | 3 min |
+| Morning Meditation (NSDR / Audio) | [Meditation in PPPD & Anxiety](47_meditation.html) | Morning, after your shower | 10 min |
+| The Horizon Rule | [Visual Dependence](08_visual_dependence.html) | Whenever walking outdoors | — |
+| Box Breathing | Appendix A (above) | During an acute anxiety spike | 2 min |
+| 5-4-3-2-1 Grounding | [The CAS Trap](10_cas_trap.html) | Whenever your internal scanner switches on | 2 min |
+| Paradoxical Intention | [Graded Exposure](12_exposure.html) | During panic or graded exposure | 1 min |
+| CBT Thought Record (S–T–E–R Diary) | [Cognitive Distortions](16_cognitive_distortions.html) | After an anxious episode | 10 min |
+| Third-Person Framing (Cognitive Defusion) | [Cognitive Distortions](16_cognitive_distortions.html) | When fused with a symptom | 2 min |
+| The Worry Timer | [Metacognitive Therapy](15_metacognition.html) | Daily, at a scheduled time | 15 min |
+| Affirmations | [Exercise & Affirmations](13_sport.html) | Morning, during a brisk walk or warm-up | 5 min |
+| Life Domains Audit | [Where We Took a Wrong Turn](17_root_causes.html) | Once initially + monthly review | 30 min |
+| The "Storm" Protocol | [The "Storm" Protocol](21_storm_strategy.html) | During a severe setback | 3 days |
 
 ---
 
@@ -112,7 +112,7 @@ Every core tool from this book in one place for fast lookup:
 | **CBT** | Cognitive Behavioral Therapy |
 | **MCT** | Metacognitive Therapy (developed by Adrian Wells) |
 | **PRT** | Pain Reprocessing Therapy (developed by Alan Gordon) |
-| **CBT Thought Record (ABC)** | Structured diary: Situation → Thought → Emotion → Response |
+| **CBT Thought Record (S–T–E–R Diary)** | Structured diary: Situation → Thought → Emotion → Response |
 | **DHI** | Dizziness Handicap Inventory—clinical scale measuring functional impact of dizziness |
 | **HADS** | Hospital Anxiety and Depression Scale—validated screening scale for anxiety and depression |
 | **Proprioception** | Your sense of body position in space (mechanoreceptors in muscles, joints, and the soles of your feet) |
@@ -121,6 +121,36 @@ Every core tool from this book in one place for fast lookup:
 | **Neuroplasticity** | The brain's ability to physically rewire and build new neural pathways |
 | **SSRIs** | Selective Serotonin Reuptake Inhibitors (antidepressants also used to calm vestibular hyperexcitability) |
 | **BDNF** | Brain-Derived Neurotrophic Factor—biological "fertilizer" that supports neuron growth and rewiring |
+
+---
+
+## Appendix G. CBT Thought Record (S–T–E–R) Template
+
+Copy this table into a notebook or notes app (as unpacked in [Cognitive Distortions](16_cognitive_distortions.html)). Fill out one row anytime an acute spike of dizziness or anxiety hits:
+
+| Situation (Where, when, what happened) | Automatic Thought & Distortion | Emotion (0–10) | Rational Response + Emotion After (0–10) |
+| :--- | :--- | :---: | :--- |
+| Standing in a supermarket checkout line; the floor suddenly felt like it shifted underfoot | *"I'm about to collapse in front of everyone—this is a stroke!"* (Catastrophizing) | Fear — 9/10 | This is visual overload plus an adrenaline surge, not a stroke. Blood pressure rises during panic, so I won't faint. Eyes on a distant point, slow exhale—the wave will pass in 3 minutes. **Fear after: 3/10** |
+| | | | |
+| | | | |
+| | | | |
+
+---
+
+## Appendix H. Life-Domain Audit (Wheel of Life 1–10) Template
+
+Companion worksheet for [Where We Took a Wrong Turn](17_root_causes.html). Rate all 8 core life domains honestly from 1 to 10. Anything scored 4 or below is a chronic background drain keeping your nervous system redlined:
+
+| Life Domain | Score (1–10) | Main Stress Leak (What's draining me / what I'm tolerating) | One Concrete Micro-Step This Week |
+| :--- | :---: | :--- | :--- |
+| **1. Health & Sleep** | __ / 10 | | |
+| **2. Work & Career** | __ / 10 | | |
+| **3. Finances** | __ / 10 | | |
+| **4. Romantic Relationship** | __ / 10 | | |
+| **5. Family & Friends** | __ / 10 | | |
+| **6. Boundaries & Rest** | __ / 10 | | |
+| **7. Hobbies & Joy** | __ / 10 | | |
+| **8. Personal Meaning** | __ / 10 | | |
 
 ---
 

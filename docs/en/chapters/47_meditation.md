@@ -67,7 +67,7 @@ Vestibular-safe protocols (NSDR, layered acoustic soundscapes, Open Focus) guide
 ### 2. Quieting the DMN (Default Mode Network) and Restoring Thalamic Filtering
 Your brain's Default Mode Network drives relentless self-referential rumination—looping over symptoms and catastrophic what-ifs (*"What if they missed a stroke?"*, *"What if I stay dizzy forever?"*).
 
-Landmark neuroimaging research at Harvard Medical School led by Dr. Sara Lazar (Lazar et al., 2011) demonstrated that just **8 weeks** of consistent daily practice produces measurable structural brain remodeling:
+Landmark neuroimaging research at Harvard Medical School with Dr. Britta Hölzel and Dr. Sara Lazar (Hölzel, Lazar et al., 2011) demonstrated that just **8 weeks** of consistent daily practice produces measurable structural brain remodeling:
 * Reduced gray-matter density and threat reactivity in the **amygdala** (your brain's alarm siren).
 * Increased cortical thickness in prefrontal regulatory hubs that apply top-down rational brakes on panic.
 * Restored **thalamic sensory gating**: your brain's firewall goes back online, screening out harmless bodily static instead of broadcasting false motion alarms into consciousness.
@@ -132,7 +132,7 @@ Subscribe to **[@Calm_mind_meditation](https://www.youtube.com/@Calm_mind_medita
 ## 5. Three Step-by-Step Daily Protocols
 
 ### Protocol #1: The Morning "Neuro-Boot" (10 minutes)
-*This protocol fulfills the daily morning regulation slot introduced in the homework for [Chapter 7: Neurophysiology Basics](07_neurophysiology_basics.html).*
+*This protocol fulfills the daily morning regulation slot introduced in the homework for [Neurophysiology Basics](07_neurophysiology_basics.html).*
 
 * **When:** Right after waking up, drinking a glass of water, and taking your contrast shower—*before* breakfast and *before* touching work messages, social media, or news feeds.
 * **Posture:** Seated upright on a sturdy, firm-backed chair. Spine tall without military stiffness. **Plant both feet flat and heavy on the floor** (engaging plantar mechanoreceptors in your soles to send crisp grounding signals straight up to your brainstem).
@@ -181,18 +181,9 @@ Subscribe to **[@Calm_mind_meditation](https://www.youtube.com/@Calm_mind_medita
 | :--- | :--- | :--- |
 | **Shutting your eyes tight during active swaying** | Strips away your visual horizon instantly; thalamus flags a balance emergency | Use a 70–80% open **soft gaze** anchored gently on the floor or a still object |
 | **Trying to "force your mind blank"** | Triggers Wegner's ironic rebound: the supervisor polls for thoughts and ramps up cortical arousal | Treat thoughts like a radio playing quietly next door; keep your job strictly on the external audio |
-| **Practicing in a hot, stuffy room** | Stale air and mild $CO_2$ buildup stimulate brainstem chemoreceptors, mimicking air hunger and racing heart | Crack a window for fresh, cool airflow five minutes before starting |
+| **Practicing in a hot, stuffy room** | Stale air and mild CO₂ buildup stimulate brainstem chemoreceptors, mimicking air hunger and racing heart | Crack a window for fresh, cool airflow five minutes before starting |
 | **Bolting upright at the first wave of weirdness** | Escape behavior teaches your amygdala: *"Stillness = danger!"* and deepens RIA | Drop your shoulders, blow out a slow physiological sigh, press both heels into the floor, and ride the 90-second wave |
 | **Picking random apps with loud gongs or 8D panning** | Sharp acoustic spikes trigger your brainstem **startle reflex** and dump fresh adrenaline | Stick to level, vestibular-safe soundscapes such as [@Calm_mind_meditation](https://www.youtube.com/@Calm_mind_meditation) |
-
----
-
-## 7. Homework
-
-1. **Subscribe** to the dedicated recovery audio channel: [Calm Mind Meditation (@Calm_mind_meditation)](https://www.youtube.com/@Calm_mind_meditation).
-2. **Lock in Protocol #1 (10-minute Morning Neuro-Boot)** every morning for the next 7 days—right after your glass of water and contrast shower, completing the morning slot from [Chapter 7](07_neurophysiology_basics.html).
-3. **Run Protocol #3 (Evening NSDR)** at least **4 nights this week** as your bridge into sleep.
-4. **Collect objective before-and-after data for one week:** in your recovery log, jot down a quick 1–10 rating of baseline autonomic tension/unsteadiness right BEFORE your evening NSDR session and 15 minutes AFTER (or the next morning if you fell asleep). Let your rational brain see the numbers drop on paper.
 
 ---
 
@@ -212,3 +203,12 @@ Immediate **autonomic shifts**—slower heart rate, softer suboccipital neck ten
 
 ### Are Active Noise-Canceling (ANC) headphones okay to use?
 For most people, mild ANC is fine. However, in a subset of PPPD and vestibular-migraine patients, aggressive phase-inversion Active Noise Cancellation creates an artificial sensation of **"eardrum cabin pressure"** that subtly unsettles inner-ear perception. If ANC feels weird or swimmy, switch your earbuds to **Transparency Mode**, use standard non-ANC open-back headphones, or play the track over a regular speaker.
+
+---
+
+## 7. Homework
+
+1. **Subscribe** to the dedicated recovery audio channel: [Calm Mind Meditation (@Calm_mind_meditation)](https://www.youtube.com/@Calm_mind_meditation).
+2. **Lock in Protocol #1 (10-minute Morning Neuro-Boot)** every morning for the next 7 days—right after your glass of water and contrast shower, completing the morning slot from [Neurophysiology Basics](07_neurophysiology_basics.html).
+3. **Run Protocol #3 (Evening NSDR)** at least **4 nights this week** as your bridge into sleep.
+4. **Collect objective before-and-after data for one week:** in your recovery log, jot down a quick 1–10 rating of baseline autonomic tension/unsteadiness right BEFORE your evening NSDR session and 15 minutes AFTER (or the next morning if you fell asleep). Let your rational brain see the numbers drop on paper.

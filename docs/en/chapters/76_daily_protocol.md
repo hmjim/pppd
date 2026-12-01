@@ -1,6 +1,6 @@
 # Your Day from Wake-Up to Sleep: The Complete Protocol
 
-*You've read 15 chapters. You've got Jacobson, vestibular exercises, exposure, breathing, meditation, attention focus. A full toolbox. But you sit on the edge of your bed in the morning and think: "So what am I actually supposed to do right now?" Here's the answer — your day, assembled into a single card.*
+*You've read through the core chapters, and now your toolkit is packed: Jacobson relaxation, vestibular drills, breathing resets, meditation, attention training, exposure. But you sit on the edge of your bed in the morning and think: "So what am I actually supposed to do right now?" Here's the answer — your day, assembled into a single card.*
 
 ---
 
@@ -44,7 +44,7 @@ Route: familiar, but not too "safe." Not in the park behind your house (too easy
 
 **12:00–13:00 — Vestibular Exercises (15 Minutes)**
 
-Exercises from chapter 06. Cawthorne-Cooksey exercises or VOR training. 15 minutes, no more. If the swaying gets worse after the exercises — **that's a good sign**. It means the brain got a workout and is recalibrating. Increased symptoms after training are like muscle soreness after the gym.
+Exercises from "[Vestibular Rehabilitation](06_vestibular.html)." Cawthorne-Cooksey exercises or VOR training. 15 minutes, no more. If the swaying gets worse after the exercises — **that's a good sign**. It means the brain got a workout and is recalibrating. Increased symptoms after training are like muscle soreness after the gym.
 
 **Throughout the day — the 80/20 rule:**
 

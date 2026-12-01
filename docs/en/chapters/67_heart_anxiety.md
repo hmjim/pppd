@@ -80,16 +80,11 @@ These aren't three different diseases. It's one overheated engine. And the fix i
 
 > **If besides the heart you're also troubled by unsteadiness, brain fog, and jelly legs — start with the chapter [What Is PPPD](01_what_is_pppg.html). All the tools in this book work for any psychosomatic symptom.**
 
-### Also Read:
-
+### See also:
 - [The Adrenaline Loop — A Vicious Cycle](09_adrenaline_loop.html)
 - [Psychosomatics — All Symptoms from One Mechanism](41_psychosomatics.html)
 - [Symptom Migration — Why One Thing Leaves and Another Arrives](58_symptom_migration.html)
 - [Fear of Death and Fainting](61_fear_of_death_insanity.html)
-
----
-
-### See also:
 - [Chest Pain from Anxiety: When You're Sure You're Dying, but the ECG Is Normal](87_chest_pain_anxiety.html)
 - [Panic Attacks: Why the Thing You're "Dying" From Won't Actually Kill You](68_panic_attacks.html)
 - [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)

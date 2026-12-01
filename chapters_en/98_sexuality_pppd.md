@@ -10,7 +10,7 @@ Nobody posts about this in PPPD support chats. People talk about feeling unstead
 
 No, you're not the only one. It hits almost everyone who gets stuck in PPPD for more than a couple of months.
 
-I remember my first year. My wife had left. I was alone in an apartment with the rocking, the panic, and walls that swam every evening. When a flare hit, all I wanted was to make it to bed, lie on my side, press my nose against the wall, and not even breathe. Sex, intimacy, having anyone around at all—I didn't think about it, period. My body had turned into a wooden block just trying to survive until morning. My libido didn't just drop—it was as if someone wiped it from the firmware. I didn't feel like a man. I felt like a patient.
+I remember those first months. My wife had left. I was alone in an apartment with the rocking, the panic, and walls that swam every evening. When a flare hit, all I wanted was to make it to bed, lie on my side, press my nose against the wall, and not even breathe. Sex, intimacy, having anyone around at all—I didn't think about it, period. My body had turned into a wooden block just trying to survive until morning. My libido didn't just drop—it was as if someone wiped it from the firmware. I didn't feel like a man. I felt like a patient.
 
 And it went on for months. Not a week, not two—months. When you're alone and anxiety is spinning 24/7 inside you, your body has zero resources left for anything except staying alive.
 

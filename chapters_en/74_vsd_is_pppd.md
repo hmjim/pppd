@@ -8,7 +8,7 @@
 
 Vegetovascular dystonia (VSD) is **not a disease**. It's not in the ICD-10. Not in the ICD-11. Not in any international classifier. It's a Soviet-era artifact — a junk drawer where doctors dump everything they can't explain in a 12-minute appointment. This diagnosis is only used in Russian-speaking countries and has no international recognition.
 
-When a neurologist says "VSD" — they're saying: "Something's going on with your autonomic nervous system, but I don't know what exactly, and I don't have time to figure it out." After that, you're prescribed Mexidol, Actovegin, Cavinton — drugs with **zero evidence base** — and sent home.
+When a neurologist writes "VSD," what they really mean is: "Something's going on with your autonomic nervous system, I don't know what exactly, and I don't have time to figure it out." In post-Soviet clinics, you're then prescribed Mexidol, Actovegin, or Cavinton—regional "nootropic" and "vascular" drugs not approved by the FDA or EMA and backed by **zero clinical evidence** for dizziness—and sent home.
 
 You take the pills. Nothing changes. You go to another neurologist. They say: "Neurocirculatory dystonia" (yet another empty label). They prescribe magnesium and nootropics. Six months pass. A year. Three years. You're still swaying.
 
@@ -32,22 +32,22 @@ All of these diagnoses are **real, recognized by the WHO, with evidence-based tr
 
 ## Why This Matters: The Diagnosis Determines the Treatment
 
-As long as you're being "treated for VSD" — you're being treated for **nothing**. Mexidol "for VSD" is like an antivirus for a nonexistent virus. You cycle through pills, go to chiropractors, get neck massages — and nothing helps. Because the problem isn't in your neck, not in your blood vessels, and not in some "tone imbalance."
+As long as you're being "treated for VSD," you're being treated for **nothing**. Taking unproven "cerebral blood-flow boosters" like Mexidol for VSD is like running an antivirus scan for a nonexistent virus. You cycle through pills, go to chiropractors, get neck massages — and nothing helps. Because the problem isn't in your neck, not in your blood vessels, and not in some "tone imbalance."
 
 The problem is in a nervous system that's stuck in anxiety mode. The amygdala thinks you're in danger. The body generates adrenaline. Muscles are in spasm. The vestibular system receives distorted signals. You sway, and get scared, and sway even more.
 
-This is treatable. Not with Mexidol. With vestibular rehabilitation, CBT, exposure therapy, muscle relaxation, and — in severe cases — SSRIs. All of this is described in the book "Point of Support" — a step-by-step recovery system.
+This is treatable. Not with dubious "nootropics." With vestibular rehabilitation, CBT, exposure therapy, muscle relaxation, and — in severe cases — SSRIs. All of this is described in the book "Point of Support" — a step-by-step recovery system.
 
 ---
 
 ## What to Tell Your Neurologist
 
-If you want to get proper help instead of another prescription for nootropics:
+If you want to get proper help instead of another prescription for unproven supplements or "vascular" pills:
 
-1. **Ask for a referral to an otoneurologist or vestibulologist.** Not a regular neurologist — a dizziness specialist.
+1. **Ask for a referral to a neuro-otologist (vestibular specialist).** Not a general neurologist — a dizziness and balance specialist.
 2. **Name the diagnosis:** "I think I have PPPD — Persistent Postural-Perceptual Dizziness, ICD-11 code AB32.0. My symptoms match the Bárány Society criteria."
 3. **Ask them to consider SSRIs** (sertraline or escitalopram) — these are the only medications with proven effectiveness for PPPD. Not instead of doing the work on yourself — alongside it.
-4. **Decline Mexidol, Actovegin, Cavinton, Cerebrolysin.** Politely but firmly. These drugs have no evidence base for functional dizziness.
+4. **Decline unproven "nootropics" and "vascular" drugs** (such as post-Soviet prescriptions like Mexidol, Actovegin, Cavinton, and Cerebrolysin, or OTC "brain-circulation" supplements). Politely but firmly — none of them have any evidence base for functional dizziness.
 
 ---
 

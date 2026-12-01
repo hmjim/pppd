@@ -8,7 +8,7 @@
 
 First and foremost: PPPD is **not life-threatening**. Not a single person in history has died from PPPD. Not one has fainted from it. Not one had a burst blood vessel. No stroke, no heart attack, no tumor.
 
-PPPD is a software glitch in the nervous system. Your "hardware" (brain, blood vessels, inner ear) — is fine. The glitch is in the "software": the brain is incorrectly processing signals from the vestibular system. Like a computer with too many tabs open — it's lagging, but it's not broken.
+PPPD is a software glitch in the nervous system. Your "hardware" (brain, blood vessels, inner ear) is completely fine. The glitch is in the "software": the brain is incorrectly processing signals from the vestibular system. Like a computer with too many tabs open — it's lagging, but it's not broken.
 
 And this bug **can be fixed**. Completely. Not "learn to live with it" — but get back to zero. The author of this book walked this path from "can't make it to the grocery store" to "flying across the world without a single symptom." And you will too.
 
@@ -38,7 +38,7 @@ Not "take deep breaths" — a specific technique. The physiological sigh: double
 
 - **Don't lie down.** The more you lie down — the more you'll sway when you get up. The brain needs vestibular input, not silence.
 - **Don't call friends and your mom to complain.** Every retelling of symptoms is rumination that reinforces the neural pathway of fear. If you need support — say: "I feel bad, but I'm figuring it out. I don't need advice."
-- **Don't buy Mexidol, Actovegin, Cavinton.** These drugs don't work for PPPD. Don't waste your money.
+- **Don't waste money on unproven "nootropics" or "brain-circulation" pills** (such as post-Soviet staples like Mexidol, Actovegin, and Cavinton, or overpriced OTC dizziness supplements). None of them fix PPPD.
 - **Don't go for an MRI for the third time.** If tests have already been done and everything is normal — additional checks only feed health anxiety.
 
 ---
@@ -51,7 +51,7 @@ And today — just breathe out. You found the answer. You know what's going on w
 
 ---
 
-*You're not broken. You're scared. And being scared — is treatable.*
+*You're not broken. You're scared. And being scared is treatable.*
 
 ---
 

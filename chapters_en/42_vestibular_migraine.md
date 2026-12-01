@@ -82,7 +82,7 @@ Chronic stress and anxiety **systematically drag that threshold down**:
 
 * **Cortisol** cranks up the excitability of cortical neurons, making Cortical Spreading Depression far more likely to ignite.
 * **Disrupted sleep** (a hallmark of chronic anxiety) robs your brain of deep slow-wave sleep—the exact maintenance window when neurotransmitter systems reboot.
-* **Chronic neck spasm** (the muscle armor we covered in Chapter 4) clamps down on your occipital nerves, feeding a powerful cervicogenic trigger straight into the migraine circuit.
+* **Chronic neck spasm** (the [muscle armor](04_muscle_armor.html) we covered earlier) clamps down on your occipital nerves, feeding a powerful cervicogenic trigger straight into the migraine circuit.
 * **Excess adrenaline** destabilizes vascular tone—driving the exact constriction-and-rebound-dilation swings that set off the trigeminovascular cascade.
 
 ### The Serotonin Trap
@@ -173,7 +173,7 @@ Practice 4-7-8 twice every day: first thing in the morning (right after waking u
 
 ### Technique 5: Biobehavioral Desensitization to Light and Sound
 
-A migraine brain is **sensory-sensitized**: bright lights, loud restaurants, and flickering screens feel like physical assaults. For PPPD, you're already retraining visual tolerance (Chapter 8). For vestibular migraine, layer in deliberate sensory calibration:
+A migraine brain is **sensory-sensitized**: bright lights, loud restaurants, and flickering screens feel like physical assaults. For PPPD, you're already retraining visual tolerance ([Visual Dependence](08_visual_dependence.html)). For vestibular migraine, layer in deliberate sensory calibration:
 
 **Graded light exposure:**
 1. Start indoors in comfortable dim lighting (40–50% brightness)
@@ -247,7 +247,7 @@ Here is your step-by-step rollout. Not *"someday when I feel steadier."* Today.
 
 ### Weeks 3–4: Dial Down Sensitization
 * Layer in graded light and sound exposure (on non-attack days)
-* Stay consistent with your vestibular exercises (VRT) from Chapter 6
+* Stay consistent with your [vestibular exercises (VRT)](06_vestibular.html)
 * Run cognitive restructuring: write out your top 3 migraine fears and review your rational counter-responses daily
 
 ### Weeks 5–6: Behavioral Activation

@@ -6,7 +6,7 @@ You're standing at a company party, holding a glass of juice, smiling. Inside, e
 
 You know what's worse than a chronic illness? A chronic illness nobody believes in. You're not in a cast. You don't have a scar. Your labs are "normal." Your MRI is clean. And you start feeling like an impostor of your own suffering.
 
-For three years I hid from colleagues that I could barely stand. I went to meetings gripping the edge of the table until my knuckles turned white. I skipped lunches because the cafeteria didn't have a wall to lean against. And every evening at home I collapsed on the couch thinking: "Another day of pretending — survived."
+For months I hid from colleagues that I could barely stand. I went to meetings gripping the edge of the table until my knuckles turned white. I skipped lunches because the cafeteria didn't have a wall to lean against. And every evening at home I collapsed on the couch thinking: "Another day of pretending — survived."
 
 You know what psychologists call this? Emotional labor. You're working two shifts: your actual job plus a full-time role in the movie "I'm Totally Fine." And nobody pays you for the second one.
 
@@ -24,13 +24,13 @@ For women, shame takes a different form, but it's no less destructive. "What kin
 
 Shame does a terrible thing — it isolates you. Not physically. Emotionally. You stop calling friends because you don't know what to say. "How are you?" — "Same as always, still dizzy." It gets old for you and for them.
 
-You start declining invitations. First the loud parties — too many triggers. Then the quiet get-togethers — what if you feel awful in front of people. Then any plans at all — easier to lie and say you're busy than to explain.
+You start declining invitations. First the loud parties — too many triggers. Then the quiet get-togethers — what if you feel awful in front of people? Then any plans at all — easier to lie and say you're busy than to explain.
 
-I got to the point where I only talked to my wife and the delivery driver who brought food. Two people in my entire ecosystem. A system running on the bare minimum of connections — like a server that's closed all its ports. Safe? Sure. Functional? No.
+I got to the point where the only person I saw face-to-face all week was the delivery driver dropping groceries at my door, plus disembodied voices on work calls. A system running on the bare minimum of connections—like a server with almost every port shut down. Safe? Sure. Functional? Not at all.
 
 Isolation feels like protection, but it's a trap. The less you socialize, the scarier it is to step into the world. The scarier it gets, the deeper the shame. Yet another closed loop.
 
-## Three Traps of Shame
+## Four Traps of Shame
 
 **Trap #1: "If my tests are normal, I'm healthy — which means I'm just weak."** No. PPPD is a functional disorder. It doesn't show up on an MRI, just like a bug in code doesn't show up in a photograph of the monitor. That doesn't mean the bug isn't there.
 
@@ -44,7 +44,7 @@ Isolation feels like protection, but it's a trap. The less you socialize, the sc
 
 There's an old saying: "What doesn't come to light can't be set right." But I'll put it more bluntly: what hides in the dark gets eaten alive. Shame only works in darkness. Like mold. Drag it into the light and it loses its power.
 
-I remember the moment I first told a friend: "Listen, I have chronic dizziness. It's really hard for me." I braced for mockery. What I got was: "Dude, I thought you'd just gotten too full of yourself and stopped hanging out with us." Three years of shame — over a story I'd made up in my own head.
+I remember the moment I first told a friend: "Listen, I have chronic dizziness. It's really hard for me." I braced for mockery. What I got was: "Dude, I thought you'd just gotten too full of yourself and stopped hanging out with us." Months of shame—all over a story I had invented in my own head.
 
 Brené Brown, a shame researcher at the University of Houston, calls this "vulnerability as strength." Not because showing weakness is easy. But because it takes more courage than pretending.
 
@@ -57,14 +57,6 @@ When you stop hiding, a strange thing happens: other people start telling the tr
 This doesn't mean telling every stranger you meet. It means stopping the waste of energy on camouflage. Every time you pretend to be healthy, you hand your symptoms the resources you could be spending on recovery. The system isn't overloaded by the illness — it's overloaded by concealing it.
 
 Start with one person. Someone you trust. You don't have to reveal everything. Just: "I have a health issue that few people know about. I don't need pity. I just need someone to know." One person who knows the truth is a Point of Support from which you can topple all the shame.
-
-
----
-
-### See also:
-- [Grieving Your Healthy Life: How to Mourn the Person You Used to Be](81_grief_healthy_life.html)
-- [Anger at Doctors: How to Stop Hating the Ones Who Didn't Listen](82_anger_at_doctors.html)
-- [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)
 
 ## Homework: Shame Inventory
 
@@ -79,3 +71,10 @@ Take a sheet of paper. Divide it into three columns.
 Then re-read the third column. Out loud. That is the truth. The first two are a bug in the system. The third is the patch.
 
 At least 10 situations. Not five. Ten. Shame fears specificity — when you call it by name, it deflates like a balloon.
+
+---
+
+### See also:
+- [Grieving Your Healthy Life: How to Mourn the Person You Used to Be](81_grief_healthy_life.html)
+- [Anger at Doctors: How to Stop Hating the Ones Who Didn't Listen](82_anger_at_doctors.html)
+- [Anxiety and Physical Symptoms: Why "VSD" Is Actually a Neurosis](72_anxiety_physical_symptoms.html)

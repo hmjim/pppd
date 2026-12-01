@@ -48,15 +48,15 @@ The vagus nerve (*Cranial Nerve X*) is a massive bi-directional highway that exi
 * The heart (SA and AV pacemakers);
 * The esophagus, stomach, and entire gastrointestinal tract.
 
-| Vagal Target Organ | Autonomic Discharge | Subjective Sensation | What You Panic-Google |
+| Autonomic & Cranial Target | Neural Discharge | Subjective Sensation | What You Panic-Google |
 |:---|:---|:---|:---|
-| **Throat & Esophagus** | Cricopharyngeal muscle spasm | Tight “lump in the throat” (*Globus*), fear of choking | Throat cancer, anaphylaxis |
-| **Heart** | Premature contraction (PVCs / PACs) | Heart “flip-flop,” skipped beat, chest thump | Lethal arrhythmia, heart attack |
+| **Throat & Esophagus** *(vagus)* | Cricopharyngeal muscle spasm | Tight “lump in the throat” (*Globus*), fear of choking | Throat cancer, anaphylaxis |
+| **Heart** *(vagus + sympathetic)* | Premature contraction (PVCs / PACs) | Heart “flip-flop,” skipped beat, chest thump | Lethal arrhythmia, heart attack |
 | **Respiratory Center** | Hyperventilation / sighing dyspnea | Inability to get a “full breath,” constant yawning | Pulmonary embolism, asthma, hypoxia |
-| **GI Tract** | Enteric spasm & hyper-motility | Urgent cramping, IBS, solar plexus knot | Ulcer, pancreatitis, GI malignancy |
-| **Auditory / Cervical** | Tensor tympani spasm & central gain | High-pitched ringing or pulsing in ears (tinnitus) | Brain aneurysm, impending stroke |
+| **GI Tract** *(vagus)* | Enteric spasm & hyper-motility | Urgent cramping, IBS, solar plexus knot | Ulcer, pancreatitis, GI malignancy |
+| **Middle Ear, Jaw & Auditory Cortex** *(trigeminal CN V₃)* | Jaw & *tensor tympani* spasm + central auditory gain | High-pitched ringing or pulsing in ears (tinnitus) | Brain aneurysm, impending stroke |
 
-Grasp this foundational truth: **these are not five separate medical diseases**. They are the exact same electrical current traveling down the exact same vagus nerve, simply switching tracks from the vestibular nuclei to your heart, throat, or gut.
+Grasp this foundational truth: **these are not five separate medical diseases**. They are the exact same brainstem hyperarousal discharging down the vagus nerve and neighboring cranial nerves (including the trigeminal nerve, CN V₃), simply switching tracks from the vestibular nuclei to your heart, throat, gut, or jaw and middle ear.
 
 ---
 
@@ -79,7 +79,7 @@ Just as you prepare to attend an event without fearing dizziness, your stomach k
 
 ### Mask 4: Somatosensory Tinnitus & Ear Fullness
 Your balance stabilizes, but in the quiet bedroom before sleep, you notice a high-frequency ringing or humming in your ears.
-* **Physiology:** Chronic clenching of the jaw (masseter/temporalis) and sternocleidomastoid muscles alters tension in the *tensor tympani* muscle of the middle ear. Simultaneously, when your brain stops hyper-monitoring balance, the auditory cortex removes its noise-cancellation filter and amplifies the baseline electrical firing of its own neurons.
+* **Physiology:** Driven by brainstem sympathetic arousal, the **trigeminal nerve (mandibular branch, CN V₃)** clenches both the jaw muscles (masseter, temporalis, pterygoids) and the *tensor tympani* muscle of the middle ear. Simultaneously, when your brain stops hyper-monitoring balance, the auditory cortex removes its noise-cancellation filter and amplifies the baseline electrical firing of its own neurons.
 
 ### Mask 5: Paresthesias, Tingling, Burning Skin & Muscle Twitches
 Sudden numbness in your pinky finger, tingling across your cheek, a “tight cap” around your scalp, or benign muscle twitches (fasciculations) in your eyelid or calf.

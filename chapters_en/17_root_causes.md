@@ -64,7 +64,7 @@ That is the trap of endless postponement. You are trying to fix the "Check Engin
 
 ## 6. Practice: A Ruthless Life Audit
 
-We are going to audit the three core domains of your life to pinpoint the epicenter of chronic tension. Open [Life Spheres Audit Worksheet (PDF)](../materials/3.4_life_spheres_audit.pdf) and answer every question in writing with complete honesty.
+We are going to audit the three core domains of your life to pinpoint the epicenter of chronic tension. Open the audit template in [Appendices & Worksheets](25_appendix.html) (or grab a notebook) and answer every question in writing with complete honesty.
 
 ### Step 1. The Three-Domain Test
 Rate your real satisfaction from 1 to 10:
@@ -112,7 +112,7 @@ Redraw your Wheel of Life once a month and compare it against the previous one. 
 ---
 
 ### Homework:
-1. **Complete the full written Life Audit** using the template in the Appendices & Worksheets.
+1. **Complete the full written Life Audit** using the template in [Appendices & Worksheets](25_appendix.html).
 2. **Draw your Wheel of Life** (on paper or in an app), shade all 8 wedges, and identify your Red Zones.
 3. Write down **one specific micro-step** toward solving a problem in a sagging domain of your life in a healthy way *(for example: if work burnout is your Red Zone, spend 2 hours this weekend browsing job listings instead of ruminating about unsteadiness)*.
 4. Re-read your answers to Step 3, honestly own up to the areas where you have slipped into a passive victim stance, and write down how you will take back control of those processes.

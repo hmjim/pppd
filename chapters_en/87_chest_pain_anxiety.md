@@ -52,7 +52,7 @@ The more you're afraid — the less you move. The less you move — the weaker t
 
 The brain reads tachycardia as "the heart is broken." A new dose of fear. Even less movement. An even weaker body. Another circle.
 
-Cardiologist gave you the green light? ECG is clean? Then walk, run, swim. The heart is a muscle. It needs work, not cotton wool.
+Cardiologist gave you the green light? ECG is clean? Then walk, run, swim. The heart is a muscle. Your heart is built for movement, not bubble wrap.
 
 ## The Key Insight
 
@@ -60,7 +60,7 @@ Chest pain from anxiety is the most frightening of all nervous symptoms. Because
 
 Your heart is healthy. It's not what's hurting — what's hurting is the nervous system that's stuck in panic mode and is spasming everything in sight.
 
-How to shut down that mode and stop being afraid of your own body — in detail in the book ["Point of Support"](/). I went through the same ambulance calls and nighttime panic attacks. There is a way out — and it's not in heart medication.
+I explain how to shut down that panic mode and stop fearing your own body in ["Point of Support"](../). I went through the exact same ambulance calls and nighttime panic attacks. There is a way out—and you won't find it in heart medication.
 
 ---
 

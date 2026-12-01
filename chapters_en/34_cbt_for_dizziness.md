@@ -38,7 +38,7 @@ CBT teaches you to catch that thought by the tail and ask it one question: **"Is
 
 ### 2. Avoidance — you're teaching your brain that the world is dangerous
 
-You felt sick at the supermarket. You ran home. The brain noted: "Supermarket = danger. Next time, trigger panic earlier so the boss runs away faster."
+You felt sick at the supermarket. You ran home. The brain noted: "Supermarket = danger. Next time, trigger panic earlier so you get out of there faster."
 
 A week later, you're steering clear of that supermarket. A month later — you're afraid of any supermarket. Three months later — you won't go farther than your own yard. Every act of avoidance **cements** the fear.
 
@@ -48,7 +48,7 @@ More details: [The Adrenaline Loop — the 5-Minute Rule](09_adrenaline_loop.htm
 
 ### 3. Crutches — you're not letting your brain discover it can cope
 
-You only walk along walls. You grip the shopping cart in the store. You carry phenazepam "just in case." You don't leave the house without your spouse. This is **safety behavior** — crutches that prevent your brain from realizing it's capable of maintaining balance on its own.
+You only walk along walls. You grip the shopping cart in the store. You carry a fast-acting benzodiazepine tranquilizer (like Xanax, Ativan, or the post-Soviet tranquilizer phenazepam, often prescribed alongside unproven vascular "nootropics" like Mexidol or Cavinton) "just in case." You don't leave the house without your spouse. This is **safety behavior** — crutches that prevent your brain from realizing it's capable of maintaining balance on its own.
 
 As long as you're gripping the cart — your brain thinks: "Without the cart, we'll fall. The cart is saving our life." Take away the cart — and after 10 minutes of panic, your brain will discover that your legs work just fine without it. That IS the treatment.
 
@@ -86,18 +86,14 @@ This isn't "talking about feelings." It's systematic brain retraining. Like phys
 
 ---
 
-> **The entire book "The Pivot Point" is built on CBT principles. Start with [What Is PPPD](01_what_is_pppg.html) — that's the foundation. Or go straight to [PPPD Treatment](30_treatment_overview.html).**
+> **The entire book "Point of Support" is built on CBT principles. Start with [What Is PPPD](01_what_is_pppg.html) — that's the foundation. Or go straight to [PPPD Treatment](30_treatment_overview.html).**
 
-### Also read:
+### See also:
 
 - [The Adrenaline Loop — How to Break the Vicious Cycle](09_adrenaline_loop.html)
 - [Safety Crutches — Why They Hold You Back](59_safety_crutches.html)
 - [Cognitive Distortions](16_cognitive_distortions.html)
 - [Metacognitive Therapy](15_metacognition.html)
-
----
-
-### See also:
 - [How to Treat Psychosomatics: A Step-by-Step Recovery Plan](69_how_to_cure_psychosomatics.html)
 - [Obsessive Thoughts and OCD in PPPD: When Your Head Won't Let Go](83_obsessive_thoughts.html)
 - [Your Day from Wake-Up to Sleep: The Complete Protocol](76_daily_protocol.html)

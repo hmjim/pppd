@@ -4,7 +4,7 @@
 
 ## It Won't Go Away on Its Own. Period.
 
-Let me start with the uncomfortable truth. PPPD is not a cold. A runny nose clears up in a week, even if you do nothing. PPPD plays by different rules.
+Let me start with the uncomfortable truth. PPPD is not a cold. A runny nose clears up in a week, even if you do nothing. While mild post-viral dizziness occasionally fades on its own in the first few weeks, entrenched chronic PPPD won't disappear while you lie on the couch waiting it out. PPPD plays by different rules.
 
 Remember the [adrenaline loop](09_adrenaline_loop.html)? Symptom → fear → adrenaline → more symptoms. It's a closed cycle. It won't break on its own because you keep feeding it the same reactions every single day.
 
@@ -30,7 +30,7 @@ Everything else — **that's daily, independent training of your brain and nervo
 
 ### 1. Shut Down the Anxiety Scanner
 
-Every time you tune in — "Am I swaying right now? Which leg feels rubbery? Is my head heavy?" — you're pouring gasoline on the fire. Your brain gets the command: "The boss is scanning the body → the threat must be real → keep the defenses up."
+Every time you tune in — "Am I swaying right now? Which leg feels rubbery? Is my head heavy?" — you're pouring gasoline on the fire. Your brain gets the signal: "You're scanning your body → the threat must be real → keep the defenses up."
 
 This is the [CAS trap](10_cas_trap.html). You need to redirect your attention **to the outside world**. Not to your body. To the color of the walls, to the sounds outside the window, to the smell of coffee. The ATT (Attention Training Technique) is a trainable skill, like riding a bike. Wobbly at first, automatic within a month.
 
@@ -67,7 +67,7 @@ I won't sugarcoat it. It won't be quick.
 
 ## Is This Book Enough?
 
-"Point of Support" is a step-by-step system. 64 chapters. From "what's wrong with me?" to "how to live after recovery." Written by someone who went through PPPD himself and fully recovered.
+"Point of Support" is a step-by-step system. 49 chapters. From "what's wrong with me?" to "how to live after recovery." Written by someone who went through PPPD himself and fully recovered.
 
 But the book only works if you **do the work**, not just read it. Knowledge without practice is like downloading a fitness app and hoping your muscles will grow just because the icon is on your screen.
 

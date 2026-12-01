@@ -22,7 +22,7 @@ Many people who have fully beaten PPPD and returned to a full life — traveling
 
 This is not a sign that the disease is coming back. It's a **healthy physiological response** of the autonomic nervous system to overload.
 
-When a regular person is sleep-deprived, they get a headache or an upset stomach. For you — someone who's been through PPPD — the overload sensor now manifests as a slight feeling of unsteadiness. It's your built-in indicator: *"Hey meatbag, we haven't slept in 2 days and drank a bucket of coffee. Time to go to bed."* This sensor is your ally, protecting you from burning out again. There's no reason to fear it.
+When a regular person is sleep-deprived, they get a headache or an upset stomach. For you — someone who's been through PPPD — the overload sensor now manifests as a slight feeling of unsteadiness. It's your built-in indicator: *"Hey, human — we haven't slept in two days and just downed a bucket of coffee. Time to go to bed."* This sensor is your ally, protecting you from burning out again. There's no reason to fear it.
 
 ## 3. Cognitive Traps: The Search for Eternal Stability
 
@@ -41,7 +41,7 @@ This is perfectionism applied to health. Healthy people sway in the wind, get di
 We're wrapping up the program and handing the controls over to you.
 
 ### Step 1. Final Assessment
-Take the HADS and DHI tests again. Compare the results with the scores you recorded at the start of your journey (in Chapter 3). Document your progress mathematically. The cold, dry language of numbers is the best proof for your frightened brain that the system works.
+Take the HADS and DHI tests again. Compare the results with the scores you recorded at the start of your journey (in [Baseline Assessment & Progress Tracker](03_baseline_tests.html)). Document your progress mathematically. The cold, dry language of numbers is the best proof for your frightened brain that the system works.
 
 ### Step 2. A Thank-You Letter to Your Body
 Your body endured enormous stress. It swayed and spun not to hurt you, but to protect your psyche from overheating. Write your body a physical thank-you letter. Thank it for its endurance, for weathering your anxiety, your hypervigilance, and your endless internal debates. Promise it that you'll treat it with care and maintain proper autonomic hygiene.
@@ -64,18 +64,18 @@ Print this card. Put it in your wallet, stick it on your fridge, save a screensh
 **Situation:** You've been feeling fine for 2–3 months, and suddenly the unsteadiness, anxiety, or brain fog is back.
 
 **Step 1. Don't panic. Don't google.**
-Put the phone down. Seriously — put it down. You already know what Google will show you. You know that forums will drown you in other people's fear. You've been through 23 chapters of this book. You're not a beginner. You're an engineer who saw a yellow warning light on the dashboard — not a red one.
+Put the phone down. Seriously — put it down. You already know what Google will show you. You know that forums will drown you in other people's fear. You've worked through every module of this book. You're not a beginner. You're an engineer who saw a yellow warning light on the dashboard — not a red one.
 
 **Step 2. Check the hardware.**
 Ask yourself three diagnostic questions:
-- *Have I been sleeping properly the last 3 nights?*
-- *Have I been overloaded at work or in life?*
-- *Have I overdone it with caffeine, alcohol, or screen time?*
+- *Have I been sleeping properly over the past 3 nights?*
+- *Have I kept my work and emotional load within healthy limits?*
+- *Have I kept caffeine, alcohol, and screen time in check?*
 
 In 90% of cases, the answer to at least one of these questions is "no." There's your bug. Not in your head, not in your vestibular system — in your daily routine.
 
 **Step 3. Reboot the system.**
-- Do a full Jacobson Progressive Muscle Relaxation session (Chapter 5).
+- Do a full [Jacobson Progressive Muscle Relaxation](05_relaxation.html) session.
 - Go to bed before 11 PM.
 - Cut out coffee for 3 days.
 - Go for a 30-minute walk in fresh air.
@@ -84,7 +84,7 @@ In 90% of cases, the answer to at least one of these questions is "no." There's 
 Don't evaluate how you're feeling every 15 minutes. Give your body two full days to reboot. In most cases, the yellow warning light will turn off on its own within 48 hours.
 
 **Step 5. If it hasn't passed after 48 hours.**
-Reread Chapter 20 (Anatomy of a Setback) and Chapter 21 (Storm Strategy). They contain the full algorithm for dealing with a prolonged setback. You've done this before — your hands remember.
+Reread [Anatomy of a Setback](20_setback_anatomy.html) and [The "Storm" Protocol](21_storm_strategy.html). They contain the full algorithm for dealing with a prolonged setback. You've done this before — your hands remember.
 
 **Step 6. If it hasn't passed after 2 weeks.**
 Only now does it make sense to contact your therapist or doctor. Not sooner. Two weeks is the minimum timeframe to distinguish a normal setback from a situation that requires outside help.
@@ -100,9 +100,9 @@ In software development, there's a concept called "regression testing" — you p
 ### 3 months after stabilization
 Take the DHI and HADS tests again. Record the results.
 
-- **DHI below 14, HADS below 7/7** — you're in the green zone. Keep living. You can reduce your practices to 3–4 times a week instead of daily, but don't quit altogether.
-- **DHI 14–30, HADS 8–10** — yellow zone. You're not declining, but something is eating into your resources. Look at sleep, stress, boundaries. Bring back daily Jacobson PMR.
-- **DHI above 30, HADS above 11** — red zone. Something has gone seriously wrong. Reread Chapters 17, 20, and 21. If your scores haven't improved after a month — see a therapist.
+- **DHI 0–14, HADS 0–7** — you're in the green zone. Keep living. You can reduce your practices to 3–4 times a week instead of daily, but don't quit altogether.
+- **DHI 15–30, HADS 8–10** — yellow zone. You're not declining, but something is eating into your resources. Look at sleep, stress, boundaries. Bring back daily Jacobson PMR.
+- **DHI 31+ (above 30), HADS 11+ (11 and above)** — red zone. Something has gone seriously wrong. Reread [Where We Took a Wrong Turn](17_root_causes.html), [Anatomy of a Setback](20_setback_anatomy.html), and [The "Storm" Protocol](21_storm_strategy.html). If your scores haven't improved after a month — see a therapist.
 
 ### 6 months
 Repeat the assessment. By this point, most people's scores are stably in the green zone. If you're there — congratulations. You can switch to maintenance mode: Jacobson PMR twice a week, cardio three times, mindfulness — by habit.
@@ -150,7 +150,7 @@ But. Ninety-five times out of a hundred, it's the old tape. So don't rush to the
 
 I need to tell you something. Not as the author of a book, but as a person who was exactly where you are.
 
-My darkest moment came in the eighth month of the illness. I was lying on the floor in the hallway — literally on the floor, because I couldn't stand, and walking to the couch felt terrifying: it seemed like the walls were swaying and I'd fall on the way there. My wife was at work. My kid was at daycare. I lay on the cold laminate flooring and stared at the ceiling. And one thought kept spinning in my head: *"This is forever. I'll never be normal. I'll be a burden for the rest of my life."*
+My darkest moment hit in the spring of 2020, right at the peak of the illness. I was lying flat on the hallway floor of an empty apartment — literally on the floor, because I couldn't stand up, and walking to the couch felt terrifying: the walls seemed to swim and I was sure I'd collapse along the way. Not a soul in the apartment. I lay on the cold laminate staring at the ceiling, and one thought kept spinning in my head: *"This is forever. I'll never be normal again. I'm just broken."*
 
 I know what it's like to google symptoms at three in the morning. To read forums where people write "nothing has helped, I've been suffering for 7 years," and feel the ground disappear from under your feet. I know what it's like to call an ambulance for the fifth time in a month, while the paramedic looks at you with barely concealed fatigue because all your tests are normal but you're "dying" again. I know what it's like to be afraid to walk to the store for bread. I know what it's like to ride the subway gripping the handrail so hard your knuckles turn white.
 
@@ -164,7 +164,7 @@ I've been in the swamp. And I'm telling you: it ends. Not in a day, not in a wee
 
 Now I travel, exercise, work, live a full life. There are days when, after severe sleep deprivation, I feel a slight unsteadiness. I smile and say to myself: *"Hey there, old friend. Time to rest."* And I go to sleep. And by morning it's gone. And that — that is freedom.
 
-I wrote this book so you wouldn't lie on the floor for eight months like I did. So you'd walk this path faster, with a map and a flashlight, instead of groping around in the dark. I poured everything I know into these pages. Everything that helped me. Everything that has helped hundreds of people I've worked with.
+I wrote this book so you wouldn't lose six months in blind panic on the floor like I did. So you'd walk this path faster, with a map and a flashlight, instead of groping around in the dark. I poured everything I know into these pages. Everything that helped me. Everything that has helped hundreds of people I've worked with.
 
 Now it's yours. Go.
 
@@ -176,7 +176,7 @@ This is possibly the most important assignment in the entire book. And the simpl
 
 Sit down. Grab some paper. Not your phone — paper. And write a letter to your future self. The version of you who, six months or a year from now, will have a rough day and suddenly feel that familiar rocking and panic that "it's all back."
 
-Write to that person from your current self — the one who just completed 23 chapters, who understands the physiology, who knows how neural pathways work and why adrenaline burns off in 5 minutes.
+Write to that person from your current self — the one who just worked through every module of this book, who understands the physiology, who knows how neural pathways work and why adrenaline burns off in 5 minutes.
 
 Here's a rough skeleton. But write it in your own words — other people's words don't work in a moment of panic. Only your own do.
 

@@ -51,10 +51,10 @@ If a doctor prescribed you antidepressants (SSRIs) and they helped, don't just c
 
 Build these four therapeutic tools into your weekly routine:
 
-### 1. Therapeutic Cardio (2x per week)
+### 1. Therapeutic Cardio (2–3x per week)
 * **Type of activity:** Brisk walking, swimming, an elliptical trainer, or a stationary bike. Early on, the priority is avoiding jarring vertical impact on your neck (hold off on jumping exercises and hard pavement running for now).
 * **Heart Rate:** Keep your pulse in the **110–130 bpm** range. Effort should feel moderate: you can still speak in full sentences while moving, though singing is out of reach.
-* **Duration:** Start at 20 minutes and gradually build up to 40 minutes.
+* **Duration:** Start at 20 minutes in Week 1 and gradually build up to 35–40 minutes.
 
 ### 2. Lower-Body & Core Strength Training (2x per week)
 * **Type of activity:** Bodyweight exercises, resistance bands, or light dumbbells. Focus on your legs (squats, lunges) and core (planks, glute bridges). Skip heavy axial spinal loading (such as a heavy barbell across your shoulders) and anything that strains your neck.
@@ -71,7 +71,7 @@ Here is what most people miss: your brain is *already* running affirmations righ
 
 Properly understood, an affirmation isn't magic or shallow "positive vibes." It is **the deliberate replacement of malicious code**. Neuroplasticity works in both directions: if years of telling yourself *"I'm sick"* paved a thick neural highway, our job is to pave a new one.
 
-**The Key Principle:** An affirmation only works when paired with **physical action**. Don't sit on the sofa mumbling *"I'm healthy"*—your brain won't buy it. Instead, speak to yourself in rhythm with your footsteps while walking briskly outside:
+**The Key Principle:** Affirmations work **far better** paired with brisk walking or cardio—when rising BDNF and healthy physiological arousal prime neuroplasticity—than passively reciting them on the couch. Speak to yourself in rhythm with your footsteps while walking briskly outside:
 
 * *"My body is physically healthy. My heart rate supports my autonomic nervous system."*
 * *"Unsteadiness is just harmless muscle tension. My feet grip the ground firmly."*
@@ -86,7 +86,7 @@ Properly understood, an affirmation isn't magic or shallow "positive vibes." It 
 
 Below is a concrete training plan you can start today. Each week increases workload by roughly 20%. If any week feels too demanding, stay on that week for another 7 days—don't skip rungs.
 
-### Week 1: "Soft Start"
+### Week 1: "Soft Start" (2 Cardio + 2 Strength)
 | Day | Workout | Details |
 |-----|---------|---------|
 | Mon | Cardio (Walking) | 20 min brisk walk, HR 100–115 bpm. Stick to a familiar route without visual triggers |
@@ -94,7 +94,8 @@ Below is a concrete training plan you can start today. Each week increases workl
 | Wed | Strength (At Home) | 3 sets: squats ×12, glute bridges ×15, plank 20 sec, knee push-ups ×8 |
 | Thu | Rest | Acupressure mat + Jacobson progressive relaxation |
 | Fri | Cardio (Walking) | 25 min, same route, slightly brisker pace (HR 110–120 bpm) |
-| Sat–Sun | Active Recovery | Easy 30 min walk, zero speed monitoring |
+| Sat | Strength (Light Home) | 2–3 unhurried sets: squats ×12, glute bridges ×15, side plank 15 sec per side |
+| Sun | Active Recovery | Easy 30 min walk, zero speed monitoring |
 
 ### Week 2: "Building the Base"
 | Day | Workout | Details |
@@ -134,6 +135,6 @@ Below is a concrete training plan you can start today. Each week increases workl
 ---
 
 ### Homework:
-1. Complete **2 cardio workouts (20–30 minutes each)** and **2 at-home leg/core strength sessions** this week. Record how your body feels 15–20 minutes *after* finishing each session.
+1. Launch Week 1 of the program: complete **2 cardio workouts (20–25 minutes each)** and **2 at-home leg/core strength sessions** this week (building to **3 cardio + 2 strength sessions per week** from Week 2 onward). Record how your body feels 15–20 minutes *after* finishing each session.
 2. Get a spiked acupressure mat (Kuznetsov applicator) if you don't already have one, and **lie on it every night before bed**.
-3. Write 3 personal dialogue-reflashing statements of your own and repeat them every time you head out for a walk or begin a workout.
+3. Write 3 personal dialogue-reflashing statements of your own and repeat them every time you head out for a brisk walk or begin a workout.

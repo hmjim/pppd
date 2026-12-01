@@ -48,7 +48,7 @@ IBS can't be fixed with "gut pills." It's fixed by lowering your overall anxiety
 
 3. **Progressive muscle relaxation** — [Jacobson's method](05_relaxation.html). Releases the background spasm of intestinal smooth muscle by lowering overall muscle tone.
 
-4. **SSRIs / SNRIs** — work for IBS too (especially IBS-D). Serotonin directly regulates gut motility.
+4. **Gut–brain neuromodulators (prescribed by a doctor)** — low-dose tricyclic neuromodulators (TCAs like amitriptyline) calm visceral pain and slow gut motility in diarrhea-predominant IBS (IBS-D), while SSRIs treat underlying anxiety and constipation-predominant IBS (IBS-C).
 
 5. **Physical activity** — [exercise](13_sport.html). Regular cardio normalizes peristalsis and lowers cortisol.
 
@@ -64,7 +64,7 @@ Diet is a tactic. Working with your nervous system is the strategy.
 
 When your baseline anxiety level drops, your gut calms down. It's not instant — it takes 2–4 months. But it's real. Many people in our community saw their IBS resolve alongside their PPPD — because the root cause was the same.
 
-The complete system for working with your nervous system is in the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+The complete system for working with your nervous system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 

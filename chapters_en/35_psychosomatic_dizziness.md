@@ -85,17 +85,17 @@ You swayed → you got scared → adrenaline hit the bloodstream → muscles cla
 
 ### 3. Hypercontrol
 
-You stopped trusting your body. Now you're monitoring 24/7: "Am I swaying? Am I not? What about now? What if I turn my head?" This constant monitoring **by itself** keeps the nervous system on high alert. The brain thinks: "If the boss keeps checking balance — there must be a real fall threat. Maintain defenses!" And it defends with swaying.
+You stopped trusting your body. Now you're monitoring 24/7: "Am I swaying? Am I not? What about now? What if I turn my head?" This constant monitoring **by itself** keeps the nervous system on high alert. The brain thinks: "If you keep checking your balance around the clock — there must be a real threat of falling. Maintain defenses!" And it defends with swaying.
 
 ---
 
 ## What actually works (and what doesn't)
 
 ### ❌ What DOESN'T work:
-- **Nootropics** (piracetam, cerebrolysin) — useless for functional disorders. Nothing to "nourish," the hardware is fine
+- **Nootropics** (post-Soviet "brain boosters" like piracetam, Mexidol, Actovegin, and Cerebrolysin) — useless for functional disorders. Nothing to "nourish," the hardware is fine
 - **Vascular IV drips** — the blood vessels aren't the problem
 - **Endless examinations** — each new "just in case" doctor visit feeds the anxiety
-- **Betahistine** — works for Meniere's disease, not for PPPD
+- **Betahistine** — works for Ménière's disease, not for PPPD
 
 ### ✅ What WORKS:
 - **[Vestibular exercises](06_vestibular.html)** — retrain the brain to trust autopilot again. Daily, minimum 3 months
@@ -107,7 +107,7 @@ You stopped trusting your body. Now you're monitoring 24/7: "Am I swaying? Am I 
 
 ---
 
-## How long does recovery take
+## How long does recovery take?
 
 With daily work — exercises, exposure, mindset work — the average timeline for recovery from psychosomatic dizziness is **3–6 months**. Not three days. Not "take pills for a week and it's gone." Three to six months of daily, methodical work.
 
@@ -121,17 +121,13 @@ It's possible. But not on pills and not on the couch.
 
 ---
 
-### Also read:
+### See also:
 
 - [What is PPPD in simple terms](39_pppg_what_is.html)
 - [PPPD symptoms — full checklist](36_pppg_symptoms.html)
 - [Muscle armor — why your body is clamped](04_muscle_armor.html)
 - [The adrenaline loop — breaking the vicious cycle](09_adrenaline_loop.html)
 - [Psychosomatics — one engine, different warning lights](41_psychosomatics.html)
-
----
-
-### See also:
 - [Psychosomatics: Symptoms That Doctors "Can't Find"](63_psychosomatics_symptoms.html)
 - [You Were Told "VSD"? Here's What's Actually Happening to Your Body](74_vsd_is_pppd.html)
 - [How to Treat Psychosomatics: A Step-by-Step Recovery Plan](69_how_to_cure_psychosomatics.html)

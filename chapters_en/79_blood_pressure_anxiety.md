@@ -1,4 +1,4 @@
-# Blood Pressure Spikes from Nerves: Why the Monitor Lies and What Anxiety Has to Do with It
+# Blood Pressure Spikes from Anxiety: Why the Monitor Lies and How Adrenaline Drives the Numbers
 
 *140/90. You see those numbers and go cold. You measure again — 150/95. Panic: "I have hypertension. Stroke. Crisis." Twenty minutes later — 120/80. An hour later — 135/85. Morning — 115/75. You're bouncing between your GP and a cardiologist, and they say: "Your blood pressure is fine, it's situational." But you don't believe them.*
 
@@ -14,17 +14,17 @@ With chronic anxiety, adrenaline enters the picture. Here's what it does:
 2. **Speeds up the heartbeat** — blood pressure rises
 3. **Tenses the muscles** (including blood vessel walls) — blood pressure rises
 
-You measured your blood pressure. Saw 140. Got scared. Adrenaline dumped. Blood pressure went to 150. Measured again. 155. The adrenaline loop — the same one described in Chapter 09. Only instead of dizziness — it's the blood pressure monitor.
+You measured your blood pressure. Saw 140. Got scared. Adrenaline dumped. Blood pressure went to 150. Measured again. 155. It's the exact mechanism from "[The Adrenaline Loop](09_adrenaline_loop.html)" — except instead of dizziness, the trigger is the blood pressure monitor.
 
 ---
 
-## "White Coat Hypertension" — That's You
+## Cuff-Anxiety Spikes and Blood-Pressure Monitor Phobia
 
-In medicine there's a term: **white coat hypertension**. Blood pressure rises when it's being measured — because the very act of measurement triggers anxiety. At home, at rest, at night — blood pressure is normal. But at the doctor's office or during a panic moment — it spikes.
+When your reading shoots up to 150/95 while you're sitting alone at home just from hearing the cuff inflate, that's a **cuff-anxiety spike** (**blood-pressure monitor phobia**). It runs on the exact same adrenaline mechanism as classic **white-coat hypertension** at a doctor's office: your blood pressure jumps during the measurement itself because the act of checking triggers a fight-or-flight surge. Without the cuff on your arm — at rest and during sleep — your numbers are completely normal.
 
-This isn't hypertensive disease. This is an anxiety disorder manifesting through the blood vessels.
+This isn't chronic hypertension. It's a conditioned anxiety reflex playing out through your blood vessels.
 
-Signs that your blood pressure is "from nerves" rather than from hypertension:
+Signs that your blood pressure spikes come from anxiety rather than true hypertension:
 - Spikes are tied to stress, anxiety, panic — not consistently elevated
 - At rest and during sleep, blood pressure is normal (24-hour ambulatory monitoring — ABPM — will show this)
 - No target organ damage (eye fundus, kidneys, heart — all normal)
@@ -44,7 +44,7 @@ A blood pressure monitor with an anxiety disorder is like Google with hypochondr
 
 ### 1. Get an ABPM
 
-Ambulatory Blood Pressure Monitoring. You wear the device for 24 hours, it measures blood pressure automatically — day and night. If the average 24-hour pressure is < 130/80 and nighttime is < 120/70 — you **don't have hypertension**. Period. Do it once — and close this question.
+Ambulatory Blood Pressure Monitoring. You wear the device for 24 hours, and it logs your blood pressure automatically — day and night. If your **24-hour average < 130/80 mmHg (daytime average < 135/85 mmHg**, nighttime < 120/70 mmHg) — you **don't have hypertension**. Period. Run it once and put this question to rest.
 
 ### 2. Put Away the Monitor
 
@@ -69,7 +69,7 @@ Jacobson twice a day. When muscles are relaxed — blood vessels dilate — bloo
 ## When to Actually See a Doctor
 
 See a cardiologist if:
-- Your average 24-hour ABPM reading is > 135/85
+- Your ABPM shows a 24-hour average ≥ 130/80 mmHg (or daytime average ≥ 135/85 mmHg)
 - Blood pressure is consistently above 140/90 **at rest** (not during anxiety)
 - There's a family history (both parents with hypertension)
 - You're 50+ and haven't had your blood pressure checked before

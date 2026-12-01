@@ -142,8 +142,8 @@ If you catch any pocket of leftover tightness (in your neck, belly, or chest), r
 
 1. **Don't try to clear your entire life history in one sitting.** Start strictly with your single most vivid "Event Zero."
 2. **Keep sessions to 15–20 minutes, 2–3 times a week.** Neuroplastic reprocessing continues quietly in the background during sleep over the next 24–48 hours.
-3. If anxiety spikes too high mid-session, stop reprocessing immediately and switch to your **"Safe Place"** anchor plus 4-7-8 diaphragmatic breathing (Chapter 42).
-4. Pair EMDR with **Graded Exposure** (Chapter 12) for a devastating one-two punch: first strip the trauma charge off past attacks using EMDR, then walk straight into the avoided real-world place to prove to your brain that the coast is clear.
+3. If anxiety spikes too high mid-session, stop reprocessing immediately and switch to your **"Safe Place"** anchor plus 4-7-8 diaphragmatic breathing ([Vestibular Migraine](42_vestibular_migraine.html), [Progressive Muscle Relaxation](05_relaxation.html)).
+4. Pair EMDR with **[Graded Exposure](12_exposure.html)** for a devastating one-two punch: first strip the trauma charge off past attacks using EMDR, then walk straight into the avoided real-world place to prove to your brain that the coast is clear.
 
 ---
 

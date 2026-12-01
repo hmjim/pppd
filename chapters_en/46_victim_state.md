@@ -305,20 +305,7 @@ Next time a wave of rocking surges up under your feet, plant your shoes and repe
 
 ---
 
-## 7. Homework
-
-Philosophy without physical execution is just entertainment. Download and print the companion worksheet right now: **[3.5_victim_and_shadow_worksheet.pdf](../materials/3.5_victim_and_shadow_worksheet.pdf)**.
-
-Here is your 7-day **Victim-to-Author Sprint**:
-
-1. **7-Day Linguistic Cleanse:** Put a sticky note on your bathroom mirror or monitor that says: **"WHO'S DRIVING?"** Every single time you catch yourself complaining, blaming the weather, or thinking *"symptoms slammed me,"* stop and translate the sentence out loud into active Author syntax.
-2. **Written Secondary-Gain Audit:** On your printed worksheet, uncover at least **3 honest hidden payoffs** your dizziness has been handling for you. Right beside each one, write one concrete adult action or boundary you will execute directly with words instead of symptoms.
-3. **Echo-Chamber Amputation:** Unsubscribe or mute at least **2 medical/dizzy forums, subreddits, or chat groups** today, and have the No-Symptom-Talk conversation with at least one close family member or partner.
-4. **One Deliberate Act of Defiance:** Pick one specific place or activity you've been dodging because of unsteadiness—riding the subway, walking through a bright big-box store, or taking a solo walk in the park without an "escape buddy." Walk straight into it this week—*not* to "test whether you feel dizzy," but to send an unmistakable memo down to your brainstem: *"I'm the captain here. Rock the deck all you want—we're still living our life."*
-
----
-
-## Point of Support: Core Insight of This Chapter
+## 7. Point of Support: Core Insight of This Chapter
 
 > A Victim spends years waiting for a Rescuer—and sooner or later, every Rescuer turns into a Persecutor. Meanwhile, your one irreplaceable life quietly slips away in the waiting room.
 >
@@ -329,3 +316,14 @@ Here is your 7-day **Victim-to-Author Sprint**:
 > And now that you've stepped out of the Victim role and reclaimed ownership of the console, you're finally strong enough for the deepest dive in this manual—walking down into the basement of your psyche to meet the exiled force you've kept locked behind iron bars since childhood.
 >
 > Go meet your **[Shadow](45_shadow_work.html)**.
+
+---
+
+## Homework
+
+Philosophy without physical execution is just entertainment. Open your recovery notebook—here is your 7-day **Victim-to-Author Sprint**:
+
+1. **7-Day Linguistic Cleanse:** Put a sticky note on your bathroom mirror or monitor that says: **"WHO'S DRIVING?"** Every single time you catch yourself complaining, blaming the weather, or thinking *"symptoms slammed me,"* stop and translate the sentence out loud into active Author syntax.
+2. **Written Secondary-Gain Audit:** Using the two-column layout from Step 2, uncover at least **3 honest hidden payoffs** your dizziness has been handling for you. Right beside each one, write one concrete adult action or boundary you will execute directly with words instead of symptoms.
+3. **Echo-Chamber Amputation:** Unsubscribe or mute at least **2 medical/dizzy forums, subreddits, or chat groups** today, and have the No-Symptom-Talk conversation with at least one close family member or partner.
+4. **One Deliberate Act of Defiance:** Pick one specific place or activity you've been dodging because of unsteadiness—riding the subway, walking through a bright big-box store, or taking a solo walk in the park without an "escape buddy." Walk straight into it this week—*not* to "test whether you feel dizzy," but to send an unmistakable memo down to your brainstem: *"I'm the captain here. Rock the deck all you want—we're still living our life."*

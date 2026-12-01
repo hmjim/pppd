@@ -38,7 +38,7 @@ The human nervous system adapts to load just like muscles or the immune system.
 Your nervous system becomes fragile and greenhouse-grown. The slightest deviation from your sterile routine (staying up an hour late, riding two extra subway stops, strong wind outside) registers in your brain as an emergency — triggering an immediate setback.
 
 ### 2. Novelty Dopamine Starvation
-A predictable, monotone routine along the track of “home — safe office — couch” starves your brain of the primary neurotransmitter of drive and neuroplasticity — **dopamine**.
+A predictable, monotonous routine along the track of “home — safe office — couch” starves your brain of the primary neurotransmitter of drive and neuroplasticity — **dopamine**.
 When your life lacks challenge, excitement, travel, passion, and novelty, your under-stimulated prefrontal cortex defaults back to its old habit out of sheer boredom — **scanning your vestibular baseline** (*“How much am I swaying today? Is it a 1 or a 2?”*).
 
 | Life Dimension | “Porcelain Vase” Mode (80% Plateau) | “Antifragile” Mode (100% Recovery) |

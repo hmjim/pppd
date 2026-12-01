@@ -4,7 +4,7 @@
 
 ## 1. The Problem
 
-We already covered the legal side, sick leave, and paperwork in the overview article, but in reality, the hardest hurdle isn't a doctor's note—it's that moment right before you swipe through the turnstile. At home, everything is predictable: your own chair, your own lighting, a couch two steps away. Next to that, the office looks like a hostile obstacle course.
+Formal medical leave and workplace paperwork are covered in our standalone reference guide, "[PPPD, Work, and Medical Leave](55_pppg_work_disability_army.html)." This chapter is about what actually happens on Monday morning—how to step back into work without crashing. At home, everything is predictable: your own chair, your own lighting, a couch two steps away. Next to that, the office looks like a hostile obstacle course.
 
 Why does the workplace hit so hard when you have **PPPD** (Persistent Postural-Perceptual Dizziness)? It packs four major triggers into one place—a perfect storm for a sensitized nervous system:
 

@@ -216,20 +216,7 @@ Your Shadow also holds your exiled right to be messy, average, tired, and human.
 
 ---
 
-## 6. Homework
-
-Insight without behavioral execution changes zero neural pathways. Download and print the companion worksheet for this module: **[3.5_victim_and_shadow_worksheet.pdf](../materials/3.5_victim_and_shadow_worksheet.pdf)**.
-
-Here is your 7-day Shadow Integration Sprint:
-
-1. **Complete Your Shadow Projection Table:** List at least 5 people (real-life or public figures) who trigger intense irritation in you, and decode the exact disowned desire or boundary each one mirrors back at you on the worksheet.
-2. **Run 3 "Black Box" Writing Sessions:** Monday, Wednesday, and Friday—15 minutes of raw, uncensored handwriting on paper, followed immediately by shredding or safely burning the pages.
-3. **Deliver 3 Clean "NOs":** Over the next seven days, turn down three requests, favors, or invitations you genuinely don't want to do using the zero-excuse formula. Log the outcome in your notebook: verify for your amygdala that nobody died and you weren't exiled from the tribe.
-4. **The "Permission to Be Useless" Drill:** Block out 1 full hour this weekend, lie down on the couch, and officially forbid yourself from being productive. No self-help podcasts, no tidying up, no "working on your recovery." Stare at the ceiling and tell your inner Censor out loud: *"For the next sixty minutes I am lazy, unproductive, and completely useless—and as a living human being, I have every right to be."*
-
----
-
-## Point of Support: Core Insight of This Chapter
+## 6. Point of Support: Core Insight of This Chapter
 
 > You tried so desperately to carve yourself into a spotless, convenient saint that your living, breathing animal body staged a mutiny against the amputation.
 >
@@ -238,3 +225,14 @@ Here is your 7-day Shadow Integration Sprint:
 > Call off the war against your own nature. Put down the whip, unlock the basement door, and bring that fierce, vulnerable, angry, boundary-guarding part of yourself back upstairs where it belongs.
 >
 > The day you stop apologizing for being a whole human being—light and dark alike—your overheated prefrontal cortex finally drops out of redline, your neck armor lets go, and the ground beneath your feet turns solid again.
+
+---
+
+## Homework
+
+Insight without behavioral execution changes zero neural pathways. Grab your recovery notebook or a blank sheet of paper—here is your 7-day Shadow Integration Sprint:
+
+1. **Complete Your Shadow Projection Table:** List at least 5 people (real-life or public figures) who trigger intense irritation in you, and decode the exact disowned desire or boundary each one mirrors back at you using the three-column table in Step 1.
+2. **Run 3 "Black Box" Writing Sessions:** Monday, Wednesday, and Friday—15 minutes of raw, uncensored handwriting on paper, followed immediately by shredding or safely burning the pages.
+3. **Deliver 3 Clean "NOs":** Over the next seven days, turn down three requests, favors, or invitations you genuinely don't want to do using the zero-excuse formula. Log the outcome in your notebook: verify for your amygdala that nobody died and you weren't exiled from the tribe.
+4. **The "Permission to Be Useless" Drill:** Block out 1 full hour this weekend, lie down on the couch, and officially forbid yourself from being productive. No self-help podcasts, no tidying up, no "working on your recovery." Stare at the ceiling and tell your inner Censor out loud: *"For the next sixty minutes I am lazy, unproductive, and completely useless—and as a living human being, I have every right to be."*

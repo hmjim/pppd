@@ -68,7 +68,7 @@ Tremor and numbness are part of the [psychosomatic spectrum](63_psychosomatics_s
 - [Lump in the throat](64_lump_in_throat.html)
 - [Brain fog](33_brain_fog.html)
 
-All of it — one overloaded nervous system. One mechanism. One treatment approach.
+All of it stems from one overloaded nervous system. One mechanism. One treatment approach.
 
 ## What to Do
 
@@ -86,7 +86,7 @@ All of it — one overloaded nervous system. One mechanism. One treatment approa
 
 Tremor and numbness are among the most frightening — but also the most reversible — psychosomatic symptoms. They go away when your nervous system exits "red alert" mode.
 
-The complete system is in the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+The complete system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 

@@ -32,7 +32,7 @@ That is a lie told by a frightened mind. Rumination is the illusion of productiv
 A practical question: if CBT teaches you to dissect thoughts and MCT teaches you to leave them alone, which one should you use when?
 
 The answer depends on your real-time anxiety level:
-* **Anxiety at 3–5 out of 10 (background buzz):** Your prefrontal cortex is still online. Classic CBT works great here: cognitive restructuring, your CBT Thought Record (ABC Diary: Situation → Thought → Emotion → Response), and behavioral experiments. You can logically dismantle a catastrophic thought, and your brain will actually hear the update.
+* **Anxiety at 3–5 out of 10 (background buzz):** Your prefrontal cortex is still online. Classic CBT works great here: cognitive restructuring, your **CBT Thought Record (S–T–E–R Diary: Situation → Thought → Emotion → Response)**, and behavioral experiments. You can logically dismantle a catastrophic thought, and your brain will actually hear the update.
 * **Anxiety at 7+ out of 10 (acute panic):** Logic is offline. Adrenaline has suppressed the cortex. At this level, any attempt to "debate the thought" is pouring fuel on the fire. Switch straight to MCT: don't touch the thought, simply label it (*"There's the thought that I'm dying. Static on the line. Not tuning in."*) and anchor your focus back onto your breathing or physical body.
 
 Remember this rule: **CBT is for cool-headed analysis. MCT is for the heat of the moment.** They aren't competitors — they're partners. Use the right tool at the right time.
@@ -78,13 +78,6 @@ Now that you know your baseline rumination load, start applying Detached Mindful
 
 ---
 
-### Homework:
-1. **Implement the Worry Timer** this week. Ruthlessly postpone every anxious rumination spiral until your scheduled window.
-2. Every time you catch yourself debating a thought internally, take a slow exhale and apply **Detached Mindfulness**. Jot down in your notebook afterward: did you manage to leave the thought unanswered?
-3. Practice the **"Leaves on a Stream" visualization** (below) once a day for one week.
-
----
-
 ## "Leaves on a Stream" Visualization (from ACT)
 
 ACT (Acceptance and Commitment Therapy) offers a classic, high-impact exercise for handling intrusive thoughts — the **Leaves on a Stream** visualization:
@@ -99,3 +92,10 @@ ACT (Acceptance and Commitment Therapy) offers a classic, high-impact exercise f
 **Why it works:** This exercise trains **cognitive defusion** — the skill of separating *yourself* from *your thoughts*. You are not your thoughts; you are the one observing them. The thought *"I am dying"* is not a clinical fact. It is a sentence sitting on a leaf floating down a stream. You can stare at it, or you can let it drift past.
 
 After 2–3 weeks of daily practice, you will notice intrusive thoughts showing up less frequently and at a much lower volume — not because you defeated them, but because you stopped feeding them your attention.
+
+---
+
+### Homework:
+1. **Implement the Worry Timer** this week. Ruthlessly postpone every anxious rumination spiral until your scheduled window.
+2. Every time you catch yourself debating a thought internally, take a slow exhale and apply **Detached Mindfulness**. Jot down in your notebook afterward: did you manage to leave the thought unanswered?
+3. Practice the **"Leaves on a Stream" visualization** (above) once a day for one week.

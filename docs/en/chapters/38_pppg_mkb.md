@@ -57,7 +57,7 @@ Don't wait for the healthcare system to catch up. Take action:
 
 More on which tests to get and when it's time to stop doctor-shopping — in the chapter "[Closing the Door on the Clinic](02_medical_checkup.html)."
 
-The complete system for overcoming PPPD — the "[Point of Support](../)" book. 64 chapters, 5 modules. The first 16 chapters are free.
+The complete system for overcoming PPPD — the "[Point of Support](../)" book. 49 chapters, 5 modules. The first 16 chapters are free.
 
 ---
 

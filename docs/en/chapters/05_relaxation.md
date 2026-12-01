@@ -60,13 +60,6 @@ At the end of the sequence, lie quietly for 2 minutes and feel your body melt ac
 
 ---
 
-### Homework:
-1. Complete the full 9-zone Jacobson PMR routine **every night before bed** for 7 days straight.
-2. Do the 5-minute Express version each morning right after waking up.
-3. Before your first session, read the detailed printable guide in [1.2_jacobson_guide.pdf](../materials/1.2_jacobson_guide.pdf).
-
----
-
 ## Bonus Technique: The Body Scan
 
 The Body Scan is a second line of defense for anyone carrying especially dense muscle armor. Unlike PMR—where you actively tense and release muscle groups—a Body Scan trains **passive, non-reactive observation** of physical sensations.
@@ -82,14 +75,21 @@ The Body Scan is a second line of defense for anyone carrying especially dense m
 
 **Why it works:** The Body Scan trains **interoception**—your brain's ability to sense your body without fear. In PPPD, interoception gets distorted: any normal physical sensation (a pulse, a tingle, mild tightness) gets misread as a threat. The Body Scan teaches your brain: *"Sensations in the body are just information—not a danger signal."*
 
-## Express PMR: The 5-Minute Office Version
+## Express PMR: The 5-Minute Morning & Office Version
 
-You can't always lie down in the middle of the day for a 20-minute session. Here is a streamlined version you can run sitting right at your desk:
+You can't always lie down for a full 20-minute session. Here is a streamlined 5-minute version you can run right after waking up in the morning or sitting right at your desk during the day:
 
-1. **Jaw (10 sec):** Clench your teeth firmly for 5 seconds → release. Notice warmth spreading through your jaw.
-2. **Shoulders (10 sec):** Hike your shoulders up toward your ears for 5 seconds → drop them straight down.
-3. **Fists (10 sec):** Squeeze both fists at max effort for 5 seconds → unclench and spread your fingers wide.
-4. **Feet (10 sec):** Curl your toes downward inside your shoes for 5 seconds → let go.
-5. **Box Breathing (60 sec):** Close your eyes and complete 5 rounds of box breathing (inhale 4 sec → hold 4 sec → exhale 4 sec → hold 4 sec).
+1. **Jaw (3 reps: 5 sec clench → 10 sec release, ~45 sec):** Clench your teeth firmly for 5 seconds → let your jaw drop completely slack for 10 seconds, noticing warmth spreading through the muscles. Repeat 3 times.
+2. **Shoulders (3 reps: 5 sec clench → 10 sec release, ~45 sec):** Hike your shoulders up toward your ears for 5 seconds → drop them straight down for 10 seconds. Repeat 3 times.
+3. **Fists (3 reps: 5 sec clench → 10 sec release, ~45 sec):** Squeeze both fists at max effort for 5 seconds → unclench and spread your fingers wide for 10 seconds. Repeat 3 times.
+4. **Feet (3 reps: 5 sec clench → 10 sec release, ~45 sec):** Curl your toes tightly downward inside your shoes (or against the floor) for 5 seconds → release completely for 10 seconds. Repeat 3 times.
+5. **Box Breathing (80 sec):** Close your eyes and complete **5 rounds of 4-4-4-4 box breathing** (inhale 4 sec → hold 4 sec → exhale 4 sec → hold 4 sec).
 
-Run Express PMR every time you catch yourself clenching your jaw or lifting your shoulders toward your ears—especially right before lunch and at the end of the workday.
+Run Express PMR each morning upon waking and whenever you catch yourself clenching your jaw or lifting your shoulders toward your ears during the day—especially right before lunch and at the end of the workday.
+
+---
+
+### Homework:
+1. Complete the full 9-zone Jacobson PMR routine **every night before bed** for 7 days straight.
+2. Do the **5-minute Express PMR version** each morning right after waking up.
+3. Before your first session, read the detailed printable guide in [1.2_jacobson_guide.pdf](../materials/1.2_jacobson_guide.pdf).

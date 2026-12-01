@@ -65,7 +65,7 @@ Grab a physical notebook or open a dedicated notes app on your phone. Track the 
 Your log is your mirror. A month from now, you'll read back your first entries and barely recognize the person who wrote them.
 
 ### Rule 4: Don't Skip Ahead
-The chapters are sequenced deliberately: Module 0 (Foundation) → Module 1 (Body) → Module 2 (Panic) → Module 3 (Mindset) → Module 4 (Full Recovery). Don't jump straight into "Mindset" before stabilizing "Body." You can't debug software while the hardware is smoking.
+The chapters are sequenced deliberately: Module 0 (Foundation) → Module 1 (The Body) → Module 2 (The Battery) → Module 3 (Mindset) → Module 4 (Full Recovery). Don't jump straight into "Mindset" before stabilizing "The Body." You can't debug software while the hardware is smoking.
 
 ### Rule 5: Expect Things to Feel Worse Before They Feel Better
 During your first few days of vestibular rehabilitation (VRT), your unsteadiness may **spike**. When you start Graded Exposure, your panic may temporarily **flare up**. That's normal—it means your brain is actively recalibrating. Do not quit when this happens. You're renovating an apartment, and renovations are messy while the walls are open. Dust on the floor doesn't mean the remodel is failing.
@@ -80,7 +80,7 @@ It's for people dealing with PPPD—Persistent Postural-Perceptual Dizziness. Wh
 
 It's for people who are **ready to do the work**—not hunt for a magic pill, doomscroll symptom forums, or wait around for someone else to rescue them.
 
-People message me saying, "I'll chew through dirt if that's what it takes to put this behind me." Those are the people I work with. Anyone else—no hard feelings, wish you well, keep moving.
+People message me saying, "I'll crawl over broken glass to get my life back." Those are the people I work with. Anyone else—no hard feelings, wish you well, keep moving.
 
 ## What You'll Get Inside
 
@@ -104,7 +104,7 @@ Every single chapter ends with **specific Homework**. Without daily practice, th
 
 Personal growth always stings. Realizing that your own stress patterns helped dig this hole is uncomfortable. Climbing out of it is uncomfortable too. I'm not going to feel sorry for you. I'm going to pull you out.
 
-All's fair in war.
+In recovery, you use every weapon that works.
 
 ## Dedication
 

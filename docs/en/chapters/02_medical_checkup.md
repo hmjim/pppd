@@ -81,10 +81,10 @@ Most general neurologists and primary-care physicians **still don't know what PP
 
 Here are ready-to-use scripts that keep the conversation productive:
 
-**If the doctor says, "You have VSD / autonomic dysfunction":**
-> *"Thank you. Since VSD is an outdated label, would you consider evaluating me for **PPPD (Persistent Postural-Perceptual Dizziness, ICD-11: AB32.0)**? My symptoms match the diagnostic criteria published by Staab et al. in 2017."*
+**If the doctor says, "You have VSD" (the post-Soviet catch-all label for autonomic dysfunction) or brushes it off as vague "dysautonomia / nerves":**
+> *"Thank you. Since VSD isn't a recognized ICD diagnosis, would you consider evaluating me for **PPPD (Persistent Postural-Perceptual Dizziness, ICD-11: AB32.0)**? My symptoms match the diagnostic criteria published by Staab et al. in 2017."*
 
-**If the doctor prescribes nootropics (Mexidol, Actovegin, Cavinton):**
+**If the doctor prescribes unproven dizziness pills or post-Soviet "vascular/nootropic" drugs (such as betahistine, cinnarizine, Mexidol, Actovegin, or Cavinton):**
 > *"Thank you for the prescription. Are there clinical trials demonstrating that these medications work specifically for PPPD? From what I've read, only SSRIs/SNRIs, CBT, and vestibular rehabilitation have an established evidence base."*
 
 **If the doctor says, "You should see a psychiatrist" (and you feel offended):**
@@ -118,7 +118,7 @@ The clinic door is closed. Let's move forward.
 
 ---
 
-> **Chapter 2 Homework:**
+> **Homework:**
 >
 > 1. If you haven't finished the baseline checkup items yet, book those appointments **right now**—not "later," not "next week." Open your phone and schedule them.
 > 2. If your workup is already complete and structural disease is ruled out, do the **Closing the Door Ritual** today—physically, folder in hand, out loud.

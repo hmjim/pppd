@@ -42,7 +42,7 @@ Your dentist will say: "Get a mouth guard." The guard will protect your teeth, b
 
 Tension-type headache and PPPD are twins. Both feed off the same muscle spasm in the neck.
 
-Tight neck → compressed venous drainage → heaviness in the head → [brain fog](33_brain_fog.html).
+Tight neck → pericranial muscle spasm, occipital nerve irritation, and central sensitization → heaviness in the head and [brain fog](33_brain_fog.html).
 Tight neck → distorted proprioception → unsteadiness when walking → [PPPD](01_what_is_pppg.html).
 Tight neck → impaired blood flow in muscles → pressing pain → tension-type headache.
 
@@ -74,11 +74,11 @@ When the muscle armor softens — the headache stops. Not overnight. But over 1�
 
 My tension headaches were one of the first things to go — even before the dizziness. Because [Jacobson's Progressive Relaxation](05_relaxation.html) works fast.
 
-The complete system for working with your nervous system is in the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+The complete system for working with your nervous system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 
 ### See also:
 - [Psychosomatics: Symptoms That Doctors "Can't Find"](63_psychosomatics_symptoms.html)
 - [Stress-Related Back and Neck Pain: When "Osteochondrosis" Is Actually Psychosomatics](66_back_pain_psychosomatics.html)
-- [Asthenia and Chronic Fatigue in Neurosis: Battery Full, Charger Broken](85_asthenia.html)
+- [Asthenia and Chronic Fatigue in Anxiety: Battery Intact, Draining in the Background](85_asthenia.html)

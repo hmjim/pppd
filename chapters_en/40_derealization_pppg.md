@@ -52,7 +52,7 @@ You, on the other hand, understand that "something is off." You have **insight**
 Derealization in PPPD almost always comes bundled with:
 - [Brain fog](33_brain_fog.html) — heaviness, "cotton wool," sluggishness. Derealization + fog = "I feel like I'm wrapped in cotton, the world is wrapped in mist"
 - [Visual dependence](08_visual_dependence.html) — visual overload triggers derealization too
-- [Muscle armor](04_muscle_armor.html) — a locked-up neck → impaired venous outflow → worse "fog" and unreality
+- [Muscle armor](04_muscle_armor.html) — chronic muscle bracing → corrupted proprioceptive signals from locked neck muscles → worse "fog" and unreality
 - [Panic attacks](68_panic_attacks.html) — derealization often accompanies the peak of panic
 
 ## What Does NOT Help
@@ -60,7 +60,7 @@ Derealization in PPPD almost always comes bundled with:
 - ❌ **Googling "derealization schizophrenia"** — no, in PPPD this is neurotic derealization, not psychotic. Google doesn't know that and will serve you horror stories.
 - ❌ **Fighting the feeling** — the harder you try to "bring reality back," the stronger the anxiety → the stronger the derealization. Resistance amplifies the symptom.
 - ❌ **Hiding at home in a dark room** — isolation doesn't heal. It preserves the condition. The brain needs stimulation to rewire itself.
-- ❌ **Nootropics** — mexidol, actovegin, cerebrolysin have zero evidence base for neurotic derealization. None whatsoever.
+- ❌ **Nootropics** — post-Soviet nootropics like Mexidol, Actovegin, and Cerebrolysin have zero evidence base for neurotic derealization. None whatsoever.
 
 ## What Does Help
 
@@ -78,7 +78,7 @@ Derealization in PPPD almost always comes bundled with:
 
 It will pass. This is one of the scariest, yet most reversible symptoms of PPPD. For most people, derealization fades first — even before the unsteadiness fully resolves.
 
-In the book "[Point of Support](../)" — a detailed chapter on [derealization and depersonalization](27_depersonalization.html) with specific techniques and exercises. 64 chapters. First 16 — free.
+In the book "[Point of Support](../)" — a detailed chapter on [derealization and depersonalization](27_depersonalization.html) with specific techniques and exercises. 49 chapters. First 16 — free.
 
 [PPPD Telegram community →](https://t.me/pppd_vertigo) — hundreds of people here who went through derealization and recovered.
 

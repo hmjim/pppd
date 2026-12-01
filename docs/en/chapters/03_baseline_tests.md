@@ -54,7 +54,7 @@ Whenever a setback day whispers that nothing has changed, open this table. Frigh
 
 ---
 
-> **Chapter 3 Action Plan:**
+> **Homework:**
 >
 > 1. Open the **[PPPD Online Diagnostic Suite (DHI, HADS, NPQ)](52_dhi_hads_niigata_tests.html)** and get your baseline numbers right now (10 minutes).
 > 2. Check off your past 12 months in the interactive Holmes–Rahe stress audit on this page and save your **Point A** in the tracker.

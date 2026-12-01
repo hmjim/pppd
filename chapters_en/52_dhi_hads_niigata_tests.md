@@ -4,7 +4,7 @@
 
 ## Clinical Scoring Reference
 
-After completing the interactive tests in the diagnostic suite above, compare your scores against international neuro-otology thresholds (Barány Society / Niigata University):
+After completing the interactive tests in the diagnostic suite above, compare your scores against international neuro-otology thresholds (Bárány Society / Niigata University):
 
 ### 1. Dizziness Handicap Inventory — DHI (0–100 points)
 

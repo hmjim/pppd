@@ -38,7 +38,7 @@ The second trap is fleeing at the first hint of discomfort. Burn this rule into 
 We are going to approach this like engineers: break one massive problem down into small, controlled, repeatable steps.
 
 ### Step 1. Build Your Fear Ladder
-List the situations you currently avoid and rate each one on a fear scale from 1 to 10.
+List the situations you currently avoid and rate each one on a fear scale from 1 to 10. Below is a compact 5-rung example (in your Homework, you'll break your own fear down into 8–10 smaller, finer rungs):
 * **1–2 / 10 (Rung 1):** Step outside your building and stand by the entrance for 10 minutes.
 * **3–4 / 10 (Rung 2):** Walk to the neighborhood grocery store and buy one item.
 * **5–6 / 10 (Rung 3):** Ride a bus for a single stop, or step inside a supermarket.
@@ -48,7 +48,7 @@ List the situations you currently avoid and rate each one on a fear scale from 1
 ### Step 2. Rules of Engagement
 1. **Pick Your Target:** Start on a rung rated **2–3 out of 10**.
 2. **No Safety Crutches:** Go without rescue sedatives in your pocket, without companions (when your goal is walking solo), and without locking your gaze onto the pavement (apply the **"Horizon Rule"**).
-3. **The 15-Minute Rule:** Stay in the situation until your fear rating drops by **at least half**. Never leave at the peak of anxiety.
+3. **The 15-Minute Rule:** Stay put for **at least 15–20 minutes**—until your anxiety drops by at least 50%. Never leave at the peak of anxiety.
 4. **Repetition:** Return to that exact same spot 3 to 4 times over the week until your fear drops down to a 1 out of 10. Only then move up to the next rung.
 
 ### Step 3. Viktor Frankl's Secret Weapon — Paradoxical Intention
@@ -72,15 +72,9 @@ Before and after each exposure session, break the situation down across three st
 Every night before bed, sit down for 10 minutes and write out on paper **everything** you were afraid of that day—every scrap of anxious mental clutter. Now read what you wrote back **in the third person**, as if reviewing someone else's system log. For example:
 
 * You wrote: *"I'm scared to roll over at night—my dizziness will spike and I'll fall out of bed."*
-* Now read it back with clinical detachment: *"The subject is lying on a bed. The subject is afraid that turning its head will make it fall. Yet the subject is already horizontal. Where, exactly, is it going to roll off a flat horizontal surface? What physical force could launch it onto the floor? None. It is lying motionless like a log. Utterly absurd."*
+* Now read it back with clinical detachment: *"The subject is lying on a bed. They are afraid that turning their head will make them fall. Yet they are already horizontal. Where, exactly, are they going to roll off a flat horizontal surface? What physical force could launch them onto the floor? None. They are lying motionless like a log. Utterly absurd."*
 
 Once you step back and inspect your fears in the third person, they stop looking terrifying and start looking **ridiculous**. That is the exact goal.
-
----
-
-### Homework:
-1. **Build your personal 10-rung "Fear Ladder."**
-2. Select Target #2 (fear level 2–3 out of 10) and **complete that exposure 3 times this week**. Log your results in a journal (duration, fear level before / during / after, and final outcome).
 
 ---
 
@@ -121,3 +115,9 @@ After an intense exposure session (especially Flooding), you may notice:
 * A sudden appetite spike—your body asking to replenish spent energy reserves.
 
 All of this is **100% normal**. Things didn't "get worse"—your body is simply processing and consolidating the experience. Give it 30 to 60 minutes, and those aftereffects will fade. The best thing you can do after an exposure session is drink a cup of warm tea, sit quietly for 10 minutes, and log the win in your journal.
+
+---
+
+### Homework:
+1. **Build your personal 8-to-10-rung "Fear Ladder"** (breaking your avoided places down into small, manageable steps).
+2. Pick a rung rated **2–3 out of 10** and **complete that exposure 3 times this week** (honoring the 15–20 minute rule on site). Log your results in your journal: duration, fear rating before / at peak / after, and final takeaway.

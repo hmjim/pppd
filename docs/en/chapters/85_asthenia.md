@@ -1,4 +1,4 @@
-# Asthenia and Chronic Fatigue in Neurosis: Battery Full, Charger Broken
+# Asthenia and Chronic Fatigue in Anxiety: Battery Intact, Draining in the Background
 
 You slept ten hours. Woke up feeling like you'd been unloading freight cars all night. Had coffee — didn't help. Lay down — didn't help. Took a week off — first two days seemed a little better, then on the third you were a wrung-out lemon again.
 
@@ -62,13 +62,13 @@ Second — address the anxiety that triggers this whole cascade. As long as your
 
 ## The Key Insight
 
-Your fatigue isn't laziness, weak character, or something you can fix by "pulling yourself together." It's real nervous exhaustion from your brain running in emergency mode for months. The battery isn't dead — the charger is broken. And it's the charger that needs fixing, not the battery.
+Your fatigue isn't laziness, weak character, or something you can fix by "pulling yourself together." It's real nervous exhaustion from your brain running in emergency mode for months. Your battery itself isn't defective—background anxiety processes are draining it to zero. You don't need a new battery; you need to shut down what's draining it.
 
-A step-by-step plan for restoring your energy through work with the nervous system — in the book ["Point of Support"](/). No quick life hacks and no "just take some ginseng," but a systematic approach to rebooting that worked for me and hundreds of other people.
+You'll find a step-by-step plan for restoring your energy by retraining your nervous system in ["Point of Support"](../)—not quick life hacks or "just take some ginseng," but a systematic reset that worked for me and hundreds of other people.
 
 ---
 
 ### See also:
-- [Stomach Neurosis and IBS from Anxiety: When Your Gut Is a Second Brain](84_stomach_neurosis.html)
+- [Functional Gut & "Nervous Stomach": Nausea, Spasms, and Loss of Appetite from Anxiety](84_stomach_neurosis.html)
 - [Stress-Related Back and Neck Pain: When "Osteochondrosis" Is Actually Psychosomatics](66_back_pain_psychosomatics.html)
 - [Your Day from Wake-Up to Sleep: The Complete Protocol](76_daily_protocol.html)

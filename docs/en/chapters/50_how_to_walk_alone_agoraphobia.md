@@ -12,7 +12,7 @@ Why? Because the brain learns only through experience. Not through thinking. Not
 
 It's like learning to swim. You can read 50 books about freestyle technique. But if you never set foot in the water — you'll never swim. Never.
 
-While you sit at home, your brain considers the outside world a death zone. And every day without going out is confirmation: "Since the boss isn't going out, the danger must be real. Reinforce the defenses." Your fear-related neural pathways **get stronger** with every day of inaction.
+While you sit at home, your brain considers the outside world a death zone. And every day without going out is confirmation: "Since you aren't going out, the danger must be real. Reinforce the defenses." Your fear-related neural pathways **get stronger** with every day of inaction.
 
 ## "The Courage Ladder" — An Exposure Protocol
 
@@ -70,7 +70,7 @@ At home, write in your journal: where you went, what you felt, what the worst th
 
 Exposure isn't an act of heroism. It's training. Like brushing your teeth — you do it every day without thinking. And gradually, what once felt impossible becomes ordinary.
 
-A detailed exposure therapy protocol is in the chapter "[Exposure: Overcoming the Fear of Open Spaces](12_exposure.html)" of the book "[Point of Support](../)." 64 chapters. The first 16 are free.
+A detailed exposure therapy protocol is in the chapter "[Exposure: Overcoming the Fear of Open Spaces](12_exposure.html)" of the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 
