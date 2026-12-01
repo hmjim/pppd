@@ -2641,3 +2641,113 @@ body.light .en-detect-banner {
         text-decoration: underline;
     }
 }
+
+/* ── Top Video Protocols Hub (Screen 1 Bio-Link Funnel) ── */
+.reels-hub-box {
+    margin: 0 0 32px;
+    padding: 18px 20px;
+    background: linear-gradient(180deg, rgba(46, 160, 67, 0.08) 0%, var(--bg-card) 100%);
+    border: 1px solid rgba(63, 185, 80, 0.35);
+    border-radius: 12px;
+}
+
+body.light .reels-hub-box {
+    background: linear-gradient(180deg, rgba(26, 127, 55, 0.05) 0%, var(--bg-card) 100%);
+    border-color: rgba(26, 127, 55, 0.28);
+}
+
+.reels-hub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.reels-hub-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reels-hub-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(63, 185, 80, 0.16);
+    border: 1px solid rgba(63, 185, 80, 0.38);
+    color: #3fb950;
+}
+
+body.light .reels-hub-badge {
+    background: rgba(26, 127, 55, 0.1);
+    border-color: rgba(26, 127, 55, 0.3);
+    color: #1a7f37;
+}
+
+.reels-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .reels-hub-grid {
+        grid-template-columns: 1fr;
+    }
+    .reels-hub-box {
+        padding: 15px 14px;
+    }
+}
+
+.reels-hub-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text-primary) !important;
+    text-decoration: none !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: all var(--transition);
+}
+
+.reels-hub-card:hover {
+    border-color: #3fb950;
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+    text-decoration: none !important;
+}
+
+.reels-hub-card.featured-reel {
+    border-color: rgba(63, 185, 80, 0.55);
+    box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.18);
+}
+
+.reels-hub-tag {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(63, 185, 80, 0.18);
+    color: #3fb950;
+    white-space: nowrap;
+}
+
+body.light .reels-hub-tag {
+    background: rgba(26, 127, 55, 0.12);
+    color: #1a7f37;
+}
