@@ -771,6 +771,13 @@
                 </span>
                 <span class="sidebar-tests-badge">3 шкалы</span>
             </a>
+            <a href="#audiobook" class="sidebar-tests-btn sidebar-audio-btn" title="Слушать бесплатную аудиокнигу (16 глав)">
+                <span class="sidebar-tests-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    <span>Аудиокнига</span>
+                </span>
+                <span class="sidebar-tests-badge">16 глав</span>
+            </a>
         </div>
         <nav id="toc" class="toc" aria-label="Оглавление"></nav>
         <div class="sidebar-footer">
@@ -848,6 +855,57 @@
                 <div class="seo-stat"><span class="seo-stat-num">51</span><span class="seo-stat-label">статья бесплатно</span></div>
                 <div class="seo-stat"><span class="seo-stat-num">16</span><span class="seo-stat-label">бесплатных глав</span></div>
             </div>
+
+            <section id="audiobook" class="ab-hub" aria-label="Аудиокнига Точка Опоры — 16 бесплатных глав">
+                <div class="ab-hub-header">
+                    <div class="ab-hub-title-wrap">
+                        <span class="ab-label-badge">🎧 Аудиокнига</span>
+                        <span class="ab-hub-title">Слушать бесплатно онлайн</span>
+                        <span class="ab-hub-meta">16 глав · 4 ч 07 мин</span>
+                    </div>
+                    <a id="ab-hub-read-link" href="chapters/00_introduction.html" class="ab-hub-read-link">Открыть текст главы →</a>
+                </div>
+                <div class="ab-hub-select-row">
+                    <select id="ab-hub-select" class="ab-hub-select" aria-label="Выбрать главу аудиокниги">
+                        <option value="00_introduction" data-dur="10:38">1. Вступление (10:38)</option>
+                        <option value="41_psychosomatics" data-dur="26:50">2. Психосоматика: универсальный ключ (26:50)</option>
+                        <option value="01_what_is_pppg" data-dur="15:19">3. Что такое ПППГ (15:19)</option>
+                        <option value="02_medical_checkup" data-dur="09:56">4. Закрываем дверь в поликлинику (09:56)</option>
+                        <option value="03_baseline_tests" data-dur="06:39">5. Точка А и трекер динамики (06:39)</option>
+                        <option value="57_secondary_gains" data-dur="21:03">6. Вторичные выгоды болезни (21:03)</option>
+                        <option value="61_fear_of_death_insanity" data-dur="14:37">7. Страх смерти и безумия (14:37)</option>
+                        <option value="04_muscle_armor" data-dur="24:17">8. Мышечный панцирь (24:17)</option>
+                        <option value="05_relaxation" data-dur="09:46">9. Релаксация по Джекобсону (09:46)</option>
+                        <option value="06_vestibular" data-dur="09:35">10. Вестибулярная гимнастика (09:35)</option>
+                        <option value="06b_biofeedback" data-dur="15:19">11. Тренажёры: перекалибровка мозга (15:19)</option>
+                        <option value="07_neurophysiology_basics" data-dur="10:13">12. Базовые настройки (10:13)</option>
+                        <option value="08_visual_dependence" data-dur="08:25">13. Зрительная зависимость (08:25)</option>
+                        <option value="26_sleep" data-dur="13:42">14. Сон и ПППГ (13:42)</option>
+                        <option value="44_attention_training" data-dur="28:35">15. Фокус внимания при тревоге (28:35)</option>
+                        <option value="47_meditation" data-dur="22:17">16. Медитация при ПППГ и тревоге (22:17)</option>
+                    </select>
+                </div>
+                <div id="ab-hub-card" class="ab-player" data-chapter-id="00_introduction" data-audio-src="audio/ru/00_introduction.mp3" data-duration-mmss="10:38">
+                    <button type="button" class="ab-play-btn" aria-label="Слушать аудиокнигу">
+                        <svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                        <svg class="ab-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                    </button>
+                    <div class="ab-main">
+                        <div class="ab-top-row">
+                            <span class="ab-label"><span id="ab-hub-now">Глава 1. Вступление</span></span>
+                            <span class="ab-time">00:00 / 10:38</span>
+                        </div>
+                        <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Перемотка">
+                    </div>
+                    <div class="ab-controls">
+                        <button type="button" class="ab-ctrl-btn ab-prev-ch" title="Предыдущая глава">⏮</button>
+                        <button type="button" class="ab-ctrl-btn ab-back15" title="-15с">-15с</button>
+                        <button type="button" class="ab-ctrl-btn ab-fwd15" title="+15с">+15с</button>
+                        <button type="button" class="ab-ctrl-btn ab-next-ch" title="Следующая глава">⏭</button>
+                        <button type="button" class="ab-ctrl-btn ab-speed" title="Скорость">1×</button>
+                    </div>
+                </div>
+            </section>
 
             <a href="chapters/52_dhi_hads_niigata_tests.html#pppd-quiz" class="quiz-promo-banner">
                 <div class="quiz-promo-text">

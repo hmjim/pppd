@@ -1,31 +1,33 @@
+const fs = require('fs');
+const path = require('path');
 const https = require('https');
 
 const KEY = '8d7f2a1b5c4e9f3a0d6e8b1c2a4f5d6e';
-const HOST = 'pppd.tech';
-const KEY_LOCATION = `https://${HOST}/pppd/${KEY}.txt`;
 
-const URL_LIST = [
-    `https://${HOST}/pppd/`,
-    `https://${HOST}/pppd/llms.txt`,
-    `https://${HOST}/pppd/llms-full.txt`,
-    `https://${HOST}/pppd/metodichka-pppg.pdf`,
-    `https://${HOST}/pppd/metodichka-pppg.md`,
-    `https://${HOST}/pppd/sitemap.xml`,
-    `https://${HOST}/pppd/chapters/06_vestibular.html`,
-    `https://${HOST}/pppd/chapters/03_baseline_tests.html`,
-    `https://${HOST}/pppd/chapters/30_treatment_overview.html`,
-    `https://${HOST}/pppd/chapters/36_pppg_symptoms.html`,
-    `https://${HOST}/pppd/chapters/37_pppg_dizziness.html`,
-    `https://${HOST}/pppd/chapters/35_psychosomatic_dizziness.html`
+// Read all clean HTML URLs from docs/sitemap.xml (strictly zero .md or .pdf!)
+const sitemapXml = fs.readFileSync(path.join(__dirname, 'docs', 'sitemap.xml'), 'utf8');
+const pppdUrls = [...new Set(
+    [...sitemapXml.matchAll(/<loc>(https:\/\/pppd\.tech\/[^<]+)<\/loc>/g)]
+        .map(m => m[1])
+        .filter(u => !u.endsWith('.pdf') && !u.endsWith('.md'))
+)];
+
+// Legacy mirror URLs on hmjim.github.io (root + /pppd/* 301 redirects, strictly zero .md or .pdf!)
+const legacyUrls = [
+    'https://hmjim.github.io/',
+    'https://hmjim.github.io/pppd/',
+    ...pppdUrls
+        .filter(u => u !== 'https://pppd.tech/')
+        .map(u => u.replace('https://pppd.tech/', 'https://hmjim.github.io/pppd/'))
 ];
 
-function postIndexNow(endpointHost) {
+function postIndexNow(endpointHost, siteHost, urlList) {
     return new Promise((resolve) => {
         const payload = JSON.stringify({
-            host: HOST,
+            host: siteHost,
             key: KEY,
-            keyLocation: KEY_LOCATION,
-            urlList: URL_LIST
+            keyLocation: `https://${siteHost}/${KEY}.txt`,
+            urlList
         });
 
         const req = https.request({
@@ -36,25 +38,25 @@ function postIndexNow(endpointHost) {
                 'Content-Type': 'application/json; charset=utf-8',
                 'Content-Length': Buffer.byteLength(payload)
             },
-            timeout: 10000
+            timeout: 15000
         }, (res) => {
             let data = '';
             res.on('data', chunk => data += chunk);
             res.on('end', () => {
-                console.log(`[IndexNow] ${endpointHost} -> HTTP ${res.statusCode}: ${data || 'OK'}`);
-                resolve({ host: endpointHost, status: res.statusCode, data });
+                console.log(`[IndexNow -> ${endpointHost}] host=${siteHost} (${urlList.length} URLs) -> HTTP ${res.statusCode} ${data || 'OK'}`);
+                resolve({ endpointHost, siteHost, status: res.statusCode, data });
             });
         });
 
         req.on('error', (err) => {
-            console.error(`[IndexNow] ${endpointHost} -> Error: ${err.message}`);
-            resolve({ host: endpointHost, error: err.message });
+            console.error(`[IndexNow -> ${endpointHost}] host=${siteHost} -> Error: ${err.message}`);
+            resolve({ endpointHost, siteHost, error: err.message });
         });
 
         req.on('timeout', () => {
             req.destroy();
-            console.error(`[IndexNow] ${endpointHost} -> Timeout`);
-            resolve({ host: endpointHost, timeout: true });
+            console.error(`[IndexNow -> ${endpointHost}] host=${siteHost} -> Timeout`);
+            resolve({ endpointHost, siteHost, timeout: true });
         });
 
         req.write(payload);
@@ -62,41 +64,15 @@ function postIndexNow(endpointHost) {
     });
 }
 
-function getPing(urlStr, name) {
-    return new Promise((resolve) => {
-        const req = https.get(urlStr, { timeout: 10000 }, (res) => {
-            console.log(`[Ping] ${name} -> HTTP ${res.statusCode}`);
-            resolve({ name, status: res.statusCode });
-        });
-
-        req.on('error', (err) => {
-            console.error(`[Ping] ${name} -> Error: ${err.message}`);
-            resolve({ name, error: err.message });
-        });
-
-        req.on('timeout', () => {
-            req.destroy();
-            console.error(`[Ping] ${name} -> Timeout`);
-            resolve({ name, timeout: true });
-        });
-    });
-}
-
 async function run() {
-    console.log('🚀 Отправка сигналов индексации для краулеров и нейросетей...\n');
+    console.log(`Pushing ${legacyUrls.length} legacy URLs (hmjim.github.io) and ${pppdUrls.length} primary URLs (pppd.tech) via IndexNow...\n`);
 
-    // 1. IndexNow для Bing (ChatGPT, Copilot), Yandex (ЯндексGPT / Нейро)
-    console.log('--- 1. IndexNow API (Bing / ChatGPT / Yandex) ---');
-    await postIndexNow('api.indexnow.org');
-    await postIndexNow('www.bing.com');
-    await postIndexNow('yandex.com');
+    for (const endpoint of ['yandex.com', 'api.indexnow.org', 'www.bing.com']) {
+        await postIndexNow(endpoint, 'hmjim.github.io', legacyUrls);
+        await postIndexNow(endpoint, 'pppd.tech', pppdUrls);
+    }
 
-    // 2. Sitemap Pings
-    console.log('\n--- 2. Sitemap Pings ---');
-    await getPing(`https://www.bing.com/ping?sitemap=https%3A%2F%2F${HOST}%2Fpppd%2Fsitemap.xml`, 'Bing Sitemap');
-    await getPing(`https://www.google.com/ping?sitemap=https%3A%2F%2F${HOST}%2Fpppd%2Fsitemap.xml`, 'Google Sitemap');
-
-    console.log('\n✅ Все пинги отправлены!');
+    console.log('\nDone!');
 }
 
 run();

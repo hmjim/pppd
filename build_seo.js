@@ -38,6 +38,59 @@ async function main() {
 
     const pdfVersion = Date.now();
 
+    // Load Audiobook manifests (if built) so free chapters display exact MM:SS audio duration with zero CLS
+    const FREE_AUDIOBOOK_SET = new Set([
+        '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
+        '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
+        '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
+        '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
+        '44_attention_training', '47_meditation'
+    ]);
+    const audioDurMap = { ru: {}, en: {} };
+    ['ru', 'en'].forEach(lg => {
+        const mp = path.join(__dirname, 'audiobook', lg, `audiobook_manifest_${lg}.json`);
+        if (fs.existsSync(mp)) {
+            try {
+                const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
+                (m.chapters || []).forEach(c => { audioDurMap[lg][c.id] = c.dur_mmss; });
+            } catch (_) {}
+        }
+    });
+
+    function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
+        if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
+        const lg = isEnPage ? 'en' : 'ru';
+        const audioRel = isEnPage ? `../../audio/en/${chapter.id}.mp3` : `../audio/ru/${chapter.id}.mp3`;
+        const mmss = audioDurMap[lg][chapter.id] || '--:--';
+        const playerCard = `
+            <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
+                <button type="button" class="ab-play-btn" aria-label="${isEnPage ? 'Play chapter audio' : 'Слушать главу'}">
+                    <svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <svg class="ab-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                </button>
+                <div class="ab-main">
+                    <div class="ab-top-row">
+                        <span class="ab-label">
+                            <span class="ab-label-badge">${isEnPage ? 'Audiobook' : 'Аудиокнига'}</span>
+                            <span>${isEnPage ? 'Listen to this chapter' : 'Слушать эту главу'}</span>
+                        </span>
+                        <span class="ab-time">00:00 / ${mmss}</span>
+                    </div>
+                    <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="${isEnPage ? 'Seek audio' : 'Перемотка'}">
+                </div>
+                <div class="ab-controls">
+                    <button type="button" class="ab-ctrl-btn ab-back15" title="-15s">-15${isEnPage ? 's' : 'с'}</button>
+                    <button type="button" class="ab-ctrl-btn ab-fwd15" title="+15s">+15${isEnPage ? 's' : 'с'}</button>
+                    <button type="button" class="ab-ctrl-btn ab-speed" title="${isEnPage ? 'Playback speed' : 'Скорость'}">1×</button>
+                </div>
+            </div>`;
+        const epigraphRe = /(<h1[^>]*>[\s\S]*?<\/h1>\s*<p><em>[\s\S]*?<\/em><\/p>)/i;
+        if (epigraphRe.test(html)) {
+            return html.replace(epigraphRe, `$1\n${playerCard}`);
+        }
+        return html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/i, `$1\n${playerCard}`);
+    }
+
     // Read and minify CSS
     const cssPath = path.join(DOCS_DIR, 'css', 'style.css');
     const cssContent = fs.readFileSync(cssPath, 'utf8');
@@ -3095,9 +3148,10 @@ async function main() {
         const tocHTML = visibleChapters.map((ch, i) => {
             const chUrl = `${ch.id}.html`;
             const isActive = ch.id === chapter.id;
+            const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
             const moduleHeader = (ch.module && (i === 0 || visibleChapters[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
-            return `${moduleHeader}<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}">${ch.title}</a>`;
+            return `${moduleHeader}<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}">${ch.title}${hasAudio ? '<span class="toc-audio-icon" title="Audio">🎧</span>' : ''}</a>`;
         }).join('\n');
 
         // Language Switcher Buttons with SVG flags (Icons only)
@@ -3254,6 +3308,13 @@ async function main() {
                     <span>${isEn ? 'PPPD Online Tests' : 'Онлайн-тесты ПППГ'}</span>
                 </span>
                 <span class="sidebar-tests-badge">${isEn ? '3 scales' : '3 шкалы'}</span>
+            </a>
+            <a href="${isIndex ? '#audiobook' : '../#audiobook'}" class="sidebar-tests-btn sidebar-audio-btn" title="${isEn ? 'Listen to Free 16-Chapter Audiobook' : 'Слушать бесплатную аудиокнигу (16 глав)'}">
+                <span class="sidebar-tests-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    <span>${isEn ? 'Free Audiobook' : 'Аудиокнига'}</span>
+                </span>
+                <span class="sidebar-tests-badge">${isEn ? '16 ch' : '16 глав'}</span>
             </a>
         </div>
         <nav id="toc" class="toc" aria-label="${isEn ? 'Table of Contents' : 'Оглавление'}">
@@ -3424,6 +3485,81 @@ async function main() {
             }
             var offerBox = document.getElementById('article-offer');
             if (offerBox) offerBox.style.display = 'none';
+        }
+
+        // Hydrate 2026 Inline Audiobook Chapter Player if present on this free chapter
+        var abCard = document.querySelector('.ab-player');
+        if (abCard && abCard.dataset.audioSrc) {
+            var chId = abCard.dataset.chapterId || 'ch';
+            var playBtn = abCard.querySelector('.ab-play-btn');
+            var icPlay = abCard.querySelector('.ab-icon-play');
+            var icPause = abCard.querySelector('.ab-icon-pause');
+            var timeEl = abCard.querySelector('.ab-time');
+            var seekEl = abCard.querySelector('.ab-seek');
+            var backBtn = abCard.querySelector('.ab-back15');
+            var fwdBtn = abCard.querySelector('.ab-fwd15');
+            var speedBtn = abCard.querySelector('.ab-speed');
+            var preDur = abCard.dataset.durationMmss || '--:--';
+            var speeds = [1, 1.25, 1.5, 1.75, 2];
+            var savedSpeed = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
+            if (speeds.indexOf(savedSpeed) === -1) savedSpeed = 1;
+            if (speedBtn) speedBtn.textContent = savedSpeed + '×';
+            var posKey = 'ab_pos_${isEn ? 'en' : 'ru'}_' + chId;
+            var audio = new Audio();
+            audio.preload = 'metadata';
+            audio.src = abCard.dataset.audioSrc;
+            audio.playbackRate = savedSpeed;
+            var lastSave = 0;
+            function fmtT(sec) {
+                if (!isFinite(sec) || sec < 0) return '00:00';
+                var s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
+                return (m < 10 ? '0' + m : '' + m) + ':' + (r < 10 ? '0' + r : '' + r);
+            }
+            function syncAb() {
+                var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+                var cur = audio.currentTime || 0;
+                var pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+                seekEl.value = Math.round(pct * 10);
+                seekEl.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
+                timeEl.textContent = fmtT(cur) + ' / ' + (dur > 0 ? fmtT(dur) : preDur);
+            }
+            audio.addEventListener('loadedmetadata', function() {
+                var sp = parseFloat(localStorage.getItem(posKey) || '0');
+                if (sp > 3 && isFinite(audio.duration) && sp < audio.duration - 8) audio.currentTime = sp;
+                syncAb();
+            });
+            audio.addEventListener('timeupdate', function() {
+                syncAb();
+                var now = Date.now();
+                if (now - lastSave > 3000) { lastSave = now; localStorage.setItem(posKey, String(Math.floor(audio.currentTime))); }
+            });
+            audio.addEventListener('play', function() {
+                icPlay.style.display = 'none'; icPause.style.display = '';
+                audio.playbackRate = savedSpeed;
+                if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+                    try {
+                        navigator.mediaSession.metadata = new MediaMetadata({
+                            title: abCard.dataset.chapterTitle || document.title,
+                            artist: '${isEn ? 'Maxim' : 'Максим'}',
+                            album: '${isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)'}'
+                        });
+                    } catch(_) {}
+                }
+            });
+            audio.addEventListener('pause', function() { icPlay.style.display = ''; icPause.style.display = 'none'; });
+            audio.addEventListener('ended', function() { icPlay.style.display = ''; icPause.style.display = 'none'; localStorage.removeItem(posKey); });
+            playBtn.addEventListener('click', function() { if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
+            seekEl.addEventListener('input', function() {
+                if (isFinite(audio.duration) && audio.duration > 0) { audio.currentTime = (parseFloat(seekEl.value) / 1000) * audio.duration; syncAb(); }
+            });
+            backBtn.addEventListener('click', function() { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15); syncAb(); });
+            fwdBtn.addEventListener('click', function() { if (isFinite(audio.duration)) { audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 15); syncAb(); } });
+            speedBtn.addEventListener('click', function() {
+                savedSpeed = speeds[(speeds.indexOf(savedSpeed) + 1) % speeds.length];
+                audio.playbackRate = savedSpeed;
+                speedBtn.textContent = savedSpeed + '×';
+                localStorage.setItem('ab_playback_speed', String(savedSpeed));
+            });
         }
     })();
     </script>
@@ -3717,7 +3853,7 @@ async function main() {
             const srcPath = path.join(SRC_RU_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
                 const md = fs.readFileSync(srcPath, 'utf8');
-                htmlContent = wrapTables(marked.parse(md));
+                htmlContent = injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, false);
                 if (chapter.id === '52_dhi_hads_niigata_tests') {
                     htmlContent = injectClinicalTestsSuite(htmlContent, false);
                 } else if (chapter.id === '03_baseline_tests') {
@@ -3921,7 +4057,7 @@ async function main() {
             const srcPath = path.join(SRC_EN_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
                 const md = fs.readFileSync(srcPath, 'utf8');
-                htmlContent = wrapTables(marked.parse(md));
+                htmlContent = injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, true);
                 if (chapter.id === '52_dhi_hads_niigata_tests') {
                     htmlContent = injectClinicalTestsSuite(htmlContent, true);
                 } else if (chapter.id === '03_baseline_tests') {
@@ -3944,9 +4080,10 @@ async function main() {
         const visibleRu = CHAPTERS_RU.filter(ch => !ch.hidden);
         const indexTocHTML = visibleRu.map((ch, i) => {
             const chUrl = `chapters/${ch.id}.html`;
+            const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
             const moduleHeader = (ch.module && (i === 0 || visibleRu[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
-            return `${moduleHeader}<a class="toc-item" href="${chUrl}">${ch.title}</a>`;
+            return `${moduleHeader}<a class="toc-item" href="${chUrl}">${ch.title}${hasAudio ? '<span class="toc-audio-icon" title="Аудиоверсия">🎧</span>' : ''}</a>`;
         }).join('\n');
 
         const updatedHtml = templateHtml
@@ -3964,9 +4101,10 @@ async function main() {
         const visibleEn = CHAPTERS_EN.filter(ch => !ch.hidden);
         const indexTocHTML = visibleEn.map((ch, i) => {
             const chUrl = `chapters/${ch.id}.html`;
+            const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
             const moduleHeader = (ch.module && (i === 0 || visibleEn[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
-            return `${moduleHeader}<a class="toc-item" href="${chUrl}">${ch.title}</a>`;
+            return `${moduleHeader}<a class="toc-item" href="${chUrl}">${ch.title}${hasAudio ? '<span class="toc-audio-icon" title="Audiobook">🎧</span>' : ''}</a>`;
         }).join('\n');
 
         const updatedHtml = templateHtml

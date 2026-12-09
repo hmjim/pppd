@@ -111,6 +111,186 @@ const isEn = document.documentElement.lang === 'en' || window.location.pathname.
 const CHAPTERS = isEn ? CHAPTERS_EN : CHAPTERS_RU;
 const LICENSE_KEY_STORAGE = isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key';
 
+const FREE_AUDIOBOOK_CHAPTERS = new Set([
+    '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
+    '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
+    '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
+    '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
+    '44_attention_training', '47_meditation'
+]);
+
+let activeChapterAudio = null;
+
+function resolveChapterAudioSrc(chId) {
+    const langDir = isEn ? 'en' : 'ru';
+    const path = window.location.pathname;
+    if (path.includes('/en/chapters/')) return `../../audio/en/${chId}.mp3`;
+    if (path.includes('/chapters/')) return `../audio/${langDir}/${chId}.mp3`;
+    if (path.includes('/en/')) return `../audio/en/${chId}.mp3`;
+    return `audio/${langDir}/${chId}.mp3`;
+}
+
+function formatAudioTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '00:00';
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return (m < 10 ? '0' + m : '' + m) + ':' + (r < 10 ? '0' + r : '' + r);
+}
+
+function mountChapterAudioPlayer(chapterEl, ch) {
+    if (!chapterEl || !ch || !FREE_AUDIOBOOK_CHAPTERS.has(ch.id)) return;
+    if (activeChapterAudio) {
+        try { activeChapterAudio.pause(); } catch (_) {}
+        activeChapterAudio = null;
+    }
+    let card = chapterEl.querySelector('.ab-player');
+    const srcUrl = resolveChapterAudioSrc(ch.id);
+    if (!card) {
+        card = document.createElement('div');
+        card.className = 'ab-player';
+        card.dataset.chapterId = ch.id;
+        card.dataset.audioSrc = srcUrl;
+        card.innerHTML = `
+            <button type="button" class="ab-play-btn" aria-label="${isEn ? 'Play chapter audio' : 'Слушать главу'}">
+                <svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <svg class="ab-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+            <div class="ab-main">
+                <div class="ab-top-row">
+                    <span class="ab-label">
+                        <span class="ab-label-badge">${isEn ? 'Audiobook' : 'Аудиокнига'}</span>
+                        <span>${isEn ? 'Listen to this chapter' : 'Слушать эту главу'}</span>
+                    </span>
+                    <span class="ab-time">00:00 / --:--</span>
+                </div>
+                <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="${isEn ? 'Seek audio' : 'Перемотка'}">
+            </div>
+            <div class="ab-controls">
+                <button type="button" class="ab-ctrl-btn ab-back15" title="-15s">-15${isEn ? 's' : 'с'}</button>
+                <button type="button" class="ab-ctrl-btn ab-fwd15" title="+15s">+15${isEn ? 's' : 'с'}</button>
+                <button type="button" class="ab-ctrl-btn ab-speed" title="${isEn ? 'Playback speed' : 'Скорость'}">1×</button>
+            </div>
+        `;
+        const h1 = chapterEl.querySelector('h1');
+        if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === 'P' && h1.nextElementSibling.querySelector('em')) {
+            h1.nextElementSibling.insertAdjacentElement('afterend', card);
+        } else if (h1) {
+            h1.insertAdjacentElement('afterend', card);
+        } else {
+            chapterEl.prepend(card);
+        }
+    }
+
+    const playBtn = card.querySelector('.ab-play-btn');
+    const icPlay = card.querySelector('.ab-icon-play');
+    const icPause = card.querySelector('.ab-icon-pause');
+    const timeEl = card.querySelector('.ab-time');
+    const seekEl = card.querySelector('.ab-seek');
+    const backBtn = card.querySelector('.ab-back15');
+    const fwdBtn = card.querySelector('.ab-fwd15');
+    const speedBtn = card.querySelector('.ab-speed');
+
+    const speeds = [1, 1.25, 1.5, 1.75, 2];
+    let savedSpeed = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
+    if (!speeds.includes(savedSpeed)) savedSpeed = 1;
+    speedBtn.textContent = savedSpeed + '×';
+
+    const posKey = `ab_pos_${isEn ? 'en' : 'ru'}_${ch.id}`;
+    const audio = new Audio();
+    audio.preload = 'metadata';
+    audio.src = card.dataset.audioSrc || srcUrl;
+    audio.playbackRate = savedSpeed;
+    activeChapterAudio = audio;
+
+    let preDur = card.dataset.durationMmss || '--:--';
+    let lastSave = 0;
+
+    function syncUI() {
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        const cur = audio.currentTime || 0;
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        seekEl.value = Math.round(pct * 10);
+        seekEl.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
+        timeEl.textContent = formatAudioTime(cur) + ' / ' + (dur > 0 ? formatAudioTime(dur) : preDur);
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+        const savedPos = parseFloat(localStorage.getItem(posKey) || '0');
+        if (savedPos > 3 && isFinite(audio.duration) && savedPos < audio.duration - 8) {
+            audio.currentTime = savedPos;
+        }
+        syncUI();
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        syncUI();
+        const now = Date.now();
+        if (now - lastSave > 3000) {
+            lastSave = now;
+            localStorage.setItem(posKey, String(Math.floor(audio.currentTime)));
+        }
+    });
+
+    audio.addEventListener('play', () => {
+        icPlay.style.display = 'none';
+        icPause.style.display = '';
+        audio.playbackRate = savedSpeed;
+        if ('mediaSession' in navigator) {
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: ch.title,
+                    artist: isEn ? 'Maxim' : 'Максим',
+                    album: isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)',
+                });
+            } catch (_) {}
+        }
+    });
+
+    audio.addEventListener('pause', () => {
+        icPlay.style.display = '';
+        icPause.style.display = 'none';
+    });
+
+    audio.addEventListener('ended', () => {
+        icPlay.style.display = '';
+        icPause.style.display = 'none';
+        localStorage.removeItem(posKey);
+    });
+
+    playBtn.addEventListener('click', () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+    });
+
+    seekEl.addEventListener('input', () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (parseFloat(seekEl.value) / 1000) * audio.duration;
+            syncUI();
+        }
+    });
+
+    backBtn.addEventListener('click', () => {
+        audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15);
+        syncUI();
+    });
+
+    fwdBtn.addEventListener('click', () => {
+        if (isFinite(audio.duration)) {
+            audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 15);
+            syncUI();
+        }
+    });
+
+    speedBtn.addEventListener('click', () => {
+        const nextIdx = (speeds.indexOf(savedSpeed) + 1) % speeds.length;
+        savedSpeed = speeds[nextIdx];
+        audio.playbackRate = savedSpeed;
+        speedBtn.textContent = savedSpeed + '×';
+        localStorage.setItem('ab_playback_speed', String(savedSpeed));
+    });
+}
+
 let currentIndex = 0;
 
 // ── Update TOC URLs to Prevent Double /chapters/ Nesting ──
@@ -509,6 +689,8 @@ async function loadChapter(index) {
                     w.appendChild(t);
                 });
 
+                mountChapterAudioPlayer(chapterEl, ch);
+
                 if (isLicensed) {
                     const isSubdir = window.location.pathname.includes('/chapters/');
                     const pdfFile = isEn ? 'e_8b3a9c72d1f40e56.pdf' : 'r_015744dc3f28b49e.pdf';
@@ -786,7 +968,169 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize non-intrusive consultation toast
     initConsultToast();
+
+    // Initialize landing 16-chapter audiobook playlist hub
+    initLandingAudiobookHub();
 });
+
+function initLandingAudiobookHub() {
+    const hub = document.getElementById('audiobook');
+    const sel = document.getElementById('ab-hub-select');
+    const card = document.getElementById('ab-hub-card');
+    const nowEl = document.getElementById('ab-hub-now');
+    const readLink = document.getElementById('ab-hub-read-link');
+    if (!hub || !sel || !card) return;
+
+    const playBtn = card.querySelector('.ab-play-btn');
+    const icPlay = card.querySelector('.ab-icon-play');
+    const icPause = card.querySelector('.ab-icon-pause');
+    const timeEl = card.querySelector('.ab-time');
+    const seekEl = card.querySelector('.ab-seek');
+    const backBtn = card.querySelector('.ab-back15');
+    const fwdBtn = card.querySelector('.ab-fwd15');
+    const prevBtn = card.querySelector('.ab-prev-ch');
+    const nextBtn = card.querySelector('.ab-next-ch');
+    const speedBtn = card.querySelector('.ab-speed');
+
+    const speeds = [1, 1.25, 1.5, 1.75, 2];
+    let savedSpeed = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
+    if (!speeds.includes(savedSpeed)) savedSpeed = 1;
+    speedBtn.textContent = savedSpeed + '×';
+
+    const lastChKey = `ab_hub_ch_${isEn ? 'en' : 'ru'}`;
+    const savedCh = localStorage.getItem(lastChKey);
+    if (savedCh && Array.from(sel.options).some(o => o.value === savedCh)) {
+        sel.value = savedCh;
+    }
+
+    const audio = new Audio();
+    audio.preload = 'metadata';
+    let lastSave = 0;
+
+    function currentPosKey() {
+        return `ab_pos_${isEn ? 'en' : 'ru'}_${sel.value}`;
+    }
+
+    function currentPreDur() {
+        const opt = sel.options[sel.selectedIndex];
+        return (opt && opt.dataset.dur) ? opt.dataset.dur : '--:--';
+    }
+
+    function syncHubUI() {
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+        const cur = audio.currentTime || 0;
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        seekEl.value = Math.round(pct * 10);
+        seekEl.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
+        timeEl.textContent = formatAudioTime(cur) + ' / ' + (dur > 0 ? formatAudioTime(dur) : currentPreDur());
+    }
+
+    function loadSelectedChapter(autoPlay) {
+        const chId = sel.value;
+        const opt = sel.options[sel.selectedIndex];
+        const labelClean = opt ? opt.textContent.replace(/\s*\(\d+:\d+\)\s*$/, '') : chId;
+        if (nowEl) nowEl.textContent = (isEn ? 'Chapter ' : 'Глава ') + labelClean;
+        if (readLink) readLink.href = `chapters/${chId}.html`;
+        localStorage.setItem(lastChKey, chId);
+
+        if (activeChapterAudio && activeChapterAudio !== audio) {
+            try { activeChapterAudio.pause(); } catch (_) {}
+        }
+        activeChapterAudio = audio;
+        audio.src = resolveChapterAudioSrc(chId);
+        audio.playbackRate = savedSpeed;
+        syncHubUI();
+        if (autoPlay) {
+            audio.play().catch(() => {});
+        }
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+        const savedPos = parseFloat(localStorage.getItem(currentPosKey()) || '0');
+        if (savedPos > 3 && isFinite(audio.duration) && savedPos < audio.duration - 8) {
+            audio.currentTime = savedPos;
+        }
+        syncHubUI();
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        syncHubUI();
+        const now = Date.now();
+        if (now - lastSave > 3000) {
+            lastSave = now;
+            localStorage.setItem(currentPosKey(), String(Math.floor(audio.currentTime)));
+        }
+    });
+
+    audio.addEventListener('play', () => {
+        icPlay.style.display = 'none';
+        icPause.style.display = '';
+        audio.playbackRate = savedSpeed;
+    });
+
+    audio.addEventListener('pause', () => {
+        icPlay.style.display = '';
+        icPause.style.display = 'none';
+    });
+
+    audio.addEventListener('ended', () => {
+        localStorage.removeItem(currentPosKey());
+        if (sel.selectedIndex < sel.options.length - 1) {
+            sel.selectedIndex += 1;
+            loadSelectedChapter(true);
+        } else {
+            icPlay.style.display = '';
+            icPause.style.display = 'none';
+        }
+    });
+
+    sel.addEventListener('change', () => loadSelectedChapter(!audio.paused));
+    playBtn.addEventListener('click', () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+    });
+    seekEl.addEventListener('input', () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (parseFloat(seekEl.value) / 1000) * audio.duration;
+            syncHubUI();
+        }
+    });
+    backBtn.addEventListener('click', () => {
+        audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15);
+        syncHubUI();
+    });
+    fwdBtn.addEventListener('click', () => {
+        if (isFinite(audio.duration)) {
+            audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 15);
+            syncHubUI();
+        }
+    });
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            if (sel.selectedIndex > 0) {
+                sel.selectedIndex -= 1;
+                loadSelectedChapter(true);
+            }
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            if (sel.selectedIndex < sel.options.length - 1) {
+                sel.selectedIndex += 1;
+                loadSelectedChapter(true);
+            }
+        });
+    }
+    speedBtn.addEventListener('click', () => {
+        const idx = (speeds.indexOf(savedSpeed) + 1) % speeds.length;
+        savedSpeed = speeds[idx];
+        audio.playbackRate = savedSpeed;
+        speedBtn.textContent = savedSpeed + '×';
+        localStorage.setItem('ab_playback_speed', String(savedSpeed));
+    });
+
+    loadSelectedChapter(false);
+}
 
 // ── Non-Intrusive Consultation Toast Functions ──
 function initConsultToast() {
