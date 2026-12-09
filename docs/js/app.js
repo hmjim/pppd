@@ -120,6 +120,19 @@ const FREE_AUDIOBOOK_CHAPTERS = new Set([
 ]);
 
 let activeChapterAudio = null;
+let activePlayingChapterId = null;
+
+function syncSidebarAudioButtons(playingChId) {
+    activePlayingChapterId = playingChId || null;
+    document.querySelectorAll('.toc-audio-btn').forEach(btn => {
+        const active = !!(playingChId && btn.dataset.audioCh === playingChId);
+        btn.classList.toggle('is-playing', active);
+        const hp = btn.querySelector('.toc-ic-hp');
+        const ps = btn.querySelector('.toc-ic-ps');
+        if (hp) hp.style.display = active ? 'none' : '';
+        if (ps) ps.style.display = active ? '' : 'none';
+    });
+}
 
 function resolveChapterAudioSrc(chId) {
     const langDir = isEn ? 'en' : 'ru';
@@ -233,6 +246,7 @@ function mountChapterAudioPlayer(chapterEl, ch) {
     });
 
     audio.addEventListener('play', () => {
+        syncSidebarAudioButtons(ch.id);
         icPlay.style.display = 'none';
         icPause.style.display = '';
         audio.playbackRate = savedSpeed;
@@ -250,12 +264,14 @@ function mountChapterAudioPlayer(chapterEl, ch) {
     audio.addEventListener('pause', () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
+        if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
     });
 
     audio.addEventListener('ended', () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
         localStorage.removeItem(posKey);
+        if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
     });
 
     playBtn.addEventListener('click', () => {
@@ -352,7 +368,21 @@ function buildTOC() {
 
         const link = document.createElement('a');
         link.className = 'toc-item';
-        link.textContent = ch.title;
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'toc-item-title';
+        titleSpan.textContent = ch.title;
+        link.appendChild(titleSpan);
+        if (FREE_AUDIOBOOK_CHAPTERS.has(ch.id)) {
+            const btn = document.createElement('span');
+            btn.setAttribute('role', 'button');
+            btn.setAttribute('tabindex', '0');
+            btn.className = 'toc-audio-btn';
+            btn.dataset.audioCh = ch.id;
+            btn.dataset.audioTitle = ch.title;
+            btn.title = isEn ? 'Play chapter audio' : 'Включить озвучку главы';
+            btn.innerHTML = `<svg class="toc-ic-hp" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><svg class="toc-ic-ps" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+            link.appendChild(btn);
+        }
         link.dataset.index = i;
         const isSubdir = window.location.pathname.includes('/chapters/');
         link.href = isSubdir ? (ch.id + '.html') : ('chapters/' + ch.id + '.html');
@@ -969,9 +999,173 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize non-intrusive consultation toast
     initConsultToast();
 
-    // Initialize landing 16-chapter audiobook playlist hub
+    // Initialize landing 16-chapter audiobook playlist hub & sidebar headphone play buttons
     initLandingAudiobookHub();
+    initSidebarHeadphonePlay();
 });
+
+let landingHubControl = null;
+
+function initSidebarHeadphonePlay() {
+    let dockEl = null, dockAudio = null, dockChId = null, dockLastSave = 0;
+    const speeds = [1, 1.25, 1.5, 1.75, 2];
+    const getSpd = () => {
+        const s = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
+        return speeds.includes(s) ? s : 1;
+    };
+
+    function openOrToggleDock(chId, title, preDur) {
+        if (dockAudio && dockChId === chId) {
+            if (dockAudio.paused) dockAudio.play().catch(() => {});
+            else dockAudio.pause();
+            return;
+        }
+        if (activeChapterAudio && activeChapterAudio !== dockAudio) {
+            try { activeChapterAudio.pause(); } catch (_) {}
+        }
+        if (!dockEl) {
+            const isSubdir = window.location.pathname.includes('/chapters/');
+            const abPageHref = isSubdir ? 'audiobook.html' : 'chapters/audiobook.html';
+            dockEl = document.createElement('div');
+            dockEl.className = 'ab-dock';
+            dockEl.innerHTML = `
+                <button type="button" class="ab-play-btn ab-dk-play" aria-label="Play">
+                    <svg class="ab-dk-ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <svg class="ab-dk-ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                </button>
+                <div class="ab-main">
+                    <div class="ab-top-row">
+                        <span class="ab-label"><span class="ab-label-badge">🎧</span><span class="ab-dk-title"></span></span>
+                        <span class="ab-time ab-dk-time">00:00 / --:--</span>
+                    </div>
+                    <input type="range" class="ab-seek ab-dk-seek" min="0" max="1000" value="0">
+                </div>
+                <div class="ab-controls">
+                    <button type="button" class="ab-ctrl-btn ab-dk-b15">-15${isEn ? 's' : 'с'}</button>
+                    <button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>
+                    <button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>
+                    <a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>
+                    <a href="${abPageHref}" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All 16 chapters' : 'Все 16 глав'}">☰ 16</a>
+                    <button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>
+                </div>`;
+            document.body.appendChild(dockEl);
+            dockAudio = new Audio();
+            dockAudio.preload = 'metadata';
+
+            const dkPlay = dockEl.querySelector('.ab-dk-play');
+            const dkIcP = dockEl.querySelector('.ab-dk-ic-play');
+            const dkIcS = dockEl.querySelector('.ab-dk-ic-pause');
+            const dkTime = dockEl.querySelector('.ab-dk-time');
+            const dkSeek = dockEl.querySelector('.ab-dk-seek');
+            const dkB15 = dockEl.querySelector('.ab-dk-b15');
+            const dkF15 = dockEl.querySelector('.ab-dk-f15');
+            const dkSpd = dockEl.querySelector('.ab-dk-spd');
+            const dkClose = dockEl.querySelector('.ab-dk-close');
+            const lg = isEn ? 'en' : 'ru';
+
+            function syncDk() {
+                const dur = isFinite(dockAudio.duration) && dockAudio.duration > 0 ? dockAudio.duration : 0;
+                const cur = dockAudio.currentTime || 0;
+                const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+                dkSeek.value = Math.round(pct * 10);
+                dkSeek.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
+                dkTime.textContent = formatAudioTime(cur) + ' / ' + (dur > 0 ? formatAudioTime(dur) : (dockEl.dataset.preDur || '--:--'));
+            }
+            dockAudio.addEventListener('loadedmetadata', () => {
+                const sp = parseFloat(localStorage.getItem(`ab_pos_${lg}_${dockChId}`) || '0');
+                if (sp > 3 && isFinite(dockAudio.duration) && sp < dockAudio.duration - 8) dockAudio.currentTime = sp;
+                syncDk();
+            });
+            dockAudio.addEventListener('timeupdate', () => {
+                syncDk();
+                const now = Date.now();
+                if (now - dockLastSave > 3000 && dockChId) {
+                    dockLastSave = now;
+                    localStorage.setItem(`ab_pos_${lg}_${dockChId}`, String(Math.floor(dockAudio.currentTime)));
+                }
+            });
+            dockAudio.addEventListener('play', () => {
+                if (activeChapterAudio && activeChapterAudio !== dockAudio) {
+                    try { activeChapterAudio.pause(); } catch (_) {}
+                }
+                activeChapterAudio = dockAudio;
+                dockEl.style.display = 'flex';
+                syncSidebarAudioButtons(dockChId);
+                dkIcP.style.display = 'none';
+                dkIcS.style.display = '';
+                const s = getSpd();
+                dockAudio.playbackRate = s;
+                dkSpd.textContent = s + '×';
+            });
+            dockAudio.addEventListener('pause', () => {
+                dkIcP.style.display = '';
+                dkIcS.style.display = 'none';
+                if (activeChapterAudio === dockAudio) syncSidebarAudioButtons(null);
+            });
+            dockAudio.addEventListener('ended', () => {
+                dkIcP.style.display = '';
+                dkIcS.style.display = 'none';
+                if (dockChId) localStorage.removeItem(`ab_pos_${lg}_${dockChId}`);
+                if (activeChapterAudio === dockAudio) syncSidebarAudioButtons(null);
+            });
+            dkPlay.addEventListener('click', () => {
+                if (dockAudio.paused) dockAudio.play().catch(() => {});
+                else dockAudio.pause();
+            });
+            dkSeek.addEventListener('input', () => {
+                if (isFinite(dockAudio.duration) && dockAudio.duration > 0) {
+                    dockAudio.currentTime = (parseFloat(dkSeek.value) / 1000) * dockAudio.duration;
+                    syncDk();
+                }
+            });
+            dkB15.addEventListener('click', () => { dockAudio.currentTime = Math.max(0, (dockAudio.currentTime || 0) - 15); syncDk(); });
+            dkF15.addEventListener('click', () => { if (isFinite(dockAudio.duration)) { dockAudio.currentTime = Math.min(dockAudio.duration, (dockAudio.currentTime || 0) + 15); syncDk(); } });
+            dkSpd.addEventListener('click', () => {
+                const nxt = speeds[(speeds.indexOf(getSpd()) + 1) % speeds.length];
+                dockAudio.playbackRate = nxt;
+                dkSpd.textContent = nxt + '×';
+                localStorage.setItem('ab_playback_speed', String(nxt));
+            });
+            dkClose.addEventListener('click', () => {
+                try { dockAudio.pause(); } catch (_) {}
+                syncSidebarAudioButtons(null);
+                dockEl.style.display = 'none';
+            });
+        }
+        const isSubdir = window.location.pathname.includes('/chapters/');
+        dockChId = chId;
+        dockEl.dataset.preDur = preDur || '--:--';
+        dockEl.style.display = 'flex';
+        dockEl.querySelector('.ab-dk-title').textContent = title || chId;
+        dockEl.querySelector('.ab-dk-read').href = isSubdir ? `${chId}.html` : `chapters/${chId}.html`;
+        dockEl.querySelector('.ab-dk-spd').textContent = getSpd() + '×';
+        dockAudio.src = resolveChapterAudioSrc(chId);
+        dockAudio.playbackRate = getSpd();
+        dockAudio.play().catch(() => {});
+    }
+
+    document.querySelectorAll('.toc-audio-btn').forEach(btn => {
+        const trigger = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const cid = btn.dataset.audioCh;
+            if (!cid) return;
+            if (window.innerWidth <= 900) closeSidebar();
+            const hub = document.getElementById('audiobook');
+            const rect = hub ? hub.getBoundingClientRect() : null;
+            const hubInView = !!(hub && hub.offsetParent !== null && rect && rect.bottom > 80 && rect.top < window.innerHeight - 60);
+            if (landingHubControl && hubInView && (!dockEl || dockEl.style.display === 'none')) {
+                landingHubControl.playOrToggleChapter(cid);
+            } else {
+                openOrToggleDock(cid, btn.dataset.audioTitle, btn.dataset.audioDur);
+            }
+        };
+        btn.addEventListener('click', trigger);
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') trigger(e);
+        });
+    });
+}
 
 function initLandingAudiobookHub() {
     const hub = document.getElementById('audiobook');
@@ -1063,6 +1257,11 @@ function initLandingAudiobookHub() {
     });
 
     audio.addEventListener('play', () => {
+        if (activeChapterAudio && activeChapterAudio !== audio) {
+            try { activeChapterAudio.pause(); } catch (_) {}
+        }
+        activeChapterAudio = audio;
+        syncSidebarAudioButtons(sel.value);
         icPlay.style.display = 'none';
         icPause.style.display = '';
         audio.playbackRate = savedSpeed;
@@ -1071,6 +1270,7 @@ function initLandingAudiobookHub() {
     audio.addEventListener('pause', () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
+        if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
     });
 
     audio.addEventListener('ended', () => {
@@ -1081,6 +1281,7 @@ function initLandingAudiobookHub() {
         } else {
             icPlay.style.display = '';
             icPause.style.display = 'none';
+            if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
         }
     });
 
@@ -1128,6 +1329,23 @@ function initLandingAudiobookHub() {
         speedBtn.textContent = savedSpeed + '×';
         localStorage.setItem('ab_playback_speed', String(savedSpeed));
     });
+
+    landingHubControl = {
+        playOrToggleChapter(chId) {
+            if (sel.value === chId && !audio.paused) {
+                audio.pause();
+                return;
+            }
+            if (Array.from(sel.options).some(o => o.value === chId)) {
+                if (sel.value !== chId) {
+                    sel.value = chId;
+                    loadSelectedChapter(true);
+                } else {
+                    audio.play().catch(() => {});
+                }
+            }
+        }
+    };
 
     loadSelectedChapter(false);
 }

@@ -73,6 +73,7 @@ async function main() {
                         <span class="ab-label">
                             <span class="ab-label-badge">${isEnPage ? 'Audiobook' : 'Аудиокнига'}</span>
                             <span>${isEnPage ? 'Listen to this chapter' : 'Слушать эту главу'}</span>
+                            <a href="audiobook.html" class="ab-all-link">${isEnPage ? 'All 16 chapters →' : 'Все 16 глав →'}</a>
                         </span>
                         <span class="ab-time">00:00 / ${mmss}</span>
                     </div>
@@ -89,6 +90,117 @@ async function main() {
             return html.replace(epigraphRe, `$1\n${playerCard}`);
         }
         return html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/i, `$1\n${playerCard}`);
+    }
+
+    const TOC_HEADPHONE_SVG = `<svg class="toc-ic-hp" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
+    const TOC_PAUSE_SVG = `<svg class="toc-ic-ps" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+
+    function renderTocItemHTML(ch, chUrl, isActive, isEnToc) {
+        const lg = isEnToc ? 'en' : 'ru';
+        const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
+        const dur = audioDurMap[lg][ch.id] || '';
+        const cleanTitle = String(ch.title || '').replace(/"/g, '&quot;');
+        const tip = isEnToc
+            ? `Play chapter audio${dur ? ' (' + dur + ')' : ''}`
+            : `Включить озвучку главы${dur ? ' (' + dur + ')' : ''}`;
+        const btn = hasAudio
+            ? `<span role="button" tabindex="0" class="toc-audio-btn" data-audio-ch="${ch.id}" data-audio-title="${cleanTitle}" data-audio-dur="${dur}" title="${tip}" aria-label="${tip}">${TOC_HEADPHONE_SVG}${TOC_PAUSE_SVG}</span>`
+            : '';
+        return `<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}"><span class="toc-item-title">${ch.title}</span>${btn}</a>`;
+    }
+
+    function buildAudiobookStudioHTML(isEnPage, chaptersList) {
+        const lg = isEnPage ? 'en' : 'ru';
+        const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
+        const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
+        const audioBase = isEnPage ? '../../audio/en/' : '../audio/ru/';
+        const totalDurText = isEnPage ? '16 chapters · 4h 46m' : '16 глав · 4 ч 07 мин';
+        const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
+        const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
+
+        let lastMod = '__INIT__';
+        const tracksHTML = freeList.map((ch, idx) => {
+            const numStr = String(idx + 1).padStart(2, '0');
+            const dur = audioDurMap[lg][ch.id] || '--:--';
+            const modLabel = ch.module || (isEnPage ? 'Introduction' : 'Вступление');
+            let groupHeader = '';
+            if (modLabel !== lastMod) {
+                lastMod = modLabel;
+                groupHeader = `<div class="ab-tracklist-group">${modLabel}</div>`;
+            }
+            const safeTitle = String(ch.title).replace(/"/g, '&quot;');
+            return `${groupHeader}
+                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3" data-dur="${dur}">
+                    <span class="ab-track-idx">
+                        <span class="ab-trk-num">${numStr}</span>
+                        <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                        <svg class="ab-trk-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+                    </span>
+                    <div class="ab-track-info">
+                        <span class="ab-track-title">${idx + 1}. ${ch.title}</span>
+                        <span class="ab-track-sub" data-default-sub="${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}">${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}</span>
+                    </div>
+                    <div class="ab-track-right">
+                        <span class="ab-track-dur">${dur}</span>
+                        <a href="${ch.id}.html" class="ab-track-read" onclick="event.stopPropagation()" title="${isEnPage ? 'Read chapter text' : 'Открыть текст главы'}">${isEnPage ? 'Text →' : 'Текст →'}</a>
+                    </div>
+                </div>`;
+        }).join('\n');
+
+        return `
+            <h1>${isEnPage ? '“Point of Support” — Free Audiobook' : 'Аудиокнига «Точка Опоры»'}</h1>
+            <p><em>${isEnPage
+                ? 'All 16 free foundational chapters narrated in studio quality (4 hours 46 minutes). Auto-advances across chapters and remembers where you left off.'
+                : 'Все 16 бесплатных глав книги в студийной озвучке (4 часа 07 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}</em></p>
+
+            <div class="ab-studio" id="ab-studio">
+                <div class="ab-hero">
+                    <img src="${coverSrc}" alt="${isEnPage ? 'Point of Support Audiobook Cover' : 'Обложка аудиокниги Точка Опоры'}" class="ab-hero-cover" width="96" height="136">
+                    <div class="ab-hero-body">
+                        <div class="ab-hero-badges">
+                            <span class="ab-label-badge">${isEnPage ? 'Free Stream' : 'Бесплатно онлайн'}</span>
+                            <span class="ab-hub-meta">${totalDurText}</span>
+                        </div>
+                        <h2 class="ab-hero-now-title" id="ab-st-title">1. ${firstCh.title}</h2>
+                        <div class="ab-hero-links">
+                            <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                        </div>
+                        <div class="ab-hero-transport">
+                            <button type="button" id="ab-st-play" class="ab-hero-play-pill">
+                                <svg id="ab-st-ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                <svg id="ab-st-ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                                <span id="ab-st-play-label">${isEnPage ? 'Play Chapter' : 'Слушать'}</span>
+                            </button>
+                            <div class="ab-hero-progress">
+                                <input type="range" id="ab-st-seek" class="ab-seek" min="0" max="1000" value="0" aria-label="${isEnPage ? 'Seek audio' : 'Перемотка'}">
+                                <div class="ab-hero-time-row">
+                                    <span id="ab-st-cur">00:00</span>
+                                    <span id="ab-st-dur">${firstDur}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ab-hero-btns">
+                            <button type="button" id="ab-st-prev" class="ab-ctrl-btn" title="${isEnPage ? 'Previous chapter' : 'Предыдущая глава'}">⏮ ${isEnPage ? 'Prev' : 'Пред.'}</button>
+                            <button type="button" id="ab-st-b15" class="ab-ctrl-btn">-15${isEnPage ? 's' : 'с'}</button>
+                            <button type="button" id="ab-st-f15" class="ab-ctrl-btn">+15${isEnPage ? 's' : 'с'}</button>
+                            <button type="button" id="ab-st-next" class="ab-ctrl-btn" title="${isEnPage ? 'Next chapter' : 'Следующая глава'}">${isEnPage ? 'Next' : 'След.'} ⏭</button>
+                            <button type="button" id="ab-st-spd" class="ab-ctrl-btn" title="${isEnPage ? 'Playback speed' : 'Скорость воспроизведения'}">1×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ab-howto-note">
+                    <span>🎧</span>
+                    <span>${isEnPage
+                        ? 'Click any chapter below to play immediately, or tap the headphone button next to any free chapter in the left menu while reading.'
+                        : 'Нажми на любую строку в списке ниже, чтобы сразу включить главу — либо нажимай на значок наушников напротив бесплатных глав в левом меню прямо во время чтения.'}</span>
+                </div>
+
+                <div class="ab-tracklist" id="ab-tracklist">
+                    ${tracksHTML}
+                </div>
+            </div>`;
     }
 
     // Read and minify CSS
@@ -985,6 +1097,15 @@ async function main() {
             keywords: 'материалы ПППГ, чек-листы головокружение, тесты ПППГ скачать, памятка ПППГ',
             module: 'Приложения',
             paid: true,
+        },
+        {
+            id: 'audiobook',
+            title: 'Аудиокнига «Точка Опоры» (16 глав)',
+            seoTitle: 'Аудиокнига ПППГ «Точка Опоры» — слушать 16 глав бесплатно онлайн',
+            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: 16 базовых глав (4 часа 07 минут) о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
+            keywords: 'аудиокнига ПППГ, слушать книгу Точка Опоры, аудиокнига психосоматика, аудиокнига невроз и головокружение, ПППГ слушать онлайн',
+            module: 'Модуль 0: База',
+            hidden: true,
         }
     ];
 
@@ -1874,6 +1995,15 @@ async function main() {
             keywords: 'PPPD worksheets, DHI PDF form, HADS PDF form, dizziness habit tracker, emergency wallet card',
             module: 'Appendices',
             paid: true,
+        },
+        {
+            id: 'audiobook',
+            title: 'Free Audiobook (16 Chapters)',
+            seoTitle: 'PPPD Audiobook “Point of Support” — Stream 16 Free Chapters Online',
+            description: 'Stream the free 16-chapter “Point of Support” PPPD recovery audiobook online (4 hours 46 minutes). Evidence-based guide to overcoming chronic dizziness and anxiety.',
+            keywords: 'PPPD audiobook, Point of Support audiobook, chronic dizziness audiobook free, psychosomatic recovery audio, vestibular rehab audiobook',
+            module: 'Module 0: Foundation',
+            hidden: true,
         }
     ];
 
@@ -3148,10 +3278,9 @@ async function main() {
         const tocHTML = visibleChapters.map((ch, i) => {
             const chUrl = `${ch.id}.html`;
             const isActive = ch.id === chapter.id;
-            const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
             const moduleHeader = (ch.module && (i === 0 || visibleChapters[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
-            return `${moduleHeader}<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}">${ch.title}${hasAudio ? '<span class="toc-audio-icon" title="Audio">🎧</span>' : ''}</a>`;
+            return `${moduleHeader}${renderTocItemHTML(ch, chUrl, isActive, isEn)}`;
         }).join('\n');
 
         // Language Switcher Buttons with SVG flags (Icons only)
@@ -3309,7 +3438,7 @@ async function main() {
                 </span>
                 <span class="sidebar-tests-badge">${isEn ? '3 scales' : '3 шкалы'}</span>
             </a>
-            <a href="${isIndex ? '#audiobook' : '../#audiobook'}" class="sidebar-tests-btn sidebar-audio-btn" title="${isEn ? 'Listen to Free 16-Chapter Audiobook' : 'Слушать бесплатную аудиокнигу (16 глав)'}">
+            <a href="${isIndex ? 'chapters/audiobook.html' : 'audiobook.html'}" class="sidebar-tests-btn sidebar-audio-btn${chapter.id === 'audiobook' ? ' active' : ''}" title="${isEn ? 'Open 16-Chapter Free Audiobook Playlist' : 'Открыть плеер и список всех 16 глав аудиокниги'}">
                 <span class="sidebar-tests-left">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                     <span>${isEn ? 'Free Audiobook' : 'Аудиокнига'}</span>
@@ -3487,10 +3616,53 @@ async function main() {
             if (offerBox) offerBox.style.display = 'none';
         }
 
-        // Hydrate 2026 Inline Audiobook Chapter Player if present on this free chapter
+        // Unified Audio Coordination + Inline Player + Studio Playlist + Sidebar Headphone Dock
+        var LG = '${isEn ? 'en' : 'ru'}';
+        var AUDIO_BASE = '${isEn ? '../../audio/en/' : '../audio/ru/'}';
+        var SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+        function getSavedSpd() {
+            var s = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
+            return SPEEDS.indexOf(s) !== -1 ? s : 1;
+        }
+        function fmtT(sec) {
+            if (!isFinite(sec) || sec < 0) return '00:00';
+            var s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
+            return (m < 10 ? '0' + m : '' + m) + ':' + (r < 10 ? '0' + r : '' + r);
+        }
+        var currentPlayingAudio = null;
+        var currentPlayingChId = null;
+        function syncTocButtons(playingChId) {
+            document.querySelectorAll('.toc-audio-btn').forEach(function(btn) {
+                var active = !!(playingChId && btn.dataset.audioCh === playingChId);
+                btn.classList.toggle('is-playing', active);
+                var hp = btn.querySelector('.toc-ic-hp');
+                var ps = btn.querySelector('.toc-ic-ps');
+                if (hp) hp.style.display = active ? 'none' : '';
+                if (ps) ps.style.display = active ? '' : 'none';
+            });
+        }
+        function claimAudio(aud, chId) {
+            if (currentPlayingAudio && currentPlayingAudio !== aud) {
+                try { currentPlayingAudio.pause(); } catch(_) {}
+            }
+            currentPlayingAudio = aud;
+            currentPlayingChId = chId;
+            syncTocButtons(chId);
+        }
+        function releaseAudio(aud) {
+            if (currentPlayingAudio === aud) {
+                currentPlayingChId = null;
+                syncTocButtons(null);
+            }
+        }
+
+        // 1) Hydrate Inline Chapter Player (.ab-player)
         var abCard = document.querySelector('.ab-player');
+        var inlineToggleFn = null;
+        var inlineChId = null;
         if (abCard && abCard.dataset.audioSrc) {
             var chId = abCard.dataset.chapterId || 'ch';
+            inlineChId = chId;
             var playBtn = abCard.querySelector('.ab-play-btn');
             var icPlay = abCard.querySelector('.ab-icon-play');
             var icPause = abCard.querySelector('.ab-icon-pause');
@@ -3500,21 +3672,14 @@ async function main() {
             var fwdBtn = abCard.querySelector('.ab-fwd15');
             var speedBtn = abCard.querySelector('.ab-speed');
             var preDur = abCard.dataset.durationMmss || '--:--';
-            var speeds = [1, 1.25, 1.5, 1.75, 2];
-            var savedSpeed = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
-            if (speeds.indexOf(savedSpeed) === -1) savedSpeed = 1;
+            var savedSpeed = getSavedSpd();
             if (speedBtn) speedBtn.textContent = savedSpeed + '×';
-            var posKey = 'ab_pos_${isEn ? 'en' : 'ru'}_' + chId;
+            var posKey = 'ab_pos_' + LG + '_' + chId;
             var audio = new Audio();
             audio.preload = 'metadata';
             audio.src = abCard.dataset.audioSrc;
             audio.playbackRate = savedSpeed;
             var lastSave = 0;
-            function fmtT(sec) {
-                if (!isFinite(sec) || sec < 0) return '00:00';
-                var s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
-                return (m < 10 ? '0' + m : '' + m) + ':' + (r < 10 ? '0' + r : '' + r);
-            }
             function syncAb() {
                 var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
                 var cur = audio.currentTime || 0;
@@ -3534,8 +3699,11 @@ async function main() {
                 if (now - lastSave > 3000) { lastSave = now; localStorage.setItem(posKey, String(Math.floor(audio.currentTime))); }
             });
             audio.addEventListener('play', function() {
+                claimAudio(audio, chId);
                 icPlay.style.display = 'none'; icPause.style.display = '';
+                savedSpeed = getSavedSpd();
                 audio.playbackRate = savedSpeed;
+                if (speedBtn) speedBtn.textContent = savedSpeed + '×';
                 if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
                     try {
                         navigator.mediaSession.metadata = new MediaMetadata({
@@ -3546,21 +3714,323 @@ async function main() {
                     } catch(_) {}
                 }
             });
-            audio.addEventListener('pause', function() { icPlay.style.display = ''; icPause.style.display = 'none'; });
-            audio.addEventListener('ended', function() { icPlay.style.display = ''; icPause.style.display = 'none'; localStorage.removeItem(posKey); });
-            playBtn.addEventListener('click', function() { if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
+            audio.addEventListener('pause', function() { icPlay.style.display = ''; icPause.style.display = 'none'; releaseAudio(audio); });
+            audio.addEventListener('ended', function() { icPlay.style.display = ''; icPause.style.display = 'none'; localStorage.removeItem(posKey); releaseAudio(audio); });
+            inlineToggleFn = function() { if (audio.paused) audio.play().catch(function(){}); else audio.pause(); };
+            playBtn.addEventListener('click', inlineToggleFn);
             seekEl.addEventListener('input', function() {
                 if (isFinite(audio.duration) && audio.duration > 0) { audio.currentTime = (parseFloat(seekEl.value) / 1000) * audio.duration; syncAb(); }
             });
             backBtn.addEventListener('click', function() { audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15); syncAb(); });
             fwdBtn.addEventListener('click', function() { if (isFinite(audio.duration)) { audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 15); syncAb(); } });
             speedBtn.addEventListener('click', function() {
-                savedSpeed = speeds[(speeds.indexOf(savedSpeed) + 1) % speeds.length];
+                savedSpeed = SPEEDS[(SPEEDS.indexOf(savedSpeed) + 1) % SPEEDS.length];
                 audio.playbackRate = savedSpeed;
                 speedBtn.textContent = savedSpeed + '×';
                 localStorage.setItem('ab_playback_speed', String(savedSpeed));
             });
         }
+
+        // 2) Hydrate Dedicated Audiobook Studio Playlist (#ab-studio on audiobook.html)
+        var studioEl = document.getElementById('ab-studio');
+        var studioPlayByChId = null;
+        if (studioEl) {
+            var rows = Array.prototype.slice.call(studioEl.querySelectorAll('.ab-track'));
+            var stTitle = document.getElementById('ab-st-title');
+            var stRead = document.getElementById('ab-st-read');
+            var stDl = document.getElementById('ab-st-dl');
+            var stPlay = document.getElementById('ab-st-play');
+            var stIcPlay = document.getElementById('ab-st-ic-play');
+            var stIcPause = document.getElementById('ab-st-ic-pause');
+            var stPlayLbl = document.getElementById('ab-st-play-label');
+            var stSeek = document.getElementById('ab-st-seek');
+            var stCur = document.getElementById('ab-st-cur');
+            var stDur = document.getElementById('ab-st-dur');
+            var stPrev = document.getElementById('ab-st-prev');
+            var stNext = document.getElementById('ab-st-next');
+            var stB15 = document.getElementById('ab-st-b15');
+            var stF15 = document.getElementById('ab-st-f15');
+            var stSpd = document.getElementById('ab-st-spd');
+
+            var stAudio = new Audio();
+            stAudio.preload = 'metadata';
+            var stIdx = 0;
+            var stSpdVal = getSavedSpd();
+            if (stSpd) stSpd.textContent = stSpdVal + '×';
+            var stLastSave = 0;
+            var lastChKey = 'ab_hub_ch_' + LG;
+
+            function refreshTrackBadges() {
+                rows.forEach(function(r, idx) {
+                    var cid = r.dataset.chId;
+                    var isSel = idx === stIdx;
+                    var isPl = isSel && !stAudio.paused;
+                    r.classList.toggle('is-selected', isSel);
+                    r.classList.toggle('is-playing', isPl);
+                    var sub = r.querySelector('.ab-track-sub');
+                    if (!sub) return;
+                    if (isPl) {
+                        sub.textContent = '${isEn ? 'Now playing' : 'Сейчас играет'}';
+                    } else {
+                        var sv = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + cid) || '0');
+                        sub.textContent = sv > 5 ? ('${isEn ? 'Saved at ' : 'Остановились на '}' + fmtT(sv)) : (sub.dataset.defaultSub || '');
+                    }
+                });
+            }
+            function syncStudioUI() {
+                var row = rows[stIdx];
+                var pre = row ? (row.dataset.dur || '--:--') : '--:--';
+                var dur = isFinite(stAudio.duration) && stAudio.duration > 0 ? stAudio.duration : 0;
+                var cur = stAudio.currentTime || 0;
+                var pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+                stSeek.value = Math.round(pct * 10);
+                stSeek.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
+                stCur.textContent = fmtT(cur);
+                stDur.textContent = dur > 0 ? fmtT(dur) : pre;
+            }
+            function selectTrack(idx, autoPlay) {
+                if (idx < 0 || idx >= rows.length) return;
+                stIdx = idx;
+                var row = rows[idx];
+                var cid = row.dataset.chId;
+                stTitle.textContent = (idx + 1) + '. ' + row.dataset.title;
+                stRead.href = cid + '.html';
+                stDl.href = row.dataset.src;
+                stDl.setAttribute('download', cid + '.mp3');
+                localStorage.setItem(lastChKey, cid);
+                stAudio.src = row.dataset.src;
+                stSpdVal = getSavedSpd();
+                stAudio.playbackRate = stSpdVal;
+                syncStudioUI();
+                refreshTrackBadges();
+                if (autoPlay) stAudio.play().catch(function(){});
+            }
+            stAudio.addEventListener('loadedmetadata', function() {
+                var cid = rows[stIdx] ? rows[stIdx].dataset.chId : '';
+                var sp = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + cid) || '0');
+                if (sp > 3 && isFinite(stAudio.duration) && sp < stAudio.duration - 8) stAudio.currentTime = sp;
+                syncStudioUI();
+            });
+            stAudio.addEventListener('timeupdate', function() {
+                syncStudioUI();
+                var now = Date.now();
+                if (now - stLastSave > 3000 && rows[stIdx]) {
+                    stLastSave = now;
+                    localStorage.setItem('ab_pos_' + LG + '_' + rows[stIdx].dataset.chId, String(Math.floor(stAudio.currentTime)));
+                }
+            });
+            stAudio.addEventListener('play', function() {
+                var cid = rows[stIdx] ? rows[stIdx].dataset.chId : null;
+                claimAudio(stAudio, cid);
+                stPlay.classList.add('is-playing');
+                stIcPlay.style.display = 'none';
+                stIcPause.style.display = '';
+                stPlayLbl.textContent = '${isEn ? 'Pause' : 'Пауза'}';
+                stAudio.playbackRate = stSpdVal;
+                refreshTrackBadges();
+            });
+            stAudio.addEventListener('pause', function() {
+                stPlay.classList.remove('is-playing');
+                stIcPlay.style.display = '';
+                stIcPause.style.display = 'none';
+                stPlayLbl.textContent = '${isEn ? 'Play Chapter' : 'Слушать'}';
+                releaseAudio(stAudio);
+                refreshTrackBadges();
+            });
+            stAudio.addEventListener('ended', function() {
+                if (rows[stIdx]) localStorage.removeItem('ab_pos_' + LG + '_' + rows[stIdx].dataset.chId);
+                if (stIdx < rows.length - 1) {
+                    selectTrack(stIdx + 1, true);
+                } else {
+                    releaseAudio(stAudio);
+                    refreshTrackBadges();
+                }
+            });
+            stPlay.addEventListener('click', function() {
+                if (stAudio.paused) stAudio.play().catch(function(){}); else stAudio.pause();
+            });
+            stSeek.addEventListener('input', function() {
+                if (isFinite(stAudio.duration) && stAudio.duration > 0) {
+                    stAudio.currentTime = (parseFloat(stSeek.value) / 1000) * stAudio.duration;
+                    syncStudioUI();
+                }
+            });
+            stB15.addEventListener('click', function() { stAudio.currentTime = Math.max(0, (stAudio.currentTime || 0) - 15); syncStudioUI(); });
+            stF15.addEventListener('click', function() { if (isFinite(stAudio.duration)) { stAudio.currentTime = Math.min(stAudio.duration, (stAudio.currentTime || 0) + 15); syncStudioUI(); } });
+            stPrev.addEventListener('click', function() { if (stIdx > 0) selectTrack(stIdx - 1, true); });
+            stNext.addEventListener('click', function() { if (stIdx < rows.length - 1) selectTrack(stIdx + 1, true); });
+            stSpd.addEventListener('click', function() {
+                stSpdVal = SPEEDS[(SPEEDS.indexOf(stSpdVal) + 1) % SPEEDS.length];
+                stAudio.playbackRate = stSpdVal;
+                stSpd.textContent = stSpdVal + '×';
+                localStorage.setItem('ab_playback_speed', String(stSpdVal));
+            });
+            rows.forEach(function(r, idx) {
+                r.addEventListener('click', function() {
+                    if (stIdx === idx) {
+                        if (stAudio.paused) stAudio.play().catch(function(){}); else stAudio.pause();
+                    } else {
+                        selectTrack(idx, true);
+                    }
+                });
+                r.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); r.click(); }
+                });
+            });
+            studioPlayByChId = function(targetId) {
+                var found = -1;
+                rows.forEach(function(r, i) { if (r.dataset.chId === targetId) found = i; });
+                if (found === -1) return;
+                if (stIdx === found && !stAudio.paused) stAudio.pause();
+                else if (stIdx === found && stAudio.paused) stAudio.play().catch(function(){});
+                else selectTrack(found, true);
+            };
+            var urlPlay = (location.search.match(/[?&]play=([^&]+)/) || [])[1];
+            var initCh = urlPlay ? decodeURIComponent(urlPlay) : localStorage.getItem(lastChKey);
+            var initIdx = 0;
+            if (initCh) {
+                rows.forEach(function(r, i) { if (r.dataset.chId === initCh) initIdx = i; });
+            }
+            selectTrack(initIdx, !!urlPlay);
+        }
+
+        // 3) Sidebar Headphone Buttons (.toc-audio-btn) -> Instant Play via Studio, Inline, or Floating Bottom Dock
+        var dockEl = null, dockAudio = null, dockChId = null, dockLastSave = 0;
+        function openOrToggleDock(targetChId, targetTitle, targetDur) {
+            if (dockAudio && dockChId === targetChId) {
+                if (dockAudio.paused) dockAudio.play().catch(function(){});
+                else dockAudio.pause();
+                return;
+            }
+            if (!dockEl) {
+                dockEl = document.createElement('div');
+                dockEl.className = 'ab-dock';
+                dockEl.innerHTML =
+                    '<button type="button" class="ab-play-btn ab-dk-play" aria-label="Play">' +
+                        '<svg class="ab-dk-ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>' +
+                        '<svg class="ab-dk-ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>' +
+                    '</button>' +
+                    '<div class="ab-main">' +
+                        '<div class="ab-top-row">' +
+                            '<span class="ab-label"><span class="ab-label-badge">🎧</span><span class="ab-dk-title"></span></span>' +
+                            '<span class="ab-time ab-dk-time">00:00 / --:--</span>' +
+                        '</div>' +
+                        '<input type="range" class="ab-seek ab-dk-seek" min="0" max="1000" value="0">' +
+                    '</div>' +
+                    '<div class="ab-controls">' +
+                        '<button type="button" class="ab-ctrl-btn ab-dk-b15">-15${isEn ? 's' : 'с'}</button>' +
+                        '<button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>' +
+                        '<button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>' +
+                        '<a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>' +
+                        '<a href="audiobook.html" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All 16 chapters' : 'Все 16 глав'}">☰ 16</a>' +
+                        '<button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>' +
+                    '</div>';
+                document.body.appendChild(dockEl);
+                dockAudio = new Audio();
+                dockAudio.preload = 'metadata';
+
+                var dkPlay = dockEl.querySelector('.ab-dk-play');
+                var dkIcP = dockEl.querySelector('.ab-dk-ic-play');
+                var dkIcS = dockEl.querySelector('.ab-dk-ic-pause');
+                var dkTime = dockEl.querySelector('.ab-dk-time');
+                var dkSeek = dockEl.querySelector('.ab-dk-seek');
+                var dkB15 = dockEl.querySelector('.ab-dk-b15');
+                var dkF15 = dockEl.querySelector('.ab-dk-f15');
+                var dkSpd = dockEl.querySelector('.ab-dk-spd');
+                var dkClose = dockEl.querySelector('.ab-dk-close');
+
+                function syncDk() {
+                    var dur = isFinite(dockAudio.duration) && dockAudio.duration > 0 ? dockAudio.duration : 0;
+                    var cur = dockAudio.currentTime || 0;
+                    var pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+                    dkSeek.value = Math.round(pct * 10);
+                    dkSeek.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
+                    dkTime.textContent = fmtT(cur) + ' / ' + (dur > 0 ? fmtT(dur) : (dockEl.dataset.preDur || '--:--'));
+                }
+                dockAudio.addEventListener('loadedmetadata', function() {
+                    var sp = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + dockChId) || '0');
+                    if (sp > 3 && isFinite(dockAudio.duration) && sp < dockAudio.duration - 8) dockAudio.currentTime = sp;
+                    syncDk();
+                });
+                dockAudio.addEventListener('timeupdate', function() {
+                    syncDk();
+                    var now = Date.now();
+                    if (now - dockLastSave > 3000 && dockChId) {
+                        dockLastSave = now;
+                        localStorage.setItem('ab_pos_' + LG + '_' + dockChId, String(Math.floor(dockAudio.currentTime)));
+                    }
+                });
+                dockAudio.addEventListener('play', function() {
+                    dockEl.style.display = 'flex';
+                    claimAudio(dockAudio, dockChId);
+                    dkIcP.style.display = 'none'; dkIcS.style.display = '';
+                    var s = getSavedSpd();
+                    dockAudio.playbackRate = s;
+                    dkSpd.textContent = s + '×';
+                });
+                dockAudio.addEventListener('pause', function() {
+                    dkIcP.style.display = ''; dkIcS.style.display = 'none';
+                    releaseAudio(dockAudio);
+                });
+                dockAudio.addEventListener('ended', function() {
+                    dkIcP.style.display = ''; dkIcS.style.display = 'none';
+                    if (dockChId) localStorage.removeItem('ab_pos_' + LG + '_' + dockChId);
+                    releaseAudio(dockAudio);
+                });
+                dkPlay.addEventListener('click', function() {
+                    if (dockAudio.paused) dockAudio.play().catch(function(){}); else dockAudio.pause();
+                });
+                dkSeek.addEventListener('input', function() {
+                    if (isFinite(dockAudio.duration) && dockAudio.duration > 0) {
+                        dockAudio.currentTime = (parseFloat(dkSeek.value) / 1000) * dockAudio.duration;
+                        syncDk();
+                    }
+                });
+                dkB15.addEventListener('click', function() { dockAudio.currentTime = Math.max(0, (dockAudio.currentTime || 0) - 15); syncDk(); });
+                dkF15.addEventListener('click', function() { if (isFinite(dockAudio.duration)) { dockAudio.currentTime = Math.min(dockAudio.duration, (dockAudio.currentTime || 0) + 15); syncDk(); } });
+                dkSpd.addEventListener('click', function() {
+                    var nxt = SPEEDS[(SPEEDS.indexOf(getSavedSpd()) + 1) % SPEEDS.length];
+                    dockAudio.playbackRate = nxt;
+                    dkSpd.textContent = nxt + '×';
+                    localStorage.setItem('ab_playback_speed', String(nxt));
+                });
+                dkClose.addEventListener('click', function() {
+                    try { dockAudio.pause(); } catch(_) {}
+                    releaseAudio(dockAudio);
+                    dockEl.style.display = 'none';
+                });
+            }
+            dockChId = targetChId;
+            dockEl.dataset.preDur = targetDur || '--:--';
+            dockEl.style.display = 'flex';
+            dockEl.querySelector('.ab-dk-title').textContent = targetTitle || targetChId;
+            dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
+            dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3';
+            dockAudio.playbackRate = getSavedSpd();
+            dockAudio.play().catch(function(){});
+        }
+
+        document.querySelectorAll('.toc-audio-btn').forEach(function(btn) {
+            function trigger(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var cid = btn.dataset.audioCh;
+                if (!cid) return;
+                if (window.innerWidth <= 900) closeSidebar();
+                if (studioPlayByChId) {
+                    studioPlayByChId(cid);
+                } else if (inlineToggleFn && inlineChId === cid) {
+                    inlineToggleFn();
+                } else {
+                    openOrToggleDock(cid, btn.dataset.audioTitle, btn.dataset.audioDur);
+                }
+            }
+            btn.addEventListener('click', trigger);
+            btn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') trigger(e);
+            });
+        });
     })();
     </script>
 
@@ -3849,6 +4319,8 @@ async function main() {
                 });
             })();
             <\/script>`;
+        } else if (chapter.id === 'audiobook') {
+            htmlContent = buildAudiobookStudioHTML(false, CHAPTERS_RU) + buildFreeArticleOfferHTML(chapter, false);
         } else {
             const srcPath = path.join(SRC_RU_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
@@ -4053,6 +4525,8 @@ async function main() {
                 });
             })();
             <\/script>`;
+        } else if (chapter.id === 'audiobook') {
+            htmlContent = buildAudiobookStudioHTML(true, CHAPTERS_EN) + buildFreeArticleOfferHTML(chapter, true);
         } else {
             const srcPath = path.join(SRC_EN_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
@@ -4080,10 +4554,9 @@ async function main() {
         const visibleRu = CHAPTERS_RU.filter(ch => !ch.hidden);
         const indexTocHTML = visibleRu.map((ch, i) => {
             const chUrl = `chapters/${ch.id}.html`;
-            const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
             const moduleHeader = (ch.module && (i === 0 || visibleRu[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
-            return `${moduleHeader}<a class="toc-item" href="${chUrl}">${ch.title}${hasAudio ? '<span class="toc-audio-icon" title="Аудиоверсия">🎧</span>' : ''}</a>`;
+            return `${moduleHeader}${renderTocItemHTML(ch, chUrl, false, false)}`;
         }).join('\n');
 
         const updatedHtml = templateHtml
@@ -4101,10 +4574,9 @@ async function main() {
         const visibleEn = CHAPTERS_EN.filter(ch => !ch.hidden);
         const indexTocHTML = visibleEn.map((ch, i) => {
             const chUrl = `chapters/${ch.id}.html`;
-            const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
             const moduleHeader = (ch.module && (i === 0 || visibleEn[i - 1].module !== ch.module))
                 ? `<div class="toc-module">${ch.module}</div>` : '';
-            return `${moduleHeader}<a class="toc-item" href="${chUrl}">${ch.title}${hasAudio ? '<span class="toc-audio-icon" title="Audiobook">🎧</span>' : ''}</a>`;
+            return `${moduleHeader}${renderTocItemHTML(ch, chUrl, false, true)}`;
         }).join('\n');
 
         const updatedHtml = templateHtml

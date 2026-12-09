@@ -1818,4 +1818,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://pppd.tech/chapters/audiobook.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/audiobook.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/audiobook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/audiobook.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/audiobook.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/audiobook.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/audiobook.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/audiobook.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
