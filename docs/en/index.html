@@ -1108,6 +1108,9 @@
                             <path d="M3 8h10M9 4l4 4-4 4"/>
                         </svg>
                     </a>
+                    <a id="cta-buy-link" href="https://web.tribute.tg/p/NNi" target="_blank" rel="noopener" class="seo-cta-pdf">
+                        <span>Unlock Full 49-Chapter Book ($99) →</span>
+                    </a>
                     <a id="cta-pdf-link" class="seo-cta-pdf" style="display:none">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1260,8 +1263,10 @@
                 var pdfUrl = '/e_8b3a9c72d1f40e56.pdf?v=' + Date.now();
                 var s = document.getElementById('sidebar-pdf-link');
                 var c = document.getElementById('cta-pdf-link');
+                var b = document.getElementById('cta-buy-link');
                 if (s) { s.href = pdfUrl; s.download = 'Point_of_Support_PPPD_Guide.pdf'; s.style.display = ''; }
                 if (c) { c.href = pdfUrl; c.download = 'Point_of_Support_PPPD_Guide.pdf'; c.style.display = ''; }
+                if (b) { b.style.display = 'none'; }
             }
         })();
     </script>

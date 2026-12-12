@@ -2061,7 +2061,7 @@ async function main() {
 
     // Direct browser card checkout URLs for EN (https://web.tribute.tg/p/...); falls back to direct contact until pasted
     const EN_CHECKOUT_URLS = {
-        book: '',
+        book: 'https://web.tribute.tg/p/NNi',
         bundle: '',
         call: ''
     };
@@ -2072,7 +2072,7 @@ async function main() {
         if (isEn) {
             return {
                 bookTg: EN_CHECKOUT_URLS.book || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want a lifetime license key to the "Point of Support" digital e-book ($99)${ctx}.`)}`,
-                bookBtnLabel: EN_CHECKOUT_URLS.book ? 'Buy Instant Access Key ($99) →' : 'Get Access Key via Telegram →',
+                bookBtnLabel: EN_CHECKOUT_URLS.book ? 'Pay by Card / Crypto ($99) →' : 'Get Access Key via Telegram →',
                 bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the "Full E-Book + 60-Min 1-on-1 Mentoring" bundle ($219)${ctx}.`)}`,
                 bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($219) →' : 'Get Book + 1-on-1 Bundle ($219) →',
                 consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call ($150)${ctx}.`)}`,

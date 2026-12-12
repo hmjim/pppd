@@ -113,7 +113,7 @@ const LICENSE_KEY_STORAGE = isEn ? 'point-of-support-license-key' : 'tochka-opor
 
 // Direct browser card checkout links for EN (https://web.tribute.tg/p/...); falls back to direct contact if empty
 const EN_CHECKOUT_URLS = {
-    book: '',
+    book: 'https://web.tribute.tg/p/NNi',
     bundle: '',
     call: ''
 };
@@ -121,9 +121,9 @@ const EN_CHECKOUT_URLS = {
 function getEnOfferLinks() {
     return {
         bookUrl: EN_CHECKOUT_URLS.book || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20full%20lifetime%20access%20to%20the%20Point%20of%20Support%20e-book%20(%2499).',
-        bookLabel: EN_CHECKOUT_URLS.book ? 'Buy Instant Access Key ($99) →' : 'Get Access Key via Telegram',
+        bookLabel: EN_CHECKOUT_URLS.book ? 'Pay by Card / Crypto ($99)' : 'Get Access Key via Telegram',
         bundleUrl: EN_CHECKOUT_URLS.bundle || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20Full%20E-Book%20%2B%2060-Min%201-on-1%20Mentoring%20bundle%20(%24219).',
-        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($219) →' : 'Get VIP Bundle ($219) →',
+        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Pay by Card / Crypto ($219) →' : 'Get VIP Bundle ($219) →',
         callUrl: EN_CHECKOUT_URLS.call || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%2060-min%201-on-1%20personal%20mentoring%20call%20(%24150).',
         mailUrl: 'mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)'
     };
@@ -225,8 +225,10 @@ function revealLicensedPdfLinks() {
     const pdfUrl = pdfFile + '?v=' + Date.now();
     const s = document.getElementById('sidebar-pdf-link');
     const c = document.getElementById('cta-pdf-link');
+    const b = document.getElementById('cta-buy-link');
     if (s) { s.href = pdfUrl; s.download = dlName; s.style.display = ''; }
     if (c) { c.href = pdfUrl; c.download = dlName; c.style.display = ''; }
+    if (b) { b.style.display = 'none'; }
     const offerBox = document.getElementById('article-offer');
     if (offerBox) offerBox.style.display = 'none';
 }
