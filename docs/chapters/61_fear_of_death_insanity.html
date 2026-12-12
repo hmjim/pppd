@@ -226,7 +226,7 @@
             <h1>Страх смерти и безумия при ПППГ: почему ты не упадёшь в обморок и не сойдёшь с ума</h1>
 <p><em>Если копнуть под любую шаткость, ватные ноги и туман в голове, на самом дне всегда лежат два первобытных ужаса: «Я сейчас отключусь / умру прямо на асфальте» или «Мой мозг не выдержит, я потеряю контроль и попаду в психушку». Разбираем на уровне физиологии и психиатрии, почему оба этих сценария невозможны.</em></p>
 
-            <div class="ab-player" data-chapter-id="61_fear_of_death_insanity" data-audio-src="../audio/ru/61_fear_of_death_insanity.mp3" data-duration-mmss="14:37" data-chapter-title="Страх смерти и безумия">
+            <div class="ab-player" data-chapter-id="61_fear_of_death_insanity" data-audio-src="../audio/ru/61_fear_of_death_insanity.mp3?v=2" data-duration-mmss="14:37" data-chapter-title="Страх смерти и безумия">
                 <button type="button" class="ab-play-btn" aria-label="Слушать главу">
                     <svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     <svg class="ab-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
@@ -644,7 +644,13 @@
         // Unified Screen-Off / Lock-Screen Audio Engine + Inline Player + Studio Playlist + Sidebar Headphone Dock
         var LG = 'ru';
         var AUDIO_BASE = '../audio/ru/';
-        var COVER_ABS = (location.origin && location.origin !== 'null' ? location.origin : 'https://pppd.tech') + '/cover.png';
+        var ORIGIN_ABS = (location.origin && location.origin !== 'null') ? location.origin : 'https://pppd.tech';
+        var COVER_ARTWORK = [
+            { src: ORIGIN_ABS + '/cover_256.jpg?v=2', sizes: '256x256', type: 'image/jpeg' },
+            { src: ORIGIN_ABS + '/cover_512.jpg?v=2', sizes: '512x512', type: 'image/jpeg' },
+            { src: ORIGIN_ABS + '/cover.png?v=2', sizes: '1024x1024', type: 'image/png' }
+        ];
+        var BASE_DOC_TITLE = document.title;
         var FREE_ORDER = ['00_introduction','41_psychosomatics','01_what_is_pppg','02_medical_checkup','03_baseline_tests','57_secondary_gains','61_fear_of_death_insanity','04_muscle_armor','05_relaxation','06_vestibular','06b_biofeedback','07_neurophysiology_basics','08_visual_dependence','26_sleep','44_attention_training','47_meditation'];
         var SPEEDS = [1, 1.25, 1.5, 1.75, 2];
         var isTgBrowser = /Telegram/i.test(navigator.userAgent || '') || (typeof window.TelegramWebviewProxy !== 'undefined');
@@ -659,7 +665,7 @@
                 el.preload = 'metadata';
                 el.setAttribute('playsinline', '');
                 el.setAttribute('webkit-playsinline', '');
-                el.style.display = 'none';
+                el.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
                 document.body.appendChild(el);
             }
             return el;
@@ -681,14 +687,26 @@
             } catch(_) {}
         }
         function bindLockScreen(aud, titleStr, handlers) {
+            var cleanT = String(titleStr || BASE_DOC_TITLE || '').trim();
+            var artistLabel = 'Максим · Точка Опоры';
+            var albumLabel = 'Точка Опоры (Аудиокнига)';
+            var attrTitle = cleanT ? (cleanT + ' — ' + artistLabel) : albumLabel;
+            if (aud) {
+                aud.title = attrTitle;
+                aud.setAttribute('title', attrTitle);
+                aud.setAttribute('aria-label', attrTitle);
+            }
+            if (cleanT && aud && !aud.paused) {
+                document.title = cleanT + ' — ' + 'Точка Опоры';
+            }
             if (!('mediaSession' in navigator)) return;
             try {
                 if (typeof MediaMetadata !== 'undefined') {
                     navigator.mediaSession.metadata = new MediaMetadata({
-                        title: titleStr || document.title,
-                        artist: 'Максим',
-                        album: 'Точка Опоры (Аудиокнига)',
-                        artwork: [{ src: COVER_ABS, sizes: '512x512', type: 'image/png' }]
+                        title: cleanT || albumLabel,
+                        artist: artistLabel,
+                        album: albumLabel,
+                        artwork: COVER_ARTWORK
                     });
                 }
                 navigator.mediaSession.playbackState = (aud && !aud.paused) ? 'playing' : 'paused';
@@ -753,6 +771,7 @@
             if (currentPlayingAudio === aud) {
                 currentPlayingChId = null;
                 syncTocButtons(null);
+                document.title = BASE_DOC_TITLE;
             }
         }
 
@@ -795,14 +814,35 @@
                 timeEl.textContent = fmtT(cur) + ' / ' + (dur > 0 ? fmtT(dur) : preDur);
             }
             var inlineOrd = FREE_ORDER.indexOf(chId);
+            function syncInlineLockScreen() {
+                bindLockScreen(audio, abCard.dataset.chapterTitle || BASE_DOC_TITLE, {
+                    onSync: syncAb,
+                    onPrev: inlineOrd > 0 ? function() {
+                        var pid = FREE_ORDER[inlineOrd - 1];
+                        openOrToggleDock(pid, getChTitleFromToc(pid), '--:--');
+                    } : function() { audio.currentTime = 0; syncAb(); },
+                    onNext: (inlineOrd !== -1 && inlineOrd < FREE_ORDER.length - 1) ? function() {
+                        var nid = FREE_ORDER[inlineOrd + 1];
+                        openOrToggleDock(nid, getChTitleFromToc(nid), '--:--');
+                    } : null
+                });
+                updateMediaPos(audio);
+            }
             audio.addEventListener('loadedmetadata', function() {
                 var sp = parseFloat(localStorage.getItem(posKey) || '0');
                 if (sp > 3 && isFinite(audio.duration) && sp < audio.duration - 8) audio.currentTime = sp;
                 syncAb();
                 updateMediaPos(audio);
             });
+            audio.addEventListener('loadeddata', function() {
+                if (!audio.paused) syncInlineLockScreen();
+            });
             audio.addEventListener('timeupdate', function() {
                 syncAb();
+                if (!audio.paused && audio.currentTime > 0.25 && audio.__msConfirmedSrc !== audio.currentSrc) {
+                    audio.__msConfirmedSrc = audio.currentSrc;
+                    syncInlineLockScreen();
+                }
                 var now = Date.now();
                 if (now - lastSave > 3000) {
                     lastSave = now;
@@ -816,18 +856,10 @@
                 savedSpeed = getSavedSpd();
                 audio.playbackRate = savedSpeed;
                 if (speedBtn) speedBtn.textContent = savedSpeed + '×';
-                bindLockScreen(audio, abCard.dataset.chapterTitle || document.title, {
-                    onSync: syncAb,
-                    onPrev: inlineOrd > 0 ? function() {
-                        var pid = FREE_ORDER[inlineOrd - 1];
-                        openOrToggleDock(pid, getChTitleFromToc(pid), '--:--');
-                    } : function() { audio.currentTime = 0; syncAb(); },
-                    onNext: (inlineOrd !== -1 && inlineOrd < FREE_ORDER.length - 1) ? function() {
-                        var nid = FREE_ORDER[inlineOrd + 1];
-                        openOrToggleDock(nid, getChTitleFromToc(nid), '--:--');
-                    } : null
-                });
-                updateMediaPos(audio);
+                syncInlineLockScreen();
+            });
+            audio.addEventListener('playing', function() {
+                syncInlineLockScreen();
             });
             audio.addEventListener('pause', function() {
                 icPlay.style.display = ''; icPause.style.display = 'none';
@@ -932,6 +964,15 @@
                 refreshTrackBadges();
                 if (autoPlay) stAudio.play().catch(function(){});
             }
+            function syncStudioLockScreen() {
+                var row = rows[stIdx];
+                bindLockScreen(stAudio, row ? ((stIdx + 1) + '. ' + row.dataset.title) : BASE_DOC_TITLE, {
+                    onSync: syncStudioUI,
+                    onPrev: stIdx > 0 ? function() { selectTrack(stIdx - 1, true); } : function() { stAudio.currentTime = 0; syncStudioUI(); },
+                    onNext: stIdx < rows.length - 1 ? function() { selectTrack(stIdx + 1, true); } : null
+                });
+                updateMediaPos(stAudio);
+            }
             stAudio.addEventListener('loadedmetadata', function() {
                 var cid = rows[stIdx] ? rows[stIdx].dataset.chId : '';
                 var sp = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + cid) || '0');
@@ -939,8 +980,15 @@
                 syncStudioUI();
                 updateMediaPos(stAudio);
             });
+            stAudio.addEventListener('loadeddata', function() {
+                if (!stAudio.paused) syncStudioLockScreen();
+            });
             stAudio.addEventListener('timeupdate', function() {
                 syncStudioUI();
+                if (!stAudio.paused && stAudio.currentTime > 0.25 && stAudio.__msConfirmedSrc !== stAudio.currentSrc) {
+                    stAudio.__msConfirmedSrc = stAudio.currentSrc;
+                    syncStudioLockScreen();
+                }
                 var now = Date.now();
                 if (now - stLastSave > 3000 && rows[stIdx]) {
                     stLastSave = now;
@@ -958,12 +1006,10 @@
                 stPlayLbl.textContent = 'Пауза';
                 stAudio.playbackRate = stSpdVal;
                 refreshTrackBadges();
-                bindLockScreen(stAudio, row ? ((stIdx + 1) + '. ' + row.dataset.title) : document.title, {
-                    onSync: syncStudioUI,
-                    onPrev: stIdx > 0 ? function() { selectTrack(stIdx - 1, true); } : function() { stAudio.currentTime = 0; syncStudioUI(); },
-                    onNext: stIdx < rows.length - 1 ? function() { selectTrack(stIdx + 1, true); } : null
-                });
-                updateMediaPos(stAudio);
+                syncStudioLockScreen();
+            });
+            stAudio.addEventListener('playing', function() {
+                syncStudioLockScreen();
             });
             stAudio.addEventListener('pause', function() {
                 stPlay.classList.remove('is-playing');
@@ -1090,14 +1136,30 @@
                     if (!nxt) return;
                     openOrToggleDock(nxt, getChTitleFromToc(nxt), '--:--');
                 }
+                function syncDockLockScreen() {
+                    var ord = FREE_ORDER.indexOf(dockChId);
+                    bindLockScreen(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
+                        onSync: syncDk,
+                        onPrev: ord > 0 ? function() { stepStaticDock(-1); } : function() { dockAudio.currentTime = 0; syncDk(); },
+                        onNext: (ord !== -1 && ord < FREE_ORDER.length - 1) ? function() { stepStaticDock(1); } : null
+                    });
+                    updateMediaPos(dockAudio);
+                }
                 dockAudio.addEventListener('loadedmetadata', function() {
                     var sp = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + dockChId) || '0');
                     if (sp > 3 && isFinite(dockAudio.duration) && sp < dockAudio.duration - 8) dockAudio.currentTime = sp;
                     syncDk();
                     updateMediaPos(dockAudio);
                 });
+                dockAudio.addEventListener('loadeddata', function() {
+                    if (!dockAudio.paused) syncDockLockScreen();
+                });
                 dockAudio.addEventListener('timeupdate', function() {
                     syncDk();
+                    if (!dockAudio.paused && dockAudio.currentTime > 0.25 && dockAudio.__msConfirmedSrc !== dockAudio.currentSrc) {
+                        dockAudio.__msConfirmedSrc = dockAudio.currentSrc;
+                        syncDockLockScreen();
+                    }
                     var now = Date.now();
                     if (now - dockLastSave > 3000 && dockChId) {
                         dockLastSave = now;
@@ -1112,13 +1174,10 @@
                     var s = getSavedSpd();
                     dockAudio.playbackRate = s;
                     dkSpd.textContent = s + '×';
-                    var ord = FREE_ORDER.indexOf(dockChId);
-                    bindLockScreen(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
-                        onSync: syncDk,
-                        onPrev: ord > 0 ? function() { stepStaticDock(-1); } : function() { dockAudio.currentTime = 0; syncDk(); },
-                        onNext: (ord !== -1 && ord < FREE_ORDER.length - 1) ? function() { stepStaticDock(1); } : null
-                    });
-                    updateMediaPos(dockAudio);
+                    syncDockLockScreen();
+                });
+                dockAudio.addEventListener('playing', function() {
+                    syncDockLockScreen();
                 });
                 dockAudio.addEventListener('pause', function() {
                     dkIcP.style.display = ''; dkIcS.style.display = 'none';
@@ -1164,7 +1223,7 @@
             dockEl.querySelector('.ab-dk-title').textContent = targetTitle || targetChId;
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=2';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }

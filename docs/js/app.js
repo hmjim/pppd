@@ -143,6 +143,9 @@ function isTelegramInAppBrowser() {
     return /Telegram/i.test(ua) || (typeof window.TelegramWebviewProxy !== 'undefined');
 }
 
+let savedBaseDocTitle = document.title;
+let isAudioTitleOverride = false;
+
 function createPersistentAudio(domId) {
     let el = document.getElementById(domId);
     if (!el) {
@@ -151,28 +154,55 @@ function createPersistentAudio(domId) {
         el.preload = 'metadata';
         el.setAttribute('playsinline', '');
         el.setAttribute('webkit-playsinline', '');
-        el.style.display = 'none';
+        el.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
         document.body.appendChild(el);
     }
     return el;
 }
 
-function getCoverArtworkUrl() {
+function getCoverArtworkList() {
     const origin = (window.location && window.location.origin && window.location.origin !== 'null')
         ? window.location.origin
         : 'https://pppd.tech';
-    return origin + (isEn ? '/cover_en.png' : '/cover.png');
+    return [
+        { src: origin + (isEn ? '/cover_en_256.jpg?v=2' : '/cover_256.jpg?v=2'), sizes: '256x256', type: 'image/jpeg' },
+        { src: origin + (isEn ? '/cover_en_512.jpg?v=2' : '/cover_512.jpg?v=2'), sizes: '512x512', type: 'image/jpeg' },
+        { src: origin + (isEn ? '/cover_en.png?v=2' : '/cover.png?v=2'), sizes: '1024x1024', type: 'image/png' }
+    ];
+}
+
+function restoreBaseDocumentTitle() {
+    if (isAudioTitleOverride && savedBaseDocTitle) {
+        document.title = savedBaseDocTitle;
+        isAudioTitleOverride = false;
+    }
 }
 
 function syncLockScreenSession(audioEl, titleText, handlers) {
+    const cleanTitle = String(titleText || (isEn ? 'Point of Support' : 'Точка Опоры')).trim();
+    const artistLabel = isEn ? 'Maxim · Point of Support' : 'Максим · Точка Опоры';
+    const albumLabel = isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)';
+    const attrTitle = cleanTitle + ' — ' + artistLabel;
+    if (audioEl) {
+        audioEl.title = attrTitle;
+        audioEl.setAttribute('title', attrTitle);
+        audioEl.setAttribute('aria-label', attrTitle);
+    }
+    if (audioEl && !audioEl.paused && cleanTitle) {
+        if (!isAudioTitleOverride) {
+            savedBaseDocTitle = document.title;
+            isAudioTitleOverride = true;
+        }
+        document.title = cleanTitle + ' — ' + (isEn ? 'Point of Support' : 'Точка Опоры');
+    }
     if (!('mediaSession' in navigator)) return;
     try {
         if (typeof MediaMetadata !== 'undefined') {
             navigator.mediaSession.metadata = new MediaMetadata({
-                title: titleText || (isEn ? 'Point of Support' : 'Точка Опоры'),
-                artist: isEn ? 'Maxim' : 'Максим',
-                album: isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)',
-                artwork: [{ src: getCoverArtworkUrl(), sizes: '512x512', type: 'image/png' }]
+                title: cleanTitle,
+                artist: artistLabel,
+                album: albumLabel,
+                artwork: getCoverArtworkList()
             });
         }
         navigator.mediaSession.playbackState = audioEl && !audioEl.paused ? 'playing' : 'paused';
@@ -296,10 +326,10 @@ function syncSidebarAudioButtons(playingChId) {
 function resolveChapterAudioSrc(chId) {
     const langDir = isEn ? 'en' : 'ru';
     const path = window.location.pathname;
-    if (path.includes('/en/chapters/')) return `../../audio/en/${chId}.mp3`;
-    if (path.includes('/chapters/')) return `../audio/${langDir}/${chId}.mp3`;
-    if (path.includes('/en/')) return `../audio/en/${chId}.mp3`;
-    return `audio/${langDir}/${chId}.mp3`;
+    if (path.includes('/en/chapters/')) return `../../audio/en/${chId}.mp3?v=2`;
+    if (path.includes('/chapters/')) return `../audio/${langDir}/${chId}.mp3?v=2`;
+    if (path.includes('/en/')) return `../audio/en/${chId}.mp3?v=2`;
+    return `audio/${langDir}/${chId}.mp3?v=2`;
 }
 
 function formatAudioTime(sec) {
@@ -370,7 +400,8 @@ function mountChapterAudioPlayer(chapterEl, ch) {
 
     const posKey = `ab_pos_${isEn ? 'en' : 'ru'}_${ch.id}`;
     const audio = createPersistentAudio('ab-persistent-chapter-audio');
-    audio.src = card.dataset.audioSrc || srcUrl;
+    const rawCardSrc = card.dataset.audioSrc || srcUrl;
+    audio.src = rawCardSrc.includes('?v=') ? rawCardSrc : (rawCardSrc + '?v=2');
     audio.playbackRate = savedSpeed;
     activeChapterAudio = audio;
 
@@ -408,6 +439,15 @@ function mountChapterAudioPlayer(chapterEl, ch) {
         }
     };
 
+    const syncChapterLockScreen = () => {
+        syncLockScreenSession(audio, ch.title, {
+            onSync: syncUI,
+            onPrev: orderIdx > 0 ? () => goAdjChapter(-1) : () => { audio.currentTime = 0; syncUI(); },
+            onNext: (orderIdx !== -1 && orderIdx < FREE_AUDIOBOOK_ORDER.length - 1) ? () => goAdjChapter(1) : null
+        });
+        updateLockScreenPosition(audio);
+    };
+
     audio.onloadedmetadata = () => {
         const savedPos = parseFloat(localStorage.getItem(posKey) || '0');
         if (savedPos > 3 && isFinite(audio.duration) && savedPos < audio.duration - 8) {
@@ -417,8 +457,16 @@ function mountChapterAudioPlayer(chapterEl, ch) {
         updateLockScreenPosition(audio);
     };
 
+    audio.onloadeddata = () => {
+        if (!audio.paused) syncChapterLockScreen();
+    };
+
     audio.ontimeupdate = () => {
         syncUI();
+        if (!audio.paused && audio.currentTime > 0.25 && audio.__msConfirmedSrc !== audio.currentSrc) {
+            audio.__msConfirmedSrc = audio.currentSrc;
+            syncChapterLockScreen();
+        }
         const now = Date.now();
         if (now - lastSave > 3000) {
             lastSave = now;
@@ -432,19 +480,21 @@ function mountChapterAudioPlayer(chapterEl, ch) {
         icPlay.style.display = 'none';
         icPause.style.display = '';
         audio.playbackRate = savedSpeed;
-        syncLockScreenSession(audio, ch.title, {
-            onSync: syncUI,
-            onPrev: orderIdx > 0 ? () => goAdjChapter(-1) : () => { audio.currentTime = 0; syncUI(); },
-            onNext: (orderIdx !== -1 && orderIdx < FREE_AUDIOBOOK_ORDER.length - 1) ? () => goAdjChapter(1) : null
-        });
-        updateLockScreenPosition(audio);
+        syncChapterLockScreen();
+    };
+
+    audio.onplaying = () => {
+        syncChapterLockScreen();
     };
 
     audio.onpause = () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
         if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
-        if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
+        if (activeChapterAudio === audio) {
+            syncSidebarAudioButtons(null);
+            restoreBaseDocumentTitle();
+        }
     };
 
     audio.onended = () => {
@@ -1247,14 +1297,30 @@ function initSidebarHeadphonePlay() {
                 const chMeta = CHAPTERS.find(c => c.id === nxtId);
                 openOrToggleDock(nxtId, chMeta ? chMeta.title : nxtId, '--:--');
             }
+            function syncDockLockScreen() {
+                const ord = FREE_AUDIOBOOK_ORDER.indexOf(dockChId);
+                syncLockScreenSession(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
+                    onSync: syncDk,
+                    onPrev: ord > 0 ? () => stepDockTrack(-1) : () => { dockAudio.currentTime = 0; syncDk(); },
+                    onNext: (ord !== -1 && ord < FREE_AUDIOBOOK_ORDER.length - 1) ? () => stepDockTrack(1) : null
+                });
+                updateLockScreenPosition(dockAudio);
+            }
             dockAudio.addEventListener('loadedmetadata', () => {
                 const sp = parseFloat(localStorage.getItem(`ab_pos_${lg}_${dockChId}`) || '0');
                 if (sp > 3 && isFinite(dockAudio.duration) && sp < dockAudio.duration - 8) dockAudio.currentTime = sp;
                 syncDk();
                 updateLockScreenPosition(dockAudio);
             });
+            dockAudio.addEventListener('loadeddata', () => {
+                if (!dockAudio.paused) syncDockLockScreen();
+            });
             dockAudio.addEventListener('timeupdate', () => {
                 syncDk();
+                if (!dockAudio.paused && dockAudio.currentTime > 0.25 && dockAudio.__msConfirmedSrc !== dockAudio.currentSrc) {
+                    dockAudio.__msConfirmedSrc = dockAudio.currentSrc;
+                    syncDockLockScreen();
+                }
                 const now = Date.now();
                 if (now - dockLastSave > 3000 && dockChId) {
                     dockLastSave = now;
@@ -1274,19 +1340,19 @@ function initSidebarHeadphonePlay() {
                 const s = getSpd();
                 dockAudio.playbackRate = s;
                 dkSpd.textContent = s + '×';
-                const ord = FREE_AUDIOBOOK_ORDER.indexOf(dockChId);
-                syncLockScreenSession(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
-                    onSync: syncDk,
-                    onPrev: ord > 0 ? () => stepDockTrack(-1) : () => { dockAudio.currentTime = 0; syncDk(); },
-                    onNext: (ord !== -1 && ord < FREE_AUDIOBOOK_ORDER.length - 1) ? () => stepDockTrack(1) : null
-                });
-                updateLockScreenPosition(dockAudio);
+                syncDockLockScreen();
+            });
+            dockAudio.addEventListener('playing', () => {
+                syncDockLockScreen();
             });
             dockAudio.addEventListener('pause', () => {
                 dkIcP.style.display = '';
                 dkIcS.style.display = 'none';
                 if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
-                if (activeChapterAudio === dockAudio) syncSidebarAudioButtons(null);
+                if (activeChapterAudio === dockAudio) {
+                    syncSidebarAudioButtons(null);
+                    restoreBaseDocumentTitle();
+                }
             });
             dockAudio.addEventListener('ended', () => {
                 dkIcP.style.display = '';
@@ -1439,6 +1505,17 @@ function initLandingAudiobookHub() {
         }
     }
 
+    function syncHubLockScreen() {
+        const opt = sel.options[sel.selectedIndex];
+        const cleanTitle = opt ? opt.textContent.replace(/\s*\(\d+:\d+\)\s*$/, '') : sel.value;
+        syncLockScreenSession(audio, cleanTitle, {
+            onSync: syncHubUI,
+            onPrev: sel.selectedIndex > 0 ? () => { sel.selectedIndex -= 1; loadSelectedChapter(true); } : () => { audio.currentTime = 0; syncHubUI(); },
+            onNext: sel.selectedIndex < sel.options.length - 1 ? () => { sel.selectedIndex += 1; loadSelectedChapter(true); } : null
+        });
+        updateLockScreenPosition(audio);
+    }
+
     audio.addEventListener('loadedmetadata', () => {
         const savedPos = parseFloat(localStorage.getItem(currentPosKey()) || '0');
         if (savedPos > 3 && isFinite(audio.duration) && savedPos < audio.duration - 8) {
@@ -1448,8 +1525,16 @@ function initLandingAudiobookHub() {
         updateLockScreenPosition(audio);
     });
 
+    audio.addEventListener('loadeddata', () => {
+        if (!audio.paused) syncHubLockScreen();
+    });
+
     audio.addEventListener('timeupdate', () => {
         syncHubUI();
+        if (!audio.paused && audio.currentTime > 0.25 && audio.__msConfirmedSrc !== audio.currentSrc) {
+            audio.__msConfirmedSrc = audio.currentSrc;
+            syncHubLockScreen();
+        }
         const now = Date.now();
         if (now - lastSave > 3000) {
             lastSave = now;
@@ -1467,21 +1552,21 @@ function initLandingAudiobookHub() {
         icPlay.style.display = 'none';
         icPause.style.display = '';
         audio.playbackRate = savedSpeed;
-        const opt = sel.options[sel.selectedIndex];
-        const cleanTitle = opt ? opt.textContent.replace(/\s*\(\d+:\d+\)\s*$/, '') : sel.value;
-        syncLockScreenSession(audio, cleanTitle, {
-            onSync: syncHubUI,
-            onPrev: sel.selectedIndex > 0 ? () => { sel.selectedIndex -= 1; loadSelectedChapter(true); } : () => { audio.currentTime = 0; syncHubUI(); },
-            onNext: sel.selectedIndex < sel.options.length - 1 ? () => { sel.selectedIndex += 1; loadSelectedChapter(true); } : null
-        });
-        updateLockScreenPosition(audio);
+        syncHubLockScreen();
+    });
+
+    audio.addEventListener('playing', () => {
+        syncHubLockScreen();
     });
 
     audio.addEventListener('pause', () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
         if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
-        if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
+        if (activeChapterAudio === audio) {
+            syncSidebarAudioButtons(null);
+            restoreBaseDocumentTitle();
+        }
     });
 
     audio.addEventListener('ended', () => {
