@@ -111,13 +111,170 @@ const isEn = document.documentElement.lang === 'en' || window.location.pathname.
 const CHAPTERS = isEn ? CHAPTERS_EN : CHAPTERS_RU;
 const LICENSE_KEY_STORAGE = isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key';
 
-const FREE_AUDIOBOOK_CHAPTERS = new Set([
+// Direct browser card checkout links for EN (https://web.tribute.tg/p/...); falls back to direct contact if empty
+const EN_CHECKOUT_URLS = {
+    book: '',
+    bundle: '',
+    call: ''
+};
+
+function getEnOfferLinks() {
+    return {
+        bookUrl: EN_CHECKOUT_URLS.book || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20full%20lifetime%20access%20to%20the%20Point%20of%20Support%20e-book%20(%2499).',
+        bookLabel: EN_CHECKOUT_URLS.book ? 'Buy Instant Access Key ($99) →' : 'Get Access Key via Telegram',
+        bundleUrl: EN_CHECKOUT_URLS.bundle || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20Full%20E-Book%20%2B%2060-Min%201-on-1%20Mentoring%20bundle%20(%24219).',
+        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($219) →' : 'Get VIP Bundle ($219) →',
+        callUrl: EN_CHECKOUT_URLS.call || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%2060-min%201-on-1%20personal%20mentoring%20call%20(%24150).',
+        mailUrl: 'mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)'
+    };
+}
+
+const FREE_AUDIOBOOK_ORDER = [
     '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
     '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
     '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
     '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
     '44_attention_training', '47_meditation'
-]);
+];
+const FREE_AUDIOBOOK_CHAPTERS = new Set(FREE_AUDIOBOOK_ORDER);
+
+function isTelegramInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /Telegram/i.test(ua) || (typeof window.TelegramWebviewProxy !== 'undefined');
+}
+
+function createPersistentAudio(domId) {
+    let el = document.getElementById(domId);
+    if (!el) {
+        el = document.createElement('audio');
+        el.id = domId;
+        el.preload = 'metadata';
+        el.setAttribute('playsinline', '');
+        el.setAttribute('webkit-playsinline', '');
+        el.style.display = 'none';
+        document.body.appendChild(el);
+    }
+    return el;
+}
+
+function getCoverArtworkUrl() {
+    const origin = (window.location && window.location.origin && window.location.origin !== 'null')
+        ? window.location.origin
+        : 'https://pppd.tech';
+    return origin + (isEn ? '/cover_en.png' : '/cover.png');
+}
+
+function syncLockScreenSession(audioEl, titleText, handlers) {
+    if (!('mediaSession' in navigator)) return;
+    try {
+        if (typeof MediaMetadata !== 'undefined') {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: titleText || (isEn ? 'Point of Support' : 'Точка Опоры'),
+                artist: isEn ? 'Maxim' : 'Максим',
+                album: isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)',
+                artwork: [{ src: getCoverArtworkUrl(), sizes: '512x512', type: 'image/png' }]
+            });
+        }
+        navigator.mediaSession.playbackState = audioEl && !audioEl.paused ? 'playing' : 'paused';
+    } catch (_) {}
+    const safeSet = (action, fn) => {
+        try { navigator.mediaSession.setActionHandler(action, fn || null); } catch (_) {}
+    };
+    safeSet('play', () => { if (audioEl) audioEl.play().catch(() => {}); });
+    safeSet('pause', () => { if (audioEl) audioEl.pause(); });
+    safeSet('seekbackward', (d) => {
+        if (!audioEl) return;
+        const off = (d && d.seekOffset) ? d.seekOffset : 15;
+        audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - off);
+        if (handlers && handlers.onSync) handlers.onSync();
+        updateLockScreenPosition(audioEl);
+    });
+    safeSet('seekforward', (d) => {
+        if (!audioEl || !isFinite(audioEl.duration)) return;
+        const off = (d && d.seekOffset) ? d.seekOffset : 15;
+        audioEl.currentTime = Math.min(audioEl.duration, (audioEl.currentTime || 0) + off);
+        if (handlers && handlers.onSync) handlers.onSync();
+        updateLockScreenPosition(audioEl);
+    });
+    safeSet('seekto', (d) => {
+        if (!audioEl || !d || !isFinite(d.seekTime)) return;
+        audioEl.currentTime = d.seekTime;
+        if (handlers && handlers.onSync) handlers.onSync();
+        updateLockScreenPosition(audioEl);
+    });
+    safeSet('previoustrack', handlers && handlers.onPrev ? handlers.onPrev : null);
+    safeSet('nexttrack', handlers && handlers.onNext ? handlers.onNext : null);
+}
+
+function updateLockScreenPosition(audioEl) {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState || !audioEl) return;
+    const dur = audioEl.duration;
+    if (!isFinite(dur) || dur <= 0) return;
+    try {
+        navigator.mediaSession.setPositionState({
+            duration: dur,
+            playbackRate: audioEl.playbackRate || 1,
+            position: Math.min(dur, Math.max(0, audioEl.currentTime || 0))
+        });
+    } catch (_) {}
+}
+
+function revealLicensedPdfLinks() {
+    const pdfFile = isEn ? '/e_8b3a9c72d1f40e56.pdf' : '/r_015744dc3f28b49e.pdf';
+    const dlName = isEn ? 'Point_of_Support_Full_Book.pdf' : 'Точка_Опоры_Выход_из_ПППГ.pdf';
+    const pdfUrl = pdfFile + '?v=' + Date.now();
+    const s = document.getElementById('sidebar-pdf-link');
+    const c = document.getElementById('cta-pdf-link');
+    if (s) { s.href = pdfUrl; s.download = dlName; s.style.display = ''; }
+    if (c) { c.href = pdfUrl; c.download = dlName; c.style.display = ''; }
+    const offerBox = document.getElementById('article-offer');
+    if (offerBox) offerBox.style.display = 'none';
+}
+
+function triggerFullBookPdfDownload(savedKey) {
+    const pdfFile = isEn ? '/e_8b3a9c72d1f40e56.pdf' : '/r_015744dc3f28b49e.pdf';
+    const dlName = isEn ? 'Point_of_Support_Full_Book.pdf' : 'Точка_Опоры_Выход_из_ПППГ.pdf';
+    if (!isTelegramInAppBrowser()) {
+        const a = document.createElement('a');
+        a.href = pdfFile + '?v=' + Date.now();
+        a.download = dlName;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        return;
+    }
+    const key = encodeURIComponent(savedKey || localStorage.getItem(LICENSE_KEY_STORAGE) || '');
+    const baseUrl = window.location.origin + window.location.pathname;
+    const dlUrl = baseUrl + '#unlock=' + key + '&dl=1';
+    try {
+        navigator.clipboard.writeText(dlUrl);
+    } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = dlUrl;
+        ta.style.cssText = 'position:fixed;left:-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+    }
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.innerHTML = `
+        <div style="background:#1a1a2e;border-radius:16px;padding:28px 24px;max-width:340px;text-align:center;color:#fff;font-family:Inter,sans-serif;">
+            <div style="font-size:40px;margin-bottom:12px;">✅</div>
+            <div style="font-size:17px;font-weight:600;margin-bottom:16px;">${isEn ? 'Link Copied!' : 'Ссылка скопирована!'}</div>
+            <div style="font-size:14px;line-height:1.6;color:#aab;margin-bottom:20px;">
+                ${isEn
+                    ? 'Telegram in-app browser blocks direct PDF downloads.<br><br><strong style="color:#fff;">Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.'
+                    : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong style="color:#fff;">Открой Safari / Chrome</strong> и вставь скопированную ссылку — актуальный PDF книги скачается автоматически.'}
+            </div>
+            <button onclick="this.parentElement.parentElement.remove()" style="background:#4a6adf;color:#fff;border:none;border-radius:10px;padding:12px 32px;font-size:15px;font-weight:600;cursor:pointer;">OK</button>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+}
 
 let activeChapterAudio = null;
 let activePlayingChapterId = null;
@@ -210,11 +367,20 @@ function mountChapterAudioPlayer(chapterEl, ch) {
     speedBtn.textContent = savedSpeed + '×';
 
     const posKey = `ab_pos_${isEn ? 'en' : 'ru'}_${ch.id}`;
-    const audio = new Audio();
-    audio.preload = 'metadata';
+    const audio = createPersistentAudio('ab-persistent-chapter-audio');
     audio.src = card.dataset.audioSrc || srcUrl;
     audio.playbackRate = savedSpeed;
     activeChapterAudio = audio;
+
+    if (isTelegramInAppBrowser() && !card.parentElement.querySelector('.ab-tg-webview-tip')) {
+        const tip = document.createElement('div');
+        tip.className = 'ab-tg-webview-tip';
+        tip.style.display = 'flex';
+        tip.innerHTML = `<span>📱</span><span>${isEn
+            ? 'Listening with your screen locked? Tap <strong>⋯ → Open in Safari / Chrome</strong> for uninterrupted background audio.'
+            : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы звук не прерывался при блокировке.'}</span>`;
+        card.insertAdjacentElement('afterend', tip);
+    }
 
     let preDur = card.dataset.durationMmss || '--:--';
     let lastSave = 0;
@@ -228,51 +394,67 @@ function mountChapterAudioPlayer(chapterEl, ch) {
         timeEl.textContent = formatAudioTime(cur) + ' / ' + (dur > 0 ? formatAudioTime(dur) : preDur);
     }
 
-    audio.addEventListener('loadedmetadata', () => {
+    const orderIdx = FREE_AUDIOBOOK_ORDER.indexOf(ch.id);
+    const goAdjChapter = (delta) => {
+        const nextAudioId = FREE_AUDIOBOOK_ORDER[orderIdx + delta];
+        if (!nextAudioId) return;
+        const nextChapIdx = CHAPTERS.findIndex(x => x.id === nextAudioId);
+        if (nextChapIdx !== -1) {
+            loadChapter(nextChapIdx).then(() => {
+                if (activeChapterAudio) activeChapterAudio.play().catch(() => {});
+            });
+        }
+    };
+
+    audio.onloadedmetadata = () => {
         const savedPos = parseFloat(localStorage.getItem(posKey) || '0');
         if (savedPos > 3 && isFinite(audio.duration) && savedPos < audio.duration - 8) {
             audio.currentTime = savedPos;
         }
         syncUI();
-    });
+        updateLockScreenPosition(audio);
+    };
 
-    audio.addEventListener('timeupdate', () => {
+    audio.ontimeupdate = () => {
         syncUI();
         const now = Date.now();
         if (now - lastSave > 3000) {
             lastSave = now;
             localStorage.setItem(posKey, String(Math.floor(audio.currentTime)));
+            updateLockScreenPosition(audio);
         }
-    });
+    };
 
-    audio.addEventListener('play', () => {
+    audio.onplay = () => {
         syncSidebarAudioButtons(ch.id);
         icPlay.style.display = 'none';
         icPause.style.display = '';
         audio.playbackRate = savedSpeed;
-        if ('mediaSession' in navigator) {
-            try {
-                navigator.mediaSession.metadata = new MediaMetadata({
-                    title: ch.title,
-                    artist: isEn ? 'Maxim' : 'Максим',
-                    album: isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)',
-                });
-            } catch (_) {}
-        }
-    });
+        syncLockScreenSession(audio, ch.title, {
+            onSync: syncUI,
+            onPrev: orderIdx > 0 ? () => goAdjChapter(-1) : () => { audio.currentTime = 0; syncUI(); },
+            onNext: (orderIdx !== -1 && orderIdx < FREE_AUDIOBOOK_ORDER.length - 1) ? () => goAdjChapter(1) : null
+        });
+        updateLockScreenPosition(audio);
+    };
 
-    audio.addEventListener('pause', () => {
+    audio.onpause = () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
+        if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
         if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
-    });
+    };
 
-    audio.addEventListener('ended', () => {
+    audio.onended = () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
         localStorage.removeItem(posKey);
-        if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
-    });
+        if (orderIdx !== -1 && orderIdx < FREE_AUDIOBOOK_ORDER.length - 1) {
+            goAdjChapter(1);
+        } else if (activeChapterAudio === audio) {
+            syncSidebarAudioButtons(null);
+        }
+    };
 
     playBtn.addEventListener('click', () => {
         if (audio.paused) audio.play().catch(() => {});
@@ -444,72 +626,73 @@ async function decryptContent(encryptedPayload, password) {
 function renderPaywall(chapterEl, index) {
     const ch = CHAPTERS[index] || {};
     if (isEn) {
+        const enLinks = getEnOfferLinks();
         chapterEl.innerHTML = `
             <div class="paywall-container">
                 <div class="paywall-badge-pill">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    FULL PROTOCOL ACCESS
+                    FULL E-BOOK ACCESS
                 </div>
                 <div class="paywall-icon-glow">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                 </div>
-                <h2 class="paywall-title">Unlock the Complete Protocol</h2>
+                <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                 <p class="paywall-text">
-                    The chapter "${ch.title || 'Protected Chapter'}" is part of the advanced modules. 
-                    The first 16 foundational chapters are <strong>completely free</strong>. Get <strong>lifetime access</strong> to all clinical modules, advanced protocols, worksheets, and the complete PDF book edition.
+                    The chapter "${ch.title || 'Protected Chapter'}" is part of Modules 2–4. 
+                    The first 16 foundational chapters & audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters and download the always-updated PDF edition directly from the site.
                 </p>
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>49 In-Depth Chapters</span>
+                        <span>49 Self-Help Chapters (Modules 0–4)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Full PDF Book Edition</span>
+                        <span>Always-Updated Full PDF on Site</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Printable DHI / HADS Scales</span>
+                        <span>Daily Habit & Progress Trackers</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Lifetime Access & Updates</span>
+                        <span>Lifetime Key & All Future Updates</span>
                     </div>
                 </div>
 
                 <div class="paywall-tiers">
                     <div class="paywall-tier">
                         <div>
-                            <div class="paywall-tier-name">Self-Paced (Full Guide + PDF)</div>
+                            <div class="paywall-tier-name">Self-Paced (Online Key + Live PDF)</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Lifetime access + offline PDF</div>
-                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters online, complete downloadable PDF book, and all clinical worksheets.</p>
+                            <div class="paywall-tier-note">✓ Lifetime site key + always-updated PDF</div>
+                            <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device and download every updated PDF edition directly from pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20full%20lifetime%20access%20to%20the%20Point%20of%20Support%20guide%20%2B%20PDF%20(%2499)." target="_blank" rel="noopener" class="paywall-tier-btn primary">
-                                <span>Get Access via Telegram</span>
+                            <a href="${enLinks.bookUrl}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
+                                <span>${enLinks.bookLabel}</span>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                             </a>
-                            <a href="mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Full%20Guide%20(%2499)" class="paywall-tier-btn secondary">Request Key via Email</a>
+                            <a href="${enLinks.mailUrl}" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
                         </div>
                     </div>
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">VIP · Save $30</span>
-                            <div class="paywall-tier-name">Full Guide + 1-on-1 Call (1h)</div>
+                            <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$219</span>
                                 <span class="paywall-tier-old">$249</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Private review with Maxim + Book</div>
-                            <p class="paywall-tier-desc">Lifetime access to the full book & PDF plus a 60-minute private call to audit your case and build a tailored roadmap.</p>
+                            <div class="paywall-tier-note">✓ 60-min personal Q&A with Maxim + Book</div>
+                            <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20PAID%20Full%20Guide%20%2B%201-on-1%20Consultation%20bundle%20(%24219)." target="_blank" rel="noopener" class="paywall-tier-btn accent">Get VIP Bundle ($219) →</a>
-                            <a href="https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%20PAID%201-on-1%20PPPD%20consultation%20(%24150%20%2F%20hour)." target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only ($150)</a>
+                            <a href="${enLinks.bundleUrl}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${enLinks.bundleLabel}</a>
+                            <a href="${enLinks.callUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Mentoring Call Only ($150)</a>
                         </div>
                     </div>
                 </div>
@@ -521,13 +704,12 @@ function renderPaywall(chapterEl, index) {
                         <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
                         <span style="color:#222;font-size:0.72rem;">Mastercard</span>
                     </span>
-                    <span class="paywall-method-badge" title="USDT (TRC20 / ERC20)">
+                    <span class="paywall-method-badge" title="Apple Pay / Google Pay">
+                        <span style="color:#111;font-size:0.72rem;font-weight:700;">Apple / Google Pay</span>
+                    </span>
+                    <span class="paywall-method-badge" title="USDT (TON / TRC20)">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
                         <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
-                    </span>
-                    <span class="paywall-method-badge" title="PayPal">
-                        <svg width="13" height="15" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 23.5l1.2-7.5h3.8c4.2 0 7.4-2.1 8-6.1.4-2.6-.7-4.5-2.6-5.7C15.7 3.5 13.9 3 11.5 3H3.2L0 23.5h6.3z" fill="#003087"/><path d="M7.5 16l1.3-8.3h4.7c3 0 5.3 1.2 5.8 4.2.5 3.3-1.6 5.6-4.9 5.6H10l-1 5.5H5.8L7.5 16z" fill="#0079C1"/></svg>
-                        <span style="color:#003087;font-size:0.72rem;">PayPal</span>
                     </span>
                 </div>
 
@@ -538,6 +720,9 @@ function renderPaywall(chapterEl, index) {
                         <button id="paywall-submit" class="paywall-btn-compact">Unlock →</button>
                     </div>
                     <p id="paywall-error" style="color:#ff6b6b;font-size:0.85rem;display:none;margin-top:8px;"></p>
+                </div>
+                <div class="paywall-disclaimer">
+                    Educational self-help book & personal lived-experience mentoring only. Not medical advice, clinical diagnosis, or medical treatment.
                 </div>
             </div>
         `;
@@ -647,6 +832,7 @@ function renderPaywall(chapterEl, index) {
             await decryptContent(encryptedPayload, keyInput);
 
             localStorage.setItem(LICENSE_KEY_STORAGE, keyInput);
+            revealLicensedPdfLinks();
             loadChapter(index);
         } catch (err) {
             errorEl.textContent = isEn ? 'Invalid license key. Please verify and try again.' : 'Неверный ключ доступа. Пожалуйста, проверьте правильность ввода.';
@@ -722,49 +908,20 @@ async function loadChapter(index) {
                 mountChapterAudioPlayer(chapterEl, ch);
 
                 if (isLicensed) {
-                    const isSubdir = window.location.pathname.includes('/chapters/');
-                    const pdfFile = isEn ? 'e_8b3a9c72d1f40e56.pdf' : 'r_015744dc3f28b49e.pdf';
-                    const pdfPath = (isSubdir ? '../' : '') + pdfFile + '?v=' + Date.now();
-                    const pdfBtn = document.createElement('button');
-                    pdfBtn.className = 'pdf-download-btn';
-                    pdfBtn.innerHTML = `<span class="pdf-icon">📄</span> ${isEn ? 'Download PDF' : 'Скачать PDF'}`;
-                    pdfBtn.addEventListener('click', async () => {
-                        const ua = navigator.userAgent || '';
-                        const isTelegramWebView = /Telegram/i.test(ua) || (typeof window.TelegramWebviewProxy !== 'undefined');
-                        if (!isTelegramWebView) {
-                            window.print();
-                            return;
-                        }
-                        const key = encodeURIComponent(savedKey);
-                        const baseUrl = window.location.origin + window.location.pathname;
-                        const printUrl = baseUrl + '#tochka-print=' + key + '&ch=' + currentIndex;
-                        try {
-                            await navigator.clipboard.writeText(printUrl);
-                        } catch {
-                            const ta = document.createElement('textarea');
-                            ta.value = printUrl;
-                            ta.style.cssText = 'position:fixed;left:-9999px';
-                            document.body.appendChild(ta);
-                            ta.select();
-                            document.execCommand('copy');
-                            document.body.removeChild(ta);
-                        }
-                        const overlay = document.createElement('div');
-                        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
-                        overlay.innerHTML = `
-                            <div style="background:#1a1a2e;border-radius:16px;padding:28px 24px;max-width:340px;text-align:center;color:#fff;font-family:Inter,sans-serif;">
-                                <div style="font-size:40px;margin-bottom:12px;">✅</div>
-                                <div style="font-size:17px;font-weight:600;margin-bottom:16px;">${isEn ? 'Link Copied!' : 'Ссылка скопирована!'}</div>
-                                <div style="font-size:14px;line-height:1.6;color:#aab;margin-bottom:20px;">
-                                    ${isEn ? 'Open Safari / Chrome and paste the link to download the complete PDF book.' : 'Telegram не поддерживает скачивание PDF.<br><br><strong style="color:#fff;">Открой Safari</strong> и вставь ссылку из буфера обмена — PDF скачается автоматически.'}
-                                </div>
-                                <button onclick="this.parentElement.parentElement.remove()" style="background:#4a6adf;color:#fff;border:none;border-radius:10px;padding:12px 32px;font-size:15px;font-weight:600;cursor:pointer;">OK</button>
-                            </div>
-                        `;
-                        document.body.appendChild(overlay);
-                        overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
-                    });
-                    chapterEl.insertBefore(pdfBtn, chapterEl.firstChild.nextSibling);
+                    revealLicensedPdfLinks();
+                    const bar = document.createElement('div');
+                    bar.className = 'unlocked-book-bar';
+                    bar.innerHTML = `
+                        <span class="unlocked-book-status">
+                            <span class="unlocked-book-status-dot"></span>
+                            <span>${isEn ? 'Full Book Unlocked · Live Updated Edition' : 'Полный доступ активен · Актуальная редакция'}</span>
+                        </span>
+                        <button type="button" class="pdf-download-btn">
+                            <span class="pdf-icon">📄</span> ${isEn ? 'Download Latest Full PDF' : 'Скачать всю книгу (PDF)'}
+                        </button>
+                    `;
+                    bar.querySelector('button').addEventListener('click', () => triggerFullBookPdfDownload(savedKey));
+                    chapterEl.insertBefore(bar, chapterEl.firstChild);
                 }
 
                 chapterEl.querySelectorAll('a[href$=".pdf"]').forEach(link => {
@@ -954,31 +1111,41 @@ function showLanding() {
 
 // ── Init ──
 document.addEventListener('DOMContentLoaded', () => {
-    const hashParams = window.location.hash;
-    if (hashParams.startsWith('#tochka-print=')) {
-        const match = hashParams.match(/^#tochka-print=([^&]+)&ch=(\d+)$/);
+    const hashParams = window.location.hash || '';
+    const unlockMatch = hashParams.match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+    if (unlockMatch) {
+        const candidateKey = decodeURIComponent(unlockMatch[1]).trim();
+        const wantDl = unlockMatch[2] === '1';
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        if (candidateKey) {
+            const isSubdir = window.location.pathname.includes('/chapters/');
+            const probeUrl = isSubdir ? '09_adrenaline_loop.md' : 'chapters/09_adrenaline_loop.md';
+            fetch(probeUrl)
+                .then(r => { if (!r.ok) throw new Error('Probe fetch failed'); return r.text(); })
+                .then(enc => decryptContent(enc, candidateKey))
+                .then(() => {
+                    localStorage.setItem(LICENSE_KEY_STORAGE, candidateKey);
+                    revealLicensedPdfLinks();
+                    if (wantDl) triggerFullBookPdfDownload(candidateKey);
+                })
+                .catch(() => {});
+        }
+    } else if (hashParams.startsWith('#tochka-print=')) {
+        const match = hashParams.match(/^#tochka-print=([^&]+)(?:&ch=(\d+))?/);
         if (match) {
-            const importedKey = decodeURIComponent(match[1]);
-            const chapterIdx = parseInt(match[2], 10);
-            localStorage.setItem(LICENSE_KEY_STORAGE, importedKey);
-            history.replaceState(null, '', window.location.pathname);
-            const runPrint = () => {
-                buildTOC();
-                initTheme();
-                initMobileMenu();
-                initScrollProgress();
-                loadChapter(chapterIdx);
-                setTimeout(() => window.print(), 1500);
-            };
-            if (typeof marked === 'undefined') {
-                const s = document.createElement('script');
-                s.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
-                s.onload = runPrint;
-                document.head.appendChild(s);
-            } else {
-                runPrint();
-            }
-            return;
+            const importedKey = decodeURIComponent(match[1]).trim();
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            const isSubdir = window.location.pathname.includes('/chapters/');
+            const probeUrl = isSubdir ? '09_adrenaline_loop.md' : 'chapters/09_adrenaline_loop.md';
+            fetch(probeUrl)
+                .then(r => r.text())
+                .then(enc => decryptContent(enc, importedKey))
+                .then(() => {
+                    localStorage.setItem(LICENSE_KEY_STORAGE, importedKey);
+                    revealLicensedPdfLinks();
+                    triggerFullBookPdfDownload(importedKey);
+                })
+                .catch(() => {});
         }
     }
 
@@ -1049,8 +1216,7 @@ function initSidebarHeadphonePlay() {
                     <button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>
                 </div>`;
             document.body.appendChild(dockEl);
-            dockAudio = new Audio();
-            dockAudio.preload = 'metadata';
+            dockAudio = createPersistentAudio('ab-persistent-dock-audio');
 
             const dkPlay = dockEl.querySelector('.ab-dk-play');
             const dkIcP = dockEl.querySelector('.ab-dk-ic-play');
@@ -1071,10 +1237,19 @@ function initSidebarHeadphonePlay() {
                 dkSeek.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
                 dkTime.textContent = formatAudioTime(cur) + ' / ' + (dur > 0 ? formatAudioTime(dur) : (dockEl.dataset.preDur || '--:--'));
             }
+            function stepDockTrack(delta) {
+                const curOrderIdx = FREE_AUDIOBOOK_ORDER.indexOf(dockChId);
+                if (curOrderIdx === -1) return;
+                const nxtId = FREE_AUDIOBOOK_ORDER[curOrderIdx + delta];
+                if (!nxtId) return;
+                const chMeta = CHAPTERS.find(c => c.id === nxtId);
+                openOrToggleDock(nxtId, chMeta ? chMeta.title : nxtId, '--:--');
+            }
             dockAudio.addEventListener('loadedmetadata', () => {
                 const sp = parseFloat(localStorage.getItem(`ab_pos_${lg}_${dockChId}`) || '0');
                 if (sp > 3 && isFinite(dockAudio.duration) && sp < dockAudio.duration - 8) dockAudio.currentTime = sp;
                 syncDk();
+                updateLockScreenPosition(dockAudio);
             });
             dockAudio.addEventListener('timeupdate', () => {
                 syncDk();
@@ -1082,6 +1257,7 @@ function initSidebarHeadphonePlay() {
                 if (now - dockLastSave > 3000 && dockChId) {
                     dockLastSave = now;
                     localStorage.setItem(`ab_pos_${lg}_${dockChId}`, String(Math.floor(dockAudio.currentTime)));
+                    updateLockScreenPosition(dockAudio);
                 }
             });
             dockAudio.addEventListener('play', () => {
@@ -1096,17 +1272,30 @@ function initSidebarHeadphonePlay() {
                 const s = getSpd();
                 dockAudio.playbackRate = s;
                 dkSpd.textContent = s + '×';
+                const ord = FREE_AUDIOBOOK_ORDER.indexOf(dockChId);
+                syncLockScreenSession(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
+                    onSync: syncDk,
+                    onPrev: ord > 0 ? () => stepDockTrack(-1) : () => { dockAudio.currentTime = 0; syncDk(); },
+                    onNext: (ord !== -1 && ord < FREE_AUDIOBOOK_ORDER.length - 1) ? () => stepDockTrack(1) : null
+                });
+                updateLockScreenPosition(dockAudio);
             });
             dockAudio.addEventListener('pause', () => {
                 dkIcP.style.display = '';
                 dkIcS.style.display = 'none';
+                if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
                 if (activeChapterAudio === dockAudio) syncSidebarAudioButtons(null);
             });
             dockAudio.addEventListener('ended', () => {
                 dkIcP.style.display = '';
                 dkIcS.style.display = 'none';
                 if (dockChId) localStorage.removeItem(`ab_pos_${lg}_${dockChId}`);
-                if (activeChapterAudio === dockAudio) syncSidebarAudioButtons(null);
+                const ord = FREE_AUDIOBOOK_ORDER.indexOf(dockChId);
+                if (ord !== -1 && ord < FREE_AUDIOBOOK_ORDER.length - 1) {
+                    stepDockTrack(1);
+                } else if (activeChapterAudio === dockAudio) {
+                    syncSidebarAudioButtons(null);
+                }
             });
             dkPlay.addEventListener('click', () => {
                 if (dockAudio.paused) dockAudio.play().catch(() => {});
@@ -1197,9 +1386,18 @@ function initLandingAudiobookHub() {
         sel.value = savedCh;
     }
 
-    const audio = new Audio();
-    audio.preload = 'metadata';
+    const audio = createPersistentAudio('ab-persistent-hub-audio');
     let lastSave = 0;
+
+    if (isTelegramInAppBrowser() && !hub.querySelector('.ab-tg-webview-tip')) {
+        const tip = document.createElement('div');
+        tip.className = 'ab-tg-webview-tip';
+        tip.style.display = 'flex';
+        tip.innerHTML = `<span>📱</span><span>${isEn
+            ? 'Listening with your screen locked? Tap <strong>⋯ → Open in Safari / Chrome</strong> for uninterrupted background audio.'
+            : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы звук не прерывался при блокировке.'}</span>`;
+        card.insertAdjacentElement('afterend', tip);
+    }
 
     function currentPosKey() {
         return `ab_pos_${isEn ? 'en' : 'ru'}_${sel.value}`;
@@ -1245,6 +1443,7 @@ function initLandingAudiobookHub() {
             audio.currentTime = savedPos;
         }
         syncHubUI();
+        updateLockScreenPosition(audio);
     });
 
     audio.addEventListener('timeupdate', () => {
@@ -1253,6 +1452,7 @@ function initLandingAudiobookHub() {
         if (now - lastSave > 3000) {
             lastSave = now;
             localStorage.setItem(currentPosKey(), String(Math.floor(audio.currentTime)));
+            updateLockScreenPosition(audio);
         }
     });
 
@@ -1265,11 +1465,20 @@ function initLandingAudiobookHub() {
         icPlay.style.display = 'none';
         icPause.style.display = '';
         audio.playbackRate = savedSpeed;
+        const opt = sel.options[sel.selectedIndex];
+        const cleanTitle = opt ? opt.textContent.replace(/\s*\(\d+:\d+\)\s*$/, '') : sel.value;
+        syncLockScreenSession(audio, cleanTitle, {
+            onSync: syncHubUI,
+            onPrev: sel.selectedIndex > 0 ? () => { sel.selectedIndex -= 1; loadSelectedChapter(true); } : () => { audio.currentTime = 0; syncHubUI(); },
+            onNext: sel.selectedIndex < sel.options.length - 1 ? () => { sel.selectedIndex += 1; loadSelectedChapter(true); } : null
+        });
+        updateLockScreenPosition(audio);
     });
 
     audio.addEventListener('pause', () => {
         icPlay.style.display = '';
         icPause.style.display = 'none';
+        if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
         if (activeChapterAudio === audio) syncSidebarAudioButtons(null);
     });
 

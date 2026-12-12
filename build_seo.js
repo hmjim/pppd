@@ -193,8 +193,14 @@ async function main() {
                 <div class="ab-howto-note">
                     <span>🎧</span>
                     <span>${isEnPage
-                        ? 'Click any chapter below to play immediately, or tap the headphone button next to any free chapter in the left menu while reading.'
-                        : 'Нажми на любую строку в списке ниже, чтобы сразу включить главу — либо нажимай на значок наушников напротив бесплатных глав в левом меню прямо во время чтения.'}</span>
+                        ? 'Works with your phone screen locked & Bluetooth / AirPods controls. Click any chapter below to stream — chapters auto-advance in the background.'
+                        : 'Работает с выключенным экраном телефона и с кнопок наушников. Нажми на любую главу ниже — следующие главы переключаются в фоне автоматически.'}</span>
+                </div>
+                <div class="ab-tg-webview-tip" id="ab-tg-tip">
+                    <span>📱</span>
+                    <span>${isEnPage
+                        ? 'Listening with your screen off? Tap <strong>⋯ → Open in Safari / Chrome</strong> so Telegram does not pause audio when locked.'
+                        : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы Telegram не ставил звук на паузу при блокировке.'}</span>
                 </div>
 
                 <div class="ab-tracklist" id="ab-tracklist">
@@ -2053,15 +2059,24 @@ async function main() {
             .replace(/<\/table>/gi, '</table></div>');
     }
 
-    // Helper to build prefilled contact URLs (with explicit PAID consultation wording)
+    // Direct browser card checkout URLs for EN (https://web.tribute.tg/p/...); falls back to direct contact until pasted
+    const EN_CHECKOUT_URLS = {
+        book: '',
+        bundle: '',
+        call: ''
+    };
+
+    // Helper to build checkout / contact URLs (non-medical educational compliance on EN)
     function getContactLinks(isEn, contextTitle) {
         const ctx = contextTitle ? ` (${contextTitle})` : '';
         if (isEn) {
             return {
-                bookTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want full lifetime access to the "Point of Support" guide + PDF ($99)${ctx}. How can I pay?`)}`,
-                bundleTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the PAID "Full Guide + 1-on-1 Consultation" bundle ($219)${ctx}.`)}`,
-                consultTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a PAID 1-on-1 PPPD consultation ($150 / hour)${ctx}.`)}`,
-                consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('PPPD Paid 1-on-1 Consultation ($150/hr) / Full Guide ($99)')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to purchase: `)}`
+                bookTg: EN_CHECKOUT_URLS.book || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want a lifetime license key to the "Point of Support" digital e-book ($99)${ctx}.`)}`,
+                bookBtnLabel: EN_CHECKOUT_URLS.book ? 'Buy Instant Access Key ($99) →' : 'Get Access Key via Telegram →',
+                bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the "Full E-Book + 60-Min 1-on-1 Mentoring" bundle ($219)${ctx}.`)}`,
+                bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($219) →' : 'Get Book + 1-on-1 Bundle ($219) →',
+                consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call ($150)${ctx}.`)}`,
+                consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Point of Support — Access Key ($99) / 1-on-1 Mentoring Call')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to get: `)}`
             };
         }
         return {
@@ -2421,42 +2436,42 @@ async function main() {
                 <div class="paywall-tiers" style="margin:0;">
                     <div class="paywall-tier">
                         <div>
-                            <div class="paywall-tier-name">${isEn ? 'Self-Paced Recovery System' : 'Самостоятельный выход (Книга + PDF)'}</div>
+                            <div class="paywall-tier-name">${isEn ? 'Self-Paced Digital Book + Live PDF' : 'Самостоятельный выход (Книга + PDF)'}</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">${isEn ? '$99' : '5 000 ₽'}</span>
                             </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Lifetime access to all 49 chapters + PDF' : '✓ Бессрочный доступ ко всем 49 главам + PDF'}</div>
+                            <div class="paywall-tier-note">${isEn ? '✓ Lifetime site key to all 49 chapters + live PDF' : '✓ Бессрочный доступ ко всем 49 главам + PDF'}</div>
                             <p class="paywall-tier-desc">${isEn
-                                ? 'Step-by-step protocol for dismantling the Adrenaline Loop, CAS trap, visual vertigo, and supermarket exposure.'
+                                ? 'Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF download on site.'
                                 : 'Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS и таблицы экспозиции.'}</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${isEn ? 'Get Full Book Access ($99) →' : 'Забрать доступ к книге (5 000 ₽) →'}</a>
+                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${isEn ? cLinks.bookBtnLabel : 'Забрать доступ к книге (5 000 ₽) →'}</a>
                         </div>
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">${isEn ? 'PAID 1-ON-1 CONSULTATION' : 'СТРОГО ПЛАТНЫЙ РАЗБОР'}</span>
-                            <div class="paywall-tier-name">${isEn ? 'Personal Case Review with Maxim' : 'Платный личный разбор с Максимом'}</div>
+                            <span class="paywall-tier-badge">${isEn ? '1-ON-1 MENTORING SESSION' : 'СТРОГО ПЛАТНЫЙ РАЗБОР'}</span>
+                            <div class="paywall-tier-name">${isEn ? '1-on-1 Personal Mentoring with Maxim' : 'Платный личный разбор с Максимом'}</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">${isEn ? '$150' : '7 500 ₽'}</span>
                                 <span style="font-size:0.82rem;color:var(--text-secondary);">${isEn ? '/ 60 min' : '/ 60 минут'}</span>
                             </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Or $219 VIP Bundle (Call + Full Book)' : '✓ Или пакет «Книга + Разбор» за 10 900 ₽'}</div>
+                            <div class="paywall-tier-note">${isEn ? '✓ Or $219 VIP Bundle (Call + Full Book Key)' : '✓ Или пакет «Книга + Разбор» за 10 900 ₽'}</div>
                             <p class="paywall-tier-desc">${isEn
-                                ? '60-minute private call to review your test profile, medical scans, and build your personal recovery plan.'
+                                ? '60-minute private video Q&A based on Maxim’s lived recovery experience to discuss your daily habits, common pitfalls, and structure your self-help routine.'
                                 : 'Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода.'}</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${isEn ? 'Book Paid 1-on-1 Review ($150) →' : 'Записаться на платный разбор (7 500 ₽) →'}</a>
-                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">${isEn ? 'VIP Bundle: Book + Review ($219)' : 'Пакет «Книга + Разбор» (10 900 ₽)'}</a>
+                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${isEn ? 'Book 1-on-1 Mentoring ($150) →' : 'Записаться на платный разбор (7 500 ₽) →'}</a>
+                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">${isEn ? 'VIP Bundle: Book + 1h Call ($219)' : 'Пакет «Книга + Разбор» (10 900 ₽)'}</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="diag-paid-notice">
-                    <strong>${isEn ? 'Important:' : 'Важно:'}</strong> ${isEn
-                        ? 'Individual review of your test scores, medical workups, and personal recovery planning is conducted strictly on a paid basis ($150/hr or $219 bundle). Free private reviews in direct messages are not offered.'
+                    <strong>${isEn ? 'Note:' : 'Важно:'}</strong> ${isEn
+                        ? '1-on-1 sessions are non-medical peer mentoring based on personal lived experience ($150/hr or $219 bundle with the book) — not medical advice, diagnosis, or clinical treatment.'
                         : 'Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (7 500 ₽ / час или пакет с книгой за 10 900 ₽). Бесплатных разборов и консультаций в личных сообщениях нет.'}
                 </div>
             </section>
@@ -2729,13 +2744,15 @@ async function main() {
 
                 if (parts.length) {
                     var msgConsult = isEn
-                        ? 'Hi Maxim! I want to book a PAID 1-on-1 consultation ($150/hr). My test scores: ' + parts.join('; ') + '.'
+                        ? 'Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring session ($150). My self-check scores: ' + parts.join('; ') + '.'
                         : 'Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию (7 500 ₽ / час). Мои баллы: ' + parts.join('; ') + '.';
                     var msgBundle = isEn
-                        ? 'Hi Maxim! I want to purchase the PAID VIP Bundle: Full Book + 1h Review ($219). My test scores: ' + parts.join('; ') + '.'
+                        ? 'Hi Maxim! I want to purchase the VIP Bundle: Full Book + 1h Mentoring Call ($219). My self-check scores: ' + parts.join('; ') + '.'
                         : 'Привет, Максим! Хочу оплатить пакет «Полная книга + Платный разбор 1 час» (10 900 ₽). Мои баллы: ' + parts.join('; ') + '.';
-                    document.getElementById('all-tg-consult').href = 'https://t.me/Hmjim?text=' + encodeURIComponent(msgConsult);
-                    document.getElementById('all-tg-bundle').href = 'https://t.me/Hmjim?text=' + encodeURIComponent(msgBundle);
+                    var elC = document.getElementById('all-tg-consult');
+                    var elB = document.getElementById('all-tg-bundle');
+                    if (elC && elC.href.indexOf('t.me/Hmjim') !== -1) elC.href = 'https://t.me/Hmjim?text=' + encodeURIComponent(msgConsult);
+                    if (elB && elB.href.indexOf('t.me/Hmjim') !== -1) elB.href = 'https://t.me/Hmjim?text=' + encodeURIComponent(msgBundle);
                 }
             }
 
@@ -3075,41 +3092,44 @@ async function main() {
         if (isEn) {
             return `
             <section id="article-offer" class="article-offer-box">
-                <div class="article-offer-eyebrow">COMPLETE RECOVERY SYSTEM</div>
-                <h2 class="article-offer-title">Stop Piecing Articles Together — Follow the Step-by-Step Protocol</h2>
-                <p class="article-offer-lead">This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete engineering protocol: breaking the Adrenaline Loop, dismantling CAS & health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.</p>
-                ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Take the Interactive DHI, HADS & Niigata PPPD Tests →</a>` : ''}
+                <div class="article-offer-eyebrow">COMPLETE SELF-HELP E-BOOK</div>
+                <h2 class="article-offer-title">Stop Piecing Articles Together — Follow the Step-by-Step Book</h2>
+                <p class="article-offer-lead">This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS & health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.</p>
+                ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Take the Interactive Self-Check Questionnaires →</a>` : ''}
                 <div class="paywall-tiers" style="margin-bottom:8px;">
                     <div class="paywall-tier">
                         <div>
-                            <div class="paywall-tier-name">Full Book + PDF Edition</div>
+                            <div class="paywall-tier-name">Full Book + Live Updated PDF</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Lifetime access + all future updates</div>
-                            <p class="paywall-tier-desc">All 49 chapters (Modules 0–4), downloadable full PDF book, printable DHI/HADS worksheets & daily protocols.</p>
+                            <div class="paywall-tier-note">✓ Lifetime site key + all future updates</div>
+                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters (Modules 0–4) online and download the always-updated full PDF edition directly from pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Get Full Access via Telegram →</a>
+                            <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${links.bookBtnLabel}</a>
                             <a href="09_adrenaline_loop.html" class="paywall-tier-btn secondary">Preview Locked Modules (Free Teaser)</a>
                         </div>
                     </div>
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">VIP · Save $30</span>
-                            <div class="paywall-tier-name">Full Book + 1-on-1 Author Review</div>
+                            <div class="paywall-tier-name">Full Book + 1-on-1 Author Mentoring</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$219</span>
                                 <span class="paywall-tier-old">$249</span>
                             </div>
-                            <div class="paywall-tier-note">✓ 60-min private call + Full Book forever</div>
-                            <p class="paywall-tier-desc">Personal audit of your symptoms & scans with Maxim, custom recovery roadmap, plus lifetime access to the book & PDF (or <a href="${links.consultTg}" target="_blank" rel="noopener">book a standalone 1h call for $150</a>).</p>
+                            <div class="paywall-tier-note">✓ 60-min private call + Full Book key forever</div>
+                            <p class="paywall-tier-desc">Private 60-min Q&A session with Maxim based on lived recovery experience to structure your daily self-help routine, plus lifetime book & live PDF access (or <a href="${links.consultTg}" target="_blank" rel="noopener">book a standalone 1h call for $150</a>).</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Get Paid Bundle ($219) →</a>
-                            <a href="${links.consultMail}" class="paywall-tier-btn secondary">Request via Email</a>
+                            <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${links.bundleBtnLabel}</a>
+                            <a href="${links.consultMail}" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
                         </div>
                     </div>
+                </div>
+                <div class="paywall-disclaimer">
+                    Educational self-help book & personal lived-experience mentoring only. Not medical advice, clinical diagnosis, or medical treatment.
                 </div>
             </section>`;
         }
@@ -3603,9 +3623,9 @@ async function main() {
             }
         } catch(e) {}` : ''}
 
-        // Show PDF download for licensed users & hide free-article offer card if already unlocked
+        // Show PDF download for licensed users, hide free-article offer card, & support 1-click #unlock=<KEY>
         var licenseKeyName = '${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}';
-        if (localStorage.getItem(licenseKeyName)) {
+        function revealStaticLicensedUI() {
             var pdfLink = document.getElementById('sidebar-pdf-link');
             if (pdfLink) {
                 pdfLink.href = '${pdfFileSrc}?v=' + Date.now();
@@ -3615,11 +3635,147 @@ async function main() {
             var offerBox = document.getElementById('article-offer');
             if (offerBox) offerBox.style.display = 'none';
         }
+        window.__revealStaticLicensedUI = revealStaticLicensedUI;
+        window.__triggerFullBookPdfDownload = function(keyOverride) {
+            var ua = navigator.userAgent || '';
+            var isTgWv = /Telegram/i.test(ua) || (typeof window.TelegramWebviewProxy !== 'undefined');
+            if (!isTgWv) {
+                var a = document.createElement('a');
+                a.href = '${pdfFileSrc}?v=' + Date.now();
+                a.download = '${pdfDownloadName}';
+                a.rel = 'noopener';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+            }
+            var k = encodeURIComponent(keyOverride || localStorage.getItem(licenseKeyName) || '');
+            var dlUrl = location.origin + location.pathname + '#unlock=' + k + '&dl=1';
+            try { navigator.clipboard.writeText(dlUrl); } catch(_) {
+                var ta = document.createElement('textarea');
+                ta.value = dlUrl; ta.style.cssText = 'position:fixed;left:-9999px';
+                document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            }
+            var ov = document.createElement('div');
+            ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+            ov.innerHTML = '<div style="background:#1a1a2e;border-radius:16px;padding:28px 24px;max-width:340px;text-align:center;color:#fff;font-family:Inter,sans-serif;">' +
+                '<div style="font-size:40px;margin-bottom:12px;">✅</div>' +
+                '<div style="font-size:17px;font-weight:600;margin-bottom:16px;">${isEn ? 'Link Copied!' : 'Ссылка скопирована!'}</div>' +
+                '<div style="font-size:14px;line-height:1.6;color:#aab;margin-bottom:20px;">${isEn ? 'Telegram browser blocks PDF downloads.<br><br><strong style="color:#fff;">Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.' : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong style="color:#fff;">Открой Safari / Chrome</strong> и вставь ссылку — актуальный PDF книги скачается автоматически.'}</div>' +
+                '<button onclick="this.parentElement.parentElement.remove()" style="background:#4a6adf;color:#fff;border:none;border-radius:10px;padding:12px 32px;font-size:15px;font-weight:600;cursor:pointer;">OK</button></div>';
+            document.body.appendChild(ov);
+            ov.addEventListener('click', function(e) { if (e.target === ov) ov.remove(); });
+        };
 
-        // Unified Audio Coordination + Inline Player + Studio Playlist + Sidebar Headphone Dock
+        if (localStorage.getItem(licenseKeyName)) {
+            revealStaticLicensedUI();
+        }
+
+        // Handle #unlock=<KEY> on any non-paywall static page (paywall pages handle & render immediately in their own block)
+        if (!document.getElementById('paywall-screen') && location.hash && /^#unlock=/i.test(location.hash)) {
+            var um = location.hash.match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+            if (um) {
+                var cand = decodeURIComponent(um[1]).trim();
+                var autoDl = um[2] === '1';
+                history.replaceState(null, '', location.pathname + location.search);
+                if (cand && window.crypto && crypto.subtle) {
+                    fetch('09_adrenaline_loop.md').then(function(r) { return r.text(); }).then(function(payload) {
+                        var pts = payload.split('.');
+                        var ivB = Uint8Array.from(atob(pts[0]), function(c) { return c.charCodeAt(0); }).buffer;
+                        var ctB = Uint8Array.from(atob(pts[1]), function(c) { return c.charCodeAt(0); }).buffer;
+                        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(cand)).then(function(h) {
+                            return crypto.subtle.importKey('raw', h, { name: 'AES-GCM' }, false, ['decrypt']);
+                        }).then(function(k) {
+                            return crypto.subtle.decrypt({ name: 'AES-GCM', iv: ivB }, k, ctB);
+                        });
+                    }).then(function() {
+                        localStorage.setItem(licenseKeyName, cand);
+                        revealStaticLicensedUI();
+                        if (autoDl) window.__triggerFullBookPdfDownload(cand);
+                    }).catch(function() {});
+                }
+            }
+        }
+
+        // Unified Screen-Off / Lock-Screen Audio Engine + Inline Player + Studio Playlist + Sidebar Headphone Dock
         var LG = '${isEn ? 'en' : 'ru'}';
         var AUDIO_BASE = '${isEn ? '../../audio/en/' : '../audio/ru/'}';
+        var COVER_ABS = (location.origin && location.origin !== 'null' ? location.origin : 'https://pppd.tech') + '${isEn ? '/cover_en.png' : '/cover.png'}';
+        var FREE_ORDER = ['00_introduction','41_psychosomatics','01_what_is_pppg','02_medical_checkup','03_baseline_tests','57_secondary_gains','61_fear_of_death_insanity','04_muscle_armor','05_relaxation','06_vestibular','06b_biofeedback','07_neurophysiology_basics','08_visual_dependence','26_sleep','44_attention_training','47_meditation'];
         var SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+        var isTgBrowser = /Telegram/i.test(navigator.userAgent || '') || (typeof window.TelegramWebviewProxy !== 'undefined');
+        var tgTipEl = document.getElementById('ab-tg-tip');
+        if (isTgBrowser && tgTipEl) tgTipEl.style.display = 'flex';
+
+        function makeMountedAudio(domId) {
+            var el = document.getElementById(domId);
+            if (!el) {
+                el = document.createElement('audio');
+                el.id = domId;
+                el.preload = 'metadata';
+                el.setAttribute('playsinline', '');
+                el.setAttribute('webkit-playsinline', '');
+                el.style.display = 'none';
+                document.body.appendChild(el);
+            }
+            return el;
+        }
+        function getChTitleFromToc(cid) {
+            var btn = document.querySelector('.toc-audio-btn[data-audio-ch="' + cid + '"]');
+            return btn ? (btn.dataset.audioTitle || cid) : cid;
+        }
+        function updateMediaPos(aud) {
+            if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState || !aud) return;
+            var d = aud.duration;
+            if (!isFinite(d) || d <= 0) return;
+            try {
+                navigator.mediaSession.setPositionState({
+                    duration: d,
+                    playbackRate: aud.playbackRate || 1,
+                    position: Math.min(d, Math.max(0, aud.currentTime || 0))
+                });
+            } catch(_) {}
+        }
+        function bindLockScreen(aud, titleStr, handlers) {
+            if (!('mediaSession' in navigator)) return;
+            try {
+                if (typeof MediaMetadata !== 'undefined') {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: titleStr || document.title,
+                        artist: '${isEn ? 'Maxim' : 'Максим'}',
+                        album: '${isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)'}',
+                        artwork: [{ src: COVER_ABS, sizes: '512x512', type: 'image/png' }]
+                    });
+                }
+                navigator.mediaSession.playbackState = (aud && !aud.paused) ? 'playing' : 'paused';
+            } catch(_) {}
+            function setH(act, fn) { try { navigator.mediaSession.setActionHandler(act, fn || null); } catch(_) {} }
+            setH('play', function() { if (aud) aud.play().catch(function(){}); });
+            setH('pause', function() { if (aud) aud.pause(); });
+            setH('seekbackward', function(d) {
+                if (!aud) return;
+                var off = (d && d.seekOffset) ? d.seekOffset : 15;
+                aud.currentTime = Math.max(0, (aud.currentTime || 0) - off);
+                if (handlers && handlers.onSync) handlers.onSync();
+                updateMediaPos(aud);
+            });
+            setH('seekforward', function(d) {
+                if (!aud || !isFinite(aud.duration)) return;
+                var off = (d && d.seekOffset) ? d.seekOffset : 15;
+                aud.currentTime = Math.min(aud.duration, (aud.currentTime || 0) + off);
+                if (handlers && handlers.onSync) handlers.onSync();
+                updateMediaPos(aud);
+            });
+            setH('seekto', function(d) {
+                if (!aud || !d || !isFinite(d.seekTime)) return;
+                aud.currentTime = d.seekTime;
+                if (handlers && handlers.onSync) handlers.onSync();
+                updateMediaPos(aud);
+            });
+            setH('previoustrack', handlers && handlers.onPrev ? handlers.onPrev : null);
+            setH('nexttrack', handlers && handlers.onNext ? handlers.onNext : null);
+        }
+
         function getSavedSpd() {
             var s = parseFloat(localStorage.getItem('ab_playback_speed') || '1');
             return SPEEDS.indexOf(s) !== -1 ? s : 1;
@@ -3675,10 +3831,16 @@ async function main() {
             var savedSpeed = getSavedSpd();
             if (speedBtn) speedBtn.textContent = savedSpeed + '×';
             var posKey = 'ab_pos_' + LG + '_' + chId;
-            var audio = new Audio();
-            audio.preload = 'metadata';
+            var audio = makeMountedAudio('ab-mounted-inline-audio');
             audio.src = abCard.dataset.audioSrc;
             audio.playbackRate = savedSpeed;
+            if (isTgBrowser && !abCard.parentElement.querySelector('.ab-tg-webview-tip')) {
+                var iTip = document.createElement('div');
+                iTip.className = 'ab-tg-webview-tip';
+                iTip.style.display = 'flex';
+                iTip.innerHTML = '<span>📱</span><span>${isEn ? 'Listening with your screen off? Tap <strong>⋯ → Open in Safari / Chrome</strong> for uninterrupted background audio.' : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы звук не прерывался при блокировке.'}</span>';
+                abCard.insertAdjacentElement('afterend', iTip);
+            }
             var lastSave = 0;
             function syncAb() {
                 var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
@@ -3688,15 +3850,21 @@ async function main() {
                 seekEl.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
                 timeEl.textContent = fmtT(cur) + ' / ' + (dur > 0 ? fmtT(dur) : preDur);
             }
+            var inlineOrd = FREE_ORDER.indexOf(chId);
             audio.addEventListener('loadedmetadata', function() {
                 var sp = parseFloat(localStorage.getItem(posKey) || '0');
                 if (sp > 3 && isFinite(audio.duration) && sp < audio.duration - 8) audio.currentTime = sp;
                 syncAb();
+                updateMediaPos(audio);
             });
             audio.addEventListener('timeupdate', function() {
                 syncAb();
                 var now = Date.now();
-                if (now - lastSave > 3000) { lastSave = now; localStorage.setItem(posKey, String(Math.floor(audio.currentTime))); }
+                if (now - lastSave > 3000) {
+                    lastSave = now;
+                    localStorage.setItem(posKey, String(Math.floor(audio.currentTime)));
+                    updateMediaPos(audio);
+                }
             });
             audio.addEventListener('play', function() {
                 claimAudio(audio, chId);
@@ -3704,18 +3872,34 @@ async function main() {
                 savedSpeed = getSavedSpd();
                 audio.playbackRate = savedSpeed;
                 if (speedBtn) speedBtn.textContent = savedSpeed + '×';
-                if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
-                    try {
-                        navigator.mediaSession.metadata = new MediaMetadata({
-                            title: abCard.dataset.chapterTitle || document.title,
-                            artist: '${isEn ? 'Maxim' : 'Максим'}',
-                            album: '${isEn ? 'Point of Support (Audiobook)' : 'Точка Опоры (Аудиокнига)'}'
-                        });
-                    } catch(_) {}
+                bindLockScreen(audio, abCard.dataset.chapterTitle || document.title, {
+                    onSync: syncAb,
+                    onPrev: inlineOrd > 0 ? function() {
+                        var pid = FREE_ORDER[inlineOrd - 1];
+                        openOrToggleDock(pid, getChTitleFromToc(pid), '--:--');
+                    } : function() { audio.currentTime = 0; syncAb(); },
+                    onNext: (inlineOrd !== -1 && inlineOrd < FREE_ORDER.length - 1) ? function() {
+                        var nid = FREE_ORDER[inlineOrd + 1];
+                        openOrToggleDock(nid, getChTitleFromToc(nid), '--:--');
+                    } : null
+                });
+                updateMediaPos(audio);
+            });
+            audio.addEventListener('pause', function() {
+                icPlay.style.display = ''; icPause.style.display = 'none';
+                if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch(_) {} }
+                releaseAudio(audio);
+            });
+            audio.addEventListener('ended', function() {
+                icPlay.style.display = ''; icPause.style.display = 'none';
+                localStorage.removeItem(posKey);
+                if (inlineOrd !== -1 && inlineOrd < FREE_ORDER.length - 1) {
+                    var nid = FREE_ORDER[inlineOrd + 1];
+                    openOrToggleDock(nid, getChTitleFromToc(nid), '--:--');
+                } else {
+                    releaseAudio(audio);
                 }
             });
-            audio.addEventListener('pause', function() { icPlay.style.display = ''; icPause.style.display = 'none'; releaseAudio(audio); });
-            audio.addEventListener('ended', function() { icPlay.style.display = ''; icPause.style.display = 'none'; localStorage.removeItem(posKey); releaseAudio(audio); });
             inlineToggleFn = function() { if (audio.paused) audio.play().catch(function(){}); else audio.pause(); };
             playBtn.addEventListener('click', inlineToggleFn);
             seekEl.addEventListener('input', function() {
@@ -3752,8 +3936,7 @@ async function main() {
             var stF15 = document.getElementById('ab-st-f15');
             var stSpd = document.getElementById('ab-st-spd');
 
-            var stAudio = new Audio();
-            stAudio.preload = 'metadata';
+            var stAudio = makeMountedAudio('ab-mounted-studio-audio');
             var stIdx = 0;
             var stSpdVal = getSavedSpd();
             if (stSpd) stSpd.textContent = stSpdVal + '×';
@@ -3810,6 +3993,7 @@ async function main() {
                 var sp = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + cid) || '0');
                 if (sp > 3 && isFinite(stAudio.duration) && sp < stAudio.duration - 8) stAudio.currentTime = sp;
                 syncStudioUI();
+                updateMediaPos(stAudio);
             });
             stAudio.addEventListener('timeupdate', function() {
                 syncStudioUI();
@@ -3817,10 +4001,12 @@ async function main() {
                 if (now - stLastSave > 3000 && rows[stIdx]) {
                     stLastSave = now;
                     localStorage.setItem('ab_pos_' + LG + '_' + rows[stIdx].dataset.chId, String(Math.floor(stAudio.currentTime)));
+                    updateMediaPos(stAudio);
                 }
             });
             stAudio.addEventListener('play', function() {
-                var cid = rows[stIdx] ? rows[stIdx].dataset.chId : null;
+                var row = rows[stIdx];
+                var cid = row ? row.dataset.chId : null;
                 claimAudio(stAudio, cid);
                 stPlay.classList.add('is-playing');
                 stIcPlay.style.display = 'none';
@@ -3828,12 +4014,19 @@ async function main() {
                 stPlayLbl.textContent = '${isEn ? 'Pause' : 'Пауза'}';
                 stAudio.playbackRate = stSpdVal;
                 refreshTrackBadges();
+                bindLockScreen(stAudio, row ? ((stIdx + 1) + '. ' + row.dataset.title) : document.title, {
+                    onSync: syncStudioUI,
+                    onPrev: stIdx > 0 ? function() { selectTrack(stIdx - 1, true); } : function() { stAudio.currentTime = 0; syncStudioUI(); },
+                    onNext: stIdx < rows.length - 1 ? function() { selectTrack(stIdx + 1, true); } : null
+                });
+                updateMediaPos(stAudio);
             });
             stAudio.addEventListener('pause', function() {
                 stPlay.classList.remove('is-playing');
                 stIcPlay.style.display = '';
                 stIcPause.style.display = 'none';
                 stPlayLbl.textContent = '${isEn ? 'Play Chapter' : 'Слушать'}';
+                if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch(_) {} }
                 releaseAudio(stAudio);
                 refreshTrackBadges();
             });
@@ -3926,8 +4119,7 @@ async function main() {
                         '<button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>' +
                     '</div>';
                 document.body.appendChild(dockEl);
-                dockAudio = new Audio();
-                dockAudio.preload = 'metadata';
+                dockAudio = makeMountedAudio('ab-mounted-dock-audio');
 
                 var dkPlay = dockEl.querySelector('.ab-dk-play');
                 var dkIcP = dockEl.querySelector('.ab-dk-ic-play');
@@ -3947,10 +4139,18 @@ async function main() {
                     dkSeek.style.setProperty('--ab-pct', pct.toFixed(2) + '%');
                     dkTime.textContent = fmtT(cur) + ' / ' + (dur > 0 ? fmtT(dur) : (dockEl.dataset.preDur || '--:--'));
                 }
+                function stepStaticDock(delta) {
+                    var ord = FREE_ORDER.indexOf(dockChId);
+                    if (ord === -1) return;
+                    var nxt = FREE_ORDER[ord + delta];
+                    if (!nxt) return;
+                    openOrToggleDock(nxt, getChTitleFromToc(nxt), '--:--');
+                }
                 dockAudio.addEventListener('loadedmetadata', function() {
                     var sp = parseFloat(localStorage.getItem('ab_pos_' + LG + '_' + dockChId) || '0');
                     if (sp > 3 && isFinite(dockAudio.duration) && sp < dockAudio.duration - 8) dockAudio.currentTime = sp;
                     syncDk();
+                    updateMediaPos(dockAudio);
                 });
                 dockAudio.addEventListener('timeupdate', function() {
                     syncDk();
@@ -3958,6 +4158,7 @@ async function main() {
                     if (now - dockLastSave > 3000 && dockChId) {
                         dockLastSave = now;
                         localStorage.setItem('ab_pos_' + LG + '_' + dockChId, String(Math.floor(dockAudio.currentTime)));
+                        updateMediaPos(dockAudio);
                     }
                 });
                 dockAudio.addEventListener('play', function() {
@@ -3967,15 +4168,28 @@ async function main() {
                     var s = getSavedSpd();
                     dockAudio.playbackRate = s;
                     dkSpd.textContent = s + '×';
+                    var ord = FREE_ORDER.indexOf(dockChId);
+                    bindLockScreen(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
+                        onSync: syncDk,
+                        onPrev: ord > 0 ? function() { stepStaticDock(-1); } : function() { dockAudio.currentTime = 0; syncDk(); },
+                        onNext: (ord !== -1 && ord < FREE_ORDER.length - 1) ? function() { stepStaticDock(1); } : null
+                    });
+                    updateMediaPos(dockAudio);
                 });
                 dockAudio.addEventListener('pause', function() {
                     dkIcP.style.display = ''; dkIcS.style.display = 'none';
+                    if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch(_) {} }
                     releaseAudio(dockAudio);
                 });
                 dockAudio.addEventListener('ended', function() {
                     dkIcP.style.display = ''; dkIcS.style.display = 'none';
                     if (dockChId) localStorage.removeItem('ab_pos_' + LG + '_' + dockChId);
-                    releaseAudio(dockAudio);
+                    var ord = FREE_ORDER.indexOf(dockChId);
+                    if (ord !== -1 && ord < FREE_ORDER.length - 1) {
+                        stepStaticDock(1);
+                    } else {
+                        releaseAudio(dockAudio);
+                    }
                 });
                 dkPlay.addEventListener('click', function() {
                     if (dockAudio.paused) dockAudio.play().catch(function(){}); else dockAudio.pause();
@@ -4281,14 +4495,40 @@ async function main() {
                     var encrypted = await res.text();
                     return await decryptContent(encrypted, password);
                 }
+                function renderUnlockedRu(md, usedKey, autoDl) {
+                    if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
+                    document.getElementById('paywall-screen').style.display = 'none';
+                    var el = document.getElementById('chapter-content');
+                    el.style.display = '';
+                    el.innerHTML = marked.parse(md);
+                    el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                    var bar = document.createElement('div');
+                    bar.className = 'unlocked-book-bar';
+                    bar.innerHTML = '<span class="unlocked-book-status"><span class="unlocked-book-status-dot"></span><span>Полный доступ активен · Актуальная редакция</span></span>' +
+                        '<button type="button" class="pdf-download-btn"><span class="pdf-icon">📄</span> Скачать всю книгу (PDF)</button>';
+                    bar.querySelector('button').addEventListener('click', function() {
+                        if (window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
+                    });
+                    el.insertBefore(bar, el.firstChild);
+                    if (autoDl && window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
+                }
+                var hashUmRu = (location.hash || '').match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+                var autoDlRu = false;
+                if (hashUmRu) {
+                    var hKeyRu = decodeURIComponent(hashUmRu[1]).trim();
+                    autoDlRu = hashUmRu[2] === '1';
+                    history.replaceState(null, '', location.pathname + location.search);
+                    if (hKeyRu) {
+                        tryUnlock(hKeyRu).then(function(md) {
+                            localStorage.setItem('tochka-opory-license-key', hKeyRu);
+                            renderUnlockedRu(md, hKeyRu, autoDlRu);
+                        }).catch(function() {});
+                    }
+                }
                 var savedKey = localStorage.getItem('tochka-opory-license-key');
-                if (savedKey) {
+                if (savedKey && !hashUmRu) {
                     tryUnlock(savedKey).then(function(md) {
-                        document.getElementById('paywall-screen').style.display = 'none';
-                        var el = document.getElementById('chapter-content');
-                        el.style.display = '';
-                        el.innerHTML = marked.parse(md);
-                        el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                        renderUnlockedRu(md, savedKey, false);
                     }).catch(function() {
                         localStorage.removeItem('tochka-opory-license-key');
                     });
@@ -4303,11 +4543,7 @@ async function main() {
                     try {
                         var md = await tryUnlock(key);
                         localStorage.setItem('tochka-opory-license-key', key);
-                        document.getElementById('paywall-screen').style.display = 'none';
-                        var el = document.getElementById('chapter-content');
-                        el.style.display = '';
-                        el.innerHTML = marked.parse(md);
-                        el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                        renderUnlockedRu(md, key, false);
                     } catch(e) {
                         errEl.textContent = 'Неверный ключ. Проверьте правильность ввода.';
                         errEl.style.display = '';
@@ -4367,65 +4603,65 @@ async function main() {
                 <div id="paywall-container" class="paywall-container" style="position:relative;z-index:5;margin-top:-60px;">
                     <div class="paywall-badge-pill">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                        FULL PROTOCOL ACCESS
+                        FULL E-BOOK ACCESS
                     </div>
                     <div class="paywall-icon-glow">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
-                    <h2 class="paywall-title">Unlock the Complete Protocol</h2>
-                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 16 foundational chapters are <strong>completely free</strong>. Get <strong>lifetime access</strong> to all clinical modules, advanced protocols, worksheets, and the complete PDF book edition.</p>
+                    <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
+                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 16 foundational chapters & audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters and download the always-updated full PDF edition directly from the site.</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>49 In-Depth Chapters</span>
+                            <span>49 Self-Help Chapters (Modules 0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Full PDF Book Edition</span>
+                            <span>Always-Updated Full PDF on Site</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Printable DHI / HADS Scales</span>
+                            <span>Daily Habit & Progress Trackers</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Lifetime Access & Updates</span>
+                            <span>Lifetime Key & All Future Updates</span>
                         </div>
                     </div>
 
                     <div class="paywall-tiers">
                         <div class="paywall-tier">
                             <div>
-                                <div class="paywall-tier-name">Self-Paced (Full Guide + PDF)</div>
+                                <div class="paywall-tier-name">Self-Paced (Online Key + Live PDF)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Lifetime access + offline PDF</div>
-                                <p class="paywall-tier-desc">Instant key to unlock all 49 chapters online, complete downloadable PDF book, and all clinical worksheets.</p>
+                                <div class="paywall-tier-note">✓ Lifetime site key + always-updated PDF</div>
+                                <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device and download every updated PDF edition directly from pppd.tech.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
-                                    <span>Get Access via Telegram</span>
+                                    <span>${getContactLinks(true, chapter.title).bookBtnLabel.replace(' →', '')}</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                                 </a>
-                                <a href="${getContactLinks(true, chapter.title).consultMail}" class="paywall-tier-btn secondary">Request Key via Email</a>
+                                <a href="${getContactLinks(true, chapter.title).consultMail}" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
                             </div>
                         </div>
                         <div class="paywall-tier featured">
                             <div>
                                 <span class="paywall-tier-badge">VIP · Save $30</span>
-                                <div class="paywall-tier-name">Full Guide + 1-on-1 Call (1h)</div>
+                                <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$219</span>
                                     <span class="paywall-tier-old">$249</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Private review with Maxim + Book</div>
-                                <p class="paywall-tier-desc">Lifetime access to the full book & PDF plus a 60-minute private call to audit your case and build a tailored roadmap.</p>
+                                <div class="paywall-tier-note">✓ 60-min personal Q&A with Maxim + Book</div>
+                                <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
                             </div>
                             <div class="paywall-tier-actions">
-                                <a href="${getContactLinks(true, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Get Paid Bundle ($219) →</a>
-                                <a href="${getContactLinks(true, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only ($150)</a>
+                                <a href="${getContactLinks(true, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${getContactLinks(true, chapter.title).bundleBtnLabel}</a>
+                                <a href="${getContactLinks(true, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Mentoring Call Only ($150)</a>
                             </div>
                         </div>
                     </div>
@@ -4437,13 +4673,12 @@ async function main() {
                             <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
                             <span style="color:#222;font-size:0.72rem;">Mastercard</span>
                         </span>
-                        <span class="paywall-method-badge" title="USDT (TRC20 / ERC20)">
+                        <span class="paywall-method-badge" title="Apple Pay / Google Pay">
+                            <span style="color:#111;font-size:0.72rem;font-weight:700;">Apple / Google Pay</span>
+                        </span>
+                        <span class="paywall-method-badge" title="USDT (TON / TRC20)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
                             <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
-                        </span>
-                        <span class="paywall-method-badge" title="PayPal">
-                            <svg width="13" height="15" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 23.5l1.2-7.5h3.8c4.2 0 7.4-2.1 8-6.1.4-2.6-.7-4.5-2.6-5.7C15.7 3.5 13.9 3 11.5 3H3.2L0 23.5h6.3z" fill="#003087"/><path d="M7.5 16l1.3-8.3h4.7c3 0 5.3 1.2 5.8 4.2.5 3.3-1.6 5.6-4.9 5.6H10l-1 5.5H5.8L7.5 16z" fill="#0079C1"/></svg>
-                            <span style="color:#003087;font-size:0.72rem;">PayPal</span>
                         </span>
                     </div>
 
@@ -4454,6 +4689,9 @@ async function main() {
                             <button id="paywall-submit" class="paywall-btn-compact">Unlock →</button>
                         </div>
                         <p id="paywall-error" style="color:#ff6b6b;font-size:0.85rem;display:none;margin-top:8px;"></p>
+                    </div>
+                    <div class="paywall-disclaimer">
+                        Educational self-help book & personal lived-experience mentoring only. Not medical advice, clinical diagnosis, or medical treatment.
                     </div>
                 </div>
                 <h3 style="margin-top:32px;">Free Chapters</h3>
@@ -4487,14 +4725,40 @@ async function main() {
                     var encrypted = await res.text();
                     return await decryptContent(encrypted, password);
                 }
+                function renderUnlockedEn(md, usedKey, autoDl) {
+                    if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
+                    document.getElementById('paywall-screen').style.display = 'none';
+                    var el = document.getElementById('chapter-content');
+                    el.style.display = '';
+                    el.innerHTML = marked.parse(md);
+                    el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                    var bar = document.createElement('div');
+                    bar.className = 'unlocked-book-bar';
+                    bar.innerHTML = '<span class="unlocked-book-status"><span class="unlocked-book-status-dot"></span><span>Full Book Unlocked · Live Updated Edition</span></span>' +
+                        '<button type="button" class="pdf-download-btn"><span class="pdf-icon">📄</span> Download Latest Full PDF</button>';
+                    bar.querySelector('button').addEventListener('click', function() {
+                        if (window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
+                    });
+                    el.insertBefore(bar, el.firstChild);
+                    if (autoDl && window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
+                }
+                var hashUmEn = (location.hash || '').match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+                var autoDlEn = false;
+                if (hashUmEn) {
+                    var hKeyEn = decodeURIComponent(hashUmEn[1]).trim();
+                    autoDlEn = hashUmEn[2] === '1';
+                    history.replaceState(null, '', location.pathname + location.search);
+                    if (hKeyEn) {
+                        tryUnlock(hKeyEn).then(function(md) {
+                            localStorage.setItem('point-of-support-license-key', hKeyEn);
+                            renderUnlockedEn(md, hKeyEn, autoDlEn);
+                        }).catch(function() {});
+                    }
+                }
                 var savedKey = localStorage.getItem('point-of-support-license-key');
-                if (savedKey) {
+                if (savedKey && !hashUmEn) {
                     tryUnlock(savedKey).then(function(md) {
-                        document.getElementById('paywall-screen').style.display = 'none';
-                        var el = document.getElementById('chapter-content');
-                        el.style.display = '';
-                        el.innerHTML = marked.parse(md);
-                        el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                        renderUnlockedEn(md, savedKey, false);
                     }).catch(function() {
                         localStorage.removeItem('point-of-support-license-key');
                     });
@@ -4509,15 +4773,11 @@ async function main() {
                     try {
                         var md = await tryUnlock(key);
                         localStorage.setItem('point-of-support-license-key', key);
-                        document.getElementById('paywall-screen').style.display = 'none';
-                        var el = document.getElementById('chapter-content');
-                        el.style.display = '';
-                        el.innerHTML = marked.parse(md);
-                        el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                        renderUnlockedEn(md, key, false);
                     } catch(e) {
                         errEl.textContent = 'Invalid access key. Please check spelling.';
                         errEl.style.display = '';
-                        btn.textContent = 'Activate Access'; btn.disabled = false;
+                        btn.textContent = 'Unlock →'; btn.disabled = false;
                     }
                 });
                 document.getElementById('paywall-key').addEventListener('keydown', function(e) {
@@ -4647,6 +4907,7 @@ Disallow: /*.md*
 Disallow: /*?*text=
 Disallow: /point_of_support.pdf
 Disallow: /r_015744dc3f28b49e.pdf
+Disallow: /e_8b3a9c72d1f40e56.pdf
 Disallow: /chapters/*.pdf
 Disallow: /en/*.pdf
 Disallow: /en/chapters/*.pdf
