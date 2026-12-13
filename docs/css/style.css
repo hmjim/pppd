@@ -3382,6 +3382,23 @@ body.light .ab-dock {
 }
 
 /* ── Print Styles ── */
+.medical-disclaimer-top {
+    max-width: var(--content-max);
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.medical-disclaimer-top strong {
+    color: var(--text-primary);
+}
+
 .medical-disclaimer-box {
     max-width: var(--content-max);
     width: 100%;

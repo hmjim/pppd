@@ -3526,6 +3526,12 @@ async function main() {
             </span>
         </nav>
 
+        <aside class="medical-disclaimer-top" role="note">
+            ${isEn
+                ? '⚠️ <strong>Important Disclaimer:</strong> Informational self-help material based on personal lived experience — <strong>this is not a medical recommendation</strong> or clinical diagnosis. <strong>The product is not a medicine</strong> or medical service; <strong>consultation with a doctor is necessary before use</strong>.'
+                : '⚠️ <strong>Важное уведомление (Отказ от ответственности):</strong> Информационный материал (личный опыт автора) — <strong>не является медицинской рекомендацией</strong> или диагнозом. <strong>Продукт не является лекарственным средством</strong> или медуслугой; <strong>перед применением необходима консультация с врачом</strong>.'}
+        </aside>
+
         <article class="chapter" itemscope itemtype="https://schema.org/Article">
             <meta itemprop="headline" content="${escAttr(cleanSeoTitle)}">
             <meta itemprop="author" content="${authorName}">

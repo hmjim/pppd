@@ -419,6 +419,11 @@ async function buildPDFForLang(lang) {
         <div class="cover-meta">
             <div class="cover-author">${authorText}</div>
             <div>${metaNote}</div>
+            <div style="margin-top:16px;font-size:9.5pt;color:#6b7280;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.45;">
+                ${isEn
+                    ? 'Disclaimer: Informational self-help guide based on personal lived experience — this is not a medical recommendation or clinical diagnosis. The product is not a medicine or medical service. Consultation with a doctor is necessary before use.'
+                    : 'Отказ от ответственности: информационно-ознакомительное издание на основе личного опыта автора — не является медицинской рекомендацией или диагнозом. Продукт не является лекарственным средством или медицинской услугой. Перед применением необходима консультация с врачом.'}
+            </div>
         </div>
     </div>
 
