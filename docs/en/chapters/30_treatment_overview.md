@@ -2,8 +2,6 @@
 
 *Can PPPD be cured? Yes. Here is everything that works—and everything that doesn't.*
 
-> **⚠️ Medical Disclaimer:** This material is provided strictly for informational and educational self-help purposes based on personal lived experience — **this is not a medical recommendation**, medical advice, or clinical diagnosis. **The product is not a medicine** or medical service. Because this page contains reference information about medications, **consultation with a doctor is necessary before use** or before starting, changing, or stopping any medication or exercise program.
-
 ---
 
 ## Can PPPD Be Cured for Good?

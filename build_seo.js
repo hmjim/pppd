@@ -3528,8 +3528,8 @@ async function main() {
 
         <aside class="medical-disclaimer-top" role="note">
             ${isEn
-                ? '⚠️ <strong>Important Disclaimer:</strong> Informational self-help material based on personal lived experience — <strong>this is not a medical recommendation</strong> or clinical diagnosis. <strong>The product is not a medicine</strong> or medical service; <strong>consultation with a doctor is necessary before use</strong>.'
-                : '⚠️ <strong>Важное уведомление (Отказ от ответственности):</strong> Информационный материал (личный опыт автора) — <strong>не является медицинской рекомендацией</strong> или диагнозом. <strong>Продукт не является лекарственным средством</strong> или медуслугой; <strong>перед применением необходима консультация с врачом</strong>.'}
+                ? '⚠️ <strong>Disclaimer:</strong> Informational self-help material based on personal lived experience — <strong>this is not a medical recommendation</strong> or clinical diagnosis. <strong>The product is not a medicine</strong> or medical service; where medications or exercises are mentioned, <strong>consultation with a doctor is necessary before use</strong>.'
+                : '⚠️ <strong>Отказ от ответственности:</strong> Информационный материал (личный опыт автора) — <strong>не является медицинской рекомендацией</strong> или диагнозом. <strong>Продукт не является лекарственным средством</strong> или медуслугой; в связи с наличием справочной информации о медикаментах и упражнениях <strong>перед применением необходима консультация с врачом</strong>.'}
         </aside>
 
         <article class="chapter" itemscope itemtype="https://schema.org/Article">
@@ -3537,12 +3537,6 @@ async function main() {
             <meta itemprop="author" content="${authorName}">
             ${bodyContent}
         </article>
-
-        <aside class="medical-disclaimer-box" role="note">
-            ${isEn
-                ? '<strong>⚠️ Important Disclaimer:</strong> The materials on this website and in the “Point of Support” digital book reflect personal lived experience for educational self-help purposes only — <strong>this is not a medical recommendation</strong>, clinical diagnosis, or medical advice. <strong>The product is not a medicine</strong> or medical service. Where reference information about medications or exercises is mentioned, <strong>consultation with a doctor is necessary before use</strong>.'
-                : '<strong>⚠️ Важное уведомление (Отказ от ответственности):</strong> Материалы сайта и цифровой книги «Точка Опоры» отражают личный опыт автора, носят исключительно информационно-образовательный характер и <strong>не являются медицинской рекомендацией</strong>, диагнозом или врачебным назначением. <strong>Продукт не является лекарственным средством</strong> или медицинской услугой. В связи с наличием справочной информации о медикаментах и упражнениях, <strong>перед применением необходима консультация с врачом</strong>.'}
-        </aside>
 
         <!-- Related chapters -->
         <div style="max-width:var(--content-max);width:100%;margin-top:48px;padding-top:32px;border-top:1px solid var(--border);">
