@@ -151,7 +151,7 @@ function createPersistentAudio(domId) {
     if (!el) {
         el = document.createElement('audio');
         el.id = domId;
-        el.preload = 'metadata';
+        el.preload = 'none';
         el.setAttribute('playsinline', '');
         el.setAttribute('webkit-playsinline', '');
         el.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;';
@@ -923,6 +923,8 @@ async function loadChapter(index) {
     chapterEl.style.display = '';
     const navBar = document.getElementById('chapter-nav-bar');
     if (navBar) navBar.style.display = '';
+    const spaDisc = document.getElementById('spa-medical-disclaimer');
+    if (spaDisc) spaDisc.style.display = '';
 
     const savedKey = localStorage.getItem(LICENSE_KEY_STORAGE);
     const isLicensed = !!savedKey;
@@ -1139,6 +1141,8 @@ function showLanding() {
     if (chapterEl) chapterEl.style.display = 'none';
     const navBar = document.getElementById('chapter-nav-bar');
     if (navBar) navBar.style.display = 'none';
+    const spaDisc = document.getElementById('spa-medical-disclaimer');
+    if (spaDisc) spaDisc.style.display = 'none';
     
     if (!showLanding._fromPopState) {
         const isSubdir = window.location.pathname.includes('/chapters/');

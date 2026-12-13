@@ -2,6 +2,8 @@
 
 *SSRIs, benzodiazepines, hydroxyzine, betahistine—plus post-Soviet staples like Mexidol, Actovegin, Cavinton, Phenibut, and Teraligen... Let's sort out which medications actually help with PPPD, which are expensive placebos, and which can trap your recovery.*
 
+> **⚠️ Medical Disclaimer:** This material is provided strictly for informational and educational self-help purposes — **this is not a medical recommendation**, medical advice, or prescription. **The product is not a medicine** or medical service. Because this page contains reference information about medications, **consultation with a doctor is necessary before use** or before starting, changing, or stopping any medication. Self-medication is strictly discouraged.
+
 ## Nootropics and "Vascular" Drugs: Mexidol, Actovegin, Cavinton, Cerebrolysin
 
 **Effectiveness for PPPD: zero.**
