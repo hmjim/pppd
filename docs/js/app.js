@@ -122,10 +122,10 @@ function getEnOfferLinks() {
     return {
         bookUrl: EN_CHECKOUT_URLS.book || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20full%20lifetime%20access%20to%20the%20Point%20of%20Support%20e-book%20(%2499).',
         bookLabel: EN_CHECKOUT_URLS.book ? 'Pay by Card / Crypto ($99)' : 'Get Access Key via Telegram',
-        bundleUrl: EN_CHECKOUT_URLS.bundle || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20Full%20E-Book%20%2B%2060-Min%201-on-1%20Mentoring%20bundle%20(%24219).',
-        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Pay by Card / Crypto ($219) →' : 'Get VIP Bundle ($219) →',
-        callUrl: EN_CHECKOUT_URLS.call || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%2060-min%201-on-1%20personal%20mentoring%20call%20(%24150).',
-        mailUrl: 'mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)'
+        bundleUrl: EN_CHECKOUT_URLS.bundle || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20Year-End%20VIP%20Full%20E-Book%20%2B%2060-Min%201-on-1%20Mentoring%20bundle%20(%24199%20instead%20of%20%24299).',
+        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Pay by Card / Crypto ($199) →' : 'Get VIP Bundle ($199) →',
+        callUrl: EN_CHECKOUT_URLS.call || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%2060-min%201-on-1%20personal%20mentoring%20call%20(%24150%20instead%20of%20%24200).',
+        mailUrl: 'mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%20VIP%20Bundle%20(%24199)'
     };
 }
 
@@ -745,18 +745,18 @@ function renderPaywall(chapterEl, index) {
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">Year-End VIP · Save $80</span>
+                            <span class="paywall-tier-badge">Year-End VIP · Save $100</span>
                             <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">$219</span>
+                                <span class="paywall-tier-price">$199</span>
                                 <span class="paywall-tier-old">$299</span>
                             </div>
-                            <div class="paywall-tier-note">✓ 60-min personal Q&A with Maxim + Book</div>
+                            <div class="paywall-tier-note">✓ $249 separately today ($349 from Jan 1)</div>
                             <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${enLinks.bundleUrl}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${enLinks.bundleLabel}</a>
-                            <a href="${enLinks.callUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Mentoring Call Only ($150)</a>
+                            <a href="${enLinks.callUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only — $150 <s style="opacity:0.65;margin-left:3px;">$200</s></a>
                         </div>
                     </div>
                 </div>
@@ -832,36 +832,47 @@ function renderPaywall(chapterEl, index) {
                     </span>
                     <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
                 </div>
-                <div class="paywall-cta-box">
-                    <div class="paywall-price-tag">
-                        <span>5 000 ₽</span>
-                        <span class="paywall-tier-old" style="font-size:1.05rem;margin-left:6px;">7 500 ₽</span>
-                        <span class="paywall-price-sub">/ до 31 декабря (с 1 января 7 500 ₽)</span>
+                <div class="paywall-tiers">
+                    <div class="paywall-tier">
+                        <div>
+                            <div class="paywall-tier-name">Самостоятельный (Книга + PDF)</div>
+                            <div class="paywall-tier-price-row">
+                                <span class="paywall-tier-price">5 000 ₽</span>
+                                <span class="paywall-tier-old">7 500 ₽</span>
+                            </div>
+                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + PDF</div>
+                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам на сайте, всегда актуальный PDF и рабочие таблицы — дешевле одного приёма невролога. С 1 января — 7 500 ₽.</p>
+                        </div>
+                        <div class="paywall-tier-actions">
+                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%207%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (TG) →</a>
+                            <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN)</a>
+                        </div>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:8px;max-width:380px;margin:12px auto 0;">
-                        <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B4%D0%BE%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8F).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-buy-btn" style="margin:0;max-width:100%;">
-                            <span>Забрать за 5 000 ₽ до НГ (Telegram)</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
-                        </a>
-                        <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" class="paywall-secondary-btn">
-                            <span>Оплатить через MAX (работает без VPN)</span>
-                        </a>
+                    <div class="paywall-tier featured">
+                        <div>
+                            <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
+                            <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
+                            <div class="paywall-tier-price-row">
+                                <span class="paywall-tier-price">9 900 ₽</span>
+                                <span class="paywall-tier-old">14 900 ₽</span>
+                            </div>
+                            <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
+                            <p class="paywall-tier-desc">Полный доступ к книге и PDF + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                        </div>
+                        <div class="paywall-tier-actions">
+                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20VIP-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0%20%2B%20%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%20%D1%87%D0%B0%D1%81%C2%BB%20%D0%B7%D0%B0%209%20900%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2014%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
+                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%9F%D0%9B%D0%90%D0%A2%D0%9D%D0%A3%D0%AE%20%D0%BB%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%207%20500%20%E2%82%BD%20%2F%20%D1%87%D0%B0%D1%81%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2010%20000%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽ <s style="opacity:0.65;margin-left:3px;">10 000 ₽</s></a>
+                        </div>
                     </div>
-                    <div class="paywall-methods-row">
-                        <span class="paywall-method-badge" title="СБП">
-                            <span style="color:#000;font-size:0.75rem;font-weight:800;">СБП</span>
-                        </span>
-                        <span class="paywall-method-badge" title="МИР">
-                            <span style="color:#008b45;font-size:0.75rem;font-weight:800;">МИР</span>
-                        </span>
-                        <span class="paywall-method-badge" title="Банковская карта">
-                            <span style="color:#1a1a2e;font-size:0.72rem;">Карты РФ / Мир</span>
-                        </span>
-                        <span class="paywall-method-badge" title="USDT">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
-                            <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
-                        </span>
-                    </div>
+                </div>
+                <div class="paywall-methods-row" style="margin-bottom:16px;">
+                    <span class="paywall-method-badge" title="СБП"><span style="color:#000;font-size:0.75rem;font-weight:800;">СБП</span></span>
+                    <span class="paywall-method-badge" title="МИР"><span style="color:#008b45;font-size:0.75rem;font-weight:800;">МИР</span></span>
+                    <span class="paywall-method-badge" title="Банковская карта"><span style="color:#1a1a2e;font-size:0.72rem;">Карты РФ / Мир</span></span>
+                    <span class="paywall-method-badge" title="USDT">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
+                        <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
+                    </span>
                 </div>
 
                 <div class="paywall-key-section">

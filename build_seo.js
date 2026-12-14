@@ -2073,18 +2073,18 @@ async function main() {
             return {
                 bookTg: EN_CHECKOUT_URLS.book || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want a lifetime license key to the "Point of Support" digital e-book ($99)${ctx}.`)}`,
                 bookBtnLabel: EN_CHECKOUT_URLS.book ? 'Pay by Card / Crypto ($99) →' : 'Get Access Key via Telegram →',
-                bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the "Full E-Book + 60-Min 1-on-1 Mentoring" bundle ($219)${ctx}.`)}`,
-                bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($219) →' : 'Get Book + 1-on-1 Bundle ($219) →',
-                consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call ($150)${ctx}.`)}`,
-                consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Point of Support — Access Key ($99) / 1-on-1 Mentoring Call')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to get: `)}`
+                bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the Year-End VIP "Full E-Book + 60-Min 1-on-1 Mentoring" bundle ($199 instead of $299)${ctx}.`)}`,
+                bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($199) →' : 'Get Book + 1-on-1 Bundle ($199) →',
+                consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call at the Year-End price ($150 instead of $200)${ctx}.`)}`,
+                consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Point of Support — Access Key ($99) / VIP Bundle ($199) / 1-on-1 Call ($150)')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to get: `)}`
             };
         }
         return {
-            bookTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу оплатить бессрочный доступ к книге «Точка Опоры» + PDF (5 000 ₽)${ctx}. Пришли реквизиты СБП.`)}`,
-            bundleTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу оплатить пакет «Полная книга + Платный личный разбор 1 час» (10 900 ₽)${ctx}.`)}`,
-            consultTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию (7 500 ₽ / час)${ctx}.`)}`,
+            bookTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу забрать бессрочный доступ к книге «Точка Опоры» + PDF по новогодней цене 5 000 ₽ (вместо 7 500 ₽)${ctx}. Пришли реквизиты СБП.`)}`,
+            bundleTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу забрать новогодний VIP-пакет «Полная книга + Личный разбор 1 час» за 9 900 ₽ (вместо 14 900 ₽)${ctx}. Пришли реквизиты СБП.`)}`,
+            consultTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию по новогодней цене 7 500 ₽ / час (вместо 10 000 ₽)${ctx}.`)}`,
             maxUrl: 'https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0',
-            consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Точка Опоры — платная консультация (7 500 ₽) / доступ к книге (5 000 ₽)')}&body=${encodeURIComponent(`Привет, Максим!\n\nПишу с сайта pppd.tech${ctx}. Хочу оплатить: `)}`
+            consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Точка Опоры — книга (5 000 ₽) / пакет (9 900 ₽) / консультация (7 500 ₽)')}&body=${encodeURIComponent(`Привет, Максим!\n\nПишу с сайта pppd.tech${ctx}. Хочу оплатить: `)}`
         };
     }
 
@@ -2439,40 +2439,42 @@ async function main() {
                             <div class="paywall-tier-name">${isEn ? 'Self-Paced Digital Book + Live PDF' : 'Самостоятельный выход (Книга + PDF)'}</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">${isEn ? '$99' : '5 000 ₽'}</span>
+                                <span class="paywall-tier-old">${isEn ? '$149' : '7 500 ₽'}</span>
                             </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Lifetime site key to all 49 chapters + live PDF' : '✓ Бессрочный доступ ко всем 49 главам + PDF'}</div>
+                            <div class="paywall-tier-note">${isEn ? '✓ Until Dec 31 (Jan 1: $149) · All 49 chapters + PDF' : '✓ До 31 декабря (с 1 янв — 7 500 ₽) · 49 глав + PDF'}</div>
                             <p class="paywall-tier-desc">${isEn
                                 ? 'Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF download on site.'
-                                : 'Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS и таблицы экспозиции.'}</p>
+                                : 'Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF и таблицы экспозиции.'}</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${isEn ? cLinks.bookBtnLabel : 'Забрать доступ к книге (5 000 ₽) →'}</a>
+                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${isEn ? cLinks.bookBtnLabel : 'Забрать книгу за 5 000 ₽ до НГ →'}</a>
                         </div>
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">${isEn ? '1-ON-1 MENTORING SESSION' : 'СТРОГО ПЛАТНЫЙ РАЗБОР'}</span>
+                            <span class="paywall-tier-badge">${isEn ? 'UNTIL DEC 31 · SAVE $50–$100' : 'ДО 31 ДЕКАБРЯ · ПЛАТНЫЙ РАЗБОР'}</span>
                             <div class="paywall-tier-name">${isEn ? '1-on-1 Personal Mentoring with Maxim' : 'Платный личный разбор с Максимом'}</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">${isEn ? '$150' : '7 500 ₽'}</span>
+                                <span class="paywall-tier-old">${isEn ? '$200' : '10 000 ₽'}</span>
                                 <span style="font-size:0.82rem;color:var(--text-secondary);">${isEn ? '/ 60 min' : '/ 60 минут'}</span>
                             </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Or $219 VIP Bundle (Call + Full Book Key)' : '✓ Или пакет «Книга + Разбор» за 10 900 ₽'}</div>
+                            <div class="paywall-tier-note">${isEn ? '✓ Or $199 VIP Bundle instead of $299 (Call + Book)' : '✓ Или VIP-пакет «Книга + Разбор» за 9 900 ₽ вместо 14 900 ₽'}</div>
                             <p class="paywall-tier-desc">${isEn
                                 ? '60-minute private video Q&A based on Maxim’s lived recovery experience to discuss your daily habits, common pitfalls, and structure your self-help routine.'
-                                : 'Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода.'}</p>
+                                : 'Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода (с 1 января — 10 000 ₽).'}</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${isEn ? 'Book 1-on-1 Mentoring ($150) →' : 'Записаться на платный разбор (7 500 ₽) →'}</a>
-                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">${isEn ? 'VIP Bundle: Book + 1h Call ($219)' : 'Пакет «Книга + Разбор» (10 900 ₽)'}</a>
+                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${isEn ? 'VIP Bundle: Book + 1h Call ($199) →' : 'Пакет «Книга + Разбор» (9 900 ₽) →'}</a>
+                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">${isEn ? '1-on-1 Mentoring Call Only ($150)' : 'Только консультация — 7 500 ₽'}</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="diag-paid-notice">
                     <strong>${isEn ? 'Note:' : 'Важно:'}</strong> ${isEn
-                        ? '1-on-1 sessions are non-medical peer mentoring based on personal lived experience ($150/hr or $219 bundle with the book) — not medical advice, diagnosis, or clinical treatment.'
-                        : 'Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (7 500 ₽ / час или пакет с книгой за 10 900 ₽). Бесплатных разборов и консультаций в личных сообщениях нет.'}
+                        ? '1-on-1 sessions are non-medical peer mentoring based on personal lived experience ($150/hr until Dec 31, or $199 VIP bundle with the book) — not medical advice, diagnosis, or clinical treatment.'
+                        : 'Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (до 31 декабря: 7 500 ₽ / час вместо 10 000 ₽, или пакет с книгой за 9 900 ₽ вместо 14 900 ₽). Бесплатных разборов в личке нет.'}
                 </div>
             </section>
         </div>
@@ -2744,11 +2746,11 @@ async function main() {
 
                 if (parts.length) {
                     var msgConsult = isEn
-                        ? 'Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring session ($150). My self-check scores: ' + parts.join('; ') + '.'
-                        : 'Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию (7 500 ₽ / час). Мои баллы: ' + parts.join('; ') + '.';
+                        ? 'Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring session ($150 instead of $200). My self-check scores: ' + parts.join('; ') + '.'
+                        : 'Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию по новогодней цене (7 500 ₽ вместо 10 000 ₽ / час). Мои баллы: ' + parts.join('; ') + '.';
                     var msgBundle = isEn
-                        ? 'Hi Maxim! I want to purchase the VIP Bundle: Full Book + 1h Mentoring Call ($219). My self-check scores: ' + parts.join('; ') + '.'
-                        : 'Привет, Максим! Хочу оплатить пакет «Полная книга + Платный разбор 1 час» (10 900 ₽). Мои баллы: ' + parts.join('; ') + '.';
+                        ? 'Hi Maxim! I want to purchase the Year-End VIP Bundle: Full Book + 1h Mentoring Call ($199 instead of $299). My self-check scores: ' + parts.join('; ') + '.'
+                        : 'Привет, Максим! Хочу забрать новогодний VIP-пакет «Полная книга + Платный разбор 1 час» (9 900 ₽ вместо 14 900 ₽). Мои баллы: ' + parts.join('; ') + '.';
                     var elC = document.getElementById('all-tg-consult');
                     var elB = document.getElementById('all-tg-bundle');
                     if (elC && elC.href.indexOf('t.me/Hmjim') !== -1) elC.href = 'https://t.me/Hmjim?text=' + encodeURIComponent(msgConsult);
@@ -3139,18 +3141,18 @@ async function main() {
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">Year-End VIP · Save $80</span>
+                            <span class="paywall-tier-badge">Year-End VIP · Save $100</span>
                             <div class="paywall-tier-name">Full Book + 1-on-1 Author Mentoring</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">$219</span>
+                                <span class="paywall-tier-price">$199</span>
                                 <span class="paywall-tier-old">$299</span>
                             </div>
-                            <div class="paywall-tier-note">✓ 60-min private call + Full Book key forever</div>
-                            <p class="paywall-tier-desc">Private 60-min Q&A session with Maxim based on lived recovery experience to structure your daily self-help routine, plus lifetime book & live PDF access (or <a href="${links.consultTg}" target="_blank" rel="noopener">book a standalone 1h call for $150</a>).</p>
+                            <div class="paywall-tier-note">✓ $249 separately today ($349 from Jan 1)</div>
+                            <p class="paywall-tier-desc">Private 60-min Q&A session with Maxim based on lived recovery experience to structure your daily self-help routine, plus lifetime book & live PDF access.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${links.bundleBtnLabel}</a>
-                            <a href="${links.consultMail}" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
+                            <a href="${links.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only — $150 <s style="opacity:0.65;margin-left:3px;">$200</s></a>
                         </div>
                     </div>
                 </div>
@@ -3190,18 +3192,18 @@ async function main() {
                 </div>
                 <div class="paywall-tier featured">
                     <div>
-                        <span class="paywall-tier-badge">До 31 декабря · Выгода 4 100 ₽</span>
-                        <div class="paywall-tier-name">Книга + Личный разбор с автором</div>
+                        <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
+                        <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
                         <div class="paywall-tier-price-row">
-                            <span class="paywall-tier-price">10 900 ₽</span>
-                            <span class="paywall-tier-old">15 000 ₽</span>
+                            <span class="paywall-tier-price">9 900 ₽</span>
+                            <span class="paywall-tier-old">14 900 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ 1 час созвона + Полная книга навсегда</div>
-                        <p class="paywall-tier-desc">Разбор твоих обследований и затыков лично с Максимом, индивидуальный план выхода + бессрочный доступ ко всей книге и PDF (отдельно созвон — <a href="${links.consultTg}" target="_blank" rel="noopener">7 500 ₽/ч</a>).</p>
+                        <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
+                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге и PDF + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
                     </div>
                     <div class="paywall-tier-actions">
-                        <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (10 900 ₽) →</a>
-                        <a href="${links.maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Записаться в MAX (без VPN)</a>
+                        <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
+                        <a href="${links.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽ <s style="opacity:0.65;margin-left:3px;">10 000 ₽</s></a>
                     </div>
                 </div>
             </div>
@@ -3480,7 +3482,10 @@ async function main() {
     <!-- Sidebar / Table of Contents -->
     <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
-            <h2 class="sidebar-title"><a href="../" style="text-decoration:none;color:inherit;">${isEn ? 'Point of Support' : 'Точка Опоры'}</a></h2>
+            <div class="sidebar-title-row">
+                <h2 class="sidebar-title"><a href="../" style="text-decoration:none;color:inherit;">${isEn ? 'Point of Support' : 'Точка Опоры'}</a></h2>
+                <span class="ny-season-chip" title="${isEn ? 'Happy New Year 2027!' : 'С наступающим 2027 годом!'}">❄ ’27</span>
+            </div>
             <p class="sidebar-subtitle">${isEn ? 'Overcoming PPPD' : 'Выход из ПППГ'}</p>
             ${langSwitcherHTML}
         </div>
@@ -3511,12 +3516,12 @@ async function main() {
                 </span>
                 <span class="sidebar-buy-book-price">${isEn ? '$99' : '5 000 ₽'} <span class="sidebar-buy-book-old">${isEn ? '$149' : '7 500'}</span></span>
             </a>
-            <button type="button" onclick="openConsultToast()" id="sidebar-consult-btn" class="sidebar-consult-btn" title="${isEn ? '1-on-1 Personal Consultation ($150/h)' : 'Индивидуальная консультация (7 500 ₽/ч)'}">
+            <button type="button" onclick="openConsultToast()" id="sidebar-consult-btn" class="sidebar-consult-btn" title="${isEn ? 'Year-End Price until Dec 31: $150/h instead of $200' : 'Новогодняя цена до 31 декабря: 7 500 ₽/ч вместо 10 000 ₽'}">
                 <span class="sidebar-consult-label">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     <span>${isEn ? '1-on-1 Call' : 'Консультация'}</span>
                 </span>
-                <span class="sidebar-consult-price">${isEn ? '$150' : '7 500 ₽'}</span>
+                <span class="sidebar-consult-price">${isEn ? '$150' : '7 500 ₽'} <span class="sidebar-buy-book-old">${isEn ? '$200' : '10 000'}</span></span>
             </button>
             <a id="sidebar-pdf-link" class="sidebar-pdf" title="${isEn ? 'Download Book PDF' : 'Скачать всю книгу в PDF'}" style="display:none">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -4413,11 +4418,11 @@ async function main() {
             </div>
             <div class="consult-toast-title-row">
                 <span class="consult-toast-title">${isEn ? 'Author Consultation' : 'Консультация с автором'}</span>
-                <span class="consult-toast-badge">${isEn ? '$150 / hour' : '7 500 ₽ / час'}</span>
+                <span class="consult-toast-badge">${isEn ? '$150 <s style="opacity:0.65;margin:0 3px;font-weight:400;">$200</s> / hr' : '7 500 ₽ <s style="opacity:0.65;margin:0 3px;font-weight:400;">10 000</s> / ч'}</span>
             </div>
         </div>
         <p class="consult-toast-text">
-            ${isEn ? 'Private recovery consultations & roadmap reviews are conducted strictly on a paid basis:' : 'Индивидуальные консультации и персональный аудит выздоровления проводятся платно. Запись:'}
+            ${isEn ? 'Year-End rate until Dec 31: $150/hr (Jan 1: $200), or $199 VIP bundle with the full book:' : 'Цена до 31 декабря: 7 500 ₽/час (с 1 января 10 000 ₽), или пакет с книгой за 9 900 ₽. Запись:'}
         </p>
         <div class="consult-toast-links ${isEn ? 'en' : ''}">
             <a href="${contactLinks.consultTg}" target="_blank" rel="noopener" class="consult-toast-btn tg">
@@ -4637,18 +4642,18 @@ async function main() {
                         </div>
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">До 31 декабря · Выгода 4 100 ₽</span>
+                                <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
                                 <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
                                 <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">10 900 ₽</span>
-                                    <span class="paywall-tier-old">15 000 ₽</span>
+                                    <span class="paywall-tier-price">9 900 ₽</span>
+                                    <span class="paywall-tier-old">14 900 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Личный аудит с автором + Книга</div>
+                                <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
                                 <p class="paywall-tier-desc">Полный доступ к книге и PDF + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
-                                <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (10 900 ₽) →</a>
-                                <a href="${getContactLinks(false, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация (7 500 ₽)</a>
+                                <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
+                                <a href="${getContactLinks(false, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽ <s style="opacity:0.65;margin-left:3px;">10 000 ₽</s></a>
                             </div>
                         </div>
                     </div>
@@ -4865,18 +4870,18 @@ async function main() {
                         </div>
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">Year-End VIP · Save $80</span>
+                                <span class="paywall-tier-badge">Year-End VIP · Save $100</span>
                                 <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
                                 <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">$219</span>
+                                    <span class="paywall-tier-price">$199</span>
                                     <span class="paywall-tier-old">$299</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ 60-min personal Q&A with Maxim + Book</div>
+                                <div class="paywall-tier-note">✓ $249 separately today ($349 from Jan 1)</div>
                                 <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${getContactLinks(true, chapter.title).bundleBtnLabel}</a>
-                                <a href="${getContactLinks(true, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Mentoring Call Only ($150)</a>
+                                <a href="${getContactLinks(true, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only — $150 <s style="opacity:0.65;margin-left:3px;">$200</s></a>
                             </div>
                         </div>
                     </div>
