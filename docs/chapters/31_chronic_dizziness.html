@@ -1144,7 +1144,7 @@
             dockEl.querySelector('.ab-dk-title').textContent = targetTitle || targetChId;
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=2';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=3';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }

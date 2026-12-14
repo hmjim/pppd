@@ -60,7 +60,7 @@ async function main() {
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `../../audio/en/${chapter.id}.mp3?v=2` : `../audio/ru/${chapter.id}.mp3?v=2`;
+        const audioRel = isEnPage ? `../../audio/en/${chapter.id}.mp3?v=3` : `../audio/ru/${chapter.id}.mp3?v=3`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
@@ -114,7 +114,7 @@ async function main() {
         const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? '../../audio/en/' : '../audio/ru/';
-        const totalDurText = isEnPage ? '16 chapters · 4h 46m' : '16 глав · 3 ч 40 мин';
+        const totalDurText = isEnPage ? '16 chapters · 4h 00m' : '16 глав · 3 ч 40 мин';
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
 
@@ -130,7 +130,7 @@ async function main() {
             }
             const safeTitle = String(ch.title).replace(/"/g, '&quot;');
             return `${groupHeader}
-                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=2" data-dur="${dur}">
+                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=3" data-dur="${dur}">
                     <span class="ab-track-idx">
                         <span class="ab-trk-num">${numStr}</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -150,8 +150,8 @@ async function main() {
         return `
             <h1>${isEnPage ? '“Point of Support” — Free Audiobook' : 'Аудиокнига «Точка Опоры»'}</h1>
             <p><em>${isEnPage
-                ? 'All 16 free foundational chapters narrated in studio quality (4 hours 46 minutes). Auto-advances across chapters and remembers where you left off.'
-                : 'Все 16 бесплатных глав книги в студийной озвучке (4 часа 07 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}</em></p>
+                ? 'All 16 free foundational chapters narrated in studio quality (4 hours 00 minutes). Auto-advances across chapters and remembers where you left off.'
+                : 'Все 16 бесплатных глав книги в студийной озвучке (3 часа 40 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}</em></p>
 
             <div class="ab-studio" id="ab-studio">
                 <div class="ab-hero">
@@ -164,7 +164,7 @@ async function main() {
                         <h2 class="ab-hero-now-title" id="ab-st-title">1. ${firstCh.title}</h2>
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
-                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=2" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=3" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
                         </div>
                         <div class="ab-hero-transport">
                             <button type="button" id="ab-st-play" class="ab-hero-play-pill">
@@ -1108,7 +1108,7 @@ async function main() {
             id: 'audiobook',
             title: 'Аудиокнига «Точка Опоры» (16 глав)',
             seoTitle: 'Аудиокнига ПППГ «Точка Опоры» — слушать 16 глав бесплатно онлайн',
-            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: 16 базовых глав (4 часа 07 минут) о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
+            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: 16 базовых глав (3 часа 40 минут) о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
             keywords: 'аудиокнига ПППГ, слушать книгу Точка Опоры, аудиокнига психосоматика, аудиокнига невроз и головокружение, ПППГ слушать онлайн',
             module: 'Модуль 0: База',
             hidden: true,
@@ -2006,7 +2006,7 @@ async function main() {
             id: 'audiobook',
             title: 'Free Audiobook (16 Chapters)',
             seoTitle: 'PPPD Audiobook “Point of Support” — Stream 16 Free Chapters Online',
-            description: 'Stream the free 16-chapter “Point of Support” PPPD recovery audiobook online (4 hours 46 minutes). Evidence-based guide to overcoming chronic dizziness and anxiety.',
+            description: 'Stream the free 16-chapter “Point of Support” PPPD recovery audiobook online (4 hours 00 minutes). Evidence-based guide to overcoming chronic dizziness and anxiety.',
             keywords: 'PPPD audiobook, Point of Support audiobook, chronic dizziness audiobook free, psychosomatic recovery audio, vestibular rehab audiobook',
             module: 'Module 0: Foundation',
             hidden: true,
@@ -4334,7 +4334,7 @@ async function main() {
             dockEl.querySelector('.ab-dk-title').textContent = targetTitle || targetChId;
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=2';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=3';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }

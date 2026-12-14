@@ -330,10 +330,10 @@ function syncSidebarAudioButtons(playingChId) {
 function resolveChapterAudioSrc(chId) {
     const langDir = isEn ? 'en' : 'ru';
     const path = window.location.pathname;
-    if (path.includes('/en/chapters/')) return `../../audio/en/${chId}.mp3?v=2`;
-    if (path.includes('/chapters/')) return `../audio/${langDir}/${chId}.mp3?v=2`;
-    if (path.includes('/en/')) return `../audio/en/${chId}.mp3?v=2`;
-    return `audio/${langDir}/${chId}.mp3?v=2`;
+    if (path.includes('/en/chapters/')) return `../../audio/en/${chId}.mp3?v=3`;
+    if (path.includes('/chapters/')) return `../audio/${langDir}/${chId}.mp3?v=3`;
+    if (path.includes('/en/')) return `../audio/en/${chId}.mp3?v=3`;
+    return `audio/${langDir}/${chId}.mp3?v=3`;
 }
 
 function formatAudioTime(sec) {
