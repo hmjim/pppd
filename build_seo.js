@@ -114,7 +114,7 @@ async function main() {
         const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? '../../audio/en/' : '../audio/ru/';
-        const totalDurText = isEnPage ? '16 chapters · 4h 46m' : '16 глав · 4 ч 07 мин';
+        const totalDurText = isEnPage ? '16 chapters · 4h 46m' : '16 глав · 3 ч 40 мин';
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
 
