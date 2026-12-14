@@ -256,9 +256,13 @@ function revealLicensedPdfLinks() {
     const s = document.getElementById('sidebar-pdf-link');
     const c = document.getElementById('cta-pdf-link');
     const b = document.getElementById('cta-buy-link');
+    const sbBuy = document.getElementById('sidebar-buy-book-link');
+    const homePr = document.getElementById('home-pricing');
     if (s) { s.href = pdfUrl; s.download = dlName; s.style.display = ''; }
     if (c) { c.href = pdfUrl; c.download = dlName; c.style.display = ''; }
     if (b) { b.style.display = 'none'; }
+    if (sbBuy) { sbBuy.style.display = 'none'; }
+    if (homePr) { homePr.style.display = 'none'; }
     const offerBox = document.getElementById('article-offer');
     if (offerBox) offerBox.style.display = 'none';
 }
@@ -713,14 +717,22 @@ function renderPaywall(chapterEl, index) {
                     </div>
                 </div>
 
+                <div class="ny-promo-banner" style="text-align:left;">
+                    <span class="ny-promo-banner-left">
+                        <span class="ny-promo-pill">🎄 Year-End Promo</span>
+                        <span>Through Dec 31: Full Book Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
+                    </span>
+                    <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
+                </div>
                 <div class="paywall-tiers">
                     <div class="paywall-tier">
                         <div>
                             <div class="paywall-tier-name">Self-Paced (Online Key + Live PDF)</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
+                                <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Lifetime site key + always-updated PDF</div>
+                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF</div>
                             <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device and download every updated PDF edition directly from pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -733,11 +745,11 @@ function renderPaywall(chapterEl, index) {
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">VIP · Save $30</span>
+                            <span class="paywall-tier-badge">Year-End VIP · Save $80</span>
                             <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$219</span>
-                                <span class="paywall-tier-old">$249</span>
+                                <span class="paywall-tier-old">$299</span>
                             </div>
                             <div class="paywall-tier-note">✓ 60-min personal Q&A with Maxim + Book</div>
                             <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
@@ -813,18 +825,26 @@ function renderPaywall(chapterEl, index) {
                     </div>
                 </div>
 
+                <div class="ny-promo-banner" style="text-align:left;">
+                    <span class="ny-promo-banner-left">
+                        <span class="ny-promo-pill">🎄 Акция до 31 декабря</span>
+                        <span>До Нового года цена полной книги <strong>5 000 ₽</strong> вместо <s>7 500 ₽</s> — с 1 января плановое повышение цен</span>
+                    </span>
+                    <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
+                </div>
                 <div class="paywall-cta-box">
                     <div class="paywall-price-tag">
                         <span>5 000 ₽</span>
-                        <span class="paywall-price-sub">/ бессрочный доступ</span>
+                        <span class="paywall-tier-old" style="font-size:1.05rem;margin-left:6px;">7 500 ₽</span>
+                        <span class="paywall-price-sub">/ до 31 декабря (с 1 января 7 500 ₽)</span>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:8px;max-width:380px;margin:12px auto 0;">
-                        <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20(5%20000%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-buy-btn" style="margin:0;max-width:100%;">
-                            <span>Получить доступ в Telegram</span>
+                        <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B4%D0%BE%20%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8F).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-buy-btn" style="margin:0;max-width:100%;">
+                            <span>Забрать за 5 000 ₽ до НГ (Telegram)</span>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                         </a>
                         <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" class="paywall-secondary-btn">
-                            <span>Получить доступ в MAX</span>
+                            <span>Оплатить через MAX (работает без VPN)</span>
                         </a>
                     </div>
                     <div class="paywall-methods-row">
@@ -1685,4 +1705,107 @@ window.closeConsultToast = function() {
         localStorage.setItem('consult_toast_closed', '1');
     }
 };
+
+// ── New Year Countdown, Sidebar Offer Scroll, Metrika Goals & RU tg:// Direct App Bypass ──
+(function initPromoAndTgBypass() {
+    function refreshNyTimers() {
+        const nyEnd = new Date('2027-01-01T00:00:00').getTime();
+        const diffMs = nyEnd - Date.now();
+        const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+        document.querySelectorAll('[data-ny-timer]').forEach(el => {
+            const lg = el.getAttribute('data-ny-timer');
+            if (diffMs <= 0) {
+                el.textContent = lg === 'en' ? 'Offer extended' : 'Финальный день';
+            } else if (daysLeft <= 1) {
+                el.textContent = lg === 'en' ? '⏳ Final day!' : '⏳ Последний день до повышения!';
+            } else {
+                el.textContent = lg === 'en' ? `⏳ ${daysLeft} days left` : `⏳ До повышения: ${daysLeft} дн.`;
+            }
+        });
+    }
+    refreshNyTimers();
+
+    function fireGoal(g) {
+        try { if (typeof window.ym === 'function') window.ym(109681708, 'reachGoal', g); } catch (_) {}
+    }
+
+    const sbBook = document.getElementById('sidebar-buy-book-link');
+    if (sbBook && (sbBook.getAttribute('href') || '').startsWith('#')) {
+        sbBook.addEventListener('click', (e) => {
+            const target = document.querySelector('#chapter .paywall-container')
+                || document.getElementById('home-pricing')
+                || document.getElementById('article-offer');
+            if (target && target.offsetParent !== null) {
+                e.preventDefault();
+                fireGoal('click_sidebar_book');
+                closeSidebar();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        refreshNyTimers();
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (href.includes('web.tribute.tg')) { fireGoal('click_buy_tribute'); return; }
+        if (href.includes('max.ru/')) { fireGoal('click_buy_max'); return; }
+        if (!isEn && href.startsWith('https://t.me/Hmjim')) {
+            e.preventDefault();
+            fireGoal('click_buy_tg');
+            const qIdx = href.indexOf('?text=');
+            const rawTextParam = qIdx !== -1 ? href.slice(qIdx + 6) : '';
+            let decodedMsg = '';
+            try { decodedMsg = rawTextParam ? decodeURIComponent(rawTextParam) : ''; } catch (_) {}
+            const tgDeep = 'tg://resolve?domain=Hmjim' + (rawTextParam ? ('&text=' + rawTextParam) : '');
+            try { window.location.href = tgDeep; } catch (_) {}
+
+            const oldM = document.getElementById('tg-direct-modal-overlay');
+            if (oldM) oldM.remove();
+            const modal = document.createElement('div');
+            modal.id = 'tg-direct-modal-overlay';
+            modal.className = 'tg-direct-modal-overlay';
+            modal.innerHTML = `
+                <div class="tg-direct-modal">
+                    <button type="button" class="tg-direct-modal-close" aria-label="Закрыть">✕</button>
+                    <h3>⚡ Открываем чат с Максимом (@Hmjim)</h3>
+                    <p>Если Telegram не открылся сам (мобильные операторы РФ без VPN часто блокируют браузерные ссылки <code>t.me</code>), выбери удобный способ:</p>
+                    <div class="tg-direct-actions">
+                        <button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать ник @Hmjim для поиска в Telegram</button>
+                        <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>
+                        <a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>
+                        <a href="mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Доступ к книге Точка Опоры (акция 5 000 ₽)')}" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>
+                        <a href="${href.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.querySelector('.tg-direct-modal-close').addEventListener('click', () => modal.remove());
+            modal.addEventListener('click', (ev) => { if (ev.target === modal) modal.remove(); });
+            const cpBtn = document.getElementById('tg-copy-handle-btn');
+            if (cpBtn) {
+                cpBtn.addEventListener('click', () => {
+                    const copyStr = '@Hmjim';
+                    try { navigator.clipboard.writeText(copyStr); } catch (_) {
+                        const ta = document.createElement('textarea');
+                        ta.value = copyStr;
+                        ta.style.cssText = 'position:fixed;left:-9999px';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    }
+                    cpBtn.textContent = '✅ Ник @Hmjim скопирован — вставь в поиске Telegram!';
+                    if (decodedMsg) {
+                        const hint = document.createElement('div');
+                        hint.style.cssText = 'font-size:0.77rem;color:#9198a1;background:#0d1117;padding:8px 10px;border-radius:7px;border:1px solid #30363d;margin-top:4px;';
+                        hint.textContent = 'Текст заявки: ' + decodedMsg;
+                        cpBtn.insertAdjacentElement('afterend', hint);
+                    }
+                });
+            }
+        }
+    });
+})();
 

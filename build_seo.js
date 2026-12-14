@@ -3085,6 +3085,24 @@ async function main() {
         return htmlContent + hrWidgetHTML + trackerWidgetHTML;
     }
 
+    // Mid-article New Year promo hook for free SEO articles & chapters
+    function injectMidArticlePromoHTML(html, chapter, isEn) {
+        if (!html || chapter.id === '52_dhi_hads_niigata_tests' || chapter.id === '03_baseline_tests') return html;
+        const h2Matches = [...html.matchAll(/<h2[\s>]/gi)];
+        if (h2Matches.length < 3) return html;
+        const targetIdx = h2Matches[Math.min(2, Math.floor(h2Matches.length / 2))].index;
+        const box = isEn
+            ? `<div class="mid-article-promo">
+                <div class="mid-article-promo-text">🎄 <strong>Year-End Price until Dec 31:</strong> Unlock all 49 structured chapters (Modules 0–4) + always-updated PDF for <strong>$99</strong> instead of <s>$149</s> (price increases Jan 1).</div>
+                <a href="#article-offer" class="mid-article-promo-btn">Unlock Full Book ($99) →</a>
+               </div>\n`
+            : `<div class="mid-article-promo">
+                <div class="mid-article-promo-text">🎄 <strong>До 31 декабря — 5 000 ₽ вместо <s>7 500 ₽</s>:</strong> с 1 января плановое повышение цены. Забери все 49 глав книги «Точка Опоры» + актуальный PDF и таблицы экспозиции навсегда (дешевле одного приёма невролога).</div>
+                <a href="#article-offer" class="mid-article-promo-btn">Забрать за 5 000 ₽ до НГ →</a>
+               </div>\n`;
+        return html.slice(0, targetIdx) + box + html.slice(targetIdx);
+    }
+
     // Conversion block appended to all free chapters & SEO articles
     function buildFreeArticleOfferHTML(chapter, isEn) {
         const links = getContactLinks(isEn, chapter.title);
@@ -3092,6 +3110,13 @@ async function main() {
         if (isEn) {
             return `
             <section id="article-offer" class="article-offer-box">
+                <div class="ny-promo-banner">
+                    <span class="ny-promo-banner-left">
+                        <span class="ny-promo-pill">🎄 Year-End Promo</span>
+                        <span>Through Dec 31: Full Book Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
+                    </span>
+                    <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
+                </div>
                 <div class="article-offer-eyebrow">COMPLETE SELF-HELP E-BOOK</div>
                 <h2 class="article-offer-title">Stop Piecing Articles Together — Follow the Step-by-Step Book</h2>
                 <p class="article-offer-lead">This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS & health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.</p>
@@ -3102,8 +3127,9 @@ async function main() {
                             <div class="paywall-tier-name">Full Book + Live Updated PDF</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
+                                <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Lifetime site key + all future updates</div>
+                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + updates</div>
                             <p class="paywall-tier-desc">Instant key to unlock all 49 chapters (Modules 0–4) online and download the always-updated full PDF edition directly from pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -3113,11 +3139,11 @@ async function main() {
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">VIP · Save $30</span>
+                            <span class="paywall-tier-badge">Year-End VIP · Save $80</span>
                             <div class="paywall-tier-name">Full Book + 1-on-1 Author Mentoring</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$219</span>
-                                <span class="paywall-tier-old">$249</span>
+                                <span class="paywall-tier-old">$299</span>
                             </div>
                             <div class="paywall-tier-note">✓ 60-min private call + Full Book key forever</div>
                             <p class="paywall-tier-desc">Private 60-min Q&A session with Maxim based on lived recovery experience to structure your daily self-help routine, plus lifetime book & live PDF access (or <a href="${links.consultTg}" target="_blank" rel="noopener">book a standalone 1h call for $150</a>).</p>
@@ -3135,8 +3161,15 @@ async function main() {
         }
         return `
         <section id="article-offer" class="article-offer-box">
+            <div class="ny-promo-banner">
+                <span class="ny-promo-banner-left">
+                    <span class="ny-promo-pill">🎄 Акция до 31 декабря</span>
+                    <span>До Нового года цена полной книги <strong>5 000 ₽</strong> вместо <s>7 500 ₽</s> — с 1 января плановое повышение цен</span>
+                </span>
+                <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
+            </div>
             <div class="article-offer-eyebrow">СЛЕДУЮЩИЙ ШАГ К ВЫЗДОРОВЛЕНИЮ</div>
-            <h2 class="article-offer-title">Хватит собирать пазл по кускам — пройди систему целиком</h2>
+            <h2 class="article-offer-title">Хватит собирать пазл по кускам — забери всю систему до повышения цены</h2>
             <p class="article-offer-lead">Эта статья — только один элемент. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана полная пошаговая система: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.</p>
             ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Пройти онлайн-тесты DHI, HADS и опросник Ниигаты →</a>` : ''}
             <div class="paywall-tiers" style="margin-bottom:8px;">
@@ -3145,29 +3178,30 @@ async function main() {
                         <div class="paywall-tier-name">Полная система (Книга + PDF)</div>
                         <div class="paywall-tier-price-row">
                             <span class="paywall-tier-price">5 000 ₽</span>
+                            <span class="paywall-tier-old">7 500 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Бессрочный доступ + все обновления</div>
-                        <p class="paywall-tier-desc">Все 49 глав книги (Модули 0–4), полная PDF-версия для чтения офлайн, рабочие тетради СМЭР и шкалы DHI/HADS.</p>
+                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + все обновления</div>
+                        <p class="paywall-tier-desc">Все 49 глав книги (Модули 0–4), всегда актуальный PDF для чтения офлайн и рабочие таблицы СМЭР — дешевле одного похода к платному неврологу. С 1 января — 7 500 ₽.</p>
                     </div>
                     <div class="paywall-tier-actions">
-                        <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать доступ в Telegram (СБП) →</a>
-                        <a href="09_adrenaline_loop.html" class="paywall-tier-btn secondary">Читать отрывок закрытого Модуля 2</a>
+                        <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (Telegram) →</a>
+                        <a href="${links.maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN) →</a>
                     </div>
                 </div>
                 <div class="paywall-tier featured">
                     <div>
-                        <span class="paywall-tier-badge">Под ключ · Выгода 1 600 ₽</span>
+                        <span class="paywall-tier-badge">До 31 декабря · Выгода 4 100 ₽</span>
                         <div class="paywall-tier-name">Книга + Личный разбор с автором</div>
                         <div class="paywall-tier-price-row">
                             <span class="paywall-tier-price">10 900 ₽</span>
-                            <span class="paywall-tier-old">12 500 ₽</span>
+                            <span class="paywall-tier-old">15 000 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ 1 час созвона + Полная книга навсегда</div>
-                        <p class="paywall-tier-desc">Разбор твоих обследований и затыков лично с Максимом, индивидуальный план выхода без лишних врачей + полный доступ к книге и PDF (отдельно созвон — <a href="${links.consultTg}" target="_blank" rel="noopener">7 500 ₽/ч</a>).</p>
+                        <p class="paywall-tier-desc">Разбор твоих обследований и затыков лично с Максимом, индивидуальный план выхода + бессрочный доступ ко всей книге и PDF (отдельно созвон — <a href="${links.consultTg}" target="_blank" rel="noopener">7 500 ₽/ч</a>).</p>
                     </div>
                     <div class="paywall-tier-actions">
-                        <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Взять пакет с разбором (10 900 ₽) →</a>
-                        <a href="${links.maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Написать в MAX (платно)</a>
+                        <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (10 900 ₽) →</a>
+                        <a href="${links.maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Записаться в MAX (без VPN)</a>
                     </div>
                 </div>
             </div>
@@ -3470,6 +3504,13 @@ async function main() {
             ${tocHTML}
         </nav>
         <div class="sidebar-footer">
+            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : '#article-offer'}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : 'Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (все 49 глав + PDF)'}">
+                <span class="sidebar-buy-book-left">
+                    <span>🎄</span>
+                    <span>${isEn ? 'Full Book (49 ch)' : 'Полная книга'}</span>
+                </span>
+                <span class="sidebar-buy-book-price">${isEn ? '$99' : '5 000 ₽'} <span class="sidebar-buy-book-old">${isEn ? '$149' : '7 500'}</span></span>
+            </a>
             <button type="button" onclick="openConsultToast()" id="sidebar-consult-btn" class="sidebar-consult-btn" title="${isEn ? '1-on-1 Personal Consultation ($150/h)' : 'Индивидуальная консультация (7 500 ₽/ч)'}">
                 <span class="sidebar-consult-label">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -3638,8 +3679,11 @@ async function main() {
                 pdfLink.download = '${pdfDownloadName}';
                 pdfLink.style.display = '';
             }
+            var sbBuy = document.getElementById('sidebar-buy-book-link');
+            if (sbBuy) sbBuy.style.display = 'none';
             var offerBox = document.getElementById('article-offer');
             if (offerBox) offerBox.style.display = 'none';
+            document.querySelectorAll('.mid-article-promo').forEach(function(el) { el.style.display = 'none'; });
         }
         window.__revealStaticLicensedUI = revealStaticLicensedUI;
         window.__triggerFullBookPdfDownload = function(keyOverride) {
@@ -4420,6 +4464,96 @@ async function main() {
         var toast = document.getElementById('consultation-toast');
         if (toast) { toast.style.display = 'none'; localStorage.setItem('consult_toast_closed', '1'); }
     };
+    // Live New Year countdown, smooth sidebar offer scroll, Metrika goals & RU tg:// direct app bypass (avoids blocked t.me in Russia)
+    (function() {
+        var nyEnd = new Date('2027-01-01T00:00:00').getTime();
+        var diffMs = nyEnd - Date.now();
+        var daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+        document.querySelectorAll('[data-ny-timer]').forEach(function(el) {
+            var lg = el.getAttribute('data-ny-timer');
+            if (diffMs <= 0) {
+                el.textContent = lg === 'en' ? 'Offer extended' : 'Финальный день';
+            } else if (daysLeft <= 1) {
+                el.textContent = lg === 'en' ? '⏳ Final day!' : '⏳ Последний день до повышения!';
+            } else {
+                el.textContent = lg === 'en' ? ('⏳ ' + daysLeft + ' days left') : ('⏳ До повышения: ' + daysLeft + ' дн.');
+            }
+        });
+        function fireGoal(g) { try { if (typeof window.ym === 'function') window.ym(109681708, 'reachGoal', g); } catch(_) {} }
+        var sbBook = document.getElementById('sidebar-buy-book-link');
+        if (sbBook && sbBook.getAttribute('href') === '#article-offer') {
+            sbBook.addEventListener('click', function(e) {
+                var target = document.getElementById('paywall-container') || document.getElementById('article-offer') || document.getElementById('home-pricing');
+                if (target) {
+                    e.preventDefault();
+                    fireGoal('click_sidebar_book');
+                    var sb = document.getElementById('sidebar'), ov = document.getElementById('sidebar-overlay'), tg = document.getElementById('menu-toggle');
+                    if (sb && sb.classList.contains('open')) {
+                        sb.classList.remove('open');
+                        if (ov) ov.classList.remove('active');
+                        if (tg) tg.classList.remove('active');
+                        document.body.classList.remove('sidebar-open');
+                    }
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+        document.addEventListener('click', function(e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var href = a.getAttribute('href') || '';
+            if (href.indexOf('web.tribute.tg') !== -1) { fireGoal('click_buy_tribute'); return; }
+            if (href.indexOf('max.ru/') !== -1) { fireGoal('click_buy_max'); return; }
+            if (${isEn ? 'false' : 'true'} && href.indexOf('https://t.me/Hmjim') === 0) {
+                e.preventDefault();
+                fireGoal('click_buy_tg');
+                var qIdx = href.indexOf('?text=');
+                var rawTextParam = qIdx !== -1 ? href.slice(qIdx + 6) : '';
+                var decodedMsg = '';
+                try { decodedMsg = rawTextParam ? decodeURIComponent(rawTextParam) : ''; } catch(_) {}
+                var tgDeep = 'tg://resolve?domain=Hmjim' + (rawTextParam ? ('&text=' + rawTextParam) : '');
+                try { window.location.href = tgDeep; } catch(_) {}
+                var oldM = document.getElementById('tg-direct-modal-overlay');
+                if (oldM) oldM.remove();
+                var modal = document.createElement('div');
+                modal.id = 'tg-direct-modal-overlay';
+                modal.className = 'tg-direct-modal-overlay';
+                modal.innerHTML =
+                    '<div class="tg-direct-modal">' +
+                        '<button type="button" class="tg-direct-modal-close" aria-label="Закрыть">✕</button>' +
+                        '<h3>⚡ Открываем чат с Максимом (@Hmjim)</h3>' +
+                        '<p>Если Telegram не открылся сам (мобильные операторы РФ без VPN часто блокируют ссылки <code>t.me</code>), используй любой мгновенный способ:</p>' +
+                        '<div class="tg-direct-actions">' +
+                            '<button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать @Hmjim и текст заявки</button>' +
+                            '<a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>' +
+                            '<a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>' +
+                            '<a href="mailto:fhmjim@gmail.com?subject=' + encodeURIComponent('Доступ к книге Точка Опоры (акция 5 000 ₽)') + '" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>' +
+                            '<a href="' + href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>' +
+                        '</div>' +
+                    '</div>';
+                document.body.appendChild(modal);
+                modal.querySelector('.tg-direct-modal-close').addEventListener('click', function() { modal.remove(); });
+                modal.addEventListener('click', function(ev) { if (ev.target === modal) modal.remove(); });
+                var cpBtn = document.getElementById('tg-copy-handle-btn');
+                if (cpBtn) {
+                    cpBtn.addEventListener('click', function() {
+                        var copyStr = '@Hmjim';
+                        try { navigator.clipboard.writeText(copyStr); } catch(_) {
+                            var ta = document.createElement('textarea'); ta.value = copyStr; ta.style.cssText = 'position:fixed;left:-9999px';
+                            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+                        }
+                        cpBtn.textContent = '✅ Ник @Hmjim скопирован — вставь в поиске Telegram!';
+                        if (decodedMsg) {
+                            var hint = document.createElement('div');
+                            hint.style.cssText = 'font-size:0.77rem;color:#9198a1;background:#0d1117;padding:8px 10px;border-radius:7px;border:1px solid #30363d;margin-top:4px;';
+                            hint.textContent = 'Текст заявки: ' + decodedMsg;
+                            cpBtn.insertAdjacentElement('afterend', hint);
+                        }
+                    });
+                }
+            }
+        });
+    })();
     </script>
 </body>
 </html>`;
@@ -4475,31 +4609,39 @@ async function main() {
                         </div>
                     </div>
 
+                    <div class="ny-promo-banner" style="text-align:left;">
+                        <span class="ny-promo-banner-left">
+                            <span class="ny-promo-pill">🎄 Акция до 31 декабря</span>
+                            <span>До Нового года цена полной книги <strong>5 000 ₽</strong> вместо <s>7 500 ₽</s> — с 1 января плановое повышение цен</span>
+                        </span>
+                        <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
+                    </div>
                     <div class="paywall-tiers">
                         <div class="paywall-tier">
                             <div>
                                 <div class="paywall-tier-name">Самостоятельный (Книга + PDF)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">5 000 ₽</span>
+                                    <span class="paywall-tier-old">7 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Навсегда + скачиваемый PDF</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам на сайте, полная PDF-книга и все рабочие таблицы.</p>
+                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + PDF</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам на сайте, всегда актуальный PDF и рабочие таблицы — дешевле одного приёма невролога. С 1 января — 7 500 ₽.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
-                                    <span>Забрать доступ в Telegram</span>
+                                    <span>Забрать за 5 000 ₽ до НГ (TG)</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                                 </a>
-                                <a href="${getContactLinks(false, chapter.title).maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Получить доступ в MAX</a>
+                                <a href="${getContactLinks(false, chapter.title).maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN)</a>
                             </div>
                         </div>
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">Под ключ · Выгода 1 600 ₽</span>
+                                <span class="paywall-tier-badge">До 31 декабря · Выгода 4 100 ₽</span>
                                 <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">10 900 ₽</span>
-                                    <span class="paywall-tier-old">12 500 ₽</span>
+                                    <span class="paywall-tier-old">15 000 ₽</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Личный аудит с автором + Книга</div>
                                 <p class="paywall-tier-desc">Полный доступ к книге и PDF + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
@@ -4626,7 +4768,7 @@ async function main() {
             const srcPath = path.join(SRC_RU_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
                 const md = fs.readFileSync(srcPath, 'utf8');
-                htmlContent = injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, false);
+                htmlContent = injectMidArticlePromoHTML(injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, false), chapter, false);
                 if (chapter.id === '52_dhi_hads_niigata_tests') {
                     htmlContent = injectClinicalTestsSuite(htmlContent, false);
                 } else if (chapter.id === '03_baseline_tests') {
@@ -4695,14 +4837,22 @@ async function main() {
                         </div>
                     </div>
 
+                    <div class="ny-promo-banner" style="text-align:left;">
+                        <span class="ny-promo-banner-left">
+                            <span class="ny-promo-pill">🎄 Year-End Promo</span>
+                            <span>Through Dec 31: Full Book Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
+                        </span>
+                        <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
+                    </div>
                     <div class="paywall-tiers">
                         <div class="paywall-tier">
                             <div>
                                 <div class="paywall-tier-name">Self-Paced (Online Key + Live PDF)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
+                                    <span class="paywall-tier-old">$149</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Lifetime site key + always-updated PDF</div>
+                                <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF</div>
                                 <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device and download every updated PDF edition directly from pppd.tech.</p>
                             </div>
                             <div class="paywall-tier-actions">
@@ -4715,11 +4865,11 @@ async function main() {
                         </div>
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">VIP · Save $30</span>
+                                <span class="paywall-tier-badge">Year-End VIP · Save $80</span>
                                 <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$219</span>
-                                    <span class="paywall-tier-old">$249</span>
+                                    <span class="paywall-tier-old">$299</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ 60-min personal Q&A with Maxim + Book</div>
                                 <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
@@ -4856,7 +5006,7 @@ async function main() {
             const srcPath = path.join(SRC_EN_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
                 const md = fs.readFileSync(srcPath, 'utf8');
-                htmlContent = injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, true);
+                htmlContent = injectMidArticlePromoHTML(injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, true), chapter, true);
                 if (chapter.id === '52_dhi_hads_niigata_tests') {
                     htmlContent = injectClinicalTestsSuite(htmlContent, true);
                 } else if (chapter.id === '03_baseline_tests') {

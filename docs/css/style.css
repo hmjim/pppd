@@ -3382,6 +3382,248 @@ body.light .ab-dock {
 }
 
 /* ── Print Styles ── */
+/* ── New Year Promo Banner, Sidebar Book CTA, Mid-Article Promo & TG Direct Modal ── */
+.ny-promo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 15px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.14) 0%, rgba(239, 68, 68, 0.12) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.42);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--text-primary);
+}
+
+.ny-promo-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ny-promo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(234, 179, 8, 0.22);
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.light .ny-promo-pill {
+    background: rgba(202, 138, 4, 0.16);
+    color: #92400e;
+}
+
+.ny-promo-timer {
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: #fbbf24;
+    white-space: nowrap;
+}
+
+body.light .ny-promo-timer {
+    color: #b45309;
+}
+
+.sidebar-buy-book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(46, 160, 67, 0.18) 0%, rgba(56, 139, 253, 0.15) 100%);
+    border: 1px solid rgba(63, 185, 80, 0.48);
+    color: var(--text-primary) !important;
+    font-size: 0.81rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.sidebar-buy-book-btn:hover {
+    border-color: #3fb950;
+    background: linear-gradient(135deg, rgba(46, 160, 67, 0.26) 0%, rgba(56, 139, 253, 0.22) 100%);
+    transform: translateY(-1px);
+    text-decoration: none !important;
+}
+
+.sidebar-buy-book-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar-buy-book-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-weight: 700;
+    color: #3fb950;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+body.light .sidebar-buy-book-price {
+    color: #1a7f37;
+}
+
+.sidebar-buy-book-old {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.mid-article-promo {
+    margin: 26px 0;
+    padding: 15px 18px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.09) 0%, var(--bg-card) 100%);
+    border: 1px solid rgba(234, 179, 8, 0.36);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.mid-article-promo-text {
+    flex: 1 1 260px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.mid-article-promo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: #238636;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 0.84rem;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+
+.mid-article-promo-btn:hover {
+    background: #2ea043;
+    text-decoration: none !important;
+}
+
+.tg-direct-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(1, 4, 9, 0.82);
+    backdrop-filter: blur(4px);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.tg-direct-modal {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+    max-width: 410px;
+    width: 100%;
+    padding: 22px 20px;
+    color: #e6edf3;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    position: relative;
+    font-family: var(--font-body);
+}
+
+.tg-direct-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: #8b949e;
+    font-size: 1.15rem;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.tg-direct-modal h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.08rem;
+    color: #fff;
+}
+
+.tg-direct-modal p {
+    margin: 0 0 15px 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #9198a1;
+}
+
+.tg-direct-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tg-direct-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 9px;
+    border: 1px solid #30363d;
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none !important;
+    text-align: center;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.tg-direct-btn:hover {
+    opacity: 0.94;
+    text-decoration: none !important;
+}
+
+.tg-direct-btn.copy {
+    background: #238636;
+    border-color: #2ea043;
+    color: #fff !important;
+}
+
+.tg-direct-btn.max {
+    background: #4f46e5;
+    border-color: #6366f1;
+    color: #fff !important;
+}
+
+.tg-direct-btn.alt {
+    background: #21262d;
+    color: #e6edf3 !important;
+}
+
 .medical-disclaimer-top {
     max-width: var(--content-max);
     width: 100%;
