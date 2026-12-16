@@ -65,7 +65,7 @@ async function main() {
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `../../audio/en/${chapter.id}.mp3?v=3` : `../audio/ru/${chapter.id}.mp3?v=3`;
+        const audioRel = isEnPage ? `../../audio/en/${chapter.id}.mp3?v=3` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=3`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
@@ -119,7 +119,7 @@ async function main() {
         const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
         const paidList = !isEnPage ? chaptersList.filter(c => !c.hidden && c.paid && audioDurMap.ru[c.id]) : [];
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
-        const audioBase = isEnPage ? '../../audio/en/' : '../audio/ru/';
+        const audioBase = isEnPage ? '../../audio/en/' : 'https://audio-ru.pppd.tech/ru-free/';
         const totalDurText = isEnPage ? '16 chapters · 4h 00m' : '16 глав · 3 ч 40 мин';
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
@@ -3796,7 +3796,7 @@ async function main() {
 
         // Unified Screen-Off / Lock-Screen Audio Engine + Inline Player + Studio Playlist + Sidebar Headphone Dock
         var LG = '${isEn ? 'en' : 'ru'}';
-        var AUDIO_BASE = '${isEn ? '../../audio/en/' : '../audio/ru/'}';
+        var AUDIO_BASE = '${isEn ? '../../audio/en/' : 'https://audio-ru.pppd.tech/ru-free/'}';
         var ORIGIN_ABS = (location.origin && location.origin !== 'null') ? location.origin : 'https://pppd.tech';
         var COVER_ARTWORK = [
             { src: ORIGIN_ABS + '${isEn ? '/cover_en_256.jpg?v=2' : '/cover_256.jpg?v=2'}', sizes: '256x256', type: 'image/jpeg' },
