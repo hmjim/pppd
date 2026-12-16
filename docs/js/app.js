@@ -329,11 +329,7 @@ function syncSidebarAudioButtons(playingChId) {
 
 function resolveChapterAudioSrc(chId) {
     if (!isEn) return `https://audio-ru.pppd.tech/ru-free/${chId}.mp3?v=3`;
-    const path = window.location.pathname;
-    if (path.includes('/en/chapters/')) return `../../audio/en/${chId}.mp3?v=3`;
-    if (path.includes('/chapters/')) return `../audio/en/${chId}.mp3?v=3`;
-    if (path.includes('/en/')) return `../audio/en/${chId}.mp3?v=3`;
-    return `audio/en/${chId}.mp3?v=3`;
+    return `https://audio-en.pppd.tech/en-free/${chId}.mp3?v=3`;
 }
 
 function formatAudioTime(sec) {
@@ -345,13 +341,14 @@ function formatAudioTime(sec) {
 }
 
 const ENC_M4B_RU_PAYLOAD = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
-const ENC_M4B_EN_PAYLOAD = '9rQWRierLzpunTPu.gx3bCVBwIB+9VlWDRNOweuGIwx2Dch77/C+m5Z8jHUuD0SVxSu/scfWIRSW82efeOLK9DbnPjbzB5VBKoGHdmSQUdYFh2hoju07PYH9NzIY7p4zMzNCdk42iI3A3x5ezR8c9ntxXNKS48DlD3j4=';
+const ENC_M4B_EN_PAYLOAD = 'GrZeAQX9FziwGTCG.tBi6wMIP96U3pXGxJJSSgX0iV401PP2X0Xr48diEYjRy/BK9bwbTDDS+HfaS7bOW4xveXCyY5YafPMJgXr/Awl0vxC3BcIhsZ4J2LlY47okQEOofPxPVSq/hFWEWqHTyAc2o5HD746Fi3HKWdqY=';
 const SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 const paidAudioBlobCache = {};
 
 async function decryptPaidAudioBlob(chId, password) {
     const lg = isEn ? 'en' : 'ru';
-    const url = `https://audio-ru.pppd.tech/${lg}/${chId}.bin`;
+    const host = isEn ? 'audio-en.pppd.tech' : 'audio-ru.pppd.tech';
+    const url = `https://${host}/${lg}/${chId}.bin`;
     if (paidAudioBlobCache[url]) return paidAudioBlobCache[url];
     const res = await fetch(url, { mode: 'cors' });
     if (!res.ok) throw new Error('Audio fetch failed');

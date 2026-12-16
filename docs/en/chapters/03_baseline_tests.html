@@ -240,7 +240,7 @@
             <h1>Point A &amp; Progress Tracker</h1>
 <p><em>You cannot manage what you haven&#39;t measured. Before starting rehabilitation, lock in your objective baseline.</em></p>
 
-            <div class="ab-player" data-chapter-id="03_baseline_tests" data-audio-src="../../audio/en/03_baseline_tests.mp3?v=3" data-duration-mmss="05:31" data-chapter-title="Point A & Progress Tracker">
+            <div class="ab-player" data-chapter-id="03_baseline_tests" data-audio-src="https://audio-en.pppd.tech/en-free/03_baseline_tests.mp3?v=3" data-duration-mmss="05:31" data-chapter-title="Point A & Progress Tracker">
                 <button type="button" class="ab-play-btn" aria-label="Play chapter audio">
                     <svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     <svg class="ab-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
@@ -883,7 +883,7 @@
 
         // Unified Screen-Off / Lock-Screen Audio Engine + Inline Player + Studio Playlist + Sidebar Headphone Dock
         var LG = 'en';
-        var AUDIO_BASE = '../../audio/en/';
+        var AUDIO_BASE = 'https://audio-en.pppd.tech/en-free/';
         var ORIGIN_ABS = (location.origin && location.origin !== 'null') ? location.origin : 'https://pppd.tech';
         var COVER_ARTWORK = [
             { src: ORIGIN_ABS + '/cover_en_256.jpg?v=2', sizes: '256x256', type: 'image/jpeg' },
@@ -1016,7 +1016,7 @@
         }
 
         // ── Encrypted Paid Audio Helpers (RU + EN, AES-256-GCM via WebCrypto) ──
-        var ENC_M4B_PAYLOAD = '9rQWRierLzpunTPu.gx3bCVBwIB+9VlWDRNOweuGIwx2Dch77/C+m5Z8jHUuD0SVxSu/scfWIRSW82efeOLK9DbnPjbzB5VBKoGHdmSQUdYFh2hoju07PYH9NzIY7p4zMzNCdk42iI3A3x5ezR8c9ntxXNKS48DlD3j4=';
+        var ENC_M4B_PAYLOAD = 'GrZeAQX9FziwGTCG.tBi6wMIP96U3pXGxJJSSgX0iV401PP2X0Xr48diEYjRy/BK9bwbTDDS+HfaS7bOW4xveXCyY5YafPMJgXr/Awl0vxC3BcIhsZ4J2LlY47okQEOofPxPVSq/hFWEWqHTyAc2o5HD746Fi3HKWdqY=';
         var M4B_DL_FILENAME = 'Point_of_Support_Full_49_EN.m4b';
         var SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         window.__abBlobCache = window.__abBlobCache || {};
@@ -1061,7 +1061,7 @@
         window.__mountPaidAudioPlayer = function(containerEl, chId, chTitle, chDur, password) {
             if (!containerEl || !chId || !password) return;
             if (containerEl.querySelector('.ab-player')) return;
-            var encUrl = 'https://audio-ru.pppd.tech/' + LG + '/' + chId + '.bin';
+            var encUrl = 'https://audio-en.pppd.tech/' + LG + '/' + chId + '.bin';
             var preDur = chDur || '--:--';
             var card = document.createElement('div');
             card.className = 'ab-player';

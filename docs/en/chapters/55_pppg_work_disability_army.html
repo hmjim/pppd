@@ -560,7 +560,7 @@
 
         // Unified Screen-Off / Lock-Screen Audio Engine + Inline Player + Studio Playlist + Sidebar Headphone Dock
         var LG = 'en';
-        var AUDIO_BASE = '../../audio/en/';
+        var AUDIO_BASE = 'https://audio-en.pppd.tech/en-free/';
         var ORIGIN_ABS = (location.origin && location.origin !== 'null') ? location.origin : 'https://pppd.tech';
         var COVER_ARTWORK = [
             { src: ORIGIN_ABS + '/cover_en_256.jpg?v=2', sizes: '256x256', type: 'image/jpeg' },
@@ -693,7 +693,7 @@
         }
 
         // ── Encrypted Paid Audio Helpers (RU + EN, AES-256-GCM via WebCrypto) ──
-        var ENC_M4B_PAYLOAD = '9rQWRierLzpunTPu.gx3bCVBwIB+9VlWDRNOweuGIwx2Dch77/C+m5Z8jHUuD0SVxSu/scfWIRSW82efeOLK9DbnPjbzB5VBKoGHdmSQUdYFh2hoju07PYH9NzIY7p4zMzNCdk42iI3A3x5ezR8c9ntxXNKS48DlD3j4=';
+        var ENC_M4B_PAYLOAD = 'GrZeAQX9FziwGTCG.tBi6wMIP96U3pXGxJJSSgX0iV401PP2X0Xr48diEYjRy/BK9bwbTDDS+HfaS7bOW4xveXCyY5YafPMJgXr/Awl0vxC3BcIhsZ4J2LlY47okQEOofPxPVSq/hFWEWqHTyAc2o5HD746Fi3HKWdqY=';
         var M4B_DL_FILENAME = 'Point_of_Support_Full_49_EN.m4b';
         var SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         window.__abBlobCache = window.__abBlobCache || {};
@@ -738,7 +738,7 @@
         window.__mountPaidAudioPlayer = function(containerEl, chId, chTitle, chDur, password) {
             if (!containerEl || !chId || !password) return;
             if (containerEl.querySelector('.ab-player')) return;
-            var encUrl = 'https://audio-ru.pppd.tech/' + LG + '/' + chId + '.bin';
+            var encUrl = 'https://audio-en.pppd.tech/' + LG + '/' + chId + '.bin';
             var preDur = chDur || '--:--';
             var card = document.createElement('div');
             card.className = 'ab-player';

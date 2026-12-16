@@ -61,12 +61,12 @@ async function main() {
         });
     });
     const ENC_M4B_RU = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
-    const ENC_M4B_EN = '9rQWRierLzpunTPu.gx3bCVBwIB+9VlWDRNOweuGIwx2Dch77/C+m5Z8jHUuD0SVxSu/scfWIRSW82efeOLK9DbnPjbzB5VBKoGHdmSQUdYFh2hoju07PYH9NzIY7p4zMzNCdk42iI3A3x5ezR8c9ntxXNKS48DlD3j4=';
+    const ENC_M4B_EN = 'GrZeAQX9FziwGTCG.tBi6wMIP96U3pXGxJJSSgX0iV401PP2X0Xr48diEYjRy/BK9bwbTDDS+HfaS7bOW4xveXCyY5YafPMJgXr/Awl0vxC3BcIhsZ4J2LlY47okQEOofPxPVSq/hFWEWqHTyAc2o5HD746Fi3HKWdqY=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `../../audio/en/${chapter.id}.mp3?v=3` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=3`;
+        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=3` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=3`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
@@ -120,7 +120,7 @@ async function main() {
         const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
         const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
-        const audioBase = isEnPage ? '../../audio/en/' : 'https://audio-ru.pppd.tech/ru-free/';
+        const audioBase = isEnPage ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/';
         const totalDurText = isEnPage ? '16 chapters · 4h 00m' : '16 глав · 3 ч 40 мин';
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
@@ -170,7 +170,7 @@ async function main() {
                 }
                 const safeTitle = String(ch.title).replace(/"/g, '&quot;');
                 return `${groupHeader}
-                <div class="ab-track" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-enc-src="https://audio-ru.pppd.tech/${lg}/${ch.id}.bin" data-paid="1" data-dur="${dur}">
+                <div class="ab-track" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-enc-src="https://${isEnPage ? 'audio-en' : 'audio-ru'}.pppd.tech/${lg}/${ch.id}.bin" data-paid="1" data-dur="${dur}">
                     <span class="ab-track-idx">
                         <span class="ab-trk-num">${numStr}</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -3797,7 +3797,7 @@ async function main() {
 
         // Unified Screen-Off / Lock-Screen Audio Engine + Inline Player + Studio Playlist + Sidebar Headphone Dock
         var LG = '${isEn ? 'en' : 'ru'}';
-        var AUDIO_BASE = '${isEn ? '../../audio/en/' : 'https://audio-ru.pppd.tech/ru-free/'}';
+        var AUDIO_BASE = '${isEn ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/'}';
         var ORIGIN_ABS = (location.origin && location.origin !== 'null') ? location.origin : 'https://pppd.tech';
         var COVER_ARTWORK = [
             { src: ORIGIN_ABS + '${isEn ? '/cover_en_256.jpg?v=2' : '/cover_256.jpg?v=2'}', sizes: '256x256', type: 'image/jpeg' },
@@ -3975,7 +3975,7 @@ async function main() {
         window.__mountPaidAudioPlayer = function(containerEl, chId, chTitle, chDur, password) {
             if (!containerEl || !chId || !password) return;
             if (containerEl.querySelector('.ab-player')) return;
-            var encUrl = 'https://audio-ru.pppd.tech/' + LG + '/' + chId + '.bin';
+            var encUrl = 'https://${isEn ? 'audio-en' : 'audio-ru'}.pppd.tech/' + LG + '/' + chId + '.bin';
             var preDur = chDur || '--:--';
             var card = document.createElement('div');
             card.className = 'ab-player';
