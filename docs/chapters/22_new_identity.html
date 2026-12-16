@@ -774,8 +774,9 @@
             }
         }
 
-        // ── Encrypted Paid RU Audio Helpers (AES-256-GCM via WebCrypto) ──
-        var ENC_M4B_RU_PAYLOAD = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
+        // ── Encrypted Paid Audio Helpers (RU + EN, AES-256-GCM via WebCrypto) ──
+        var ENC_M4B_PAYLOAD = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
+        var M4B_DL_FILENAME = 'Tochka_Opory_Full_49_RU.m4b';
         var SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         window.__abBlobCache = window.__abBlobCache || {};
         window.__decryptTextWithKey = async function(payload, password) {
@@ -803,22 +804,23 @@
             window.__abBlobCache[encUrl] = blobUrl;
             return blobUrl;
         };
-        window.__triggerFullRuM4bDownload = async function(password) {
+        window.__triggerFullM4bDownload = async function(password) {
             try {
-                var url = await window.__decryptTextWithKey(ENC_M4B_RU_PAYLOAD, password);
+                var url = await window.__decryptTextWithKey(ENC_M4B_PAYLOAD, password);
                 var a = document.createElement('a');
                 a.href = url;
-                a.download = 'Tochka_Opory_Full_49_RU.m4b';
+                a.download = M4B_DL_FILENAME;
                 a.rel = 'noopener';
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
             } catch(_) {}
         };
+        window.__triggerFullRuM4bDownload = window.__triggerFullM4bDownload;
         window.__mountPaidAudioPlayer = function(containerEl, chId, chTitle, chDur, password) {
-            if (!containerEl || !chId || !password || LG !== 'ru') return;
+            if (!containerEl || !chId || !password) return;
             if (containerEl.querySelector('.ab-player')) return;
-            var encUrl = 'https://audio-ru.pppd.tech/ru/' + chId + '.bin';
+            var encUrl = 'https://audio-ru.pppd.tech/' + LG + '/' + chId + '.bin';
             var preDur = chDur || '--:--';
             var card = document.createElement('div');
             card.className = 'ab-player';
@@ -864,7 +866,7 @@
             var speedBtn = card.querySelector('.ab-speed');
             var savedSpeed = getSavedSpd();
             if (speedBtn) speedBtn.textContent = savedSpeed + '×';
-            var posKey = 'ab_pos_ru_' + chId;
+            var posKey = 'ab_pos_' + LG + '_' + chId;
             var audio = makeMountedAudio('ab-mounted-paid-audio');
             var loadedBlobUrl = null;
             var isLoading = false;
@@ -1298,34 +1300,32 @@
                 rows.forEach(function(r, i) { if (r.dataset.chId === initCh) initIdx = i; });
             }
             selectTrack(initIdx, !!urlPlay);
-            // Unlock full 49-chapter RU audiobook in studio if valid license key is saved
-            if (LG === 'ru') {
-                var savedRuKey = localStorage.getItem('tochka-opory-license-key');
-                var paidWrap = document.getElementById('ab-paid-tracks');
-                if (savedRuKey && paidWrap) {
-                    window.__decryptTextWithKey(ENC_M4B_RU_PAYLOAD, savedRuKey).then(function(m4bUrl) {
-                        paidLicenseKey = savedRuKey;
-                        paidWrap.style.display = '';
-                        var paidRows = Array.prototype.slice.call(paidWrap.querySelectorAll('.ab-track'));
-                        paidRows.forEach(function(pr) {
-                            var newIdx = rows.length;
-                            rows.push(pr);
-                            bindStudioRow(pr, newIdx);
+            // Unlock full 49-chapter audiobook in studio if valid license key is saved (RU or EN)
+            var savedLicKey = localStorage.getItem('tochka-opory-license-key');
+            var paidWrap = document.getElementById('ab-paid-tracks');
+            if (savedLicKey && paidWrap) {
+                window.__decryptTextWithKey(ENC_M4B_PAYLOAD, savedLicKey).then(function(m4bUrl) {
+                    paidLicenseKey = savedLicKey;
+                    paidWrap.style.display = '';
+                    var paidRows = Array.prototype.slice.call(paidWrap.querySelectorAll('.ab-track'));
+                    paidRows.forEach(function(pr) {
+                        var newIdx = rows.length;
+                        rows.push(pr);
+                        bindStudioRow(pr, newIdx);
+                    });
+                    var badgeEl = studioEl.querySelector('.ab-label-badge');
+                    if (badgeEl) badgeEl.textContent = 'Полная аудиокнига';
+                    var metaEl = studioEl.querySelector('.ab-hub-meta');
+                    if (metaEl) metaEl.textContent = '49 глав · 10 ч 33 мин';
+                    var m4bBtn = document.getElementById('ab-st-m4b');
+                    if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
+                    refreshTrackBadges();
+                    if (initCh) {
+                        rows.forEach(function(r, i) {
+                            if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
                         });
-                        var badgeEl = studioEl.querySelector('.ab-label-badge');
-                        if (badgeEl) badgeEl.textContent = 'Полная аудиокнига';
-                        var metaEl = studioEl.querySelector('.ab-hub-meta');
-                        if (metaEl) metaEl.textContent = '49 глав · 10 ч 33 мин';
-                        var m4bBtn = document.getElementById('ab-st-m4b');
-                        if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
-                        refreshTrackBadges();
-                        if (initCh) {
-                            rows.forEach(function(r, i) {
-                                if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
-                            });
-                        }
-                    }).catch(function() {});
-                }
+                    }
+                }).catch(function() {});
             }
         }
 

@@ -61,6 +61,7 @@ async function main() {
         });
     });
     const ENC_M4B_RU = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
+    const ENC_M4B_EN = '9rQWRierLzpunTPu.gx3bCVBwIB+9VlWDRNOweuGIwx2Dch77/C+m5Z8jHUuD0SVxSu/scfWIRSW82efeOLK9DbnPjbzB5VBKoGHdmSQUdYFh2hoju07PYH9NzIY7p4zMzNCdk42iI3A3x5ezR8c9ntxXNKS48DlD3j4=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
@@ -117,7 +118,7 @@ async function main() {
     function buildAudiobookStudioHTML(isEnPage, chaptersList) {
         const lg = isEnPage ? 'en' : 'ru';
         const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
-        const paidList = !isEnPage ? chaptersList.filter(c => !c.hidden && c.paid && audioDurMap.ru[c.id]) : [];
+        const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? '../../audio/en/' : 'https://audio-ru.pppd.tech/ru-free/';
         const totalDurText = isEnPage ? '16 chapters · 4h 00m' : '16 глав · 3 ч 40 мин';
@@ -160,8 +161,8 @@ async function main() {
             paidTracksHTML = `<div id="ab-paid-tracks" style="display:none;">` + paidList.map((ch, pIdx) => {
                 const idx = baseIdx + pIdx;
                 const numStr = String(idx + 1).padStart(2, '0');
-                const dur = audioDurMap.ru[ch.id] || '--:--';
-                const modLabel = ch.module || 'Полный доступ';
+                const dur = audioDurMap[lg][ch.id] || '--:--';
+                const modLabel = ch.module || (isEnPage ? 'Full Access' : 'Полный доступ');
                 let groupHeader = '';
                 if (modLabel !== lastPaidMod) {
                     lastPaidMod = modLabel;
@@ -169,7 +170,7 @@ async function main() {
                 }
                 const safeTitle = String(ch.title).replace(/"/g, '&quot;');
                 return `${groupHeader}
-                <div class="ab-track" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-enc-src="https://audio-ru.pppd.tech/ru/${ch.id}.bin" data-paid="1" data-dur="${dur}">
+                <div class="ab-track" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-enc-src="https://audio-ru.pppd.tech/${lg}/${ch.id}.bin" data-paid="1" data-dur="${dur}">
                     <span class="ab-track-idx">
                         <span class="ab-trk-num">${numStr}</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -177,11 +178,11 @@ async function main() {
                     </span>
                     <div class="ab-track-info">
                         <span class="ab-track-title">${idx + 1}. ${ch.title}</span>
-                        <span class="ab-track-sub" data-default-sub="Нажми, чтобы слушать">Нажми, чтобы слушать</span>
+                        <span class="ab-track-sub" data-default-sub="${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}">${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}</span>
                     </div>
                     <div class="ab-track-right">
                         <span class="ab-track-dur">${dur}</span>
-                        <a href="${ch.id}.html" class="ab-track-read" onclick="event.stopPropagation()" title="Открыть текст главы">Текст →</a>
+                        <a href="${ch.id}.html" class="ab-track-read" onclick="event.stopPropagation()" title="${isEnPage ? 'Read chapter text' : 'Открыть текст главы'}">${isEnPage ? 'Text →' : 'Текст →'}</a>
                     </div>
                 </div>`;
             }).join('\n') + `</div>`;
@@ -205,7 +206,7 @@ async function main() {
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
                             <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=3" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
-                            ${!isEnPage ? '<a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="Tochka_Opory_Full_49_RU.m4b">🎧 Скачать всю книгу (49 глав, M4B)</a>' : ''}
+                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (49 ch, M4B)' : 'Скачать всю книгу (49 глав, M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
                             <button type="button" id="ab-st-play" class="ab-hero-play-pill">
@@ -3928,8 +3929,9 @@ async function main() {
             }
         }
 
-        // ── Encrypted Paid RU Audio Helpers (AES-256-GCM via WebCrypto) ──
-        var ENC_M4B_RU_PAYLOAD = '${ENC_M4B_RU}';
+        // ── Encrypted Paid Audio Helpers (RU + EN, AES-256-GCM via WebCrypto) ──
+        var ENC_M4B_PAYLOAD = '${isEn ? ENC_M4B_EN : ENC_M4B_RU}';
+        var M4B_DL_FILENAME = '${isEn ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}';
         var SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         window.__abBlobCache = window.__abBlobCache || {};
         window.__decryptTextWithKey = async function(payload, password) {
@@ -3957,22 +3959,23 @@ async function main() {
             window.__abBlobCache[encUrl] = blobUrl;
             return blobUrl;
         };
-        window.__triggerFullRuM4bDownload = async function(password) {
+        window.__triggerFullM4bDownload = async function(password) {
             try {
-                var url = await window.__decryptTextWithKey(ENC_M4B_RU_PAYLOAD, password);
+                var url = await window.__decryptTextWithKey(ENC_M4B_PAYLOAD, password);
                 var a = document.createElement('a');
                 a.href = url;
-                a.download = 'Tochka_Opory_Full_49_RU.m4b';
+                a.download = M4B_DL_FILENAME;
                 a.rel = 'noopener';
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
             } catch(_) {}
         };
+        window.__triggerFullRuM4bDownload = window.__triggerFullM4bDownload;
         window.__mountPaidAudioPlayer = function(containerEl, chId, chTitle, chDur, password) {
-            if (!containerEl || !chId || !password || LG !== 'ru') return;
+            if (!containerEl || !chId || !password) return;
             if (containerEl.querySelector('.ab-player')) return;
-            var encUrl = 'https://audio-ru.pppd.tech/ru/' + chId + '.bin';
+            var encUrl = 'https://audio-ru.pppd.tech/' + LG + '/' + chId + '.bin';
             var preDur = chDur || '--:--';
             var card = document.createElement('div');
             card.className = 'ab-player';
@@ -3980,25 +3983,25 @@ async function main() {
             card.dataset.durationMmss = preDur;
             card.dataset.chapterTitle = chTitle || BASE_DOC_TITLE;
             card.innerHTML =
-                '<button type="button" class="ab-play-btn" aria-label="Слушать главу">' +
+                '<button type="button" class="ab-play-btn" aria-label="${isEn ? 'Play chapter audio' : 'Слушать главу'}">' +
                     '<svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>' +
                     '<svg class="ab-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>' +
                 '</button>' +
                 '<div class="ab-main">' +
                     '<div class="ab-top-row">' +
                         '<span class="ab-label">' +
-                            '<span class="ab-label-badge">Аудиокнига</span>' +
-                            '<span>Слушать эту главу</span>' +
-                            '<a href="audiobook.html" class="ab-all-link">Все 49 глав →</a>' +
+                            '<span class="ab-label-badge">${isEn ? 'Audiobook' : 'Аудиокнига'}</span>' +
+                            '<span>${isEn ? 'Listen to this chapter' : 'Слушать эту главу'}</span>' +
+                            '<a href="audiobook.html" class="ab-all-link">${isEn ? 'All 49 chapters →' : 'Все 49 глав →'}</a>' +
                         '</span>' +
                         '<span class="ab-time">00:00 / ' + preDur + '</span>' +
                     '</div>' +
-                    '<input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="Перемотка">' +
+                    '<input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="${isEn ? 'Seek audio' : 'Перемотка'}">' +
                 '</div>' +
                 '<div class="ab-controls">' +
-                    '<button type="button" class="ab-ctrl-btn ab-back15" title="-15с">-15с</button>' +
-                    '<button type="button" class="ab-ctrl-btn ab-fwd15" title="+15с">+15с</button>' +
-                    '<button type="button" class="ab-ctrl-btn ab-speed" title="Скорость">1×</button>' +
+                    '<button type="button" class="ab-ctrl-btn ab-back15" title="-15${isEn ? 's' : 'с'}">-15${isEn ? 's' : 'с'}</button>' +
+                    '<button type="button" class="ab-ctrl-btn ab-fwd15" title="+15${isEn ? 's' : 'с'}">+15${isEn ? 's' : 'с'}</button>' +
+                    '<button type="button" class="ab-ctrl-btn ab-speed" title="${isEn ? 'Playback speed' : 'Скорость'}">1×</button>' +
                 '</div>';
             var h1 = containerEl.querySelector('h1');
             if (h1 && h1.nextElementSibling && h1.nextElementSibling.tagName === 'P' && h1.nextElementSibling.querySelector('em')) {
@@ -4018,7 +4021,7 @@ async function main() {
             var speedBtn = card.querySelector('.ab-speed');
             var savedSpeed = getSavedSpd();
             if (speedBtn) speedBtn.textContent = savedSpeed + '×';
-            var posKey = 'ab_pos_ru_' + chId;
+            var posKey = 'ab_pos_' + LG + '_' + chId;
             var audio = makeMountedAudio('ab-mounted-paid-audio');
             var loadedBlobUrl = null;
             var isLoading = false;
@@ -4082,7 +4085,7 @@ async function main() {
                 if (isLoading) return;
                 if (!loadedBlobUrl) {
                     isLoading = true;
-                    timeEl.textContent = 'Загрузка...';
+                    timeEl.textContent = '${isEn ? 'Loading...' : 'Загрузка...'}';
                     audio.src = SILENT_WAV_PRIME;
                     try { audio.play().then(function(){ audio.pause(); }).catch(function(){}); } catch(_) {}
                     try {
@@ -4091,7 +4094,7 @@ async function main() {
                         audio.playbackRate = getSavedSpd();
                         await audio.play();
                     } catch(err) {
-                        timeEl.textContent = 'Ошибка загрузки';
+                        timeEl.textContent = '${isEn ? 'Load error' : 'Ошибка загрузки'}';
                     } finally {
                         isLoading = false;
                     }
@@ -4452,34 +4455,32 @@ async function main() {
                 rows.forEach(function(r, i) { if (r.dataset.chId === initCh) initIdx = i; });
             }
             selectTrack(initIdx, !!urlPlay);
-            // Unlock full 49-chapter RU audiobook in studio if valid license key is saved
-            if (LG === 'ru') {
-                var savedRuKey = localStorage.getItem('tochka-opory-license-key');
-                var paidWrap = document.getElementById('ab-paid-tracks');
-                if (savedRuKey && paidWrap) {
-                    window.__decryptTextWithKey(ENC_M4B_RU_PAYLOAD, savedRuKey).then(function(m4bUrl) {
-                        paidLicenseKey = savedRuKey;
-                        paidWrap.style.display = '';
-                        var paidRows = Array.prototype.slice.call(paidWrap.querySelectorAll('.ab-track'));
-                        paidRows.forEach(function(pr) {
-                            var newIdx = rows.length;
-                            rows.push(pr);
-                            bindStudioRow(pr, newIdx);
+            // Unlock full 49-chapter audiobook in studio if valid license key is saved (RU or EN)
+            var savedLicKey = localStorage.getItem('${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}');
+            var paidWrap = document.getElementById('ab-paid-tracks');
+            if (savedLicKey && paidWrap) {
+                window.__decryptTextWithKey(ENC_M4B_PAYLOAD, savedLicKey).then(function(m4bUrl) {
+                    paidLicenseKey = savedLicKey;
+                    paidWrap.style.display = '';
+                    var paidRows = Array.prototype.slice.call(paidWrap.querySelectorAll('.ab-track'));
+                    paidRows.forEach(function(pr) {
+                        var newIdx = rows.length;
+                        rows.push(pr);
+                        bindStudioRow(pr, newIdx);
+                    });
+                    var badgeEl = studioEl.querySelector('.ab-label-badge');
+                    if (badgeEl) badgeEl.textContent = '${isEn ? 'Full Audiobook' : 'Полная аудиокнига'}';
+                    var metaEl = studioEl.querySelector('.ab-hub-meta');
+                    if (metaEl) metaEl.textContent = '${isEn ? '49 chapters · 11h 28m' : '49 глав · 10 ч 33 мин'}';
+                    var m4bBtn = document.getElementById('ab-st-m4b');
+                    if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
+                    refreshTrackBadges();
+                    if (initCh) {
+                        rows.forEach(function(r, i) {
+                            if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
                         });
-                        var badgeEl = studioEl.querySelector('.ab-label-badge');
-                        if (badgeEl) badgeEl.textContent = 'Полная аудиокнига';
-                        var metaEl = studioEl.querySelector('.ab-hub-meta');
-                        if (metaEl) metaEl.textContent = '49 глав · 10 ч 33 мин';
-                        var m4bBtn = document.getElementById('ab-st-m4b');
-                        if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
-                        refreshTrackBadges();
-                        if (initCh) {
-                            rows.forEach(function(r, i) {
-                                if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
-                            });
-                        }
-                    }).catch(function() {});
-                }
+                    }
+                }).catch(function() {});
             }
         }
 
@@ -5233,7 +5234,7 @@ async function main() {
             (function() {
                 var CHAPTER_ID = '${chapter.id}';
                 var CHAPTER_TITLE = ${JSON.stringify(chapter.title)};
-                var CHAPTER_DUR = ${JSON.stringify(audioDurMap.ru[chapter.id] || '--:--')};
+                var CHAPTER_DUR = ${JSON.stringify(audioDurMap.en[chapter.id] || '--:--')};
                 async function decryptContent(payload, password) {
                     var parts = payload.split('.');
                     if (parts.length !== 2) throw new Error('Invalid format');
@@ -5258,12 +5259,19 @@ async function main() {
                     el.style.display = '';
                     el.innerHTML = marked.parse(md);
                     el.querySelectorAll('table').forEach(function(t){ var w = document.createElement('div'); w.className = 'table-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+                    if (window.__mountPaidAudioPlayer) window.__mountPaidAudioPlayer(el, CHAPTER_ID, CHAPTER_TITLE, CHAPTER_DUR, usedKey);
                     var bar = document.createElement('div');
                     bar.className = 'unlocked-book-bar';
                     bar.innerHTML = '<span class="unlocked-book-status"><span class="unlocked-book-status-dot"></span><span>Full Book Unlocked · Live Updated Edition</span></span>' +
-                        '<button type="button" class="pdf-download-btn"><span class="pdf-icon">📄</span> Download Latest Full PDF</button>';
-                    bar.querySelector('button').addEventListener('click', function() {
+                        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                        '<button type="button" class="pdf-download-btn" data-dl-pdf="1"><span class="pdf-icon">📄</span> Download Full PDF</button>' +
+                        '<button type="button" class="pdf-download-btn" data-dl-m4b="1"><span class="pdf-icon">🎧</span> Audiobook (M4B)</button>' +
+                        '</div>';
+                    bar.querySelector('[data-dl-pdf]').addEventListener('click', function() {
                         if (window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
+                    });
+                    bar.querySelector('[data-dl-m4b]').addEventListener('click', function() {
+                        if (window.__triggerFullM4bDownload) window.__triggerFullM4bDownload(usedKey);
                     });
                     el.insertBefore(bar, el.firstChild);
                     if (autoDl && window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);

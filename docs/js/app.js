@@ -345,11 +345,13 @@ function formatAudioTime(sec) {
 }
 
 const ENC_M4B_RU_PAYLOAD = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
+const ENC_M4B_EN_PAYLOAD = '9rQWRierLzpunTPu.gx3bCVBwIB+9VlWDRNOweuGIwx2Dch77/C+m5Z8jHUuD0SVxSu/scfWIRSW82efeOLK9DbnPjbzB5VBKoGHdmSQUdYFh2hoju07PYH9NzIY7p4zMzNCdk42iI3A3x5ezR8c9ntxXNKS48DlD3j4=';
 const SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 const paidAudioBlobCache = {};
 
 async function decryptPaidAudioBlob(chId, password) {
-    const url = `https://audio-ru.pppd.tech/ru/${chId}.bin`;
+    const lg = isEn ? 'en' : 'ru';
+    const url = `https://audio-ru.pppd.tech/${lg}/${chId}.bin`;
     if (paidAudioBlobCache[url]) return paidAudioBlobCache[url];
     const res = await fetch(url, { mode: 'cors' });
     if (!res.ok) throw new Error('Audio fetch failed');
@@ -365,12 +367,13 @@ async function decryptPaidAudioBlob(chId, password) {
     return blobUrl;
 }
 
-async function triggerFullRuM4bDownload(savedKey) {
+async function triggerFullM4bDownload(savedKey) {
     try {
-        const url = await decryptContent(ENC_M4B_RU_PAYLOAD, savedKey || localStorage.getItem(LICENSE_KEY_STORAGE) || '');
+        const payload = isEn ? ENC_M4B_EN_PAYLOAD : ENC_M4B_RU_PAYLOAD;
+        const url = await decryptContent(payload, savedKey || localStorage.getItem(LICENSE_KEY_STORAGE) || '');
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Tochka_Opory_Full_49_RU.m4b';
+        a.download = isEn ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b';
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
@@ -379,14 +382,14 @@ async function triggerFullRuM4bDownload(savedKey) {
 }
 
 function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
-    const isPaidRuAudio = !isEn && !!(ch && ch.paid && savedKey);
-    if (!chapterEl || !ch || (!FREE_AUDIOBOOK_CHAPTERS.has(ch.id) && !isPaidRuAudio)) return;
+    const isPaidAudio = !!(ch && ch.paid && savedKey);
+    if (!chapterEl || !ch || (!FREE_AUDIOBOOK_CHAPTERS.has(ch.id) && !isPaidAudio)) return;
     if (activeChapterAudio) {
         try { activeChapterAudio.pause(); } catch (_) {}
         activeChapterAudio = null;
     }
     let card = chapterEl.querySelector('.ab-player');
-    const srcUrl = isPaidRuAudio ? '' : resolveChapterAudioSrc(ch.id);
+    const srcUrl = isPaidAudio ? '' : resolveChapterAudioSrc(ch.id);
     if (!card) {
         card = document.createElement('div');
         card.className = 'ab-player';
@@ -441,7 +444,7 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
     const audio = createPersistentAudio('ab-persistent-chapter-audio');
     let paidBlobUrl = null;
     let paidLoading = false;
-    if (!isPaidRuAudio) {
+    if (!isPaidAudio) {
         const rawCardSrc = card.dataset.audioSrc || srcUrl;
         audio.src = rawCardSrc.includes('?v=') ? rawCardSrc : (rawCardSrc + '?v=2');
     } else {
@@ -555,10 +558,10 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
     };
 
     playBtn.addEventListener('click', async () => {
-        if (isPaidRuAudio && !paidBlobUrl) {
+        if (isPaidAudio && !paidBlobUrl) {
             if (paidLoading) return;
             paidLoading = true;
-            timeEl.textContent = 'Загрузка...';
+            timeEl.textContent = isEn ? 'Loading...' : 'Загрузка...';
             audio.src = SILENT_WAV_PRIME;
             try { audio.play().then(() => audio.pause()).catch(() => {}); } catch (_) {}
             try {
@@ -567,7 +570,7 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
                 audio.playbackRate = savedSpeed;
                 await audio.play();
             } catch (_) {
-                timeEl.textContent = 'Ошибка загрузки';
+                timeEl.textContent = isEn ? 'Load error' : 'Ошибка загрузки';
             } finally {
                 paidLoading = false;
             }
@@ -1061,9 +1064,14 @@ async function loadChapter(index) {
                             <span class="unlocked-book-status-dot"></span>
                             <span>Full Book Unlocked · Live Updated Edition</span>
                         </span>
-                        <button type="button" class="pdf-download-btn" data-dl-pdf="1">
-                            <span class="pdf-icon">📄</span> Download Latest Full PDF
-                        </button>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="pdf-download-btn" data-dl-pdf="1">
+                                <span class="pdf-icon">📄</span> Download Full PDF
+                            </button>
+                            <button type="button" class="pdf-download-btn" data-dl-m4b="1">
+                                <span class="pdf-icon">🎧</span> Audiobook (M4B)
+                            </button>
+                        </div>
                     ` : `
                         <span class="unlocked-book-status">
                             <span class="unlocked-book-status-dot"></span>
@@ -1080,7 +1088,7 @@ async function loadChapter(index) {
                     `;
                     bar.querySelector('[data-dl-pdf]').addEventListener('click', () => triggerFullBookPdfDownload(savedKey));
                     const m4bBtn = bar.querySelector('[data-dl-m4b]');
-                    if (m4bBtn) m4bBtn.addEventListener('click', () => triggerFullRuM4bDownload(savedKey));
+                    if (m4bBtn) m4bBtn.addEventListener('click', () => triggerFullM4bDownload(savedKey));
                     chapterEl.insertBefore(bar, chapterEl.firstChild);
                 }
 
@@ -1693,10 +1701,10 @@ function initLandingAudiobookHub() {
 
     sel.addEventListener('change', () => loadSelectedChapter(!audio.paused));
     playBtn.addEventListener('click', async () => {
-        if (isPaidRuAudio && !paidBlobUrl) {
+        if (isPaidAudio && !paidBlobUrl) {
             if (paidLoading) return;
             paidLoading = true;
-            timeEl.textContent = 'Загрузка...';
+            timeEl.textContent = isEn ? 'Loading...' : 'Загрузка...';
             audio.src = SILENT_WAV_PRIME;
             try { audio.play().then(() => audio.pause()).catch(() => {}); } catch (_) {}
             try {
@@ -1705,7 +1713,7 @@ function initLandingAudiobookHub() {
                 audio.playbackRate = savedSpeed;
                 await audio.play();
             } catch (_) {
-                timeEl.textContent = 'Ошибка загрузки';
+                timeEl.textContent = isEn ? 'Load error' : 'Ошибка загрузки';
             } finally {
                 paidLoading = false;
             }
