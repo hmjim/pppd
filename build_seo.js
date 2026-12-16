@@ -103,14 +103,15 @@ async function main() {
 
     function renderTocItemHTML(ch, chUrl, isActive, isEnToc) {
         const lg = isEnToc ? 'en' : 'ru';
-        const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id);
+        const isPaidAudio = !!ch.paid && !!audioDurMap[lg][ch.id];
+        const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id) || isPaidAudio;
         const dur = audioDurMap[lg][ch.id] || '';
         const cleanTitle = String(ch.title || '').replace(/"/g, '&quot;');
         const tip = isEnToc
             ? `Play chapter audio${dur ? ' (' + dur + ')' : ''}`
             : `Включить озвучку главы${dur ? ' (' + dur + ')' : ''}`;
         const btn = hasAudio
-            ? `<span role="button" tabindex="0" class="toc-audio-btn" data-audio-ch="${ch.id}" data-audio-title="${cleanTitle}" data-audio-dur="${dur}" title="${tip}" aria-label="${tip}">${TOC_HEADPHONE_SVG}${TOC_PAUSE_SVG}</span>`
+            ? `<span role="button" tabindex="0" class="toc-audio-btn" data-audio-ch="${ch.id}" data-audio-title="${cleanTitle}" data-audio-dur="${dur}"${isPaidAudio ? ' data-paid-audio="1"' : ''} title="${tip}" aria-label="${tip}">${TOC_HEADPHONE_SVG}${TOC_PAUSE_SVG}</span>`
             : '';
         return `<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}"><span class="toc-item-title">${ch.title}</span>${btn}</a>`;
     }
@@ -4547,14 +4548,26 @@ async function main() {
         }
 
         // 3) Sidebar Headphone Buttons (.toc-audio-btn) -> Instant Play via Studio, Inline, or Floating Bottom Dock
-        var dockEl = null, dockAudio = null, dockChId = null, dockLastSave = 0;
-        function openOrToggleDock(targetChId, targetTitle, targetDur) {
+        var dockEl = null, dockAudio = null, dockChId = null, dockLastSave = 0, dockLoadSeq = 0;
+        var ALL_TOC_AUDIO_ORDER = Array.prototype.slice.call(document.querySelectorAll('.toc-audio-btn')).map(function(b) { return b.dataset.audioCh; }).filter(Boolean);
+        function getActiveDockOrder() {
+            return localStorage.getItem(licenseKeyName) && ALL_TOC_AUDIO_ORDER.length > FREE_ORDER.length ? ALL_TOC_AUDIO_ORDER : FREE_ORDER;
+        }
+        function openOrToggleDock(targetChId, targetTitle, targetDur, isPaidFlag) {
             if (dockAudio && dockChId === targetChId) {
                 if (dockAudio.paused) dockAudio.play().catch(function(){});
                 else dockAudio.pause();
                 return;
             }
+            var paidBtn = document.querySelector('.toc-audio-btn[data-audio-ch="' + targetChId + '"]');
+            var isPaidTrack = (typeof isPaidFlag === 'boolean') ? isPaidFlag : !!(paidBtn && paidBtn.dataset.paidAudio === '1');
+            var licKey = localStorage.getItem(licenseKeyName);
+            if (isPaidTrack && !licKey) {
+                window.location.href = targetChId + '.html';
+                return;
+            }
             if (!dockEl) {
+                var hasKeyNow = !!licKey;
                 dockEl = document.createElement('div');
                 dockEl.className = 'ab-dock';
                 dockEl.innerHTML =
@@ -4574,7 +4587,7 @@ async function main() {
                         '<button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>' +
                         '<button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>' +
                         '<a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>' +
-                        '<a href="audiobook.html" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All 16 chapters' : 'Все 16 глав'}">☰ 16</a>' +
+                        '<a href="audiobook.html" class="ab-ctrl-btn ab-dk-all" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All chapters' : 'Все главы'}">☰ ' + (hasKeyNow ? '49' : '16') + '</a>' +
                         '<button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>' +
                     '</div>';
                 document.body.appendChild(dockEl);
@@ -4599,18 +4612,20 @@ async function main() {
                     dkTime.textContent = fmtT(cur) + ' / ' + (dur > 0 ? fmtT(dur) : (dockEl.dataset.preDur || '--:--'));
                 }
                 function stepStaticDock(delta) {
-                    var ord = FREE_ORDER.indexOf(dockChId);
+                    var list = getActiveDockOrder();
+                    var ord = list.indexOf(dockChId);
                     if (ord === -1) return;
-                    var nxt = FREE_ORDER[ord + delta];
+                    var nxt = list[ord + delta];
                     if (!nxt) return;
                     openOrToggleDock(nxt, getChTitleFromToc(nxt), '--:--');
                 }
                 function syncDockLockScreen() {
-                    var ord = FREE_ORDER.indexOf(dockChId);
+                    var list = getActiveDockOrder();
+                    var ord = list.indexOf(dockChId);
                     bindLockScreen(dockAudio, dockEl.querySelector('.ab-dk-title').textContent, {
                         onSync: syncDk,
                         onPrev: ord > 0 ? function() { stepStaticDock(-1); } : function() { dockAudio.currentTime = 0; syncDk(); },
-                        onNext: (ord !== -1 && ord < FREE_ORDER.length - 1) ? function() { stepStaticDock(1); } : null
+                        onNext: (ord !== -1 && ord < list.length - 1) ? function() { stepStaticDock(1); } : null
                     });
                     updateMediaPos(dockAudio);
                 }
@@ -4656,8 +4671,9 @@ async function main() {
                 dockAudio.addEventListener('ended', function() {
                     dkIcP.style.display = ''; dkIcS.style.display = 'none';
                     if (dockChId) localStorage.removeItem('ab_pos_' + LG + '_' + dockChId);
-                    var ord = FREE_ORDER.indexOf(dockChId);
-                    if (ord !== -1 && ord < FREE_ORDER.length - 1) {
+                    var list = getActiveDockOrder();
+                    var ord = list.indexOf(dockChId);
+                    if (ord !== -1 && ord < list.length - 1) {
                         stepStaticDock(1);
                     } else {
                         releaseAudio(dockAudio);
@@ -4687,11 +4703,29 @@ async function main() {
                 });
             }
             dockChId = targetChId;
+            var mySeq = ++dockLoadSeq;
             dockEl.dataset.preDur = targetDur || '--:--';
             dockEl.style.display = 'flex';
             dockEl.querySelector('.ab-dk-title').textContent = targetTitle || targetChId;
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
+            var dkAll = dockEl.querySelector('.ab-dk-all');
+            if (dkAll) dkAll.textContent = '☰ ' + (licKey ? '49' : '16');
+            if (isPaidTrack && licKey) {
+                var encUrl = 'https://${isEn ? 'audio-en' : 'audio-ru'}.pppd.tech/' + LG + '/' + targetChId + '.bin';
+                dockEl.querySelector('.ab-dk-time').textContent = '${isEn ? 'Loading...' : 'Загрузка...'}';
+                dockAudio.src = SILENT_WAV_PRIME;
+                try { dockAudio.play().then(function(){ dockAudio.pause(); }).catch(function(){}); } catch(_) {}
+                window.__decryptAudioBlob(encUrl, licKey).then(function(blobUrl) {
+                    if (mySeq !== dockLoadSeq) return;
+                    dockAudio.src = blobUrl;
+                    dockAudio.playbackRate = getSavedSpd();
+                    dockAudio.play().catch(function(){});
+                }).catch(function() {
+                    if (mySeq === dockLoadSeq) dockEl.querySelector('.ab-dk-time').textContent = '${isEn ? 'Load error' : 'Ошибка'}';
+                });
+                return;
+            }
             dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=3';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
@@ -4703,13 +4737,18 @@ async function main() {
                 e.stopPropagation();
                 var cid = btn.dataset.audioCh;
                 if (!cid) return;
+                var isPaidBtn = btn.dataset.paidAudio === '1';
                 if (window.innerWidth <= 900) closeSidebar();
+                if (isPaidBtn && !localStorage.getItem(licenseKeyName)) {
+                    window.location.href = cid + '.html';
+                    return;
+                }
                 if (studioPlayByChId) {
                     studioPlayByChId(cid);
                 } else if (inlineToggleFn && inlineChId === cid) {
                     inlineToggleFn();
                 } else {
-                    openOrToggleDock(cid, btn.dataset.audioTitle, btn.dataset.audioDur);
+                    openOrToggleDock(cid, btn.dataset.audioTitle, btn.dataset.audioDur, isPaidBtn);
                 }
             }
             btn.addEventListener('click', trigger);

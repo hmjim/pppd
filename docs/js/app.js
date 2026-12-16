@@ -673,13 +673,14 @@ function buildTOC() {
         titleSpan.className = 'toc-item-title';
         titleSpan.textContent = ch.title;
         link.appendChild(titleSpan);
-        if (FREE_AUDIOBOOK_CHAPTERS.has(ch.id)) {
+        if (FREE_AUDIOBOOK_CHAPTERS.has(ch.id) || ch.paid) {
             const btn = document.createElement('span');
             btn.setAttribute('role', 'button');
             btn.setAttribute('tabindex', '0');
             btn.className = 'toc-audio-btn';
             btn.dataset.audioCh = ch.id;
             btn.dataset.audioTitle = ch.title;
+            if (ch.paid) btn.dataset.paidAudio = '1';
             btn.title = isEn ? 'Play chapter audio' : 'Включить озвучку главы';
             btn.innerHTML = `<svg class="toc-ic-hp" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><svg class="toc-ic-ps" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
             link.appendChild(btn);
@@ -1493,12 +1494,33 @@ function initSidebarHeadphonePlay() {
             });
         }
         const isSubdir = window.location.pathname.includes('/chapters/');
+        const chObj = CHAPTERS.find(c => c.id === chId);
+        const isPaidTrack = !!(chObj && chObj.paid);
+        const savedKey = localStorage.getItem(LICENSE_KEY_STORAGE);
+        if (isPaidTrack && !savedKey) {
+            window.location.href = isSubdir ? `${chId}.html` : `chapters/${chId}.html`;
+            return;
+        }
         dockChId = chId;
         dockEl.dataset.preDur = preDur || '--:--';
         dockEl.style.display = 'flex';
         dockEl.querySelector('.ab-dk-title').textContent = title || chId;
         dockEl.querySelector('.ab-dk-read').href = isSubdir ? `${chId}.html` : `chapters/${chId}.html`;
         dockEl.querySelector('.ab-dk-spd').textContent = getSpd() + '×';
+        if (isPaidTrack && savedKey) {
+            dockEl.querySelector('.ab-dk-time').textContent = isEn ? 'Loading...' : 'Загрузка...';
+            dockAudio.src = SILENT_WAV_PRIME;
+            try { dockAudio.play().then(() => dockAudio.pause()).catch(() => {}); } catch (_) {}
+            decryptPaidAudioBlob(chId, savedKey).then(blobUrl => {
+                if (dockChId !== chId) return;
+                dockAudio.src = blobUrl;
+                dockAudio.playbackRate = getSpd();
+                dockAudio.play().catch(() => {});
+            }).catch(() => {
+                if (dockChId === chId) dockEl.querySelector('.ab-dk-time').textContent = isEn ? 'Load error' : 'Ошибка';
+            });
+            return;
+        }
         dockAudio.src = resolveChapterAudioSrc(chId);
         dockAudio.playbackRate = getSpd();
         dockAudio.play().catch(() => {});
