@@ -158,7 +158,20 @@ async function main() {
         if (paidList.length > 0) {
             let lastPaidMod = '__INIT__';
             const baseIdx = freeList.length;
-            paidTracksHTML = `<div id="ab-paid-tracks" style="display:none;">` + paidList.map((ch, pIdx) => {
+            paidTracksHTML = `<div id="ab-unlock-bar" class="ab-howto-note" style="margin:18px 0 8px;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--border);background:var(--bg-card);padding:14px 16px;border-radius:10px;">
+                <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-primary);">
+                    <span>🔒</span>
+                    <span>${isEnPage
+                        ? 'Chapters 17–49 (+7h 28m) & full 49-chapter M4B audiobook (11h 28m) unlock with your access key:'
+                        : 'Главы 17–49 (+6 ч 52 мин) и полная 49-главная аудиокнига M4B (10 ч 33 мин) открываются ключом доступа:'}</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}" style="flex:1;min-width:180px;">
+                    <button type="button" id="ab-unlock-btn" class="paywall-btn-compact">${isEnPage ? 'Unlock All 49 Chapters →' : 'Открыть все 49 глав →'}</button>
+                </div>
+                <div id="ab-unlock-err" style="display:none;color:#ff6b6b;font-size:0.82rem;"></div>
+            </div>
+            <div id="ab-paid-tracks" style="display:none;">` + paidList.map((ch, pIdx) => {
                 const idx = baseIdx + pIdx;
                 const numStr = String(idx + 1).padStart(2, '0');
                 const dur = audioDurMap[lg][ch.id] || '--:--';
@@ -2476,49 +2489,65 @@ async function main() {
                     <a href="03_baseline_tests.html#point-a-tracker" class="paywall-tier-btn secondary">${isEn ? '📈 Open 90-Day Tracker & Stress Audit →' : '📈 Открыть 90-дневный трекер (Глава 3) →'}</a>
                 </div>
 
-                <div class="paywall-tiers" style="margin:0;">
-                    <div class="paywall-tier">
-                        <div>
-                            <div class="paywall-tier-name">${isEn ? 'Self-Paced Digital Book + Live PDF' : 'Самостоятельный выход (Книга + PDF)'}</div>
-                            <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">${isEn ? '$99' : '5 000 ₽'}</span>
-                                <span class="paywall-tier-old">${isEn ? '$149' : '7 500 ₽'}</span>
-                            </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Until Dec 31 (Jan 1: $149) · All 49 chapters + PDF' : '✓ До 31 декабря (с 1 янв — 7 500 ₽) · 49 глав + PDF'}</div>
-                            <p class="paywall-tier-desc">${isEn
-                                ? 'Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF download on site.'
-                                : 'Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF и таблицы экспозиции.'}</p>
-                        </div>
-                        <div class="paywall-tier-actions">
-                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${isEn ? cLinks.bookBtnLabel : 'Забрать книгу за 5 000 ₽ до НГ →'}</a>
-                        </div>
-                    </div>
+                ${isEn ? `
+                <div class="paywall-tiers" style="margin:0 auto;grid-template-columns:1fr;max-width:480px;">
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">${isEn ? 'UNTIL DEC 31 · SAVE $50–$100' : 'ДО 31 ДЕКАБРЯ · ПЛАТНЫЙ РАЗБОР'}</span>
-                            <div class="paywall-tier-name">${isEn ? '1-on-1 Personal Mentoring with Maxim' : 'Платный личный разбор с Максимом'}</div>
+                            <span class="paywall-tier-badge">YEAR-END PROMO · SAVE $50</span>
+                            <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">${isEn ? '$150' : '7 500 ₽'}</span>
-                                <span class="paywall-tier-old">${isEn ? '$200' : '10 000 ₽'}</span>
-                                <span style="font-size:0.82rem;color:var(--text-secondary);">${isEn ? '/ 60 min' : '/ 60 минут'}</span>
+                                <span class="paywall-tier-price">$99</span>
+                                <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">${isEn ? '✓ Or $199 VIP Bundle instead of $299 (Call + Book)' : '✓ Или VIP-пакет «Книга + Разбор» за 9 900 ₽ вместо 14 900 ₽'}</div>
-                            <p class="paywall-tier-desc">${isEn
-                                ? '60-minute private video Q&A based on Maxim’s lived recovery experience to discuss your daily habits, common pitfalls, and structure your self-help routine.'
-                                : 'Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода (с 1 января — 10 000 ₽).'}</p>
+                            <div class="paywall-tier-note">✓ Until Dec 31 (Jan 1: $149) · All 49 chapters + PDF + M4B</div>
+                            <p class="paywall-tier-desc">Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF and the complete 49-chapter studio audiobook (online + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${isEn ? 'VIP Bundle: Book + 1h Call ($199) →' : 'Пакет «Книга + Разбор» (9 900 ₽) →'}</a>
-                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">${isEn ? '1-on-1 Mentoring Call Only ($150)' : 'Только консультация — 7 500 ₽'}</a>
+                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${cLinks.bookBtnLabel}</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="diag-paid-notice">
-                    <strong>${isEn ? 'Note:' : 'Важно:'}</strong> ${isEn
-                        ? '1-on-1 sessions are non-medical peer mentoring based on personal lived experience ($150/hr until Dec 31, or $199 VIP bundle with the book) — not medical advice, diagnosis, or clinical treatment.'
-                        : 'Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (до 31 декабря: 7 500 ₽ / час вместо 10 000 ₽, или пакет с книгой за 9 900 ₽ вместо 14 900 ₽). Бесплатных разборов в личке нет.'}
+                    <strong>Note:</strong> Educational self-help guide based on personal lived experience — not medical advice, diagnosis, or clinical treatment.
+                </div>` : `
+                <div class="paywall-tiers" style="margin:0;">
+                    <div class="paywall-tier">
+                        <div>
+                            <div class="paywall-tier-name">Самостоятельный выход (Книга + PDF + Аудио)</div>
+                            <div class="paywall-tier-price-row">
+                                <span class="paywall-tier-price">5 000 ₽</span>
+                                <span class="paywall-tier-old">7 500 ₽</span>
+                            </div>
+                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · 49 глав + PDF + 10.5 ч аудио</div>
+                            <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига всех 49 глав (онлайн + M4B).</p>
+                        </div>
+                        <div class="paywall-tier-actions">
+                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать книгу за 5 000 ₽ до НГ →</a>
+                        </div>
+                    </div>
+                    <div class="paywall-tier featured">
+                        <div>
+                            <span class="paywall-tier-badge">ДО 31 ДЕКАБРЯ · ПЛАТНЫЙ РАЗБОР</span>
+                            <div class="paywall-tier-name">Платный личный разбор с Максимом</div>
+                            <div class="paywall-tier-price-row">
+                                <span class="paywall-tier-price">7 500 ₽</span>
+                                <span class="paywall-tier-old">10 000 ₽</span>
+                                <span style="font-size:0.82rem;color:var(--text-secondary);">/ 60 минут</span>
+                            </div>
+                            <div class="paywall-tier-note">✓ Или VIP-пакет «Книга + Аудио + Разбор» за 9 900 ₽ вместо 14 900 ₽</div>
+                            <p class="paywall-tier-desc">Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода (с 1 января — 10 000 ₽).</p>
+                        </div>
+                        <div class="paywall-tier-actions">
+                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Пакет «Книга + Разбор» (9 900 ₽) →</a>
+                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽</a>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="diag-paid-notice">
+                    <strong>Важно:</strong> Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (до 31 декабря: 7 500 ₽ / час вместо 10 000 ₽, или пакет с книгой и аудиокнигой за 9 900 ₽ вместо 14 900 ₽). Бесплатных разборов в личке нет.
+                </div>`}
             </section>
         </div>
         <script>
@@ -3166,41 +3195,26 @@ async function main() {
                 <h2 class="article-offer-title">Stop Piecing Articles Together — Follow the Step-by-Step Book</h2>
                 <p class="article-offer-lead">This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS & health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.</p>
                 ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Take the Interactive Self-Check Questionnaires →</a>` : ''}
-                <div class="paywall-tiers" style="margin-bottom:8px;">
-                    <div class="paywall-tier">
+                <div class="paywall-tiers" style="margin:0 auto 8px;grid-template-columns:1fr;max-width:480px;">
+                    <div class="paywall-tier featured">
                         <div>
-                            <div class="paywall-tier-name">Full Book + Live Updated PDF</div>
+                            <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
+                            <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + updates</div>
-                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters (Modules 0–4) online and download the always-updated full PDF edition directly from pppd.tech.</p>
+                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + all updates</div>
+                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete 11.5-hour studio audiobook (49 chapters + M4B) directly on pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${links.bookBtnLabel}</a>
                             <a href="09_adrenaline_loop.html" class="paywall-tier-btn secondary">Preview Locked Modules (Free Teaser)</a>
                         </div>
                     </div>
-                    <div class="paywall-tier featured">
-                        <div>
-                            <span class="paywall-tier-badge">Year-End VIP · Save $100</span>
-                            <div class="paywall-tier-name">Full Book + 1-on-1 Author Mentoring</div>
-                            <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">$199</span>
-                                <span class="paywall-tier-old">$299</span>
-                            </div>
-                            <div class="paywall-tier-note">✓ $249 separately today ($349 from Jan 1)</div>
-                            <p class="paywall-tier-desc">Private 60-min Q&A session with Maxim based on lived recovery experience to structure your daily self-help routine, plus lifetime book & live PDF access.</p>
-                        </div>
-                        <div class="paywall-tier-actions">
-                            <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${links.bundleBtnLabel}</a>
-                            <a href="${links.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only — $150 <s style="opacity:0.65;margin-left:3px;">$200</s></a>
-                        </div>
-                    </div>
                 </div>
                 <div class="paywall-disclaimer">
-                    Educational self-help book & personal lived-experience mentoring only. Not medical advice, clinical diagnosis, or medical treatment.
+                    Educational self-help book &amp; audiobook based on personal lived experience. Not medical advice, clinical diagnosis, or medical treatment.
                 </div>
             </section>`;
         }
@@ -3220,13 +3234,13 @@ async function main() {
             <div class="paywall-tiers" style="margin-bottom:8px;">
                 <div class="paywall-tier">
                     <div>
-                        <div class="paywall-tier-name">Полная система (Книга + PDF)</div>
+                        <div class="paywall-tier-name">Полная система (Книга + PDF + Аудио)</div>
                         <div class="paywall-tier-price-row">
                             <span class="paywall-tier-price">5 000 ₽</span>
                             <span class="paywall-tier-old">7 500 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + все обновления</div>
-                        <p class="paywall-tier-desc">Все 49 глав книги (Модули 0–4), всегда актуальный PDF для чтения офлайн и рабочие таблицы СМЭР — дешевле одного похода к платному неврологу. С 1 января — 7 500 ₽.</p>
+                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио (M4B)</div>
+                        <p class="paywall-tier-desc">Все 49 глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех 49 глав (слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (Telegram) →</a>
@@ -3236,13 +3250,13 @@ async function main() {
                 <div class="paywall-tier featured">
                     <div>
                         <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
-                        <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
+                        <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
                         <div class="paywall-tier-price-row">
                             <span class="paywall-tier-price">9 900 ₽</span>
                             <span class="paywall-tier-old">14 900 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге и PDF + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
+                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной 10.5-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
@@ -4456,11 +4470,16 @@ async function main() {
             }
             selectTrack(initIdx, !!urlPlay);
             // Unlock full 49-chapter audiobook in studio if valid license key is saved (RU or EN)
-            var savedLicKey = localStorage.getItem('${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}');
+            var licStorageKey = '${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}';
             var paidWrap = document.getElementById('ab-paid-tracks');
-            if (savedLicKey && paidWrap) {
-                window.__decryptTextWithKey(ENC_M4B_PAYLOAD, savedLicKey).then(function(m4bUrl) {
-                    paidLicenseKey = savedLicKey;
+            var unlockBar = document.getElementById('ab-unlock-bar');
+            var paidUnlockedDone = false;
+            function applyStudioUnlock(validKey, m4bUrl) {
+                if (paidUnlockedDone) return;
+                paidUnlockedDone = true;
+                paidLicenseKey = validKey;
+                if (unlockBar) unlockBar.style.display = 'none';
+                if (paidWrap) {
                     paidWrap.style.display = '';
                     var paidRows = Array.prototype.slice.call(paidWrap.querySelectorAll('.ab-track'));
                     paidRows.forEach(function(pr) {
@@ -4468,19 +4487,49 @@ async function main() {
                         rows.push(pr);
                         bindStudioRow(pr, newIdx);
                     });
-                    var badgeEl = studioEl.querySelector('.ab-label-badge');
-                    if (badgeEl) badgeEl.textContent = '${isEn ? 'Full Audiobook' : 'Полная аудиокнига'}';
-                    var metaEl = studioEl.querySelector('.ab-hub-meta');
-                    if (metaEl) metaEl.textContent = '${isEn ? '49 chapters · 11h 28m' : '49 глав · 10 ч 33 мин'}';
-                    var m4bBtn = document.getElementById('ab-st-m4b');
-                    if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
-                    refreshTrackBadges();
-                    if (initCh) {
-                        rows.forEach(function(r, i) {
-                            if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
-                        });
-                    }
+                }
+                var badgeEl = studioEl.querySelector('.ab-label-badge');
+                if (badgeEl) badgeEl.textContent = '${isEn ? 'Full Audiobook' : 'Полная аудиокнига'}';
+                var metaEl = studioEl.querySelector('.ab-hub-meta');
+                if (metaEl) metaEl.textContent = '${isEn ? '49 chapters · 11h 28m' : '49 глав · 10 ч 33 мин'}';
+                var m4bBtn = document.getElementById('ab-st-m4b');
+                if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
+                if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
+                refreshTrackBadges();
+                if (initCh) {
+                    rows.forEach(function(r, i) {
+                        if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
+                    });
+                }
+            }
+            var savedLicKey = localStorage.getItem(licStorageKey);
+            if (savedLicKey && paidWrap) {
+                window.__decryptTextWithKey(ENC_M4B_PAYLOAD, savedLicKey).then(function(m4bUrl) {
+                    applyStudioUnlock(savedLicKey, m4bUrl);
                 }).catch(function() {});
+            }
+            var abUnlockBtn = document.getElementById('ab-unlock-btn');
+            var abUnlockInput = document.getElementById('ab-unlock-input');
+            var abUnlockErr = document.getElementById('ab-unlock-err');
+            if (abUnlockBtn && abUnlockInput) {
+                var doAbUnlock = function() {
+                    var k = abUnlockInput.value.trim();
+                    if (!k) {
+                        if (abUnlockErr) { abUnlockErr.textContent = '${isEn ? 'Please enter your access key' : 'Введите ключ доступа'}'; abUnlockErr.style.display = ''; }
+                        return;
+                    }
+                    abUnlockBtn.disabled = true;
+                    if (abUnlockErr) abUnlockErr.style.display = 'none';
+                    window.__decryptTextWithKey(ENC_M4B_PAYLOAD, k).then(function(m4bUrl) {
+                        localStorage.setItem(licStorageKey, k);
+                        applyStudioUnlock(k, m4bUrl);
+                    }).catch(function() {
+                        abUnlockBtn.disabled = false;
+                        if (abUnlockErr) { abUnlockErr.textContent = '${isEn ? 'Invalid access key. Please check and try again.' : 'Неверный ключ доступа. Проверьте правильность ввода.'}'; abUnlockErr.style.display = ''; }
+                    });
+                };
+                abUnlockBtn.addEventListener('click', doAbUnlock);
+                abUnlockInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') doAbUnlock(); });
             }
         }
 
@@ -4889,7 +4938,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
-                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые 16 глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем клиническим протоколам, практическим тетрадям и PDF-версии руководства.</p>
+                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые 16 глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем 49 главам, PDF-версии и полной 10.5-часовой студийной аудиокниге (онлайн + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
@@ -4898,11 +4947,11 @@ async function main() {
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Полная PDF-версия книги</span>
+                            <span>Полная аудиокнига (49 глав, 10.5 ч + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Шкалы DHI / HADS и протоколы</span>
+                            <span>Актуальная PDF-версия + таблицы</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -4920,13 +4969,13 @@ async function main() {
                     <div class="paywall-tiers">
                         <div class="paywall-tier">
                             <div>
-                                <div class="paywall-tier-name">Самостоятельный (Книга + PDF)</div>
+                                <div class="paywall-tier-name">Самостоятельный (Книга + PDF + Аудио)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">5 000 ₽</span>
                                     <span class="paywall-tier-old">7 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + PDF</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам на сайте, всегда актуальный PDF и рабочие таблицы — дешевле одного приёма невролога. С 1 января — 7 500 ₽.</p>
+                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам, актуальному PDF и полной 10.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -4939,13 +4988,13 @@ async function main() {
                         <div class="paywall-tier featured">
                             <div>
                                 <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
-                                <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
+                                <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">9 900 ₽</span>
                                     <span class="paywall-tier-old">14 900 ₽</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                                <p class="paywall-tier-desc">Полный доступ к книге и PDF + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 10.5-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
@@ -5126,7 +5175,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
-                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 16 foundational chapters & audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters and download the always-updated full PDF edition directly from the site.</p>
+                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 16 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters, the always-updated full PDF edition, and the complete 11.5-hour studio audiobook (49 chapters + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
@@ -5135,35 +5184,36 @@ async function main() {
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>Complete 11.5h Audiobook (49 ch + M4B)</span>
+                        </div>
+                        <div class="paywall-benefit-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                             <span>Always-Updated Full PDF on Site</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Daily Habit & Progress Trackers</span>
-                        </div>
-                        <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Lifetime Key & All Future Updates</span>
+                            <span>Lifetime Key &amp; All Future Updates</span>
                         </div>
                     </div>
 
                     <div class="ny-promo-banner" style="text-align:left;">
                         <span class="ny-promo-banner-left">
                             <span class="ny-promo-pill">🎄 Year-End Promo</span>
-                            <span>Through Dec 31: Full Book Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
+                            <span>Through Dec 31: Full Book + Audiobook Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
                         </span>
                         <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
                     </div>
-                    <div class="paywall-tiers">
-                        <div class="paywall-tier">
+                    <div class="paywall-tiers" style="grid-template-columns:1fr;max-width:480px;margin:0 auto 18px;">
+                        <div class="paywall-tier featured">
                             <div>
-                                <div class="paywall-tier-name">Self-Paced (Online Key + Live PDF)</div>
+                                <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
+                                <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
                                     <span class="paywall-tier-old">$149</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF</div>
-                                <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device and download every updated PDF edition directly from pppd.tech.</p>
+                                <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
+                                <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device, download every updated PDF edition, and listen to the complete 11.5-hour studio audiobook (screen-off playback + M4B download).</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -5171,22 +5221,6 @@ async function main() {
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                                 </a>
                                 <a href="${getContactLinks(true, chapter.title).consultMail}" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
-                            </div>
-                        </div>
-                        <div class="paywall-tier featured">
-                            <div>
-                                <span class="paywall-tier-badge">Year-End VIP · Save $100</span>
-                                <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
-                                <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">$199</span>
-                                    <span class="paywall-tier-old">$299</span>
-                                </div>
-                                <div class="paywall-tier-note">✓ $249 separately today ($349 from Jan 1)</div>
-                                <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
-                            </div>
-                            <div class="paywall-tier-actions">
-                                <a href="${getContactLinks(true, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${getContactLinks(true, chapter.title).bundleBtnLabel}</a>
-                                <a href="${getContactLinks(true, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only — $150 <s style="opacity:0.65;margin-left:3px;">$200</s></a>
                             </div>
                         </div>
                     </div>

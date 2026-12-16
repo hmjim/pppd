@@ -755,7 +755,7 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                 <p class="paywall-text">
                     The chapter "${ch.title || 'Protected Chapter'}" is part of Modules 2–4. 
-                    The first 16 foundational chapters & audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters and download the always-updated PDF edition directly from the site.
+                    The first 16 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters, the always-updated PDF edition, and the complete 11.5-hour studio audiobook (49 chapters + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
@@ -765,35 +765,36 @@ function renderPaywall(chapterEl, index) {
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <span>Complete 11.5h Audiobook (49 ch + M4B)</span>
+                    </div>
+                    <div class="paywall-benefit-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Always-Updated Full PDF on Site</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Daily Habit & Progress Trackers</span>
-                    </div>
-                    <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Lifetime Key & All Future Updates</span>
+                        <span>Lifetime Key &amp; All Future Updates</span>
                     </div>
                 </div>
 
                 <div class="ny-promo-banner" style="text-align:left;">
                     <span class="ny-promo-banner-left">
                         <span class="ny-promo-pill">🎄 Year-End Promo</span>
-                        <span>Through Dec 31: Full Book Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
+                        <span>Through Dec 31: Full Book + Audiobook Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
                     </span>
                     <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
                 </div>
-                <div class="paywall-tiers">
-                    <div class="paywall-tier">
+                <div class="paywall-tiers" style="grid-template-columns:1fr;max-width:480px;margin:0 auto 18px;">
+                    <div class="paywall-tier featured">
                         <div>
-                            <div class="paywall-tier-name">Self-Paced (Online Key + Live PDF)</div>
+                            <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
+                            <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF</div>
-                            <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device and download every updated PDF edition directly from pppd.tech.</p>
+                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
+                            <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device, download every updated PDF edition, and listen to the complete 11.5-hour studio audiobook (screen-off playback + M4B download).</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${enLinks.bookUrl}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -801,22 +802,6 @@ function renderPaywall(chapterEl, index) {
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                             </a>
                             <a href="${enLinks.mailUrl}" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
-                        </div>
-                    </div>
-                    <div class="paywall-tier featured">
-                        <div>
-                            <span class="paywall-tier-badge">Year-End VIP · Save $100</span>
-                            <div class="paywall-tier-name">Full Book + 1-on-1 Mentoring (1h)</div>
-                            <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">$199</span>
-                                <span class="paywall-tier-old">$299</span>
-                            </div>
-                            <div class="paywall-tier-note">✓ $249 separately today ($349 from Jan 1)</div>
-                            <p class="paywall-tier-desc">Lifetime key to the full book & live PDF plus a private 60-minute call with Maxim to share personal lived recovery experience and structure your daily routine.</p>
-                        </div>
-                        <div class="paywall-tier-actions">
-                            <a href="${enLinks.bundleUrl}" target="_blank" rel="noopener" class="paywall-tier-btn accent">${enLinks.bundleLabel}</a>
-                            <a href="${enLinks.callUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">1-on-1 Call Only — $150 <s style="opacity:0.65;margin-left:3px;">$200</s></a>
                         </div>
                     </div>
                 </div>
@@ -863,7 +848,7 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
                     Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые 16 глав доступны <strong>бесплатно</strong>. 
-                    Получи <strong>бессрочный доступ</strong> ко всем клиническим протоколам, практическим тетрадям и PDF-версии руководства.
+                    Получи <strong>бессрочный доступ</strong> ко всем 49 главам, PDF-версии и полной 10.5-часовой студийной аудиокниге (онлайн + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
@@ -873,11 +858,11 @@ function renderPaywall(chapterEl, index) {
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Полная PDF-версия книги</span>
+                        <span>Полная аудиокнига (49 глав, 10.5 ч + M4B)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Шкалы DHI / HADS и протоколы</span>
+                        <span>Актуальная PDF-версия + таблицы</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -895,13 +880,13 @@ function renderPaywall(chapterEl, index) {
                 <div class="paywall-tiers">
                     <div class="paywall-tier">
                         <div>
-                            <div class="paywall-tier-name">Самостоятельный (Книга + PDF)</div>
+                            <div class="paywall-tier-name">Самостоятельный (Книга + PDF + Аудио)</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + PDF</div>
-                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам на сайте, всегда актуальный PDF и рабочие таблицы — дешевле одного приёма невролога. С 1 января — 7 500 ₽.</p>
+                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио</div>
+                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам, актуальному PDF и полной 10.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%207%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (TG) →</a>
