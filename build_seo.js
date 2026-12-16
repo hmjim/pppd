@@ -4767,7 +4767,7 @@ async function main() {
             </div>
         </div>
         <p class="consult-toast-text">
-            ${isEn ? 'Year-End rate until Dec 31: $150/hr (Jan 1: $200), or $199 VIP bundle with the full book:' : 'Цена до 31 декабря: 7 500 ₽/час (с 1 января 10 000 ₽), или пакет с книгой за 9 900 ₽. Запись:'}
+            ${isEn ? 'Year-End rate until Dec 31: $150/hr (Jan 1: $200). Book a session:' : 'Цена до 31 декабря: 7 500 ₽/час (с 1 января 10 000 ₽), или пакет с книгой и аудиокнигой за 9 900 ₽. Запись:'}
         </p>
         <div class="consult-toast-links ${isEn ? 'en' : ''}">
             <a href="${contactLinks.consultTg}" target="_blank" rel="noopener" class="consult-toast-btn tg">
