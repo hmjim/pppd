@@ -344,14 +344,49 @@ function formatAudioTime(sec) {
     return (m < 10 ? '0' + m : '' + m) + ':' + (r < 10 ? '0' + r : '' + r);
 }
 
-function mountChapterAudioPlayer(chapterEl, ch) {
-    if (!chapterEl || !ch || !FREE_AUDIOBOOK_CHAPTERS.has(ch.id)) return;
+const ENC_M4B_RU_PAYLOAD = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
+const SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+const paidAudioBlobCache = {};
+
+async function decryptPaidAudioBlob(chId, password) {
+    const url = `https://audio-ru.pppd.tech/ru/${chId}.bin`;
+    if (paidAudioBlobCache[url]) return paidAudioBlobCache[url];
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error('Audio fetch failed');
+    const buf = await res.arrayBuffer();
+    if (buf.byteLength <= 28) throw new Error('Audio payload too short');
+    const iv = new Uint8Array(buf, 0, 12);
+    const data = new Uint8Array(buf, 12);
+    const hash = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(password || '').trim()));
+    const key = await window.crypto.subtle.importKey('raw', hash, { name: 'AES-GCM' }, false, ['decrypt']);
+    const dec = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+    const blobUrl = URL.createObjectURL(new Blob([dec], { type: 'audio/mpeg' }));
+    paidAudioBlobCache[url] = blobUrl;
+    return blobUrl;
+}
+
+async function triggerFullRuM4bDownload(savedKey) {
+    try {
+        const url = await decryptContent(ENC_M4B_RU_PAYLOAD, savedKey || localStorage.getItem(LICENSE_KEY_STORAGE) || '');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Tochka_Opory_Full_49_RU.m4b';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    } catch (_) {}
+}
+
+function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
+    const isPaidRuAudio = !isEn && !!(ch && ch.paid && savedKey);
+    if (!chapterEl || !ch || (!FREE_AUDIOBOOK_CHAPTERS.has(ch.id) && !isPaidRuAudio)) return;
     if (activeChapterAudio) {
         try { activeChapterAudio.pause(); } catch (_) {}
         activeChapterAudio = null;
     }
     let card = chapterEl.querySelector('.ab-player');
-    const srcUrl = resolveChapterAudioSrc(ch.id);
+    const srcUrl = isPaidRuAudio ? '' : resolveChapterAudioSrc(ch.id);
     if (!card) {
         card = document.createElement('div');
         card.className = 'ab-player';
@@ -404,8 +439,15 @@ function mountChapterAudioPlayer(chapterEl, ch) {
 
     const posKey = `ab_pos_${isEn ? 'en' : 'ru'}_${ch.id}`;
     const audio = createPersistentAudio('ab-persistent-chapter-audio');
-    const rawCardSrc = card.dataset.audioSrc || srcUrl;
-    audio.src = rawCardSrc.includes('?v=') ? rawCardSrc : (rawCardSrc + '?v=2');
+    let paidBlobUrl = null;
+    let paidLoading = false;
+    if (!isPaidRuAudio) {
+        const rawCardSrc = card.dataset.audioSrc || srcUrl;
+        audio.src = rawCardSrc.includes('?v=') ? rawCardSrc : (rawCardSrc + '?v=2');
+    } else {
+        audio.removeAttribute('src');
+        audio.load();
+    }
     audio.playbackRate = savedSpeed;
     activeChapterAudio = audio;
 
@@ -512,7 +554,25 @@ function mountChapterAudioPlayer(chapterEl, ch) {
         }
     };
 
-    playBtn.addEventListener('click', () => {
+    playBtn.addEventListener('click', async () => {
+        if (isPaidRuAudio && !paidBlobUrl) {
+            if (paidLoading) return;
+            paidLoading = true;
+            timeEl.textContent = 'Загрузка...';
+            audio.src = SILENT_WAV_PRIME;
+            try { audio.play().then(() => audio.pause()).catch(() => {}); } catch (_) {}
+            try {
+                paidBlobUrl = await decryptPaidAudioBlob(ch.id, savedKey);
+                audio.src = paidBlobUrl;
+                audio.playbackRate = savedSpeed;
+                await audio.play();
+            } catch (_) {
+                timeEl.textContent = 'Ошибка загрузки';
+            } finally {
+                paidLoading = false;
+            }
+            return;
+        }
         if (audio.paused) audio.play().catch(() => {});
         else audio.pause();
     });
@@ -990,22 +1050,37 @@ async function loadChapter(index) {
                     w.appendChild(t);
                 });
 
-                mountChapterAudioPlayer(chapterEl, ch);
+                mountChapterAudioPlayer(chapterEl, ch, isLicensed ? savedKey : null);
 
                 if (isLicensed) {
                     revealLicensedPdfLinks();
                     const bar = document.createElement('div');
                     bar.className = 'unlocked-book-bar';
-                    bar.innerHTML = `
+                    bar.innerHTML = isEn ? `
                         <span class="unlocked-book-status">
                             <span class="unlocked-book-status-dot"></span>
-                            <span>${isEn ? 'Full Book Unlocked · Live Updated Edition' : 'Полный доступ активен · Актуальная редакция'}</span>
+                            <span>Full Book Unlocked · Live Updated Edition</span>
                         </span>
-                        <button type="button" class="pdf-download-btn">
-                            <span class="pdf-icon">📄</span> ${isEn ? 'Download Latest Full PDF' : 'Скачать всю книгу (PDF)'}
+                        <button type="button" class="pdf-download-btn" data-dl-pdf="1">
+                            <span class="pdf-icon">📄</span> Download Latest Full PDF
                         </button>
+                    ` : `
+                        <span class="unlocked-book-status">
+                            <span class="unlocked-book-status-dot"></span>
+                            <span>Полный доступ активен · Актуальная редакция</span>
+                        </span>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="pdf-download-btn" data-dl-pdf="1">
+                                <span class="pdf-icon">📄</span> Скачать PDF
+                            </button>
+                            <button type="button" class="pdf-download-btn" data-dl-m4b="1">
+                                <span class="pdf-icon">🎧</span> Аудиокнига (M4B)
+                            </button>
+                        </div>
                     `;
-                    bar.querySelector('button').addEventListener('click', () => triggerFullBookPdfDownload(savedKey));
+                    bar.querySelector('[data-dl-pdf]').addEventListener('click', () => triggerFullBookPdfDownload(savedKey));
+                    const m4bBtn = bar.querySelector('[data-dl-m4b]');
+                    if (m4bBtn) m4bBtn.addEventListener('click', () => triggerFullRuM4bDownload(savedKey));
                     chapterEl.insertBefore(bar, chapterEl.firstChild);
                 }
 
@@ -1617,7 +1692,25 @@ function initLandingAudiobookHub() {
     });
 
     sel.addEventListener('change', () => loadSelectedChapter(!audio.paused));
-    playBtn.addEventListener('click', () => {
+    playBtn.addEventListener('click', async () => {
+        if (isPaidRuAudio && !paidBlobUrl) {
+            if (paidLoading) return;
+            paidLoading = true;
+            timeEl.textContent = 'Загрузка...';
+            audio.src = SILENT_WAV_PRIME;
+            try { audio.play().then(() => audio.pause()).catch(() => {}); } catch (_) {}
+            try {
+                paidBlobUrl = await decryptPaidAudioBlob(ch.id, savedKey);
+                audio.src = paidBlobUrl;
+                audio.playbackRate = savedSpeed;
+                await audio.play();
+            } catch (_) {
+                timeEl.textContent = 'Ошибка загрузки';
+            } finally {
+                paidLoading = false;
+            }
+            return;
+        }
         if (audio.paused) audio.play().catch(() => {});
         else audio.pause();
     });
