@@ -265,6 +265,9 @@ function revealLicensedPdfLinks() {
     if (homePr) { homePr.style.display = 'none'; }
     const offerBox = document.getElementById('article-offer');
     if (offerBox) offerBox.style.display = 'none';
+    const abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
+    if (abBadge) abBadge.textContent = isEn ? '49 ch' : '49 глав';
+    document.querySelectorAll('.ab-all-link').forEach(el => { el.textContent = isEn ? 'All 49 chapters →' : 'Все 49 глав →'; });
 }
 
 function triggerFullBookPdfDownload(savedKey) {

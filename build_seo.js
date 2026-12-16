@@ -3746,6 +3746,15 @@ async function main() {
             var offerBox = document.getElementById('article-offer');
             if (offerBox) offerBox.style.display = 'none';
             document.querySelectorAll('.mid-article-promo').forEach(function(el) { el.style.display = 'none'; });
+            var abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
+            if (abBadge) abBadge.textContent = '${isEn ? '49 ch' : '49 глав'}';
+            var abBtn = document.querySelector('.sidebar-audio-btn');
+            if (abBtn) {
+                abBtn.title = '${isEn ? 'Open Full 49-Chapter Audiobook Playlist' : 'Открыть плеер и список всех 49 глав аудиокниги'}';
+                var abLbl = abBtn.querySelector('.sidebar-tests-left span');
+                if (abLbl && ${isEn ? 'true' : 'false'}) abLbl.textContent = 'Full Audiobook';
+            }
+            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = '${isEn ? 'All 49 chapters →' : 'Все 49 глав →'}'; });
         }
         window.__revealStaticLicensedUI = revealStaticLicensedUI;
         window.__triggerFullBookPdfDownload = function(keyOverride) {
@@ -4494,6 +4503,10 @@ async function main() {
                 if (metaEl) metaEl.textContent = '${isEn ? '49 chapters · 11h 28m' : '49 глав · 10 ч 33 мин'}';
                 var m4bBtn = document.getElementById('ab-st-m4b');
                 if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
+                var leadEm = studioEl.previousElementSibling && studioEl.previousElementSibling.querySelector ? studioEl.previousElementSibling.querySelector('em') : null;
+                if (leadEm) leadEm.textContent = '${isEn ? 'All 49 chapters narrated in studio quality (11 hours 28 minutes). Auto-advances across chapters and remembers where you left off.' : 'Все 49 глав книги в студийной озвучке (10 часов 33 минуты). Главы переключаются автоматически, позиция прослушивания запоминается.'}';
+                var h1El = document.querySelector('.chapter h1');
+                if (h1El && ${isEn ? 'true' : 'false'}) h1El.textContent = '“Point of Support” — Full Audiobook (49 Chapters)';
                 if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
                 refreshTrackBadges();
                 if (initCh) {

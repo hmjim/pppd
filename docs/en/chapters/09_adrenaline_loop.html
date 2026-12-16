@@ -567,6 +567,15 @@
             var offerBox = document.getElementById('article-offer');
             if (offerBox) offerBox.style.display = 'none';
             document.querySelectorAll('.mid-article-promo').forEach(function(el) { el.style.display = 'none'; });
+            var abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
+            if (abBadge) abBadge.textContent = '49 ch';
+            var abBtn = document.querySelector('.sidebar-audio-btn');
+            if (abBtn) {
+                abBtn.title = 'Open Full 49-Chapter Audiobook Playlist';
+                var abLbl = abBtn.querySelector('.sidebar-tests-left span');
+                if (abLbl && true) abLbl.textContent = 'Full Audiobook';
+            }
+            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = 'All 49 chapters →'; });
         }
         window.__revealStaticLicensedUI = revealStaticLicensedUI;
         window.__triggerFullBookPdfDownload = function(keyOverride) {
@@ -1315,6 +1324,10 @@
                 if (metaEl) metaEl.textContent = '49 chapters · 11h 28m';
                 var m4bBtn = document.getElementById('ab-st-m4b');
                 if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
+                var leadEm = studioEl.previousElementSibling && studioEl.previousElementSibling.querySelector ? studioEl.previousElementSibling.querySelector('em') : null;
+                if (leadEm) leadEm.textContent = 'All 49 chapters narrated in studio quality (11 hours 28 minutes). Auto-advances across chapters and remembers where you left off.';
+                var h1El = document.querySelector('.chapter h1');
+                if (h1El && true) h1El.textContent = '“Point of Support” — Full Audiobook (49 Chapters)';
                 if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
                 refreshTrackBadges();
                 if (initCh) {
