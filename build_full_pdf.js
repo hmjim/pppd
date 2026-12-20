@@ -130,6 +130,7 @@ async function buildPDFForLang(lang) {
     let tocListHTML = '';
     let chaptersHTML = '';
     let currentModule = null;
+    let chapterCounter = 0;
 
     CHAPTER_FILES.forEach((ch) => {
         const filePath = path.join(CHAPTERS_DIR, `${ch.id}.md`);
@@ -138,6 +139,7 @@ async function buildPDFForLang(lang) {
             return;
         }
 
+        chapterCounter += 1;
         let rawMd = fs.readFileSync(filePath, 'utf8');
         rawMd = rawMd.replace(/МАТЕРИАЛЫ К КУРСУ[\s\S]*?(?=\n#|\n##|$)/gi, '');
 
@@ -152,7 +154,7 @@ async function buildPDFForLang(lang) {
         }
 
         const chPrefix = isEn ? 'Chapter' : 'Глава';
-        tocListHTML += `<div class="toc-item-row"><span class="toc-num">${chPrefix} ${ch.num}.</span> <span class="toc-title">${ch.title}</span></div>\n`;
+        tocListHTML += `<div class="toc-item-row"><span class="toc-num">${chPrefix} ${chapterCounter}.</span> <span class="toc-title">${ch.title}</span></div>\n`;
 
         const parsedHTML = marked.parse(rawMd);
 
@@ -174,8 +176,8 @@ async function buildPDFForLang(lang) {
         : 'Пошаговая система выхода из ПППГ (персистирующего постурально-перцептивного головокружения)';
     const authorText = isEn ? 'Author: Maxim' : 'Автор: Максим';
     const metaNote = isEn
-        ? '49 Chapters · 5 Modules · Evidence-Based Neuro-Vestibular Protocols'
-        : '49 глав · 5 модулей · Доказательная база и практика';
+        ? `${chapterCounter} Chapters · 5 Modules · Evidence-Based Neuro-Vestibular Protocols`
+        : `${chapterCounter} глав · 5 модулей · Доказательная база и практика`;
     const tocTitle = isEn ? 'Table of Contents' : 'Оглавление';
 
     const fullBookHTML = `<!DOCTYPE html>
