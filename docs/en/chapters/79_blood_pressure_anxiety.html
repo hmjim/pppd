@@ -107,7 +107,7 @@
                 </span>
                 <span class="sidebar-tests-badge">3 scales</span>
             </a>
-            <a href="audiobook.html" class="sidebar-tests-btn sidebar-audio-btn" title="Open 16-Chapter Free Audiobook Playlist">
+            <a href="audiobook.html" class="sidebar-tests-btn sidebar-audio-btn" title="Open 17-Chapter Free Audiobook Playlist">
                 <span class="sidebar-tests-left">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                     <span>Free Audiobook</span>
@@ -171,7 +171,7 @@
             <a id="sidebar-buy-book-link" href="https://web.tribute.tg/p/NNi" target="_blank" rel="noopener" class="sidebar-buy-book-btn" title="Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)">
                 <span class="sidebar-buy-book-left">
                     <span>🎄</span>
-                    <span>Full Book (49 ch)</span>
+                    <span>Full Book (50 ch)</span>
                 </span>
                 <span class="sidebar-buy-book-price">$99 <span class="sidebar-buy-book-old">$149</span></span>
             </a>
@@ -328,7 +328,7 @@
                                 <span class="paywall-tier-old">$149</span>
                             </div>
                             <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + all updates</div>
-                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete 11.5-hour studio audiobook (49 chapters + M4B) directly on pppd.tech.</p>
+                            <p class="paywall-tier-desc">Instant key to unlock all 50 chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete 11.5-hour studio audiobook (50 chapters + M4B) directly on pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://web.tribute.tg/p/NNi" target="_blank" rel="noopener" class="paywall-tier-btn primary">Pay by Card / Crypto ($99) →</a>
@@ -461,11 +461,11 @@
             if (abBadge) abBadge.textContent = '50 ch';
             var abBtn = document.querySelector('.sidebar-audio-btn');
             if (abBtn) {
-                abBtn.title = 'Open Full 49-Chapter Audiobook Playlist';
+                abBtn.title = 'Open Full 50-Chapter Audiobook Playlist';
                 var abLbl = abBtn.querySelector('.sidebar-tests-left span');
                 if (abLbl && true) abLbl.textContent = 'Full Audiobook';
             }
-            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = 'All 49 chapters →'; });
+            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = 'All 50 chapters →'; });
         }
         window.__revealStaticLicensedUI = revealStaticLicensedUI;
         window.__triggerFullBookPdfDownload = function(keyOverride) {
@@ -726,7 +726,7 @@
                         '<span class="ab-label">' +
                             '<span class="ab-label-badge">Audiobook</span>' +
                             '<span>Listen to this chapter</span>' +
-                            '<a href="audiobook.html" class="ab-all-link">All 49 chapters →</a>' +
+                            '<a href="audiobook.html" class="ab-all-link">All 50 chapters →</a>' +
                         '</span>' +
                         '<span class="ab-time">00:00 / ' + preDur + '</span>' +
                     '</div>' +
@@ -1189,7 +1189,7 @@
                 rows.forEach(function(r, i) { if (r.dataset.chId === initCh) initIdx = i; });
             }
             selectTrack(initIdx, !!urlPlay);
-            // Unlock full 49-chapter audiobook in studio if valid license key is saved (RU or EN)
+            // Unlock full 50-chapter audiobook in studio if valid license key is saved (RU or EN)
             var licStorageKey = 'point-of-support-license-key';
             var paidWrap = document.getElementById('ab-paid-tracks');
             var unlockBar = document.getElementById('ab-unlock-bar');
@@ -1211,13 +1211,13 @@
                 var badgeEl = studioEl.querySelector('.ab-label-badge');
                 if (badgeEl) badgeEl.textContent = 'Full Audiobook';
                 var metaEl = studioEl.querySelector('.ab-hub-meta');
-                if (metaEl) metaEl.textContent = '49 chapters · 11h 28m';
+                if (metaEl) metaEl.textContent = '50 chapters · 11h 28m';
                 var m4bBtn = document.getElementById('ab-st-m4b');
                 if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
                 var leadEm = studioEl.previousElementSibling && studioEl.previousElementSibling.querySelector ? studioEl.previousElementSibling.querySelector('em') : null;
-                if (leadEm) leadEm.textContent = 'All 49 chapters narrated in studio quality (11 hours 28 minutes). Auto-advances across chapters and remembers where you left off.';
+                if (leadEm) leadEm.textContent = 'All 50 chapters narrated in studio quality (11 hours 28 minutes). Auto-advances across chapters and remembers where you left off.';
                 var h1El = document.querySelector('.chapter h1');
-                if (h1El && true) h1El.textContent = '“Point of Support” — Full Audiobook (49 Chapters)';
+                if (h1El && true) h1El.textContent = '“Point of Support” — Full Audiobook (50 Chapters)';
                 if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
                 refreshTrackBadges();
                 if (initCh) {
