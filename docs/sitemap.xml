@@ -91,6 +91,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pppd.tech/chapters/100_pppd_mimics.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/100_pppd_mimics.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/100_pppd_mimics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/100_pppd_mimics.html"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/100_pppd_mimics.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/100_pppd_mimics.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/100_pppd_mimics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/100_pppd_mimics.html"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pppd.tech/chapters/03_baseline_tests.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/03_baseline_tests.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/03_baseline_tests.html"/>

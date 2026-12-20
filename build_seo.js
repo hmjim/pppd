@@ -40,7 +40,7 @@ async function main() {
 
     // Load Audiobook manifests (if built) so free chapters display exact MM:SS audio duration with zero CLS
     const FREE_AUDIOBOOK_SET = new Set([
-        '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
+        '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup', '100_pppd_mimics',
         '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
@@ -66,7 +66,7 @@ async function main() {
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=4` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=4`;
+        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=3` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=3`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
@@ -79,7 +79,7 @@ async function main() {
                         <span class="ab-label">
                             <span class="ab-label-badge">${isEnPage ? 'Audiobook' : 'Аудиокнига'}</span>
                             <span>${isEnPage ? 'Listen to this chapter' : 'Слушать эту главу'}</span>
-                            <a href="audiobook.html" class="ab-all-link">${isEnPage ? 'All 16 chapters →' : 'Все 16 глав →'}</a>
+                            <a href="audiobook.html" class="ab-all-link">${isEnPage ? 'All 17 chapters →' : 'Все 17 глав →'}</a>
                         </span>
                         <span class="ab-time">00:00 / ${mmss}</span>
                     </div>
@@ -122,7 +122,7 @@ async function main() {
         const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/';
-        const totalDurText = isEnPage ? '16 chapters · 4h 00m' : '16 глав · 3 ч 40 мин';
+        const totalDurText = isEnPage ? '17 chapters · 4h 12m' : '17 глав · 3 ч 55 мин';
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
 
@@ -138,7 +138,7 @@ async function main() {
             }
             const safeTitle = String(ch.title).replace(/"/g, '&quot;');
             return `${groupHeader}
-                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=4" data-dur="${dur}">
+                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=3" data-dur="${dur}">
                     <span class="ab-track-idx">
                         <span class="ab-trk-num">${numStr}</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -219,7 +219,7 @@ async function main() {
                         <h2 class="ab-hero-now-title" id="ab-st-title">1. ${firstCh.title}</h2>
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
-                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=4" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=3" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
                             <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (49 ch, M4B)' : 'Скачать всю книгу (49 глав, M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
@@ -306,6 +306,14 @@ async function main() {
             seoTitle: 'Какие обследования пройти при головокружении и ПППГ | Точка Опоры',
             description: 'Полный чек-лист обследований при постоянном головокружении: МРТ, УЗДГ, отоневролог, невролог. Почему ВСД и остеохондроз — не причины головокружения. Когда пора перестать ходить по врачам.',
             keywords: 'обследования при головокружении, ПППГ обследования, ПППГ какой врач, отоневролог, ВСД головокружение, остеохондроз головокружение, МРТ при головокружении, какие анализы сдать',
+            module: 'Модуль 0: База',
+        },
+        {
+            id: '100_pppd_mimics',
+            title: 'Двойники ПППГ: MdDS, POTS и BVD',
+            seoTitle: 'Двойники ПППГ: MdDS (высадка на берег), POTS и бинокулярная дисфункция зрения (BVD) | Точка Опоры',
+            description: 'Три состояния, которые маскируются под ПППГ и не видны на МРТ: синдром высадки на берег (MdDS), POTS и бинокулярная дисфункция зрения (BVD). Сводная таблица отличий, ориентиры и к какому врачу идти.',
+            keywords: 'MdDS, синдром высадки на берег, POTS головокружение, ортостатическая тахикардия, BVD, бинокулярная дисфункция зрения, вертикальная гетерофория, двойники ПППГ, отличие MdDS от ПППГ',
             module: 'Модуль 0: База',
         },
         {
@@ -1204,6 +1212,14 @@ async function main() {
             seoTitle: 'Essential Diagnostic Checklist for PPPD & Dizziness | Point of Support',
             description: 'Complete medical workup checklist for chronic dizziness: MRI, vHIT, VNG, neurotologist evaluation. Why cervicogenic dizziness is usually a misdiagnosis and when to stop doctor shopping.',
             keywords: 'PPPD diagnostic tests, dizziness medical checkup, neurotologist, cervical dizziness myth, MRI for dizziness, doctor shopping anxiety',
+            module: 'Module 0: Foundation',
+        },
+        {
+            id: '100_pppd_mimics',
+            title: 'PPPD Mimics: MdDS, POTS & BVD',
+            seoTitle: 'PPPD Mimics: MdDS vs PPPD, POTS & Binocular Vision Dysfunction (BVD) | Point of Support',
+            description: 'Three real conditions that mimic PPPD and never show up on a brain MRI: Mal de Débarquement Syndrome (MdDS), POTS, and Binocular Vision Dysfunction (BVD). Clear comparison table, home screening clues & specialists.',
+            keywords: 'MdDS vs PPPD, Mal de Debarquement Syndrome, POTS dizziness, Binocular Vision Dysfunction BVD, vertical heterophoria dizziness, PPPD mimics, normal MRI dizzy, neuro-optometrist',
             module: 'Module 0: Foundation',
         },
         {
@@ -3560,7 +3576,7 @@ async function main() {
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                     <span>${isEn ? 'Free Audiobook' : 'Аудиокнига'}</span>
                 </span>
-                <span class="sidebar-tests-badge">${isEn ? '16 ch' : '16 глав'}</span>
+                <span class="sidebar-tests-badge">${isEn ? '17 ch' : '17 глав'}</span>
             </a>
         </div>
         <nav id="toc" class="toc" aria-label="${isEn ? 'Table of Contents' : 'Оглавление'}">
@@ -3748,7 +3764,7 @@ async function main() {
             if (offerBox) offerBox.style.display = 'none';
             document.querySelectorAll('.mid-article-promo').forEach(function(el) { el.style.display = 'none'; });
             var abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
-            if (abBadge) abBadge.textContent = '${isEn ? '49 ch' : '49 глав'}';
+            if (abBadge) abBadge.textContent = '${isEn ? '50 ch' : '50 глав'}';
             var abBtn = document.querySelector('.sidebar-audio-btn');
             if (abBtn) {
                 abBtn.title = '${isEn ? 'Open Full 49-Chapter Audiobook Playlist' : 'Открыть плеер и список всех 49 глав аудиокниги'}';
@@ -3829,7 +3845,7 @@ async function main() {
             { src: ORIGIN_ABS + '${isEn ? '/cover_en.png?v=2' : '/cover.png?v=2'}', sizes: '1024x1024', type: 'image/png' }
         ];
         var BASE_DOC_TITLE = document.title;
-        var FREE_ORDER = ['00_introduction','41_psychosomatics','01_what_is_pppg','02_medical_checkup','03_baseline_tests','57_secondary_gains','61_fear_of_death_insanity','04_muscle_armor','05_relaxation','06_vestibular','06b_biofeedback','07_neurophysiology_basics','08_visual_dependence','26_sleep','44_attention_training','47_meditation'];
+        var FREE_ORDER = ['00_introduction','41_psychosomatics','01_what_is_pppg','02_medical_checkup','100_pppd_mimics','03_baseline_tests','57_secondary_gains','61_fear_of_death_insanity','04_muscle_armor','05_relaxation','06_vestibular','06b_biofeedback','07_neurophysiology_basics','08_visual_dependence','26_sleep','44_attention_training','47_meditation'];
         var SPEEDS = [1, 1.25, 1.5, 1.75, 2];
         var isTgBrowser = /Telegram/i.test(navigator.userAgent || '') || (typeof window.TelegramWebviewProxy !== 'undefined');
         var tgTipEl = document.getElementById('ab-tg-tip');
@@ -4710,7 +4726,7 @@ async function main() {
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
             var dkAll = dockEl.querySelector('.ab-dk-all');
-            if (dkAll) dkAll.textContent = '☰ ' + (licKey ? '49' : '16');
+            if (dkAll) dkAll.textContent = '☰ ' + (licKey ? '50' : '17');
             if (isPaidTrack && licKey) {
                 var encUrl = 'https://${isEn ? 'audio-en' : 'audio-ru'}.pppd.tech/' + LG + '/' + targetChId + '.bin';
                 dockEl.querySelector('.ab-dk-time').textContent = '${isEn ? 'Loading...' : 'Загрузка...'}';
@@ -4726,7 +4742,7 @@ async function main() {
                 });
                 return;
             }
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=4';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=3';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }
