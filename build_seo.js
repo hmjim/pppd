@@ -66,7 +66,7 @@ async function main() {
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=3` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=3`;
+        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=4` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=4`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
@@ -138,7 +138,7 @@ async function main() {
             }
             const safeTitle = String(ch.title).replace(/"/g, '&quot;');
             return `${groupHeader}
-                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=3" data-dur="${dur}">
+                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=4" data-dur="${dur}">
                     <span class="ab-track-idx">
                         <span class="ab-trk-num">${numStr}</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -219,7 +219,7 @@ async function main() {
                         <h2 class="ab-hero-now-title" id="ab-st-title">1. ${firstCh.title}</h2>
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
-                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=3" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=4" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
                             <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (49 ch, M4B)' : 'Скачать всю книгу (49 глав, M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
@@ -850,8 +850,8 @@ async function main() {
         {
             id: '44_attention_training',
             title: 'Фокус внимания при тревоге',
-            seoTitle: 'Фокус внимания при тревоге и ПППГ — техники тренировки | Точка Опоры',
-            description: 'Прислушиваешься к телу и не можешь отвлечься от головокружения? Узнай, почему гиперфокус усиливает симптомы в 10 раз. 4 техники возврата контроля: ATT, Open Focus, Радар 360°.',
+            seoTitle: 'Фокус внимания и концентрация при тревоге и ПППГ — 7 техник без эзотерики | Точка Опоры',
+            description: 'Как вернуть концентрацию и перестать прислушиваться к телу? Нейробиология внимания (DMN/CEN, остаточный след, 3 сети Познера) и 7 доказательных техник: ATT Уэллса, Open Focus, NSDR, циклы 90/20, Радар 360°.',
             keywords: 'фокус внимания тревога, тренировка внимания при тревоге, ATT тренировка внимания, Open Focus, ПППГ внимание',
             module: 'Модуль 1: Тело',
         },
@@ -1748,8 +1748,8 @@ async function main() {
         {
             id: '44_attention_training',
             title: 'Attentional Focus Training',
-            seoTitle: 'Attentional Focus Training (ATT) for Vestibular Anxiety | Point of Support',
-            description: 'Struggling with internal symptom hyper-scanning? Discover why hyper-focus multiplies dizziness 10x. Wells\' Attention Training Technique (ATT) and Open Focus.',
+            seoTitle: 'Attentional Focus & Concentration for PPPD & Anxiety — 7 Protocols | Point of Support',
+            description: 'Rebuild concentration and stop body-scanning dizziness: Posner attention networks, Attention Residue, DMN vs CEN, plus 7 evidence-based protocols (Wells ATT, Open Focus, 60s Visual Anchor, 90/20 NSDR, 360° Radar).',
             keywords: 'attention training technique, ATT Wells, hyperfocus on symptoms, body scanning anxiety, metacognitive therapy attention',
             module: 'Module 1: The Body',
         },
@@ -4726,7 +4726,7 @@ async function main() {
                 });
                 return;
             }
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=3';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=4';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }
