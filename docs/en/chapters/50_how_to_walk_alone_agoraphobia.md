@@ -70,7 +70,7 @@ At home, write in your journal: where you went, what you felt, what the worst th
 
 Exposure isn't an act of heroism. It's training. Like brushing your teeth — you do it every day without thinking. And gradually, what once felt impossible becomes ordinary.
 
-A detailed exposure therapy protocol is in the chapter "[Exposure: Overcoming the Fear of Open Spaces](12_exposure.html)" of the book "[Point of Support](../)." 49 chapters. The first 16 are free.
+A detailed exposure therapy protocol is in the chapter "[Exposure: Overcoming the Fear of Open Spaces](12_exposure.html)" of the book "[Point of Support](../)." 50 chapters. The first 17 are free.
 
 ---
 

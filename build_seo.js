@@ -60,13 +60,13 @@ async function main() {
             }
         });
     });
-    const ENC_M4B_RU = 'RpG1+J5P876/SlI7.c9hU7wEbNi0rFRhaMZ3ri3hlmD5KBBb8y136v8hBDlmqC4tVzzSCYSg/y01bHIYN3jWeuCFb8nUIxozOkMCavDNGsKRuLKVzTDdeAj1Oo5GRPUHfuNcDLEjoiWBgvsHcZj3RxwTpnJUQTA==';
-    const ENC_M4B_EN = 'GrZeAQX9FziwGTCG.tBi6wMIP96U3pXGxJJSSgX0iV401PP2X0Xr48diEYjRy/BK9bwbTDDS+HfaS7bOW4xveXCyY5YafPMJgXr/Awl0vxC3BcIhsZ4J2LlY47okQEOofPxPVSq/hFWEWqHTyAc2o5HD746Fi3HKWdqY=';
+    const ENC_M4B_RU = 'h+/T5NhLbfkSSDf4.XA6+D0uVbc6lb1vLL55N5ABWgcjgKRcTbNoJ0Y4FP6SNJD14Dh4/rR1hdGBOSFHfirU8DQzxIaem9Tn+bHBhmlngME0Kw1Sgqujf4mgZ0r114iOLGsxuSDNnbkUNW/T+teliYH76yR29tw==';
+    const ENC_M4B_EN = '/SpRLUKrLDuzoEaz.teSHew3VNL9mGN9jr+gH7z4ymqeXahvAO8Ho0uTyflLm73Rv83i1rPwKY/JCypFVyZFEI9WULSgxUeHbXb9E0IFenLTf/fYPv42fOpNz5JXRUNbWr8B88qBSNIvitZHnb/rwUVdEXoinWLIbEkA=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=3` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=3`;
+        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=6` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=6`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
@@ -122,7 +122,7 @@ async function main() {
         const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/';
-        const totalDurText = isEnPage ? '17 chapters · 4h 12m' : '17 глав · 3 ч 55 мин';
+        const totalDurText = isEnPage ? '17 chapters · 4h 13m' : '17 глав · 3 ч 57 мин';
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
 
@@ -138,7 +138,7 @@ async function main() {
             }
             const safeTitle = String(ch.title).replace(/"/g, '&quot;');
             return `${groupHeader}
-                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=3" data-dur="${dur}">
+                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=6" data-dur="${dur}">
                     <span class="ab-track-idx">
                         <span class="ab-trk-num">${numStr}</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -163,8 +163,8 @@ async function main() {
                 <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-primary);">
                     <span>🔒</span>
                     <span>${isEnPage
-                        ? 'Chapters 18–50 (+7h 28m) & full 50-chapter M4B audiobook (11h 28m) unlock with your access key:'
-                        : 'Главы 18–50 (+6 ч 52 мин) и полная 50-главная аудиокнига M4B (10 ч 33 мин) открываются ключом доступа:'}</span>
+                        ? 'Chapters 18–50 (+7h 28m) & full 50-chapter M4B audiobook (11h 42m) unlock with your access key:'
+                        : 'Главы 18–50 (+6 ч 52 мин) и полная 50-главная аудиокнига M4B (10 ч 50 мин) открываются ключом доступа:'}</span>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}" style="flex:1;min-width:180px;">
@@ -206,7 +206,7 @@ async function main() {
             <h1>${isEnPage ? '“Point of Support” — Free Audiobook' : 'Аудиокнига «Точка Опоры»'}</h1>
             <p><em>${isEnPage
                 ? 'All 17 free foundational chapters narrated in studio quality (4 hours 13 minutes). Auto-advances across chapters and remembers where you left off.'
-                : 'Все 17 бесплатных глав книги в студийной озвучке (3 часа 58 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}</em></p>
+                : 'Все 17 бесплатных глав книги в студийной озвучке (3 часа 57 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}</em></p>
 
             <div class="ab-studio" id="ab-studio">
                 <div class="ab-hero">
@@ -219,8 +219,8 @@ async function main() {
                         <h2 class="ab-hero-now-title" id="ab-st-title">1. ${firstCh.title}</h2>
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
-                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=3" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
-                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (50 ch, M4B)' : 'Скачать всю книгу (50 глав, M4B)'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=6" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_50_EN.m4b' : 'Tochka_Opory_Full_50_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (50 ch, M4B)' : 'Скачать всю книгу (50 глав, M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
                             <button type="button" id="ab-st-play" class="ab-hero-play-pill">
@@ -1173,7 +1173,7 @@ async function main() {
             id: 'audiobook',
             title: 'Аудиокнига «Точка Опоры» (17 глав)',
             seoTitle: 'Аудиокнига ПППГ «Точка Опоры» — слушать 17 глав бесплатно онлайн',
-            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: 16 базовых глав (3 часа 58 минут) о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
+            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: 17 базовых глав (3 часа 57 минут) о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
             keywords: 'аудиокнига ПППГ, слушать книгу Точка Опоры, аудиокнига психосоматика, аудиокнига невроз и головокружение, ПППГ слушать онлайн',
             module: 'Модуль 0: База',
             hidden: true,
@@ -2511,7 +2511,7 @@ async function main() {
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">YEAR-END PROMO · SAVE $50</span>
-                            <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
+                            <div class="paywall-tier-name">Full Book + Live PDF + 11.7h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
@@ -2536,7 +2536,7 @@ async function main() {
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · 50 глав + PDF + 10.5 ч аудио</div>
+                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · 50 глав + PDF + 11 ч аудио</div>
                             <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига всех 50 глав (онлайн + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -3216,13 +3216,13 @@ async function main() {
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
-                            <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
+                            <div class="paywall-tier-name">Full Book + Live PDF + 11.7h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
                             </div>
                             <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + all updates</div>
-                            <p class="paywall-tier-desc">Instant key to unlock all 50 chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete 11.5-hour studio audiobook (50 chapters + M4B) directly on pppd.tech.</p>
+                            <p class="paywall-tier-desc">Instant key to unlock all 50 chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete 11.7-hour studio audiobook (50 chapters + M4B) directly on pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${links.bookBtnLabel}</a>
@@ -3256,7 +3256,7 @@ async function main() {
                             <span class="paywall-tier-price">5 000 ₽</span>
                             <span class="paywall-tier-old">7 500 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио (M4B)</div>
+                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11 ч аудио (M4B)</div>
                         <p class="paywall-tier-desc">Все 50 глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех 50 глав (слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
                     </div>
                     <div class="paywall-tier-actions">
@@ -3273,7 +3273,7 @@ async function main() {
                             <span class="paywall-tier-old">14 900 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной 10.5-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
+                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной 11-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
@@ -3971,7 +3971,7 @@ async function main() {
 
         // ── Encrypted Paid Audio Helpers (RU + EN, AES-256-GCM via WebCrypto) ──
         var ENC_M4B_PAYLOAD = '${isEn ? ENC_M4B_EN : ENC_M4B_RU}';
-        var M4B_DL_FILENAME = '${isEn ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}';
+        var M4B_DL_FILENAME = '${isEn ? 'Point_of_Support_Full_50_EN.m4b' : 'Tochka_Opory_Full_50_RU.m4b'}';
         var SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         window.__abBlobCache = window.__abBlobCache || {};
         window.__decryptTextWithKey = async function(payload, password) {
@@ -4517,18 +4517,18 @@ async function main() {
                 var badgeEl = studioEl.querySelector('.ab-label-badge');
                 if (badgeEl) badgeEl.textContent = '${isEn ? 'Full Audiobook' : 'Полная аудиокнига'}';
                 var metaEl = studioEl.querySelector('.ab-hub-meta');
-                if (metaEl) metaEl.textContent = '${isEn ? '50 chapters · 11h 28m' : '50 глав · 10 ч 33 мин'}';
+                if (metaEl) metaEl.textContent = '${isEn ? '50 chapters · 11h 42m' : '50 глав · 10 ч 50 мин'}';
                 var m4bBtn = document.getElementById('ab-st-m4b');
                 if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
                 var leadEm = studioEl.previousElementSibling && studioEl.previousElementSibling.querySelector ? studioEl.previousElementSibling.querySelector('em') : null;
-                if (leadEm) leadEm.textContent = '${isEn ? 'All 50 chapters narrated in studio quality (11 hours 28 minutes). Auto-advances across chapters and remembers where you left off.' : 'Все 50 глав книги в студийной озвучке (10 часов 33 минуты). Главы переключаются автоматически, позиция прослушивания запоминается.'}';
+                if (leadEm) leadEm.textContent = '${isEn ? 'All 50 chapters narrated in studio quality (11 hours 42 minutes). Auto-advances across chapters and remembers where you left off.' : 'Все 50 глав книги в студийной озвучке (10 часов 50 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}';
                 var h1El = document.querySelector('.chapter h1');
                 if (h1El && ${isEn ? 'true' : 'false'}) h1El.textContent = '“Point of Support” — Full Audiobook (50 Chapters)';
                 if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
                 refreshTrackBadges();
                 if (initCh) {
                     rows.forEach(function(r, i) {
-                        if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
+                        if (r.dataset.chId === initCh && i >= 17) selectTrack(i, !!urlPlay);
                     });
                 }
             }
@@ -4742,7 +4742,7 @@ async function main() {
                 });
                 return;
             }
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=3';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=6';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }
@@ -5006,7 +5006,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
-                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые 17 глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем 50 главам, PDF-версии и полной 10.5-часовой студийной аудиокниге (онлайн + M4B).</p>
+                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые 17 глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем 50 главам, PDF-версии и полной 11-часовой студийной аудиокниге (онлайн + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
@@ -5015,7 +5015,7 @@ async function main() {
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Полная аудиокнига (50 глав, 10.5 ч + M4B)</span>
+                            <span>Полная аудиокнига (50 глав, ~11 ч + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -5042,8 +5042,8 @@ async function main() {
                                     <span class="paywall-tier-price">5 000 ₽</span>
                                     <span class="paywall-tier-old">7 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 50 главам, актуальному PDF и полной 10.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11 ч аудио</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 50 главам, актуальному PDF и полной 11-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -5062,7 +5062,7 @@ async function main() {
                                     <span class="paywall-tier-old">14 900 ₽</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 10.5-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 11-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
@@ -5243,7 +5243,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
-                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 16 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters, the always-updated full PDF edition, and the complete 11.5-hour studio audiobook (50 chapters + M4B).</p>
+                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 17 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 50 online chapters, the always-updated full PDF edition, and the complete 11.7-hour studio audiobook (50 chapters + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
@@ -5252,7 +5252,7 @@ async function main() {
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Complete 11.5h Audiobook (50 ch + M4B)</span>
+                            <span>Complete 11.7h Audiobook (50 ch + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -5275,13 +5275,13 @@ async function main() {
                         <div class="paywall-tier featured">
                             <div>
                                 <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
-                                <div class="paywall-tier-name">Full Book + Live PDF + 11.5h Audiobook</div>
+                                <div class="paywall-tier-name">Full Book + Live PDF + 11.7h Audiobook</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
                                     <span class="paywall-tier-old">$149</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
-                                <p class="paywall-tier-desc">Personal access key to unlock all 50 chapters online on any device, download every updated PDF edition, and listen to the complete 11.5-hour studio audiobook (screen-off playback + M4B download).</p>
+                                <p class="paywall-tier-desc">Personal access key to unlock all 50 chapters online on any device, download every updated PDF edition, and listen to the complete 11.7-hour studio audiobook (screen-off playback + M4B download).</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">

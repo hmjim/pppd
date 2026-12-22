@@ -86,7 +86,7 @@ Average timeline: 2–4 months with daily exposure work and CBT.
 
 ---
 
-> **Panic attacks are a frequent companion of PPPD. If you're also swaying, rocking, and feeling foggy on top of the panic — start with the chapter [What Is PPPD](01_what_is_pppg.html). The complete treatment system is in the book "Point of Support," 16 chapters free.**
+> **Panic attacks are a frequent companion of PPPD. If you're also swaying, rocking, and feeling foggy on top of the panic — start with the chapter [What Is PPPD](01_what_is_pppg.html). The complete treatment system is in the book "Point of Support," 17 chapters free.**
 
 ### See also:
 - [The Adrenaline Loop — Breaking the Panic Cycle](09_adrenaline_loop.html)

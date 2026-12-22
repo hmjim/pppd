@@ -68,7 +68,7 @@ If you have any of the following — get further testing:
 
 Every symptom listed above is a manifestation of a functional glitch, not structural damage. The hardware is fine. It's the software that's bugging out. With the right approach ([PPPD treatment](30_treatment_overview.html), [vestibular rehabilitation](06_vestibular.html), [CBT](34_cbt_for_dizziness.html), [exposure therapy](12_exposure.html)), symptoms resolve within 2–6 months.
 
-A detailed step-by-step system — the "[Point of Support](../)" book. 49 chapters, 5 modules. The first 16 are free.
+A detailed step-by-step system — the "[Point of Support](../)" book. 50 chapters, 5 modules. The first 17 are free.
 
 ---
 

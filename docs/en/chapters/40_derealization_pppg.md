@@ -78,7 +78,7 @@ Derealization in PPPD almost always comes bundled with:
 
 It will pass. This is one of the scariest, yet most reversible symptoms of PPPD. For most people, derealization fades first — even before the unsteadiness fully resolves.
 
-In the book "[Point of Support](../)" — a detailed chapter on [derealization and depersonalization](27_depersonalization.html) with specific techniques and exercises. 49 chapters. First 16 — free.
+In the book "[Point of Support](../)" — a detailed chapter on [derealization and depersonalization](27_depersonalization.html) with specific techniques and exercises. 50 chapters. First 17 — free.
 
 [PPPD Telegram community →](https://t.me/pppd_vertigo) — hundreds of people here who went through derealization and recovered.
 

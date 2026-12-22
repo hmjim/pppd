@@ -83,7 +83,7 @@ Many military medical boards are still catching up with functional neuro-otology
 
 All these questions—work, medical leave, driving, military boards—are about navigating life while symptoms are active. Remember: PPPD is not a permanent disability. It's a reversible functional glitch that responds to structured retraining within 2–6 months.
 
-The complete system is in the book "[Point of Support](../)" — 49 chapters, with the first 16 free. And yes, the author of this book returned to work, got back behind the wheel, and rebuilt a full life step by step while symptoms were still present—because the only way out of PPPD is through life, not hiding from it.
+The complete system is in the book "[Point of Support](../)" — 50 chapters, with the first 16 free. And yes, the author of this book returned to work, got back behind the wheel, and rebuilt a full life step by step while symptoms were still present—because the only way out of PPPD is through life, not hiding from it.
 
 ---
 

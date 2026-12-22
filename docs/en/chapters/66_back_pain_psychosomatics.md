@@ -67,7 +67,7 @@ When the nervous system stops being in "combat readiness" mode, muscles relax. Y
 
 My back pain went away right alongside my PPPD. One cause — one outcome.
 
-The complete system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
+The complete system is in the book "[Point of Support](../)." 50 chapters. The first 17 are free.
 
 ---
 

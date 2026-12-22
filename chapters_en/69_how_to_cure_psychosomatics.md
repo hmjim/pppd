@@ -87,7 +87,7 @@ Do three things right now:
 
 Congratulations — you've started.
 
-The complete system is in the book "[Point of Support](../)." 49 chapters, 5 modules. The first 16 are free. Written by someone who cured his own psychosomatics.
+The complete system is in the book "[Point of Support](../)." 50 chapters, 5 modules. The first 17 are free. Written by someone who cured his own psychosomatics.
 
 ---
 

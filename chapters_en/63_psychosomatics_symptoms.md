@@ -95,7 +95,7 @@ Bad news: it's not treatable with nootropics, herbal supplements, or "just take 
 
 Every symptom listed above is reversible. Every single one. Dizziness, lump in the throat, tachycardia, tremor, IBS, pain — it all goes away when your nervous system stops operating in "red alert" mode.
 
-The complete system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free. Written by someone who went through all of this himself — and recovered.
+The complete system is in the book "[Point of Support](../)." 50 chapters. The first 17 are free. Written by someone who went through all of this himself — and recovered.
 
 [Telegram community: PPPD and psychosomatics →](https://t.me/pppd_vertigo)
 
