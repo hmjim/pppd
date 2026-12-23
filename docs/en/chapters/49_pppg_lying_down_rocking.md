@@ -73,7 +73,7 @@ It will go away. Not instantly — but it will. When your baseline anxiety drops
 
 For me, it went away around the third month of doing the work. One evening I just lay down — and silence. No rocking, no waves. Just lying there. And falling asleep like a normal person.
 
-You can get there. The step-by-step system is in the book "[Point of Support](../)." 50 chapters. The first 17 are free.
+You can get there. The step-by-step system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 

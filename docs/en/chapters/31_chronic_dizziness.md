@@ -93,7 +93,7 @@ No. "Cervical osteochondrosis" (routine age-related neck wear misdiagnosed as a 
 
 ---
 
-> ***Point of Support* is a step-by-step system for getting out of PPPD. The first 17 chapters are free—no registration required.**
+> ***Point of Support* is a step-by-step system for getting out of PPPD. The first 16 chapters are free—no registration required.**
 
 ---
 

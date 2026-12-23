@@ -67,11 +67,11 @@ I won't sugarcoat it. It won't be quick.
 
 ## Is This Book Enough?
 
-"Point of Support" is a step-by-step system. 50 chapters. From "what's wrong with me?" to "how to live after recovery." Written by someone who went through PPPD himself and fully recovered.
+"Point of Support" is a step-by-step system. 49 chapters. From "what's wrong with me?" to "how to live after recovery." Written by someone who went through PPPD himself and fully recovered.
 
 But the book only works if you **do the work**, not just read it. Knowledge without practice is like downloading a fitness app and hoping your muscles will grow just because the icon is on your screen.
 
-Ready to put in the work — [start here](../). The first 17 chapters are free.
+Ready to put in the work — [start here](../). The first 16 chapters are free.
 
 ---
 

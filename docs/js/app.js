@@ -8,7 +8,6 @@ const CHAPTERS_RU = [
     { id: '41_psychosomatics',         title: 'Психосоматика: универсальный ключ',    module: 'Модуль 0: База' },
     { id: '01_what_is_pppg',           title: 'Что такое ПППГ',                      module: 'Модуль 0: База' },
     { id: '02_medical_checkup',        title: 'Закрываем дверь в поликлинику',       module: 'Модуль 0: База' },
-    { id: '100_pppd_mimics',           title: 'Двойники ПППГ: MdDS, POTS и BVD',     module: 'Модуль 0: База' },
     { id: '03_baseline_tests',         title: 'Точка А и трекер динамики',           module: 'Модуль 0: База' },
     { id: '57_secondary_gains',        title: 'Вторичные выгоды болезни',            module: 'Модуль 0: База' },
     { id: '61_fear_of_death_insanity', title: 'Страх смерти и безумия',              module: 'Модуль 0: База' },
@@ -61,7 +60,6 @@ const CHAPTERS_EN = [
     { id: '41_psychosomatics',         title: 'Psychosomatics: The Universal Key',   module: 'Module 0: Foundation' },
     { id: '01_what_is_pppg',           title: 'What is PPPD',                        module: 'Module 0: Foundation' },
     { id: '02_medical_checkup',        title: 'Closing the Clinic Door',             module: 'Module 0: Foundation' },
-    { id: '100_pppd_mimics',           title: 'PPPD Mimics: MdDS, POTS & BVD',       module: 'Module 0: Foundation' },
     { id: '03_baseline_tests',         title: 'Point A & Progress Tracker',          module: 'Module 0: Foundation' },
     { id: '57_secondary_gains',        title: 'Secondary Gains of Illness',          module: 'Module 0: Foundation' },
     { id: '61_fear_of_death_insanity', title: 'Fear of Death & Insanity',            module: 'Module 0: Foundation' },
@@ -132,7 +130,7 @@ function getEnOfferLinks() {
 }
 
 const FREE_AUDIOBOOK_ORDER = [
-    '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup', '100_pppd_mimics',
+    '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
     '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
     '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
     '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
@@ -268,8 +266,8 @@ function revealLicensedPdfLinks() {
     const offerBox = document.getElementById('article-offer');
     if (offerBox) offerBox.style.display = 'none';
     const abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
-    if (abBadge) abBadge.textContent = isEn ? '50 ch' : '50 глав';
-    document.querySelectorAll('.ab-all-link').forEach(el => { el.textContent = isEn ? 'All 50 chapters →' : 'Все 50 глав →'; });
+    if (abBadge) abBadge.textContent = isEn ? '49 ch' : '49 глав';
+    document.querySelectorAll('.ab-all-link').forEach(el => { el.textContent = isEn ? 'All 49 chapters →' : 'Все 49 глав →'; });
 }
 
 function triggerFullBookPdfDownload(savedKey) {
@@ -375,7 +373,7 @@ async function triggerFullM4bDownload(savedKey) {
         const url = await decryptContent(payload, savedKey || localStorage.getItem(LICENSE_KEY_STORAGE) || '');
         const a = document.createElement('a');
         a.href = url;
-        a.download = isEn ? 'Point_of_Support_Full_50_EN.m4b' : 'Tochka_Opory_Full_50_RU.m4b';
+        a.download = isEn ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b';
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
@@ -565,7 +563,7 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
             paidLoading = true;
             timeEl.textContent = isEn ? 'Loading...' : 'Загрузка...';
             audio.src = SILENT_WAV_PRIME;
-            try { audio.play().then(() => audio.pause()).catch(() => {}); } catch (_) {}
+            try { audio.play().then(() => { if (audio.src === SILENT_WAV_PRIME) audio.pause(); }).catch(() => {}); } catch (_) {}
             try {
                 paidBlobUrl = await decryptPaidAudioBlob(ch.id, savedKey);
                 audio.src = paidBlobUrl;
@@ -761,7 +759,7 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                 <p class="paywall-text">
                     The chapter "${ch.title || 'Protected Chapter'}" is part of Modules 2–4. 
-                    The first 17 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 50 online chapters, the always-updated PDF edition, and the complete 11.7-hour studio audiobook (50 chapters + M4B).
+                    The first 16 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters, the always-updated PDF edition, and the complete 11.4-hour studio audiobook (49 chapters + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
@@ -800,7 +798,7 @@ function renderPaywall(chapterEl, index) {
                                 <span class="paywall-tier-old">$149</span>
                             </div>
                             <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
-                            <p class="paywall-tier-desc">Personal access key to unlock all 50 chapters online on any device, download every updated PDF edition, and listen to the complete 11.7-hour studio audiobook (screen-off playback + M4B download).</p>
+                            <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device, download every updated PDF edition, and listen to the complete 11.4-hour studio audiobook (screen-off playback + M4B download).</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${enLinks.bookUrl}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -854,17 +852,17 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
                     Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые 17 глав доступны <strong>бесплатно</strong>. 
-                    Получи <strong>бессрочный доступ</strong> ко всем 50 главам, PDF-версии и полной 11-часовой студийной аудиокниге (онлайн + M4B).
+                    Получи <strong>бессрочный доступ</strong> ко всем 49 главам, PDF-версии и полной 10.5-часовой студийной аудиокниге (онлайн + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>50 глав книги (Модули 0–4)</span>
+                        <span>49 глав книги (Модули 0–4)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Полная аудиокнига (50 глав, ~11 ч + M4B)</span>
+                        <span>Полная аудиокнига (49 глав, ~10.5 ч + M4B)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -891,8 +889,8 @@ function renderPaywall(chapterEl, index) {
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11 ч аудио</div>
-                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 50 главам, актуальному PDF и полной 11-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио</div>
+                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам, актуальному PDF и полной 10.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%207%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (TG) →</a>
@@ -1512,7 +1510,7 @@ function initSidebarHeadphonePlay() {
         if (isPaidTrack && savedKey) {
             dockEl.querySelector('.ab-dk-time').textContent = isEn ? 'Loading...' : 'Загрузка...';
             dockAudio.src = SILENT_WAV_PRIME;
-            try { dockAudio.play().then(() => dockAudio.pause()).catch(() => {}); } catch (_) {}
+            try { dockAudio.play().then(() => { if (dockAudio.src === SILENT_WAV_PRIME) dockAudio.pause(); }).catch(() => {}); } catch (_) {}
             decryptPaidAudioBlob(chId, savedKey).then(blobUrl => {
                 if (dockChId !== chId) return;
                 dockAudio.src = blobUrl;
@@ -1538,7 +1536,7 @@ function initSidebarHeadphonePlay() {
             const hub = document.getElementById('audiobook');
             const rect = hub ? hub.getBoundingClientRect() : null;
             const hubInView = !!(hub && hub.offsetParent !== null && rect && rect.bottom > 80 && rect.top < window.innerHeight - 60);
-            if (landingHubControl && hubInView && (!dockEl || dockEl.style.display === 'none')) {
+            if (FREE_AUDIOBOOK_CHAPTERS.has(cid) && landingHubControl && hubInView && (!dockEl || dockEl.style.display === 'none')) {
                 landingHubControl.playOrToggleChapter(cid);
             } else {
                 openOrToggleDock(cid, btn.dataset.audioTitle, btn.dataset.audioDur);
@@ -1709,25 +1707,7 @@ function initLandingAudiobookHub() {
     });
 
     sel.addEventListener('change', () => loadSelectedChapter(!audio.paused));
-    playBtn.addEventListener('click', async () => {
-        if (isPaidAudio && !paidBlobUrl) {
-            if (paidLoading) return;
-            paidLoading = true;
-            timeEl.textContent = isEn ? 'Loading...' : 'Загрузка...';
-            audio.src = SILENT_WAV_PRIME;
-            try { audio.play().then(() => audio.pause()).catch(() => {}); } catch (_) {}
-            try {
-                paidBlobUrl = await decryptPaidAudioBlob(ch.id, savedKey);
-                audio.src = paidBlobUrl;
-                audio.playbackRate = savedSpeed;
-                await audio.play();
-            } catch (_) {
-                timeEl.textContent = isEn ? 'Load error' : 'Ошибка загрузки';
-            } finally {
-                paidLoading = false;
-            }
-            return;
-        }
+    playBtn.addEventListener('click', () => {
         if (audio.paused) audio.play().catch(() => {});
         else audio.pause();
     });

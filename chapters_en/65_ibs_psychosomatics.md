@@ -64,7 +64,7 @@ Diet is a tactic. Working with your nervous system is the strategy.
 
 When your baseline anxiety level drops, your gut calms down. It's not instant — it takes 2–4 months. But it's real. Many people in our community saw their IBS resolve alongside their PPPD — because the root cause was the same.
 
-The complete system for working with your nervous system is in the book "[Point of Support](../)." 50 chapters. The first 17 are free.
+The complete system for working with your nervous system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
 
 ---
 
