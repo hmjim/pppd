@@ -919,24 +919,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pppd.tech/chapters/88_quick_anxiety_relief.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/en/chapters/88_quick_anxiety_relief.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pppd.tech/chapters/89_tinnitus.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/89_tinnitus.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/89_tinnitus.html"/>
@@ -1220,6 +1202,24 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/47_meditation.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/47_meditation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/47_meditation.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/chapters/88_quick_anxiety_relief.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/88_quick_anxiety_relief.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/88_quick_anxiety_relief.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/88_quick_anxiety_relief.html"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

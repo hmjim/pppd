@@ -44,7 +44,8 @@ async function main() {
         '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
-        '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation'
+        '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation',
+        '88_quick_anxiety_relief'
     ]);
     const FREE_AUDIOBOOK_SET_EN = new Set([
         '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
@@ -89,6 +90,12 @@ async function main() {
         const hWord = (h % 10 === 1 && h % 100 !== 11) ? 'час' : ((h % 10 >= 2 && h % 10 <= 4 && (h % 100 < 12 || h % 100 > 14)) ? 'часа' : 'часов');
         const mWord = (m % 10 === 1 && m % 100 !== 11) ? 'минута' : ((m % 10 >= 2 && m % 10 <= 4 && (m % 100 < 12 || m % 100 > 14)) ? 'минуты' : 'минут');
         return `${h} ${hWord} ${m} ${mWord}`;
+    }
+    function ruGlav(n) {
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return 'глава';
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'главы';
+        return 'глав';
     }
     function fmtHoursDec(sec) {
         return (sec / 3600).toFixed(1);
@@ -253,7 +260,7 @@ async function main() {
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}" style="flex:1;min-width:180px;">
-                    <button type="button" id="ab-unlock-btn" class="paywall-btn-compact">${isEnPage ? `Unlock All ${fullCount} Chapters →` : `Открыть все ${fullCount} глав →`}</button>
+                    <button type="button" id="ab-unlock-btn" class="paywall-btn-compact">${isEnPage ? `Unlock All ${fullCount} Chapters →` : `Открыть всю книгу (${fullCount} ${ruGlav(fullCount)}) →`}</button>
                 </div>
                 <div id="ab-unlock-err" style="display:none;color:#ff6b6b;font-size:0.82rem;"></div>
             </div>
@@ -804,15 +811,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '88_quick_anxiety_relief',
-            title: 'Как быстро снять тревогу',
-            seoTitle: 'Как быстро снять тревогу — экстренная аптечка для нервной системы | Точка Опоры',
-            description: 'Экстренное снятие тревоги: техники 5-4-3-2-1, холодная вода, мини-Джекобсон, дыхание 4-7-8. Почему это работает и чего делать нельзя (бензодиазепины, алкоголь).',
-            keywords: 'как снять тревогу быстро, снять тревогу упражнения, экстренная помощь при тревоге, паническая атака что делать, 5-4-3-2-1 техника, дыхание 4-7-8, заземление при тревоге',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
             id: '89_tinnitus',
             title: 'Шум и звон в ушах от нервов',
             seoTitle: 'Шум в ушах (тиннитус) от нервов — психосоматика, причины и лечение | Точка Опоры',
@@ -944,6 +942,14 @@ async function main() {
             seoTitle: 'Медитация при ПППГ и тревоге — почему кружится голова, техники | Точка Опоры',
             description: 'Медитация при ПППГ, головокружении и тревоге: почему классический mindfulness вызывает панику, как альфа-ритмы и NSDR снимают спазм сосудов.',
             keywords: 'медитация при ПППГ, медитация от головокружения, медитация при тревоге, NSDR протокол',
+            module: 'Модуль 1: Тело',
+        },
+        {
+            id: '88_quick_anxiety_relief',
+            title: 'Как быстро снять тревогу: аптечка первой помощи',
+            seoTitle: 'Как быстро снять тревогу без таблеток: аптечка | Точка Опоры',
+            description: '4 физиологические техники, как быстро снять тревогу и панику за 2–3 минуты при ПППГ: дыхание, холод, заземление, Джекобсон и граница с костылями.',
+            keywords: 'как быстро снять тревогу, снять тревогу без таблеток, экстренная помощь при тревоге, паническая атака что делать, физиологический вздох, заземление 5-4-3-2-1, нырятельный рефлекс, релаксация по Джекобсону, тревога при ПППГ',
             module: 'Модуль 1: Тело',
         },
         // Paid chapters
@@ -2620,8 +2626,8 @@ async function main() {
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · ${CHAPTERS_RU.filter(c => !c.hidden).length} глав + PDF + 10.8 ч аудио</div>
-                            <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига всех ${CHAPTERS_RU.filter(c => !c.hidden).length} глав (онлайн + M4B).</p>
+                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · ${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)} + PDF + ${fmtHoursDec(sumDurSecs('ru', CHAPTERS_RU.filter(c => !c.hidden).map(c => c.id)))} ч аудио</div>
+                            <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига (${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)}, онлайн + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать книгу за 5 000 ₽ до НГ →</a>
@@ -3272,7 +3278,7 @@ async function main() {
                 <a href="#article-offer" class="mid-article-promo-btn">Unlock Full Book ($99) →</a>
                </div>\n`
             : `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">🎄 <strong>До 31 декабря — 5 000 ₽ вместо <s>7 500 ₽</s>:</strong> с 1 января плановое повышение цены. Забери все ${CHAPTERS_RU.filter(c => !c.hidden).length} глав книги «Точка Опоры» + актуальный PDF и таблицы экспозиции навсегда (дешевле одного приёма невролога).</div>
+                <div class="mid-article-promo-text">🎄 <strong>До 31 декабря — 5 000 ₽ вместо <s>7 500 ₽</s>:</strong> с 1 января плановое повышение цены. Забери полную книгу «Точка Опоры» (${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)}) + актуальный PDF и таблицы экспозиции навсегда (дешевле одного приёма невролога).</div>
                 <a href="#article-offer" class="mid-article-promo-btn">Забрать за 5 000 ₽ до НГ →</a>
                </div>\n`;
         return html.slice(0, targetIdx) + box + html.slice(targetIdx);
@@ -3341,12 +3347,12 @@ async function main() {
             </section>`;
         }
         const ruOfferTitle = isAudiobookHub
-            ? `Открой все ${bookCount} глав аудиокниги (${fullHoursDec} ч + M4B)`
+            ? `Открой полную аудиокнигу (${bookCount} ${ruGlav(bookCount)}, ${fullHoursDec} ч + M4B)`
             : (isBookChapter
                 ? 'Готов к Модулям 2–4? Забери полную систему до повышения цены'
                 : 'Хватит собирать пазл по кускам — забери всю систему до повышения цены');
         const ruOfferLead = isAudiobookHub
-            ? `Первые ${freeCount} глав доступны бесплатно прямо на сайте. Открой <strong>Модули 2–4</strong>, чтобы слушать все ${bookCount} глав аудиокниги с выключенным экраном или скачать единый файл M4B (${fullHoursDec} ч) — вместе с полной книгой и актуальным PDF.`
+            ? `Первые ${freeCount} глав доступны бесплатно прямо на сайте. Открой <strong>Модули 2–4</strong>, чтобы слушать полную аудиокнигу (${bookCount} ${ruGlav(bookCount)}) с выключенным экраном или скачать единый файл M4B (${fullHoursDec} ч) — вместе с полной книгой и актуальным PDF.`
             : (isBookChapter
                 ? `Эта глава — часть бесплатного старта (Модули 0–1). В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана вся основная работа: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`
                 : (isArticlesHub
@@ -3374,7 +3380,7 @@ async function main() {
                             <span class="paywall-tier-old">7 500 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + ${fullHoursDec} ч аудио (M4B)</div>
-                        <p class="paywall-tier-desc">Все ${bookCount} глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех ${bookCount} глав (${fullHoursDec} ч — слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
+                        <p class="paywall-tier-desc">Полная книга (${bookCount} ${ruGlav(bookCount)}, Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и студийная аудиокнига целиком (${fullHoursDec} ч — слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (Telegram) →</a>
@@ -3442,6 +3448,9 @@ async function main() {
         const chaptersList = isEn ? CHAPTERS_EN : CHAPTERS_RU;
         const visibleBookCount = chaptersList.filter(c => !c.hidden).length;
         const freeAudioCount = getFreeAudioSet(isEn).size;
+        const fullBookAudioSec = sumDurSecs(lang, chaptersList.filter(c => !c.hidden).map(c => c.id));
+        const fullBookHm = fmtHoursMins(fullBookAudioSec, isEn);
+        const fullBookHmLong = fmtHoursMinsLong(fullBookAudioSec, isEn);
         const articlesCount = chaptersList.filter(c => c.hidden && c.id !== 'audiobook' && c.id !== 'articles' && c.id !== '52_dhi_hads_niigata_tests').length;
         const currentLangPrefix = isEn ? '/en' : '';
         const otherLangPrefix = isEn ? '' : '/en';
@@ -3780,7 +3789,7 @@ async function main() {
             ${tocHTML}
         </nav>
         <div class="sidebar-footer">
-            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : (chapter.paid ? '#paywall-container' : '#article-offer')}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : `Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (все ${visibleBookCount} глав + PDF)`}">
+            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : (chapter.paid ? '#paywall-container' : '#article-offer')}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : `Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (полная книга: ${visibleBookCount} ${ruGlav(visibleBookCount)} + PDF)`}">
                 <span class="sidebar-buy-book-left">
                     <span>🎄</span>
                     <span>${isEn ? `Full Book (${visibleBookCount} ch)` : 'Полная книга'}</span>
@@ -3961,14 +3970,14 @@ async function main() {
             if (offerBox) offerBox.style.display = 'none';
             document.querySelectorAll('.mid-article-promo').forEach(function(el) { el.style.display = 'none'; });
             var abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
-            if (abBadge) abBadge.textContent = '${isEn ? `${visibleBookCount} ch` : `${visibleBookCount} глав`}';
+            if (abBadge) abBadge.textContent = '${isEn ? `${visibleBookCount} ch` : `${visibleBookCount} ${ruGlav(visibleBookCount)}`}';
             var abBtn = document.querySelector('.sidebar-audio-btn');
             if (abBtn) {
-                abBtn.title = '${isEn ? `Open Full ${visibleBookCount}-Chapter Audiobook Playlist` : `Открыть плеер и список всех ${visibleBookCount} глав аудиокниги`}';
+                abBtn.title = '${isEn ? `Open Full ${visibleBookCount}-Chapter Audiobook Playlist` : `Открыть плеер и список полной аудиокниги (${visibleBookCount} ${ruGlav(visibleBookCount)})`}';
                 var abLbl = abBtn.querySelector('.sidebar-tests-left span');
                 if (abLbl && ${isEn ? 'true' : 'false'}) abLbl.textContent = 'Full Audiobook';
             }
-            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = '${isEn ? `All ${visibleBookCount} chapters →` : `Все ${visibleBookCount} глав →`}'; });
+            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = '${isEn ? `All ${visibleBookCount} chapters →` : `Вся книга (${visibleBookCount} ${ruGlav(visibleBookCount)}) →`}'; });
         }
         window.__revealStaticLicensedUI = revealStaticLicensedUI;
         window.__triggerFullBookPdfDownload = function(keyOverride) {
@@ -4229,7 +4238,7 @@ async function main() {
                         '<span class="ab-label">' +
                             '<span class="ab-label-badge">${isEn ? 'Audiobook' : 'Аудиокнига'}</span>' +
                             '<span>${isEn ? 'Listen to this chapter' : 'Слушать эту главу'}</span>' +
-                            '<a href="audiobook.html" class="ab-all-link">${isEn ? `All ${visibleBookCount} chapters →` : `Все ${visibleBookCount} глав →`}</a>' +
+                            '<a href="audiobook.html" class="ab-all-link">${isEn ? `All ${visibleBookCount} chapters →` : `Вся книга (${visibleBookCount} ${ruGlav(visibleBookCount)}) →`}</a>' +
                         '</span>' +
                         '<span class="ab-time">00:00 / ' + preDur + '</span>' +
                     '</div>' +
@@ -4719,11 +4728,11 @@ async function main() {
                 var badgeEl = studioEl.querySelector('.ab-label-badge');
                 if (badgeEl) badgeEl.textContent = '${isEn ? 'Full Audiobook' : 'Полная аудиокнига'}';
                 var metaEl = studioEl.querySelector('.ab-hub-meta');
-                if (metaEl) metaEl.textContent = '${isEn ? `${visibleBookCount} chapters · 11h 26m` : `${visibleBookCount} глав · 10 ч 50 мин`}';
+                if (metaEl) metaEl.textContent = '${isEn ? `${visibleBookCount} chapters · ${fullBookHm}` : `${visibleBookCount} ${ruGlav(visibleBookCount)} · ${fullBookHm}`}';
                 var m4bBtn = document.getElementById('ab-st-m4b');
                 if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
                 var leadEm = studioEl.previousElementSibling && studioEl.previousElementSibling.querySelector ? studioEl.previousElementSibling.querySelector('em') : null;
-                if (leadEm) leadEm.textContent = '${isEn ? `All ${visibleBookCount} chapters narrated in studio quality (11 hours 26 minutes). Auto-advances across chapters and remembers where you left off.` : `Все ${visibleBookCount} глав книги в студийной озвучке (10 часов 50 минут). Главы переключаются автоматически, позиция прослушивания запоминается.`}';
+                if (leadEm) leadEm.textContent = '${isEn ? `All ${visibleBookCount} chapters narrated in studio quality (${fullBookHmLong}). Auto-advances across chapters and remembers where you left off.` : `Полная книга (${visibleBookCount} ${ruGlav(visibleBookCount)}) в студийной озвучке (${fullBookHmLong}). Главы переключаются автоматически, позиция прослушивания запоминается.`}';
                 var h1El = document.querySelector('.chapter h1');
                 if (h1El && ${isEn ? 'true' : 'false'}) h1El.textContent = '“Point of Support” — Full Audiobook';
                 if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
@@ -5183,6 +5192,7 @@ async function main() {
     console.log('Generating RU static chapter pages...');
     const visibleBookCountRu = CHAPTERS_RU.filter(c => !c.hidden).length;
     const visibleBookCountEn = CHAPTERS_EN.filter(c => !c.hidden).length;
+    const ruFullHoursDec = fmtHoursDec(sumDurSecs('ru', CHAPTERS_RU.filter(c => !c.hidden).map(c => c.id)));
     CHAPTERS_RU.forEach(chapter => {
         let htmlContent;
         if (chapter.paid) {
@@ -5210,16 +5220,16 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
-                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые ${FREE_AUDIOBOOK_SET_RU.size} глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu} главам, PDF-версии и полной 10.8-часовой студийной аудиокниге (онлайн + M4B).</p>
+                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые ${FREE_AUDIOBOOK_SET_RU.size} глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu} главам, PDF-версии и полной ${ruFullHoursDec}-часовой студийной аудиокниге (онлайн + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>${visibleBookCountRu} глав книги (Модули 0–4)</span>
+                            <span>${visibleBookCountRu} ${ruGlav(visibleBookCountRu)} книги (Модули 0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Полная аудиокнига (${visibleBookCountRu} глав, ~10.8 ч + M4B)</span>
+                            <span>Полная аудиокнига (${visibleBookCountRu} ${ruGlav(visibleBookCountRu)}, ~${ruFullHoursDec} ч + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -5246,8 +5256,8 @@ async function main() {
                                     <span class="paywall-tier-price">5 000 ₽</span>
                                     <span class="paywall-tier-old">7 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.8 ч аудио</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu} главам, актуальному PDF и полной 10.8-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + ${ruFullHoursDec} ч аудио</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu} главам, актуальному PDF и полной ${ruFullHoursDec}-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -5266,7 +5276,7 @@ async function main() {
                                     <span class="paywall-tier-old">14 900 ₽</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 10.8-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной ${ruFullHoursDec}-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>

@@ -37,6 +37,7 @@ async function buildPDFForLang(lang) {
         { id: '49_pppg_lying_down_rocking', num: '9a', title: 'ПППГ лёжа: почему качает в кровати, как на волнах', module: 'Модуль 1: Тело' },
         { id: '44_attention_training', num: '9b', title: 'Фокус внимания при тревоге', module: 'Модуль 1: Тело' },
         { id: '47_meditation', num: '9c', title: 'Медитация при ПППГ и тревоге', module: 'Модуль 1: Тело' },
+        { id: '88_quick_anxiety_relief', num: '9d', title: 'Как быстро снять тревогу: аптечка первой помощи', module: 'Модуль 1: Тело' },
         { id: '09_adrenaline_loop', num: '10', title: 'Адреналиновая петля', module: 'Модуль 2: Батарейка' },
         { id: '10_cas_trap', num: '11', title: 'Капкан CAS', module: 'Модуль 2: Батарейка' },
         { id: '11_hypochondria', num: '12', title: 'Ипохондрия', module: 'Модуль 2: Батарейка' },
@@ -174,9 +175,12 @@ async function buildPDFForLang(lang) {
         ? 'A Step-by-Step System for Overcoming PPPD (Persistent Postural-Perceptual Dizziness)'
         : 'Пошаговая система выхода из ПППГ (персистирующего постурально-перцептивного головокружения)';
     const authorText = isEn ? 'Author: Maxim' : 'Автор: Максим';
+    const ruChWord = (chapterCounter % 10 === 1 && chapterCounter % 100 !== 11)
+        ? 'глава'
+        : ((chapterCounter % 10 >= 2 && chapterCounter % 10 <= 4 && (chapterCounter % 100 < 12 || chapterCounter % 100 > 14)) ? 'главы' : 'глав');
     const metaNote = isEn
         ? `${chapterCounter} Chapters · 5 Modules · Evidence-Based Neuro-Vestibular Protocols`
-        : `${chapterCounter} глав · 5 модулей · Доказательная база и практика`;
+        : `${chapterCounter} ${ruChWord} · 5 модулей · Доказательная база и практика`;
     const tocTitle = isEn ? 'Table of Contents' : 'Оглавление';
 
     const fullBookHTML = `<!DOCTYPE html>
