@@ -110,7 +110,7 @@ Not necessarily. SSRIs are a tool that can take the sharp edge off symptoms earl
 
 ---
 
-> **This chapter is an overview. Each of the five treatment pillars is unpacked in detail in its own dedicated chapter of *Point of Support*. The first 16 chapters are free.**
+> **This chapter is an overview. Each of the five treatment pillars is unpacked in detail in its own dedicated chapter of *Point of Support*. The first 18 chapters are free.**
 > Related reading: [PPPD Symptoms](36_pppg_symptoms.html) · [Psychogenic Dizziness](35_psychosomatic_dizziness.html) · [What PPPD Dizziness Feels Like](37_pppg_dizziness.html)
 
 ---

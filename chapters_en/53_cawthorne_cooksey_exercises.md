@@ -77,7 +77,7 @@ Honest timelines:
 
 ## The Full Protocol
 
-Cawthorne-Cooksey is your foundational starting point. Inside the book "[Point of Support](../)," you'll find a step-by-step **8-week progression** (Romberg stance, VOR gaze stabilization, tandem gait, and unstable surfaces) in "[Vestibular Rehabilitation](06_vestibular.html)," plus interactive **saccade, smooth pursuit, and optokinetic drills** in "[Simulators & Brain Recalibration](06b_biofeedback.html)." The first 16 chapters are free.
+Cawthorne-Cooksey is your foundational starting point. Inside the book "[Point of Support](../)," you'll find a step-by-step **8-week progression** (Romberg stance, VOR gaze stabilization, tandem gait, and unstable surfaces) in "[Vestibular Rehabilitation](06_vestibular.html)," plus interactive **saccade, smooth pursuit, and optokinetic drills** in "[Simulators & Brain Recalibration](06b_biofeedback.html)." The first 18 chapters are free.
 
 ---
 

@@ -212,3 +212,5 @@ For most people, mild ANC is fine. However, in a subset of PPPD and vestibular-m
 2. **Lock in Protocol #1 (10-minute Morning Neuro-Boot)** every morning for the next 7 days—right after your glass of water and contrast shower, completing the morning slot from [Neurophysiology Basics](07_neurophysiology_basics.html).
 3. **Run Protocol #3 (Evening NSDR)** at least **4 nights this week** as your bridge into sleep.
 4. **Collect objective before-and-after data for one week:** in your recovery log, jot down a quick 1–10 rating of baseline autonomic tension/unsteadiness right BEFORE your evening NSDR session and 15 minutes AFTER (or the next morning if you fell asleep). Let your rational brain see the numbers drop on paper.
+
+> **Next up:** Daily protocols rebuild your baseline over weeks—but what if an acute wave blindsides you right now in a store or on the subway? In the final chapter of Module 1, [Quick Anxiety Relief: Your First-Aid Kit](88_quick_anxiety_relief.html), we assemble a 2-to-3-minute physiological reset and draw the exact line between helpful first aid and a safety crutch.

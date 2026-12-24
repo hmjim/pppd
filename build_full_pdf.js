@@ -91,6 +91,7 @@ async function buildPDFForLang(lang) {
         { id: '49_pppg_lying_down_rocking', num: '9a', title: 'PPPD Lying Down: Why Your Bed Feels Like It\'s Rocking on Waves', module: 'Module 1: The Body' },
         { id: '44_attention_training', num: '9b', title: 'Attentional Focus Training', module: 'Module 1: The Body' },
         { id: '47_meditation', num: '9c', title: 'Meditation & Vagal Protocols', module: 'Module 1: The Body' },
+        { id: '88_quick_anxiety_relief', num: '9d', title: 'Quick Anxiety Relief: Your First-Aid Kit for Acute Spikes', module: 'Module 1: The Body' },
         { id: '09_adrenaline_loop', num: '10', title: 'The Adrenaline Loop', module: 'Module 2: The Battery' },
         { id: '10_cas_trap', num: '11', title: 'The CAS Trap', module: 'Module 2: The Battery' },
         { id: '11_hypochondria', num: '12', title: 'Health Anxiety & Hypochondria', module: 'Module 2: The Battery' },

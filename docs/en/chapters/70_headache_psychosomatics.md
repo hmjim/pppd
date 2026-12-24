@@ -74,7 +74,7 @@ When the muscle armor softens — the headache stops. Not overnight. But over 1�
 
 My tension headaches were one of the first things to go — even before the dizziness. Because [Jacobson's Progressive Relaxation](05_relaxation.html) works fast.
 
-The complete system for working with your nervous system is in the book "[Point of Support](../)." 49 chapters. The first 16 are free.
+The complete system for working with your nervous system is in the book "[Point of Support](../)." 51 chapters. The first 18 are free.
 
 ---
 

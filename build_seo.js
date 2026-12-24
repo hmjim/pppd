@@ -52,7 +52,8 @@ async function main() {
         '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
-        '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation'
+        '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation',
+        '88_quick_anxiety_relief'
     ]);
     function getFreeAudioSet(isEnPage) { return isEnPage ? FREE_AUDIOBOOK_SET_EN : FREE_AUDIOBOOK_SET_RU; }
     const audioDurMap = { ru: {}, en: {} };
@@ -105,8 +106,8 @@ async function main() {
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
         return null;
     }
-    const ENC_M4B_RU = 'h+/T5NhLbfkSSDf4.XA6+D0uVbc6lb1vLL55N5ABWgcjgKRcTbNoJ0Y4FP6SNJD14Dh4/rR1hdGBOSFHfirU8DQzxIaem9Tn+bHBhmlngME0Kw1Sgqujf4mgZ0r114iOLGsxuSDNnbkUNW/T+teliYH76yR29tw==';
-    const ENC_M4B_EN = '/SpRLUKrLDuzoEaz.teSHew3VNL9mGN9jr+gH7z4ymqeXahvAO8Ho0uTyflLm73Rv83i1rPwKY/JCypFVyZFEI9WULSgxUeHbXb9E0IFenLTf/fYPv42fOpNz5JXRUNbWr8B88qBSNIvitZHnb/rwUVdEXoinWLIbEkA=';
+    const ENC_M4B_RU = 'wBhetf1PagHDVtPL.gvpS415TkkYVsX98ko7ePf7IA7Wx3k4KZblv1Df7KA92ni6376FnYAGCnU9MawydpRbGLOF4WMl5wfBAmDaSyqYo9kPt4RiWa8oZ+LPGiWEYXHljKv8rRP5eMnP5xqKw7iHvo4JCRb6BNg==';
+    const ENC_M4B_EN = '5v7sb5+U2Jtwr+rW.kADw2aEcLNB1u0jepwXbjJimcBWtEmZODlFEDoxhCTnaWNNrOivB+DJAFW3nAH6ka8dLr7sAdxdKnzIfhyXYC5Gg49aNdcfj2NE6tNQ4TNFxuLrB/TO83LnwJFaZJV0jGY6ypXClvv5gHCI485s=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         const freeSet = getFreeAudioSet(isEnPage);
@@ -1716,15 +1717,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '88_quick_anxiety_relief',
-            title: 'How to Quickly Relieve Anxiety',
-            seoTitle: 'Quick Anxiety Relief — Emergency First Aid for Your Nervous System | Point of Support',
-            description: 'Emergency anxiety relief techniques: 5-4-3-2-1 grounding, cold water, mini Jacobson, 4-7-8 breathing. Why they work and what NOT to do (benzos, alcohol).',
-            keywords: 'quick anxiety relief, how to stop anxiety fast, anxiety emergency techniques, panic attack what to do, 5-4-3-2-1 grounding, 4-7-8 breathing, anxiety first aid',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '89_tinnitus',
             title: 'Tinnitus from Anxiety',
             seoTitle: 'Tinnitus from Anxiety — Why Ears Ring Under Stress | Point of Support',
@@ -1856,6 +1848,14 @@ async function main() {
             seoTitle: 'Somatic Meditation & Vagal Protocols for PPPD | Point of Support',
             description: 'Meditation in PPPD: why traditional mindfulness can trigger panic (Relaxation-Induced Anxiety), how Open-Focus and NSDR calm the nervous system.',
             keywords: 'meditation for PPPD, NSDR protocol, relaxation induced anxiety, vagus nerve regulation, open focus meditation',
+            module: 'Module 1: The Body',
+        },
+        {
+            id: '88_quick_anxiety_relief',
+            title: 'Quick Anxiety Relief: First-Aid Kit',
+            seoTitle: 'Quick Anxiety Relief: 3-Minute First-Aid Kit | Point of Support',
+            description: '4 physiology-based tools to calm acute anxiety and PPPD spikes in 2–3 minutes: physiological sigh, cold water, grounding, Jacobson reset & safety limits.',
+            keywords: 'quick anxiety relief, how to stop anxiety fast, calm panic attack without pills, physiological sigh, 5-4-3-2-1 grounding PPPD, mammalian dive reflex, express Jacobson relaxation, anxiety first aid kit',
             module: 'Module 1: The Body',
         },
         // Paid chapters
@@ -2601,7 +2601,7 @@ async function main() {
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">YEAR-END PROMO · SAVE $50</span>
-                            <div class="paywall-tier-name">Full Book + Live PDF + 11.7h Audiobook</div>
+                            <div class="paywall-tier-name">Full Book + Live PDF + ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
