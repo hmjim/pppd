@@ -34,6 +34,7 @@ async function buildPDFForLang(lang) {
         { id: '07_neurophysiology_basics', num: '7', title: 'Нейрофизиология: базовые настройки', module: 'Модуль 1: Тело' },
         { id: '08_visual_dependence', num: '8', title: 'Зрительная зависимость', module: 'Модуль 1: Тело' },
         { id: '26_sleep', num: '9', title: 'Сон и ПППГ', module: 'Модуль 1: Тело' },
+        { id: '49_pppg_lying_down_rocking', num: '9a', title: 'ПППГ лёжа: почему качает в кровати, как на волнах', module: 'Модуль 1: Тело' },
         { id: '44_attention_training', num: '9b', title: 'Фокус внимания при тревоге', module: 'Модуль 1: Тело' },
         { id: '47_meditation', num: '9c', title: 'Медитация при ПППГ и тревоге', module: 'Модуль 1: Тело' },
         { id: '09_adrenaline_loop', num: '10', title: 'Адреналиновая петля', module: 'Модуль 2: Батарейка' },
@@ -151,8 +152,7 @@ async function buildPDFForLang(lang) {
             `;
         }
 
-        const chPrefix = isEn ? 'Chapter' : 'Глава';
-        tocListHTML += `<div class="toc-item-row"><span class="toc-num">${chPrefix} ${chapterCounter}.</span> <span class="toc-title">${ch.title}</span></div>\n`;
+        tocListHTML += `<div class="toc-item-row"><span class="toc-num">•</span> <span class="toc-title">${ch.title}</span></div>\n`;
 
         const parsedHTML = marked.parse(rawMd);
 

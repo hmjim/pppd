@@ -18,6 +18,7 @@ const CHAPTERS_RU = [
     { id: '07_neurophysiology_basics', title: 'Базовые настройки',                   module: 'Модуль 1: Тело' },
     { id: '08_visual_dependence',      title: 'Зрительная зависимость',              module: 'Модуль 1: Тело' },
     { id: '26_sleep',                  title: 'Сон и ПППГ',                          module: 'Модуль 1: Тело' },
+    { id: '49_pppg_lying_down_rocking', title: 'ПППГ лёжа: почему качает в кровати', module: 'Модуль 1: Тело' },
     { id: '44_attention_training',     title: 'Фокус внимания при тревоге',          module: 'Модуль 1: Тело' },
     { id: '47_meditation',             title: 'Медитация при ПППГ и тревоге',        module: 'Модуль 1: Тело' },
     { id: '09_adrenaline_loop',        title: 'Адреналиновая петля',                 module: 'Модуль 2: Батарейка', paid: true },
@@ -129,13 +130,21 @@ function getEnOfferLinks() {
     };
 }
 
-const FREE_AUDIOBOOK_ORDER = [
+const FREE_AUDIOBOOK_ORDER_RU = [
+    '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
+    '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
+    '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
+    '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
+    '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation'
+];
+const FREE_AUDIOBOOK_ORDER_EN = [
     '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
     '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
     '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
     '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
     '44_attention_training', '47_meditation'
 ];
+const FREE_AUDIOBOOK_ORDER = isEn ? FREE_AUDIOBOOK_ORDER_EN : FREE_AUDIOBOOK_ORDER_RU;
 const FREE_AUDIOBOOK_CHAPTERS = new Set(FREE_AUDIOBOOK_ORDER);
 
 function isTelegramInAppBrowser() {
@@ -266,8 +275,8 @@ function revealLicensedPdfLinks() {
     const offerBox = document.getElementById('article-offer');
     if (offerBox) offerBox.style.display = 'none';
     const abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
-    if (abBadge) abBadge.textContent = isEn ? '49 ch' : '49 глав';
-    document.querySelectorAll('.ab-all-link').forEach(el => { el.textContent = isEn ? 'All 49 chapters →' : 'Все 49 глав →'; });
+    if (abBadge) abBadge.textContent = isEn ? `${CHAPTERS.length} ch` : `${CHAPTERS.length} глав`;
+    document.querySelectorAll('.ab-all-link').forEach(el => { el.textContent = isEn ? `All ${CHAPTERS.length} chapters →` : `Все ${CHAPTERS.length} глав →`; });
 }
 
 function triggerFullBookPdfDownload(savedKey) {
@@ -331,8 +340,8 @@ function syncSidebarAudioButtons(playingChId) {
 }
 
 function resolveChapterAudioSrc(chId) {
-    if (!isEn) return `https://audio-ru.pppd.tech/ru-free/${chId}.mp3?v=6`;
-    return `https://audio-en.pppd.tech/en-free/${chId}.mp3?v=6`;
+    if (!isEn) return `https://audio-ru.pppd.tech/ru-free/${chId}.mp3?v=7`;
+    return `https://audio-en.pppd.tech/en-free/${chId}.mp3?v=7`;
 }
 
 function formatAudioTime(sec) {
@@ -851,18 +860,18 @@ function renderPaywall(chapterEl, index) {
                 </div>
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
-                    Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые 17 глав доступны <strong>бесплатно</strong>. 
-                    Получи <strong>бессрочный доступ</strong> ко всем 49 главам, PDF-версии и полной 10.5-часовой студийной аудиокниге (онлайн + M4B).
+                    Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые ${FREE_AUDIOBOOK_ORDER.length} глав доступны <strong>бесплатно</strong>. 
+                    Получи <strong>бессрочный доступ</strong> ко всем ${CHAPTERS.length} главам, PDF-версии и полной 10.8-часовой студийной аудиокниге (онлайн + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>49 глав книги (Модули 0–4)</span>
+                        <span>${CHAPTERS.length} глав книги (Модули 0–4)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Полная аудиокнига (49 глав, ~10.5 ч + M4B)</span>
+                        <span>Полная аудиокнига (${CHAPTERS.length} глав, ~10.8 ч + M4B)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -889,8 +898,8 @@ function renderPaywall(chapterEl, index) {
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио</div>
-                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам, актуальному PDF и полной 10.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.8 ч аудио</div>
+                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${CHAPTERS.length} главам, актуальному PDF и полной 10.8-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%207%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (TG) →</a>
@@ -1368,7 +1377,7 @@ function initSidebarHeadphonePlay() {
                     <button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>
                     <button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>
                     <a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>
-                    <a href="${abPageHref}" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All 17 chapters' : 'Все 17 глав'}">☰ 17</a>
+                    <a href="${abPageHref}" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? `All ${FREE_AUDIOBOOK_ORDER.length} chapters` : `Все ${FREE_AUDIOBOOK_ORDER.length} глав`}">☰ ${FREE_AUDIOBOOK_ORDER.length}</a>
                     <button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>
                 </div>`;
             document.body.appendChild(dockEl);
@@ -1614,7 +1623,7 @@ function initLandingAudiobookHub() {
         const chId = sel.value;
         const opt = sel.options[sel.selectedIndex];
         const labelClean = opt ? opt.textContent.replace(/\s*\(\d+:\d+\)\s*$/, '') : chId;
-        if (nowEl) nowEl.textContent = (isEn ? 'Chapter ' : 'Глава ') + labelClean;
+        if (nowEl) nowEl.textContent = labelClean;
         if (readLink) readLink.href = `chapters/${chId}.html`;
         localStorage.setItem(lastChKey, chId);
 

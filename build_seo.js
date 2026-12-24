@@ -39,13 +39,21 @@ async function main() {
     const pdfVersion = Date.now();
 
     // Load Audiobook manifests (if built) so free chapters display exact MM:SS audio duration with zero CLS
-    const FREE_AUDIOBOOK_SET = new Set([
+    const FREE_AUDIOBOOK_SET_RU = new Set([
+        '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
+        '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
+        '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
+        '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
+        '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation'
+    ]);
+    const FREE_AUDIOBOOK_SET_EN = new Set([
         '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
         '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
         '44_attention_training', '47_meditation'
     ]);
+    function getFreeAudioSet(isEnPage) { return isEnPage ? FREE_AUDIOBOOK_SET_EN : FREE_AUDIOBOOK_SET_RU; }
     const audioDurMap = { ru: {}, en: {} };
     ['ru', 'en'].forEach(lg => {
         [
@@ -64,10 +72,12 @@ async function main() {
     const ENC_M4B_EN = '/SpRLUKrLDuzoEaz.teSHew3VNL9mGN9jr+gH7z4ymqeXahvAO8Ho0uTyflLm73Rv83i1rPwKY/JCypFVyZFEI9WULSgxUeHbXb9E0IFenLTf/fYPv42fOpNz5JXRUNbWr8B88qBSNIvitZHnb/rwUVdEXoinWLIbEkA=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
-        if (!FREE_AUDIOBOOK_SET.has(chapter.id)) return html;
+        const freeSet = getFreeAudioSet(isEnPage);
+        if (!freeSet.has(chapter.id)) return html;
         const lg = isEnPage ? 'en' : 'ru';
-        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=6` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=6`;
+        const audioRel = isEnPage ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=7` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=7`;
         const mmss = audioDurMap[lg][chapter.id] || '--:--';
+        const freeCount = freeSet.size;
         const playerCard = `
             <div class="ab-player" data-chapter-id="${chapter.id}" data-audio-src="${audioRel}" data-duration-mmss="${mmss}" data-chapter-title="${String(chapter.title).replace(/"/g, '&quot;')}">
                 <button type="button" class="ab-play-btn" aria-label="${isEnPage ? 'Play chapter audio' : 'Слушать главу'}">
@@ -79,7 +89,7 @@ async function main() {
                         <span class="ab-label">
                             <span class="ab-label-badge">${isEnPage ? 'Audiobook' : 'Аудиокнига'}</span>
                             <span>${isEnPage ? 'Listen to this chapter' : 'Слушать эту главу'}</span>
-                            <a href="audiobook.html" class="ab-all-link">${isEnPage ? 'All 17 chapters →' : 'Все 17 глав →'}</a>
+                            <a href="audiobook.html" class="ab-all-link">${isEnPage ? `All ${freeCount} chapters →` : `Все ${freeCount} глав →`}</a>
                         </span>
                         <span class="ab-time">00:00 / ${mmss}</span>
                     </div>
@@ -104,7 +114,7 @@ async function main() {
     function renderTocItemHTML(ch, chUrl, isActive, isEnToc) {
         const lg = isEnToc ? 'en' : 'ru';
         const isPaidAudio = !!ch.paid && !!audioDurMap[lg][ch.id];
-        const hasAudio = FREE_AUDIOBOOK_SET.has(ch.id) || isPaidAudio;
+        const hasAudio = getFreeAudioSet(isEnToc).has(ch.id) || isPaidAudio;
         const dur = audioDurMap[lg][ch.id] || '';
         const cleanTitle = String(ch.title || '').replace(/"/g, '&quot;');
         const tip = isEnToc
@@ -116,19 +126,60 @@ async function main() {
         return `<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}"><span class="toc-item-title">${ch.title}</span>${btn}</a>`;
     }
 
+    function buildArticlesHubHTML(isEnPage, chaptersList) {
+        const seoArticles = chaptersList.filter(c => c.hidden && c.id !== 'audiobook' && c.id !== 'articles' && c.id !== '52_dhi_hads_niigata_tests');
+        const cards = seoArticles.map(art => `
+            <a href="${art.id}.html" class="art-hub-card" data-search="${escAttr((art.title + ' ' + (art.description || '') + ' ' + (art.keywords || '')).toLowerCase())}">
+                <div class="art-hub-title">${art.title}</div>
+                <div class="art-hub-desc">${art.description || ''}</div>
+                <span class="art-hub-more">${isEnPage ? 'Read article →' : 'Читать статью →'}</span>
+            </a>`).join('\n');
+        return `
+            <h1>${isEnPage ? 'PPPD & Psychosomatics Articles' : 'Статьи о ПППГ и психосоматике'}</h1>
+            <p><em>${isEnPage
+                ? `${seoArticles.length} free clinical guides covering dizziness symptoms, psychosomatics, diagnostics, and recovery questions — curated separately from the core book chapters.`
+                : `${seoArticles.length} бесплатных разборов по симптомам, психосоматике, диагностике и частым вопросам о ПППГ — отдельно от основного оглавления книги.`}</em></p>
+            <div style="margin:18px 0 22px;">
+                <input type="search" id="art-hub-filter" placeholder="${isEnPage ? 'Filter articles by symptom or topic...' : 'Поиск по статьям (симптом, тема)...'}" style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:0.95rem;outline:none;">
+            </div>
+            <div class="art-hub-grid" id="art-hub-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:28px;">
+                ${cards}
+            </div>
+            <style>
+                .art-hub-card { display:flex; flex-direction:column; gap:8px; padding:16px 18px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); text-decoration:none !important; transition:border-color 0.2s, transform 0.2s; }
+                .art-hub-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+                .art-hub-title { font-weight:600; font-size:1rem; color:var(--text-primary); line-height:1.35; }
+                .art-hub-desc { font-size:0.86rem; color:var(--text-secondary); line-height:1.5; flex:1; }
+                .art-hub-more { font-size:0.84rem; color:var(--accent); font-weight:500; }
+            </style>
+            <script>
+            (function(){
+                var inp = document.getElementById('art-hub-filter');
+                if (!inp) return;
+                var cards = Array.prototype.slice.call(document.querySelectorAll('.art-hub-card'));
+                inp.addEventListener('input', function() {
+                    var q = (inp.value || '').trim().toLowerCase();
+                    cards.forEach(function(c) {
+                        c.style.display = (!q || (c.dataset.search || '').indexOf(q) !== -1) ? '' : 'none';
+                    });
+                });
+            })();
+            <\/script>`;
+    }
+
     function buildAudiobookStudioHTML(isEnPage, chaptersList) {
         const lg = isEnPage ? 'en' : 'ru';
-        const freeList = chaptersList.filter(c => !c.hidden && FREE_AUDIOBOOK_SET.has(c.id));
+        const freeSet = getFreeAudioSet(isEnPage);
+        const freeList = chaptersList.filter(c => !c.hidden && freeSet.has(c.id));
         const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/';
-        const totalDurText = isEnPage ? '17 chapters · 4h 13m' : '17 глав · 3 ч 57 мин';
+        const totalDurText = isEnPage ? `${freeList.length} chapters · 3h 57m` : `${freeList.length} глав · 3 ч 57 мин`;
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
 
         let lastMod = '__INIT__';
         const tracksHTML = freeList.map((ch, idx) => {
-            const numStr = String(idx + 1).padStart(2, '0');
             const dur = audioDurMap[lg][ch.id] || '--:--';
             const modLabel = ch.module || (isEnPage ? 'Introduction' : 'Вступление');
             let groupHeader = '';
@@ -138,14 +189,14 @@ async function main() {
             }
             const safeTitle = String(ch.title).replace(/"/g, '&quot;');
             return `${groupHeader}
-                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=6" data-dur="${dur}">
+                <div class="ab-track${idx === 0 ? ' is-selected' : ''}" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-src="${audioBase}${ch.id}.mp3?v=7" data-dur="${dur}">
                     <span class="ab-track-idx">
-                        <span class="ab-trk-num">${numStr}</span>
+                        <span class="ab-trk-num">•</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                         <svg class="ab-trk-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
                     </span>
                     <div class="ab-track-info">
-                        <span class="ab-track-title">${idx + 1}. ${ch.title}</span>
+                        <span class="ab-track-title">${ch.title}</span>
                         <span class="ab-track-sub" data-default-sub="${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}">${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}</span>
                     </div>
                     <div class="ab-track-right">
@@ -159,22 +210,22 @@ async function main() {
         if (paidList.length > 0) {
             let lastPaidMod = '__INIT__';
             const baseIdx = freeList.length;
+            const fullCount = freeList.length + paidList.length;
             paidTracksHTML = `<div id="ab-unlock-bar" class="ab-howto-note" style="margin:18px 0 8px;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--border);background:var(--bg-card);padding:14px 16px;border-radius:10px;">
                 <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-primary);">
                     <span>🔒</span>
                     <span>${isEnPage
-                        ? 'Chapters 17–49 (+7h 28m) & full 49-chapter M4B audiobook (11h 26m) unlock with your access key:'
-                        : 'Главы 17–49 (+6 ч 52 мин) и полная 49-главная аудиокнига M4B (10 ч 33 мин) открываются ключом доступа:'}</span>
+                        ? 'Modules 2–4 (+7h 28m) & full M4B audiobook (11h 26m) unlock with your access key:'
+                        : 'Модули 2–4 (+6 ч 52 мин) и полная аудиокнига M4B (10 ч 50 мин) открываются ключом доступа:'}</span>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}" style="flex:1;min-width:180px;">
-                    <button type="button" id="ab-unlock-btn" class="paywall-btn-compact">${isEnPage ? 'Unlock All 49 Chapters →' : 'Открыть все 49 глав →'}</button>
+                    <button type="button" id="ab-unlock-btn" class="paywall-btn-compact">${isEnPage ? `Unlock All ${fullCount} Chapters →` : `Открыть все ${fullCount} глав →`}</button>
                 </div>
                 <div id="ab-unlock-err" style="display:none;color:#ff6b6b;font-size:0.82rem;"></div>
             </div>
             <div id="ab-paid-tracks" style="display:none;">` + paidList.map((ch, pIdx) => {
                 const idx = baseIdx + pIdx;
-                const numStr = String(idx + 1).padStart(2, '0');
                 const dur = audioDurMap[lg][ch.id] || '--:--';
                 const modLabel = ch.module || (isEnPage ? 'Full Access' : 'Полный доступ');
                 let groupHeader = '';
@@ -186,12 +237,12 @@ async function main() {
                 return `${groupHeader}
                 <div class="ab-track" role="button" tabindex="0" data-idx="${idx}" data-ch-id="${ch.id}" data-title="${safeTitle}" data-enc-src="https://${isEnPage ? 'audio-en' : 'audio-ru'}.pppd.tech/${lg}/${ch.id}.bin" data-paid="1" data-dur="${dur}">
                     <span class="ab-track-idx">
-                        <span class="ab-trk-num">${numStr}</span>
+                        <span class="ab-trk-num">•</span>
                         <svg class="ab-trk-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                         <svg class="ab-trk-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
                     </span>
                     <div class="ab-track-info">
-                        <span class="ab-track-title">${idx + 1}. ${ch.title}</span>
+                        <span class="ab-track-title">${ch.title}</span>
                         <span class="ab-track-sub" data-default-sub="${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}">${isEnPage ? 'Click to play' : 'Нажми, чтобы слушать'}</span>
                     </div>
                     <div class="ab-track-right">
@@ -205,8 +256,8 @@ async function main() {
         return `
             <h1>${isEnPage ? '“Point of Support” — Free Audiobook' : 'Аудиокнига «Точка Опоры»'}</h1>
             <p><em>${isEnPage
-                ? 'All 16 free foundational chapters narrated in studio quality (3 hours 57 minutes). Auto-advances across chapters and remembers where you left off.'
-                : 'Все 16 бесплатных глав книги в студийной озвучке (3 часа 40 минут). Главы переключаются автоматически, позиция прослушивания запоминается.'}</em></p>
+                ? `All ${freeList.length} free foundational chapters narrated in studio quality (3 hours 57 minutes). Auto-advances across chapters and remembers where you left off.`
+                : `Все ${freeList.length} бесплатных глав книги в студийной озвучке (3 часа 57 минут). Главы переключаются автоматически, позиция прослушивания запоминается.`}</em></p>
 
             <div class="ab-studio" id="ab-studio">
                 <div class="ab-hero">
@@ -216,11 +267,11 @@ async function main() {
                             <span class="ab-label-badge">${isEnPage ? 'Free Stream' : 'Бесплатно онлайн'}</span>
                             <span class="ab-hub-meta">${totalDurText}</span>
                         </div>
-                        <h2 class="ab-hero-now-title" id="ab-st-title">1. ${firstCh.title}</h2>
+                        <h2 class="ab-hero-now-title" id="ab-st-title">${firstCh.title}</h2>
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
-                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=6" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
-                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (49 ch, M4B)' : 'Скачать всю книгу (49 глав, M4B)'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=7" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (M4B)' : 'Скачать всю книгу (M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
                             <button type="button" id="ab-st-play" class="ab-hero-play-pill">
@@ -437,15 +488,6 @@ async function main() {
             seoTitle: 'Можно ли вылечить ПППГ самому и проходит ли оно само | Точка Опоры',
             description: 'Можно ли вылечить ПППГ самостоятельно без врачей и проходит ли оно само. Сроки восстановления, обратимость и пошаговый протокол домашней реабилитации.',
             keywords: 'пппг можно ли самому вылечится, как избавиться от пппг, может ли пппг пройти само, можно ли вылечить пппг без врача, пппг это излечимо, как жить с пппг',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
-            id: '49_pppg_lying_down_rocking',
-            title: 'ПППГ лежа: качает как на волнах',
-            seoTitle: 'ПППГ лежа — почему качает как на волнах в кровати перед сном | Точка Опоры',
-            description: 'Почему при ПППГ качает лежа в кровати как на волнах или матрасе. Нейрофизиология сенсорного шума в темноте, тревожное сканирование и техники заземления.',
-            keywords: 'пппг лежа, пппг лежа качает как на волнах, пппг лежа даже качает, качает в кровати перед сном, головокружение лежа',
             module: 'Модуль 0: База',
             hidden: true,
         },
@@ -848,6 +890,14 @@ async function main() {
             module: 'Модуль 1: Тело',
         },
         {
+            id: '49_pppg_lying_down_rocking',
+            title: 'ПППГ лёжа: почему качает в кровати',
+            seoTitle: 'ПППГ лёжа — почему качает в кровати как на волнах и что делать | Точка Опоры',
+            description: 'Почему при ПППГ возникает головокружение лёжа и качает в кровати с закрытыми глазами. Механика трёх датчиков, отличие от ДППГ, 5 шагов протокола «Якорь в кровати» и когда уходят ночные волны.',
+            keywords: 'пппг лёжа, пппг лежа качает как на волнах, головокружение лежа с закрытыми глазами, качает в кровати перед сном, ощущение проваливания перед сном, отличие пппг от дппг лежа',
+            module: 'Модуль 1: Тело',
+        },
+        {
             id: '44_attention_training',
             title: 'Фокус внимания при тревоге',
             seoTitle: 'Фокус внимания и концентрация при тревоге и ПППГ — 7 техник без эзотерики | Точка Опоры',
@@ -1163,10 +1213,19 @@ async function main() {
         },
         {
             id: 'audiobook',
-            title: 'Аудиокнига «Точка Опоры» (17 глав)',
-            seoTitle: 'Аудиокнига ПППГ «Точка Опоры» — слушать 17 глав бесплатно онлайн',
-            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: 17 базовых глав (3 часа 57 минут) о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
+            title: 'Аудиокнига «Точка Опоры»',
+            seoTitle: 'Аудиокнига ПППГ «Точка Опоры» — слушать бесплатно онлайн',
+            description: 'Слушать аудиокнигу «Точка Опоры» бесплатно онлайн: базовые главы в студийной озвучке о выходе из ПППГ, шаткости, невроза и психосоматики с удобным плейлистом.',
             keywords: 'аудиокнига ПППГ, слушать книгу Точка Опоры, аудиокнига психосоматика, аудиокнига невроз и головокружение, ПППГ слушать онлайн',
+            module: 'Модуль 0: База',
+            hidden: true,
+        },
+        {
+            id: 'articles',
+            title: 'Статьи о ПППГ и психосоматике',
+            seoTitle: 'Статьи о ПППГ, головокружении и психосоматике — База знаний | Точка Опоры',
+            description: 'Полная база бесплатных статей о ПППГ, психосоматике, симптомах невроза, диагностике и восстановлении нервной системы.',
+            keywords: 'статьи ПППГ, база знаний ПППГ, психосоматика статьи, головокружение от нервов статьи, ВСД невроз разбор',
             module: 'Модуль 0: База',
             hidden: true,
         }
@@ -2061,10 +2120,19 @@ async function main() {
         },
         {
             id: 'audiobook',
-            title: 'Free Audiobook (17 Chapters)',
-            seoTitle: 'PPPD Audiobook “Point of Support” — Stream 16 Free Chapters Online',
-            description: 'Stream the free 17-chapter “Point of Support” PPPD recovery audiobook online (4 hours 13 minutes). Evidence-based guide to overcoming chronic dizziness and anxiety.',
+            title: 'Free Audiobook',
+            seoTitle: 'PPPD Audiobook “Point of Support” — Stream Free Chapters Online',
+            description: 'Stream the free “Point of Support” PPPD recovery audiobook online (3 hours 57 minutes). Evidence-based guide to overcoming chronic dizziness and anxiety.',
             keywords: 'PPPD audiobook, Point of Support audiobook, chronic dizziness audiobook free, psychosomatic recovery audio, vestibular rehab audiobook',
+            module: 'Module 0: Foundation',
+            hidden: true,
+        },
+        {
+            id: 'articles',
+            title: 'PPPD & Psychosomatics Articles',
+            seoTitle: 'PPPD & Psychosomatic Dizziness Articles — Knowledge Base | Point of Support',
+            description: 'Complete library of free evidence-based articles covering PPPD symptoms, psychosomatic signs, diagnostics, and recovery answers.',
+            keywords: 'PPPD articles, dizziness guides, psychosomatic symptoms library, chronic unsteadiness FAQ',
             module: 'Module 0: Foundation',
             hidden: true,
         }
@@ -2460,7 +2528,7 @@ async function main() {
                         <div class="article-offer-eyebrow">${isEn ? 'YOUR BASELINE SCORECARD (POINT A)' : 'СВОДНАЯ КАРТА РЕЗУЛЬТАТОВ («ТОЧКА А»)'}</div>
                         <h3>${isEn ? 'Combined Diagnostic Profile' : 'Все твои показатели в одном месте'}</h3>
                         <p class="pppd-quiz-legend">${isEn
-                            ? 'Your scores save automatically in your browser and sync with the 90-Day Tracker in Chapter 3.'
+                            ? 'Your scores save automatically in your browser and sync with the 90-Day Tracker.'
                             : 'Результаты автоматически сохраняются в твоём браузере и синхронизируются с 90-дневным трекером в Главе 3.'}</p>
                     </div>
                     <button type="button" class="diag-reset-btn" data-reset="all">${isEn ? 'Reset All' : 'Сбросить всё'}</button>
@@ -2487,7 +2555,7 @@ async function main() {
 
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:20px;">
                     <button type="button" id="copy-scores-btn" class="paywall-tier-btn secondary">${isEn ? '📋 Copy My Scores to Notes' : '📋 Скопировать мои баллы в заметки'}</button>
-                    <a href="03_baseline_tests.html#point-a-tracker" class="paywall-tier-btn secondary">${isEn ? '📈 Open 90-Day Tracker & Stress Audit →' : '📈 Открыть 90-дневный трекер (Глава 3) →'}</a>
+                    <a href="03_baseline_tests.html#point-a-tracker" class="paywall-tier-btn secondary">${isEn ? '📈 Open 90-Day Tracker & Stress Audit →' : '📈 Открыть 90-дневный трекер →'}</a>
                 </div>
 
                 ${isEn ? `
@@ -2501,7 +2569,7 @@ async function main() {
                                 <span class="paywall-tier-old">$149</span>
                             </div>
                             <div class="paywall-tier-note">✓ Until Dec 31 (Jan 1: $149) · All 49 chapters + PDF + M4B</div>
-                            <p class="paywall-tier-desc">Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF and the complete 50-chapter studio audiobook (online + M4B).</p>
+                            <p class="paywall-tier-desc">Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF and the complete studio audiobook (online + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${cLinks.bookBtnLabel}</a>
@@ -2520,8 +2588,8 @@ async function main() {
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · 49 глав + PDF + 10.5 ч аудио</div>
-                            <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига всех 49 глав (онлайн + M4B).</p>
+                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · ${CHAPTERS_RU.filter(c => !c.hidden).length} глав + PDF + 10.8 ч аудио</div>
+                            <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига всех ${CHAPTERS_RU.filter(c => !c.hidden).length} глав (онлайн + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать книгу за 5 000 ₽ до НГ →</a>
@@ -3172,7 +3240,7 @@ async function main() {
                 <a href="#article-offer" class="mid-article-promo-btn">Unlock Full Book ($99) →</a>
                </div>\n`
             : `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">🎄 <strong>До 31 декабря — 5 000 ₽ вместо <s>7 500 ₽</s>:</strong> с 1 января плановое повышение цены. Забери все 49 глав книги «Точка Опоры» + актуальный PDF и таблицы экспозиции навсегда (дешевле одного приёма невролога).</div>
+                <div class="mid-article-promo-text">🎄 <strong>До 31 декабря — 5 000 ₽ вместо <s>7 500 ₽</s>:</strong> с 1 января плановое повышение цены. Забери все ${CHAPTERS_RU.filter(c => !c.hidden).length} глав книги «Точка Опоры» + актуальный PDF и таблицы экспозиции навсегда (дешевле одного приёма невролога).</div>
                 <a href="#article-offer" class="mid-article-promo-btn">Забрать за 5 000 ₽ до НГ →</a>
                </div>\n`;
         return html.slice(0, targetIdx) + box + html.slice(targetIdx);
@@ -3241,7 +3309,7 @@ async function main() {
                             <span class="paywall-tier-old">7 500 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11 ч аудио (M4B)</div>
-                        <p class="paywall-tier-desc">Все 49 глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех 49 глав (слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
+                        <p class="paywall-tier-desc">Все ${CHAPTERS_RU.filter(c => !c.hidden).length} глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех ${CHAPTERS_RU.filter(c => !c.hidden).length} глав (слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (Telegram) →</a>
@@ -3283,10 +3351,33 @@ async function main() {
         return teaser || rawMd;
     }
 
+    function extractFaqItems(rawMd) {
+        const norm = String(rawMd || '').replace(/\r\n/g, '\n');
+        const m = norm.match(/(?:^|\n)##\s+(?:Частые вопросы|Frequently Asked Questions|FAQ)[^\n]*\n([\s\S]*?)(?=\n##\s+|$)/i);
+        if (!m) return [];
+        const section = m[1];
+        const parts = section.split(/(?:^|\n)###\s+/).slice(1);
+        const items = [];
+        parts.forEach(p => {
+            const lines = p.trim().split('\n');
+            const q = (lines[0] || '').trim();
+            const a = lines.slice(1).join(' ')
+                .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+                .replace(/\*\*|__|`/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (q && a) items.push({ q, a });
+        });
+        return items;
+    }
+
     // Helper to build HTML page
-    function buildHTML(chapter, bodyContent, lang, isIndex = false) {
+    function buildHTML(chapter, bodyContent, lang, isIndex = false, faqItems = []) {
         const isEn = lang === 'en';
         const chaptersList = isEn ? CHAPTERS_EN : CHAPTERS_RU;
+        const visibleBookCount = chaptersList.filter(c => !c.hidden).length;
+        const freeAudioCount = getFreeAudioSet(isEn).size;
+        const articlesCount = chaptersList.filter(c => c.hidden && c.id !== 'audiobook' && c.id !== 'articles' && c.id !== '52_dhi_hads_niigata_tests').length;
         const currentLangPrefix = isEn ? '/en' : '';
         const otherLangPrefix = isEn ? '' : '/en';
 
@@ -3383,7 +3474,16 @@ async function main() {
                         { "@type": "ListItem", "position": 1, "name": isEn ? "Point of Support" : "Точка Опоры", "item": isEn ? `${SITE_URL}/en/` : `${SITE_URL}/` },
                         ...(isIndex ? [] : [{ "@type": "ListItem", "position": 2, "name": chapter.title, "item": pageUrl }]),
                     ]
-                }
+                },
+                ...(faqItems && faqItems.length > 0 ? [{
+                    "@type": "FAQPage",
+                    "@id": `${pageUrl}#faq`,
+                    "mainEntity": faqItems.map(it => ({
+                        "@type": "Question",
+                        "name": it.q,
+                        "acceptedAnswer": { "@type": "Answer", "text": it.a }
+                    }))
+                }] : [])
             ]
         });
 
@@ -3555,22 +3655,29 @@ async function main() {
                 </span>
                 <span class="sidebar-tests-badge">${isEn ? '3 scales' : '3 шкалы'}</span>
             </a>
-            <a href="${isIndex ? 'chapters/audiobook.html' : 'audiobook.html'}" class="sidebar-tests-btn sidebar-audio-btn${chapter.id === 'audiobook' ? ' active' : ''}" title="${isEn ? 'Open 17-Chapter Free Audiobook Playlist' : 'Открыть плеер и список всех 17 глав аудиокниги'}">
+            <a href="${isIndex ? 'chapters/audiobook.html' : 'audiobook.html'}" class="sidebar-tests-btn sidebar-audio-btn${chapter.id === 'audiobook' ? ' active' : ''}" title="${isEn ? `Open ${freeAudioCount}-Chapter Free Audiobook Playlist` : `Открыть плеер и список всех ${freeAudioCount} бесплатных глав аудиокниги`}">
                 <span class="sidebar-tests-left">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                     <span>${isEn ? 'Free Audiobook' : 'Аудиокнига'}</span>
                 </span>
-                <span class="sidebar-tests-badge">${isEn ? '17 ch' : '17 глав'}</span>
+                <span class="sidebar-tests-badge">${isEn ? `${freeAudioCount} ch` : `${freeAudioCount} глав`}</span>
+            </a>
+            <a href="${isIndex ? 'chapters/articles.html' : 'articles.html'}" class="sidebar-tests-btn${chapter.id === 'articles' ? ' active' : ''}" title="${isEn ? 'Browse all PPPD & psychosomatics articles' : 'Открыть все статьи о ПППГ и психосоматике'}">
+                <span class="sidebar-tests-left">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>${isEn ? 'Articles' : 'Статьи'}</span>
+                </span>
+                <span class="sidebar-tests-badge">${articlesCount}</span>
             </a>
         </div>
         <nav id="toc" class="toc" aria-label="${isEn ? 'Table of Contents' : 'Оглавление'}">
             ${tocHTML}
         </nav>
         <div class="sidebar-footer">
-            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : '#article-offer'}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : 'Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (все 49 глав + PDF)'}">
+            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : '#article-offer'}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : `Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (все ${visibleBookCount} глав + PDF)`}">
                 <span class="sidebar-buy-book-left">
                     <span>🎄</span>
-                    <span>${isEn ? 'Full Book (50 ch)' : 'Полная книга'}</span>
+                    <span>${isEn ? `Full Book (${visibleBookCount} ch)` : 'Полная книга'}</span>
                 </span>
                 <span class="sidebar-buy-book-price">${isEn ? '$99' : '5 000 ₽'} <span class="sidebar-buy-book-old">${isEn ? '$149' : '7 500'}</span></span>
             </a>
@@ -3748,14 +3855,14 @@ async function main() {
             if (offerBox) offerBox.style.display = 'none';
             document.querySelectorAll('.mid-article-promo').forEach(function(el) { el.style.display = 'none'; });
             var abBadge = document.querySelector('.sidebar-audio-btn .sidebar-tests-badge');
-            if (abBadge) abBadge.textContent = '${isEn ? '49 ch' : '49 глав'}';
+            if (abBadge) abBadge.textContent = '${isEn ? `${visibleBookCount} ch` : `${visibleBookCount} глав`}';
             var abBtn = document.querySelector('.sidebar-audio-btn');
             if (abBtn) {
-                abBtn.title = '${isEn ? 'Open Full 49-Chapter Audiobook Playlist' : 'Открыть плеер и список всех 49 глав аудиокниги'}';
+                abBtn.title = '${isEn ? `Open Full ${visibleBookCount}-Chapter Audiobook Playlist` : `Открыть плеер и список всех ${visibleBookCount} глав аудиокниги`}';
                 var abLbl = abBtn.querySelector('.sidebar-tests-left span');
                 if (abLbl && ${isEn ? 'true' : 'false'}) abLbl.textContent = 'Full Audiobook';
             }
-            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = '${isEn ? 'All 49 chapters →' : 'Все 49 глав →'}'; });
+            document.querySelectorAll('.ab-all-link').forEach(function(el) { el.textContent = '${isEn ? `All ${visibleBookCount} chapters →` : `Все ${visibleBookCount} глав →`}'; });
         }
         window.__revealStaticLicensedUI = revealStaticLicensedUI;
         window.__triggerFullBookPdfDownload = function(keyOverride) {
@@ -3829,7 +3936,7 @@ async function main() {
             { src: ORIGIN_ABS + '${isEn ? '/cover_en.png?v=2' : '/cover.png?v=2'}', sizes: '1024x1024', type: 'image/png' }
         ];
         var BASE_DOC_TITLE = document.title;
-        var FREE_ORDER = ['00_introduction','41_psychosomatics','01_what_is_pppg','02_medical_checkup','03_baseline_tests','57_secondary_gains','61_fear_of_death_insanity','04_muscle_armor','05_relaxation','06_vestibular','06b_biofeedback','07_neurophysiology_basics','08_visual_dependence','26_sleep','44_attention_training','47_meditation'];
+        var FREE_ORDER = ${JSON.stringify(Array.from(getFreeAudioSet(isEn)))};
         var SPEEDS = [1, 1.25, 1.5, 1.75, 2];
         var isTgBrowser = /Telegram/i.test(navigator.userAgent || '') || (typeof window.TelegramWebviewProxy !== 'undefined');
         var tgTipEl = document.getElementById('ab-tg-tip');
@@ -4016,7 +4123,7 @@ async function main() {
                         '<span class="ab-label">' +
                             '<span class="ab-label-badge">${isEn ? 'Audiobook' : 'Аудиокнига'}</span>' +
                             '<span>${isEn ? 'Listen to this chapter' : 'Слушать эту главу'}</span>' +
-                            '<a href="audiobook.html" class="ab-all-link">${isEn ? 'All 49 chapters →' : 'Все 49 глав →'}</a>' +
+                            '<a href="audiobook.html" class="ab-all-link">${isEn ? `All ${visibleBookCount} chapters →` : `Все ${visibleBookCount} глав →`}</a>' +
                         '</span>' +
                         '<span class="ab-time">00:00 / ' + preDur + '</span>' +
                     '</div>' +
@@ -4324,7 +4431,7 @@ async function main() {
                 var seq = ++stLoadingSeq;
                 var row = rows[idx];
                 var cid = row.dataset.chId;
-                stTitle.textContent = (idx + 1) + '. ' + row.dataset.title;
+                stTitle.textContent = row.dataset.title;
                 stRead.href = cid + '.html';
                 localStorage.setItem(lastChKey, cid);
                 stSpdVal = getSavedSpd();
@@ -4506,18 +4613,18 @@ async function main() {
                 var badgeEl = studioEl.querySelector('.ab-label-badge');
                 if (badgeEl) badgeEl.textContent = '${isEn ? 'Full Audiobook' : 'Полная аудиокнига'}';
                 var metaEl = studioEl.querySelector('.ab-hub-meta');
-                if (metaEl) metaEl.textContent = '${isEn ? '49 chapters · 11h 26m' : '49 глав · 10 ч 33 мин'}';
+                if (metaEl) metaEl.textContent = '${isEn ? `${visibleBookCount} chapters · 11h 26m` : `${visibleBookCount} глав · 10 ч 50 мин`}';
                 var m4bBtn = document.getElementById('ab-st-m4b');
                 if (m4bBtn) { m4bBtn.href = m4bUrl; m4bBtn.style.display = ''; }
                 var leadEm = studioEl.previousElementSibling && studioEl.previousElementSibling.querySelector ? studioEl.previousElementSibling.querySelector('em') : null;
-                if (leadEm) leadEm.textContent = '${isEn ? 'All 49 chapters narrated in studio quality (11 hours 26 minutes). Auto-advances across chapters and remembers where you left off.' : 'Все 49 глав книги в студийной озвучке (10 часов 33 минуты). Главы переключаются автоматически, позиция прослушивания запоминается.'}';
+                if (leadEm) leadEm.textContent = '${isEn ? `All ${visibleBookCount} chapters narrated in studio quality (11 hours 26 minutes). Auto-advances across chapters and remembers where you left off.` : `Все ${visibleBookCount} глав книги в студийной озвучке (10 часов 50 минут). Главы переключаются автоматически, позиция прослушивания запоминается.`}';
                 var h1El = document.querySelector('.chapter h1');
-                if (h1El && ${isEn ? 'true' : 'false'}) h1El.textContent = '“Point of Support” — Full Audiobook (49 Chapters)';
+                if (h1El && ${isEn ? 'true' : 'false'}) h1El.textContent = '“Point of Support” — Full Audiobook';
                 if (window.__revealStaticLicensedUI) window.__revealStaticLicensedUI();
                 refreshTrackBadges();
                 if (initCh) {
                     rows.forEach(function(r, i) {
-                        if (r.dataset.chId === initCh && i >= 16) selectTrack(i, !!urlPlay);
+                        if (r.dataset.chId === initCh && i >= ${freeAudioCount}) selectTrack(i, !!urlPlay);
                     });
                 }
             }
@@ -4715,7 +4822,7 @@ async function main() {
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
             var dkAll = dockEl.querySelector('.ab-dk-all');
-            if (dkAll) dkAll.textContent = '☰ ' + (licKey ? '49' : '16');
+            if (dkAll) dkAll.textContent = '☰ ' + (licKey ? '${visibleBookCount}' : '${freeAudioCount}');
             if (isPaidTrack && licKey) {
                 var encUrl = 'https://${isEn ? 'audio-en' : 'audio-ru'}.pppd.tech/' + LG + '/' + targetChId + '.bin';
                 dockEl.querySelector('.ab-dk-time').textContent = '${isEn ? 'Loading...' : 'Загрузка...'}';
@@ -4731,7 +4838,7 @@ async function main() {
                 });
                 return;
             }
-            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=6';
+            dockAudio.src = AUDIO_BASE + targetChId + '.mp3?v=7';
             dockAudio.playbackRate = getSavedSpd();
             dockAudio.play().catch(function(){});
         }
@@ -4968,6 +5075,8 @@ async function main() {
 
     // ── Generate Russian Chapter Pages ──
     console.log('Generating RU static chapter pages...');
+    const visibleBookCountRu = CHAPTERS_RU.filter(c => !c.hidden).length;
+    const visibleBookCountEn = CHAPTERS_EN.filter(c => !c.hidden).length;
     CHAPTERS_RU.forEach(chapter => {
         let htmlContent;
         if (chapter.paid) {
@@ -4995,16 +5104,16 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
-                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые 16 глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем 49 главам, PDF-версии и полной 10.5-часовой студийной аудиокниге (онлайн + M4B).</p>
+                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые ${FREE_AUDIOBOOK_SET_RU.size} глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu} главам, PDF-версии и полной 10.8-часовой студийной аудиокниге (онлайн + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>49 глав книги (Модули 0–4)</span>
+                            <span>${visibleBookCountRu} глав книги (Модули 0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Полная аудиокнига (49 глав, ~10.5 ч + M4B)</span>
+                            <span>Полная аудиокнига (${visibleBookCountRu} глав, ~10.8 ч + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -5031,8 +5140,8 @@ async function main() {
                                     <span class="paywall-tier-price">5 000 ₽</span>
                                     <span class="paywall-tier-old">7 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.5 ч аудио</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем 49 главам, актуальному PDF и полной 10.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 10.8 ч аудио</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu} главам, актуальному PDF и полной 10.8-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -5051,7 +5160,7 @@ async function main() {
                                     <span class="paywall-tier-old">14 900 ₽</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 11-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 10.8-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
@@ -5181,10 +5290,13 @@ async function main() {
             <\/script>`;
         } else if (chapter.id === 'audiobook') {
             htmlContent = buildAudiobookStudioHTML(false, CHAPTERS_RU) + buildFreeArticleOfferHTML(chapter, false);
+        } else if (chapter.id === 'articles') {
+            htmlContent = buildArticlesHubHTML(false, CHAPTERS_RU) + buildFreeArticleOfferHTML(chapter, false);
         } else {
             const srcPath = path.join(SRC_RU_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
                 const md = fs.readFileSync(srcPath, 'utf8');
+                chapter._faqItems = extractFaqItems(md);
                 htmlContent = injectMidArticlePromoHTML(injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, false), chapter, false);
                 if (chapter.id === '52_dhi_hads_niigata_tests') {
                     htmlContent = injectClinicalTestsSuite(htmlContent, false);
@@ -5197,7 +5309,7 @@ async function main() {
             }
         }
 
-        const fullHTML = buildHTML(chapter, htmlContent, 'ru', false);
+        const fullHTML = buildHTML(chapter, htmlContent, 'ru', false, chapter._faqItems || []);
         fs.writeFileSync(path.join(DOCS_DIR, 'chapters', `${chapter.id}.html`), fullHTML, 'utf8');
     });
 
@@ -5233,16 +5345,16 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
-                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first 16 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters, the always-updated full PDF edition, and the complete 11.4-hour studio audiobook (49 chapters + M4B).</p>
+                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first ${FREE_AUDIOBOOK_SET_EN.size} foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${visibleBookCountEn} online chapters, the always-updated full PDF edition, and the complete 11.4-hour studio audiobook (${visibleBookCountEn} chapters + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>50 Self-Help Chapters (Modules 0–4)</span>
+                            <span>${visibleBookCountEn} Self-Help Chapters (Modules 0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Complete 11.7h Audiobook (50 ch + M4B)</span>
+                            <span>Complete 11.4h Audiobook (${visibleBookCountEn} ch + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -5265,13 +5377,13 @@ async function main() {
                         <div class="paywall-tier featured">
                             <div>
                                 <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
-                                <div class="paywall-tier-name">Full Book + Live PDF + 11.7h Audiobook</div>
+                                <div class="paywall-tier-name">Full Book + Live PDF + 11.4h Audiobook</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
                                     <span class="paywall-tier-old">$149</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
-                                <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device, download every updated PDF edition, and listen to the complete 11.4-hour studio audiobook (screen-off playback + M4B download).</p>
+                                <p class="paywall-tier-desc">Personal access key to unlock all ${visibleBookCountEn} chapters online on any device, download every updated PDF edition, and listen to the complete 11.4-hour studio audiobook (screen-off playback + M4B download).</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -5414,10 +5526,13 @@ async function main() {
             <\/script>`;
         } else if (chapter.id === 'audiobook') {
             htmlContent = buildAudiobookStudioHTML(true, CHAPTERS_EN) + buildFreeArticleOfferHTML(chapter, true);
+        } else if (chapter.id === 'articles') {
+            htmlContent = buildArticlesHubHTML(true, CHAPTERS_EN) + buildFreeArticleOfferHTML(chapter, true);
         } else {
             const srcPath = path.join(SRC_EN_DIR, `${chapter.id}.md`);
             if (fs.existsSync(srcPath)) {
                 const md = fs.readFileSync(srcPath, 'utf8');
+                chapter._faqItems = extractFaqItems(md);
                 htmlContent = injectMidArticlePromoHTML(injectAudiobookPlayerHTML(wrapTables(marked.parse(md)), chapter, true), chapter, true);
                 if (chapter.id === '52_dhi_hads_niigata_tests') {
                     htmlContent = injectClinicalTestsSuite(htmlContent, true);
@@ -5430,7 +5545,7 @@ async function main() {
             }
         }
 
-        const fullHTML = buildHTML(chapter, htmlContent, 'en', false);
+        const fullHTML = buildHTML(chapter, htmlContent, 'en', false, chapter._faqItems || []);
         fs.writeFileSync(path.join(EN_CHAPTERS_DOCS, `${chapter.id}.html`), fullHTML, 'utf8');
     });
 
