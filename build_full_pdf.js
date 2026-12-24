@@ -87,6 +87,7 @@ async function buildPDFForLang(lang) {
         { id: '07_neurophysiology_basics', num: '7', title: 'Neurophysiology: Factory Settings', module: 'Module 1: The Body' },
         { id: '08_visual_dependence', num: '8', title: 'Visual Dependence', module: 'Module 1: The Body' },
         { id: '26_sleep', num: '9', title: 'Sleep and PPPD', module: 'Module 1: The Body' },
+        { id: '49_pppg_lying_down_rocking', num: '9a', title: 'PPPD Lying Down: Why Your Bed Feels Like It\'s Rocking on Waves', module: 'Module 1: The Body' },
         { id: '44_attention_training', num: '9b', title: 'Attentional Focus Training', module: 'Module 1: The Body' },
         { id: '47_meditation', num: '9c', title: 'Meditation & Vagal Protocols', module: 'Module 1: The Body' },
         { id: '09_adrenaline_loop', num: '10', title: 'The Adrenaline Loop', module: 'Module 2: The Battery' },

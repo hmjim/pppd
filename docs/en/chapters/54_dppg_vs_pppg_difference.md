@@ -57,11 +57,12 @@ From here, it's about treating PPPD:
 3. **Releasing the [muscle armor](04_muscle_armor.html)** — unlocking the neck and shoulders
 4. **Working on anxiety** — [metacognitive therapy](15_metacognition.html), stopping [body scanning](10_cas_trap.html)
 
-The full step-by-step system is in the book "[Point of Support](../)" — written by someone whose PPPD started right after BPPV, and who made a complete recovery. 49 chapters. The first 16 are free.
+The full step-by-step system is in the book "[Point of Support](../)" — written by someone whose PPPD started right after BPPV, and who made a complete recovery. 50 chapters. The first 17 are free.
 
 ---
 
 ### See also:
+- [PPPD Lying Down: Why Your Bed Feels Like It's Rocking on Waves (vs. BPPV)](49_pppg_lying_down_rocking.html)
 - [PPPD Symptoms — The Complete Checklist](36_pppg_symptoms.html)
 - [PPPD — What It Actually Is, in Plain English](39_pppg_what_is.html)
 - [PPPD After COVID: Why the Dizziness Won't Go Away After COVID-19](73_pppd_after_covid.html)

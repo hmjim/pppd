@@ -154,3 +154,5 @@ Run a simple two-week sleep log. Fill it out every morning over water or breakfa
 > **4. Morning Boot-Up Protocol.** During your first hour awake: (1) spend 5 minutes gently stretching your neck and upper traps, (2) drink a full glass of water, and (3) step out onto a balcony, porch, or bright window for natural daylight (sunlight shuts off residual melatonin and speeds up your brain's boot sequence). Keep your phone untouched for the first 30 minutes.
 
 > **5. Paradoxical Intention.** Tonight, lie down and tell yourself: *"I'm not going to try to sleep. I'm just going to rest here with my eyes closed and listen to my breathing. If I drift off, great. If I don't, that's fine too—my body is still resting."* Jot down what happens in the morning.
+
+> **If your bed itself feels like it's rocking in the dark:** if your biggest issue at bedtime isn't racing thoughts but the sensation of waves, swaying on a boat, or sinking through the mattress with your eyes closed, move straight to the next chapter, [PPPD Lying Down: Why Your Bed Feels Like It's Rocking on Waves](49_pppg_lying_down_rocking.html), for the step-by-step "Bed Anchor" protocol.

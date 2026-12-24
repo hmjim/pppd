@@ -1825,7 +1825,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/audiobook.html"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://pppd.tech/en/chapters/audiobook.html</loc>
@@ -1834,7 +1834,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/audiobook.html"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://pppd.tech/chapters/articles.html</loc>
@@ -1843,7 +1843,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/articles.html"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://pppd.tech/en/chapters/articles.html</loc>
@@ -1852,6 +1852,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/articles.html"/>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.85</priority>
   </url>
 </urlset>

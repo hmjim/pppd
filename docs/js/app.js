@@ -71,6 +71,7 @@ const CHAPTERS_EN = [
     { id: '07_neurophysiology_basics', title: 'Neurophysiology: Factory Settings',   module: 'Module 1: The Body' },
     { id: '08_visual_dependence',      title: 'Visual Dependence',                   module: 'Module 1: The Body' },
     { id: '26_sleep',                  title: 'Sleep and PPPD',                      module: 'Module 1: The Body' },
+    { id: '49_pppg_lying_down_rocking', title: 'PPPD Lying Down: Rocking Sensations in Bed', module: 'Module 1: The Body' },
     { id: '44_attention_training',     title: 'Attentional Focus Training',          module: 'Module 1: The Body' },
     { id: '47_meditation',             title: 'Meditation & Vagal Protocols',        module: 'Module 1: The Body' },
     { id: '09_adrenaline_loop',        title: 'The Adrenaline Loop',                 module: 'Module 2: The Battery', paid: true },
@@ -142,10 +143,13 @@ const FREE_AUDIOBOOK_ORDER_EN = [
     '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
     '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
     '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
-    '44_attention_training', '47_meditation'
+    '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation'
 ];
 const FREE_AUDIOBOOK_ORDER = isEn ? FREE_AUDIOBOOK_ORDER_EN : FREE_AUDIOBOOK_ORDER_RU;
 const FREE_AUDIOBOOK_CHAPTERS = new Set(FREE_AUDIOBOOK_ORDER);
+const AUDIO_DURS_RU = {"00_introduction":"09:28","41_psychosomatics":"24:07","01_what_is_pppg":"13:26","02_medical_checkup":"08:52","03_baseline_tests":"05:52","57_secondary_gains":"18:37","61_fear_of_death_insanity":"12:40","04_muscle_armor":"22:14","05_relaxation":"09:02","06_vestibular":"08:17","06b_biofeedback":"13:37","07_neurophysiology_basics":"09:18","08_visual_dependence":"07:06","26_sleep":"12:30","49_pppg_lying_down_rocking":"16:55","44_attention_training":"25:13","47_meditation":"20:15","09_adrenaline_loop":"09:29","10_cas_trap":"17:05","11_hypochondria":"09:10","12_exposure":"11:22","59_safety_crutches":"11:09","13_sport":"14:00","42_vestibular_migraine":"21:05","27_depersonalization":"10:44","43_ptsd_emdr":"11:53","58_symptom_migration":"13:30","14_neuroplasticity":"09:53","15_metacognition":"09:40","16_cognitive_distortions":"12:03","17_root_causes":"12:12","18_ego":"09:20","19_inner_child":"08:13","28_suppressed_emotions":"14:03","46_victim_state":"23:18","45_shadow_work":"21:22","56_mental_boundaries":"10:42","60_good_person_syndrome":"12:14","95_codependency_pppd":"12:47","97_forgiveness_resentment":"10:21","20_setback_anatomy":"10:03","21_storm_strategy":"09:09","22_new_identity":"07:52","62_recovery_plateau":"10:14","98_sexuality_pppd":"11:01","99_return_to_work":"10:40","23_farewell":"21:54","29_loved_ones":"13:17","24_case_studies":"11:49","25_appendix":"10:56"};
+const AUDIO_DURS_EN = {"00_introduction":"10:51","41_psychosomatics":"26:50","01_what_is_pppg":"16:33","02_medical_checkup":"10:49","03_baseline_tests":"05:31","57_secondary_gains":"19:27","61_fear_of_death_insanity":"13:21","04_muscle_armor":"25:16","05_relaxation":"08:57","06_vestibular":"08:13","06b_biofeedback":"14:56","07_neurophysiology_basics":"09:18","08_visual_dependence":"07:36","26_sleep":"13:54","49_pppg_lying_down_rocking":"18:20","44_attention_training":"24:23","47_meditation":"21:37","09_adrenaline_loop":"10:38","10_cas_trap":"19:04","11_hypochondria":"09:55","12_exposure":"12:25","59_safety_crutches":"10:02","13_sport":"14:47","42_vestibular_migraine":"24:37","27_depersonalization":"12:31","43_ptsd_emdr":"13:55","58_symptom_migration":"13:45","14_neuroplasticity":"10:36","15_metacognition":"10:39","16_cognitive_distortions":"13:29","17_root_causes":"12:29","18_ego":"10:23","19_inner_child":"09:10","28_suppressed_emotions":"16:48","46_victim_state":"26:44","45_shadow_work":"23:33","56_mental_boundaries":"11:28","60_good_person_syndrome":"11:53","95_codependency_pppd":"13:20","97_forgiveness_resentment":"11:10","20_setback_anatomy":"10:55","21_storm_strategy":"09:47","22_new_identity":"08:34","62_recovery_plateau":"10:18","98_sexuality_pppd":"12:23","99_return_to_work":"11:24","23_farewell":"23:14","29_loved_ones":"14:50","24_case_studies":"12:22","25_appendix":"11:18"};
+const AUDIO_DURS = isEn ? AUDIO_DURS_EN : AUDIO_DURS_RU;
 
 function isTelegramInAppBrowser() {
     const ua = navigator.userAgent || '';
@@ -382,7 +386,7 @@ async function triggerFullM4bDownload(savedKey) {
         const url = await decryptContent(payload, savedKey || localStorage.getItem(LICENSE_KEY_STORAGE) || '');
         const a = document.createElement('a');
         a.href = url;
-        a.download = isEn ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b';
+        a.download = isEn ? `Point_of_Support_Full_${CHAPTERS.length}_EN.m4b` : `Tochka_Opory_Full_${CHAPTERS.length}_RU.m4b`;
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
@@ -400,10 +404,12 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
     let card = chapterEl.querySelector('.ab-player');
     const srcUrl = isPaidAudio ? '' : resolveChapterAudioSrc(ch.id);
     if (!card) {
+        const initDur = AUDIO_DURS[ch.id] || '--:--';
         card = document.createElement('div');
         card.className = 'ab-player';
         card.dataset.chapterId = ch.id;
         card.dataset.audioSrc = srcUrl;
+        card.dataset.durationMmss = initDur;
         card.innerHTML = `
             <button type="button" class="ab-play-btn" aria-label="${isEn ? 'Play chapter audio' : 'Слушать главу'}">
                 <svg class="ab-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -415,7 +421,7 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
                         <span class="ab-label-badge">${isEn ? 'Audiobook' : 'Аудиокнига'}</span>
                         <span>${isEn ? 'Listen to this chapter' : 'Слушать эту главу'}</span>
                     </span>
-                    <span class="ab-time">00:00 / --:--</span>
+                    <span class="ab-time">00:00 / ${initDur}</span>
                 </div>
                 <input type="range" class="ab-seek" min="0" max="1000" value="0" aria-label="${isEn ? 'Seek audio' : 'Перемотка'}">
             </div>
@@ -689,6 +695,7 @@ function buildTOC() {
             btn.className = 'toc-audio-btn';
             btn.dataset.audioCh = ch.id;
             btn.dataset.audioTitle = ch.title;
+            if (AUDIO_DURS[ch.id]) btn.dataset.audioDur = AUDIO_DURS[ch.id];
             if (ch.paid) btn.dataset.paidAudio = '1';
             btn.title = isEn ? 'Play chapter audio' : 'Включить озвучку главы';
             btn.innerHTML = `<svg class="toc-ic-hp" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><svg class="toc-ic-ps" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
@@ -768,7 +775,7 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                 <p class="paywall-text">
                     The chapter "${ch.title || 'Protected Chapter'}" is part of Modules 2–4. 
-                    The first 16 foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all 49 online chapters, the always-updated PDF edition, and the complete 11.4-hour studio audiobook (49 chapters + M4B).
+                    The first ${FREE_AUDIOBOOK_ORDER.length} foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${CHAPTERS.length} online chapters, the always-updated PDF edition, and the complete 11.7-hour studio audiobook (${CHAPTERS.length} chapters + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
@@ -807,7 +814,7 @@ function renderPaywall(chapterEl, index) {
                                 <span class="paywall-tier-old">$149</span>
                             </div>
                             <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
-                            <p class="paywall-tier-desc">Personal access key to unlock all 49 chapters online on any device, download every updated PDF edition, and listen to the complete 11.4-hour studio audiobook (screen-off playback + M4B download).</p>
+                            <p class="paywall-tier-desc">Personal access key to unlock all ${CHAPTERS.length} chapters online on any device, download every updated PDF edition, and listen to the complete 11.7-hour studio audiobook (screen-off playback + M4B download).</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${enLinks.bookUrl}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -909,13 +916,13 @@ function renderPaywall(chapterEl, index) {
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
-                            <div class="paywall-tier-name">Книга + Личный разбор (1 час)</div>
+                            <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">9 900 ₽</span>
                                 <span class="paywall-tier-old">14 900 ₽</span>
                             </div>
                             <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                            <p class="paywall-tier-desc">Полный доступ к книге и PDF + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                            <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 10.8-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20VIP-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0%20%2B%20%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%20%D1%87%D0%B0%D1%81%C2%BB%20%D0%B7%D0%B0%209%20900%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2014%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>

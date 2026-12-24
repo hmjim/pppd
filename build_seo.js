@@ -51,10 +51,11 @@ async function main() {
         '03_baseline_tests', '57_secondary_gains', '61_fear_of_death_insanity',
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
-        '44_attention_training', '47_meditation'
+        '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation'
     ]);
     function getFreeAudioSet(isEnPage) { return isEnPage ? FREE_AUDIOBOOK_SET_EN : FREE_AUDIOBOOK_SET_RU; }
     const audioDurMap = { ru: {}, en: {} };
+    const audioSecMap = { ru: {}, en: {} };
     ['ru', 'en'].forEach(lg => {
         [
             path.join(__dirname, 'audiobook', lg, `audiobook_manifest_${lg}.json`),
@@ -63,11 +64,40 @@ async function main() {
             if (fs.existsSync(mp)) {
                 try {
                     const m = JSON.parse(fs.readFileSync(mp, 'utf8'));
-                    (m.chapters || []).forEach(c => { audioDurMap[lg][c.id] = c.dur_mmss; });
+                    (m.chapters || []).forEach(c => {
+                        audioDurMap[lg][c.id] = c.dur_mmss;
+                        if (typeof c.dur_s === 'number') audioSecMap[lg][c.id] = c.dur_s;
+                    });
                 } catch (_) {}
             }
         });
     });
+    function sumDurSecs(lg, ids) {
+        return ids.reduce((acc, id) => acc + (audioSecMap[lg][id] || 0), 0);
+    }
+    function fmtHoursMins(sec, isEnPage) {
+        const totalMin = Math.floor(sec / 60);
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return isEnPage ? `${h}h ${m}m` : `${h} ч ${m} мин`;
+    }
+    function fmtHoursMinsLong(sec, isEnPage) {
+        const totalMin = Math.floor(sec / 60);
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (isEnPage) return `${h} hours ${m} minutes`;
+        const hWord = (h % 10 === 1 && h % 100 !== 11) ? 'час' : ((h % 10 >= 2 && h % 10 <= 4 && (h % 100 < 12 || h % 100 > 14)) ? 'часа' : 'часов');
+        const mWord = (m % 10 === 1 && m % 100 !== 11) ? 'минута' : ((m % 10 >= 2 && m % 10 <= 4 && (m % 100 < 12 || m % 100 > 14)) ? 'минуты' : 'минут');
+        return `${h} ${hWord} ${m} ${mWord}`;
+    }
+    function fmtHoursDec(sec) {
+        return (sec / 3600).toFixed(1);
+    }
+    function mmssToIsoDur(mmss) {
+        const parts = String(mmss || '').split(':').map(x => parseInt(x, 10));
+        if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
+        return null;
+    }
     const ENC_M4B_RU = 'h+/T5NhLbfkSSDf4.XA6+D0uVbc6lb1vLL55N5ABWgcjgKRcTbNoJ0Y4FP6SNJD14Dh4/rR1hdGBOSFHfirU8DQzxIaem9Tn+bHBhmlngME0Kw1Sgqujf4mgZ0r114iOLGsxuSDNnbkUNW/T+teliYH76yR29tw==';
     const ENC_M4B_EN = '/SpRLUKrLDuzoEaz.teSHew3VNL9mGN9jr+gH7z4ymqeXahvAO8Ho0uTyflLm73Rv83i1rPwKY/JCypFVyZFEI9WULSgxUeHbXb9E0IFenLTf/fYPv42fOpNz5JXRUNbWr8B88qBSNIvitZHnb/rwUVdEXoinWLIbEkA=';
 
@@ -174,7 +204,10 @@ async function main() {
         const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
         const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
         const audioBase = isEnPage ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/';
-        const totalDurText = isEnPage ? `${freeList.length} chapters · 3h 57m` : `${freeList.length} глав · 3 ч 57 мин`;
+        const freeSec = sumDurSecs(lg, freeList.map(c => c.id));
+        const paidSec = sumDurSecs(lg, paidList.map(c => c.id));
+        const fullSec = freeSec + paidSec;
+        const totalDurText = isEnPage ? `${freeList.length} chapters · ${fmtHoursMins(freeSec, true)}` : `${freeList.length} глав · ${fmtHoursMins(freeSec, false)}`;
         const firstCh = freeList[0] || { id: '00_introduction', title: isEnPage ? 'Introduction' : 'Вступление' };
         const firstDur = audioDurMap[lg][firstCh.id] || '10:38';
 
@@ -215,8 +248,8 @@ async function main() {
                 <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-primary);">
                     <span>🔒</span>
                     <span>${isEnPage
-                        ? 'Modules 2–4 (+7h 28m) & full M4B audiobook (11h 26m) unlock with your access key:'
-                        : 'Модули 2–4 (+6 ч 52 мин) и полная аудиокнига M4B (10 ч 50 мин) открываются ключом доступа:'}</span>
+                        ? `Modules 2–4 (+${fmtHoursMins(paidSec, true)}) & full M4B audiobook (${fmtHoursMins(fullSec, true)}) unlock with your access key:`
+                        : `Модули 2–4 (+${fmtHoursMins(paidSec, false)}) и полная аудиокнига M4B (${fmtHoursMins(fullSec, false)}) открываются ключом доступа:`}</span>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}" style="flex:1;min-width:180px;">
@@ -256,8 +289,8 @@ async function main() {
         return `
             <h1>${isEnPage ? '“Point of Support” — Free Audiobook' : 'Аудиокнига «Точка Опоры»'}</h1>
             <p><em>${isEnPage
-                ? `All ${freeList.length} free foundational chapters narrated in studio quality (3 hours 57 minutes). Auto-advances across chapters and remembers where you left off.`
-                : `Все ${freeList.length} бесплатных глав книги в студийной озвучке (3 часа 57 минут). Главы переключаются автоматически, позиция прослушивания запоминается.`}</em></p>
+                ? `All ${freeList.length} free foundational chapters narrated in studio quality (${fmtHoursMinsLong(freeSec, true)}). Auto-advances across chapters and remembers where you left off.`
+                : `Все ${freeList.length} бесплатных глав книги в студийной озвучке (${fmtHoursMinsLong(freeSec, false)}). Главы переключаются автоматически, позиция прослушивания запоминается.`}</em></p>
 
             <div class="ab-studio" id="ab-studio">
                 <div class="ab-hero">
@@ -271,7 +304,7 @@ async function main() {
                         <div class="ab-hero-links">
                             <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
                             <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=7" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
-                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_RU.m4b'}">🎧 ${isEnPage ? 'Download Full Audiobook (M4B)' : 'Скачать всю книгу (M4B)'}</a>
+                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? `Point_of_Support_Full_${freeList.length + paidList.length}_EN.m4b` : `Tochka_Opory_Full_${freeList.length + paidList.length}_RU.m4b`}">🎧 ${isEnPage ? 'Download Full Audiobook (M4B)' : 'Скачать всю книгу (M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
                             <button type="button" id="ab-st-play" class="ab-hero-play-pill">
@@ -892,8 +925,8 @@ async function main() {
         {
             id: '49_pppg_lying_down_rocking',
             title: 'ПППГ лёжа: почему качает в кровати',
-            seoTitle: 'ПППГ лёжа — почему качает в кровати как на волнах и что делать | Точка Опоры',
-            description: 'Почему при ПППГ возникает головокружение лёжа и качает в кровати с закрытыми глазами. Механика трёх датчиков, отличие от ДППГ, 5 шагов протокола «Якорь в кровати» и когда уходят ночные волны.',
+            seoTitle: 'ПППГ лёжа: почему качает в кровати на волнах | Точка Опоры',
+            description: 'Почему при ПППГ качает лёжа в кровати с закрытыми глазами. Механика трёх датчиков, отличие от ДППГ и 5 шагов протокола «Якорь в кровати» без костылей.',
             keywords: 'пппг лёжа, пппг лежа качает как на волнах, головокружение лежа с закрытыми глазами, качает в кровати перед сном, ощущение проваливания перед сном, отличие пппг от дппг лежа',
             module: 'Модуль 1: Тело',
         },
@@ -1398,15 +1431,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '49_pppg_lying_down_rocking',
-            title: 'PPPD Lying Down: Rocking Sensations in Bed',
-            seoTitle: 'PPPD Lying Down — Why You Feel Rocking Sensations in Bed | Point of Support',
-            description: 'Why PPPD causes rocking or floating sensations in bed before sleep. Sensory noise in darkness, hypervigilant body scanning, and tactile grounding techniques.',
-            keywords: 'PPPD lying down, rocking sensation in bed, feeling like on a boat in bed, PPPD sleep dizziness, vestibular noise',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '50_how_to_walk_alone_agoraphobia',
             title: 'Overcoming Agoraphobia and Walking Alone',
             seoTitle: 'How to Overcome Fear and Walk Alone with PPPD | Point of Support',
@@ -1802,6 +1826,14 @@ async function main() {
             seoTitle: 'Sleep Architecture & Morning Unsteadiness in PPPD | Point of Support',
             description: 'Sleep in PPPD: why insomnia strikes, why morning dizziness is at its worst, Cortisol Awakening Response (CAR), and evidence-based sleep hygiene.',
             keywords: 'sleep PPPD, morning dizziness, cortisol awakening response, insomnia anxiety, sleep hygiene vestibular',
+            module: 'Module 1: The Body',
+        },
+        {
+            id: '49_pppg_lying_down_rocking',
+            title: 'PPPD Lying Down: Rocking Sensations in Bed',
+            seoTitle: 'PPPD Lying Down: Why Your Bed Feels Like Waves | Point of Support',
+            description: 'Why PPPD causes rocking or boat-like swaying in bed with eyes closed. Three-sensor mechanics, PPPD vs BPPV table, and the 5-step Bed Anchor night protocol.',
+            keywords: 'PPPD lying down, rocking sensation in bed, dizziness lying down eyes closed, feeling like on a boat in bed, PPPD vs BPPV in bed, how to stop rocking sensation before sleep',
             module: 'Module 1: The Body',
         },
         {
@@ -2568,7 +2600,7 @@ async function main() {
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Until Dec 31 (Jan 1: $149) · All 49 chapters + PDF + M4B</div>
+                            <div class="paywall-tier-note">✓ Until Dec 31 (Jan 1: $149) · All ${CHAPTERS_EN.filter(c => !c.hidden).length} chapters + PDF + M4B</div>
                             <p class="paywall-tier-desc">Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF and the complete studio audiobook (online + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -3236,7 +3268,7 @@ async function main() {
         const targetIdx = h2Matches[Math.min(2, Math.floor(h2Matches.length / 2))].index;
         const box = isEn
             ? `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">🎄 <strong>Year-End Price until Dec 31:</strong> Unlock all 49 structured chapters (Modules 0–4) + always-updated PDF for <strong>$99</strong> instead of <s>$149</s> (price increases Jan 1).</div>
+                <div class="mid-article-promo-text">🎄 <strong>Year-End Price until Dec 31:</strong> Unlock all ${CHAPTERS_EN.filter(c => !c.hidden).length} structured chapters (Modules 0–4) + always-updated PDF for <strong>$99</strong> instead of <s>$149</s> (price increases Jan 1).</div>
                 <a href="#article-offer" class="mid-article-promo-btn">Unlock Full Book ($99) →</a>
                </div>\n`
             : `<div class="mid-article-promo">
@@ -3250,7 +3282,28 @@ async function main() {
     function buildFreeArticleOfferHTML(chapter, isEn) {
         const links = getContactLinks(isEn, chapter.title);
         const showQuizLink = chapter.id !== '52_dhi_hads_niigata_tests';
+        const lg = isEn ? 'en' : 'ru';
+        const chaptersList = isEn ? CHAPTERS_EN : CHAPTERS_RU;
+        const visibleBook = chaptersList.filter(c => !c.hidden);
+        const bookCount = visibleBook.length;
+        const freeCount = getFreeAudioSet(isEn).size;
+        const fullHoursDec = fmtHoursDec(sumDurSecs(lg, visibleBook.map(c => c.id)));
+        const isAudiobookHub = chapter.id === 'audiobook';
+        const isArticlesHub = chapter.id === 'articles';
+        const isBookChapter = !chapter.hidden;
         if (isEn) {
+            const offerTitle = isAudiobookHub
+                ? `Unlock All ${bookCount} Audiobook Chapters (${fullHoursDec}h + M4B)`
+                : (isBookChapter
+                    ? 'Ready for Modules 2–4? Unlock the Complete System'
+                    : 'Stop Piecing Articles Together — Follow the Step-by-Step Book');
+            const offerLead = isAudiobookHub
+                ? `You have free access to the first ${freeCount} chapters. Unlock <strong>Modules 2–4</strong> to stream all ${bookCount} studio audiobook chapters online with screen-off playback or download the complete ${fullHoursDec}-hour M4B file — plus the full online book and always-updated PDF.`
+                : (isBookChapter
+                    ? `This chapter is part of your free start (Modules 0–1). In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`
+                    : (isArticlesHub
+                        ? `These articles answer individual symptom questions. In <strong>Modules 2–4</strong> of “Point of Support”, everything comes together into one structured self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`
+                        : `This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`));
             return `
             <section id="article-offer" class="article-offer-box">
                 <div class="ny-promo-banner">
@@ -3261,20 +3314,20 @@ async function main() {
                     <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
                 </div>
                 <div class="article-offer-eyebrow">COMPLETE SELF-HELP E-BOOK</div>
-                <h2 class="article-offer-title">Stop Piecing Articles Together — Follow the Step-by-Step Book</h2>
-                <p class="article-offer-lead">This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS & health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.</p>
+                <div class="article-offer-title">${offerTitle}</div>
+                <p class="article-offer-lead">${offerLead}</p>
                 ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Take the Interactive Self-Check Questionnaires →</a>` : ''}
                 <div class="paywall-tiers" style="margin:0 auto 8px;grid-template-columns:1fr;max-width:480px;">
                     <div class="paywall-tier featured">
                         <div>
                             <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
-                            <div class="paywall-tier-name">Full Book + Live PDF + 11.7h Audiobook</div>
+                            <div class="paywall-tier-name">Full Book + Live PDF + ${fullHoursDec}h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
                                 <span class="paywall-tier-old">$149</span>
                             </div>
                             <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + all updates</div>
-                            <p class="paywall-tier-desc">Instant key to unlock all 49 chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete 11.4-hour studio audiobook (49 chapters + M4B) directly on pppd.tech.</p>
+                            <p class="paywall-tier-desc">Instant key to unlock all ${bookCount} chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete ${fullHoursDec}-hour studio audiobook (${bookCount} chapters + M4B) directly on pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">${links.bookBtnLabel}</a>
@@ -3287,6 +3340,18 @@ async function main() {
                 </div>
             </section>`;
         }
+        const ruOfferTitle = isAudiobookHub
+            ? `Открой все ${bookCount} глав аудиокниги (${fullHoursDec} ч + M4B)`
+            : (isBookChapter
+                ? 'Готов к Модулям 2–4? Забери полную систему до повышения цены'
+                : 'Хватит собирать пазл по кускам — забери всю систему до повышения цены');
+        const ruOfferLead = isAudiobookHub
+            ? `Первые ${freeCount} глав доступны бесплатно прямо на сайте. Открой <strong>Модули 2–4</strong>, чтобы слушать все ${bookCount} глав аудиокниги с выключенным экраном или скачать единый файл M4B (${fullHoursDec} ч) — вместе с полной книгой и актуальным PDF.`
+            : (isBookChapter
+                ? `Эта глава — часть бесплатного старта (Модули 0–1). В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана вся основная работа: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`
+                : (isArticlesHub
+                    ? `Статьи закрывают отдельные вопросы по симптомам. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» всё собрано в единую пошаговую систему: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции, снятие дереализации и защита от откатов.`
+                    : `Эта статья — только один элемент. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана полная пошаговая система: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`));
         return `
         <section id="article-offer" class="article-offer-box">
             <div class="ny-promo-banner">
@@ -3297,8 +3362,8 @@ async function main() {
                 <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
             </div>
             <div class="article-offer-eyebrow">СЛЕДУЮЩИЙ ШАГ К ВЫЗДОРОВЛЕНИЮ</div>
-            <h2 class="article-offer-title">Хватит собирать пазл по кускам — забери всю систему до повышения цены</h2>
-            <p class="article-offer-lead">Эта статья — только один элемент. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана полная пошаговая система: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.</p>
+            <div class="article-offer-title">${ruOfferTitle}</div>
+            <p class="article-offer-lead">${ruOfferLead}</p>
             ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Пройти онлайн-тесты DHI, HADS и опросник Ниигаты →</a>` : ''}
             <div class="paywall-tiers" style="margin-bottom:8px;">
                 <div class="paywall-tier">
@@ -3308,8 +3373,8 @@ async function main() {
                             <span class="paywall-tier-price">5 000 ₽</span>
                             <span class="paywall-tier-old">7 500 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11 ч аудио (M4B)</div>
-                        <p class="paywall-tier-desc">Все ${CHAPTERS_RU.filter(c => !c.hidden).length} глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех ${CHAPTERS_RU.filter(c => !c.hidden).length} глав (слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
+                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + ${fullHoursDec} ч аудио (M4B)</div>
+                        <p class="paywall-tier-desc">Все ${bookCount} глав книги (Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и полная студийная аудиокнига всех ${bookCount} глав (${fullHoursDec} ч — слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (Telegram) →</a>
@@ -3325,7 +3390,7 @@ async function main() {
                             <span class="paywall-tier-old">14 900 ₽</span>
                         </div>
                         <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной 11-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
+                        <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной ${fullHoursDec}-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
                     </div>
                     <div class="paywall-tier-actions">
                         <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
@@ -3402,6 +3467,20 @@ async function main() {
 
         // Schema.org JSON-LD
         // Schema.org 2026 Connected Knowledge Graph (for Google, Gemini, AI Overviews & Yandex)
+        const lgCode = isEn ? 'en' : 'ru';
+        const hasFreeAudio = getFreeAudioSet(isEn).has(chapter.id);
+        const audioIsoDur = hasFreeAudio ? mmssToIsoDur(audioDurMap[lgCode][chapter.id]) : null;
+        const audioContentUrl = hasFreeAudio
+            ? (isEn ? `https://audio-en.pppd.tech/en-free/${chapter.id}.mp3?v=7` : `https://audio-ru.pppd.tech/ru-free/${chapter.id}.mp3?v=7`)
+            : null;
+        const isCollectionHub = chapter.id === 'articles' || chapter.id === 'audiobook';
+        const hubBaseUrl = isEn ? `${SITE_URL}/en/chapters/` : `${SITE_URL}/chapters/`;
+        const collectionItems = chapter.id === 'articles'
+            ? chaptersList.filter(c => c.hidden && c.id !== 'articles' && c.id !== 'audiobook' && c.id !== '52_dhi_hads_niigata_tests')
+            : (chapter.id === 'audiobook'
+                ? chaptersList.filter(c => !c.hidden && getFreeAudioSet(isEn).has(c.id))
+                : []);
+
         const schemaGraph = JSON.stringify({
             "@context": "https://schema.org",
             "@graph": [
@@ -3444,7 +3523,7 @@ async function main() {
                     }
                 },
                 {
-                    "@type": "MedicalWebPage",
+                    "@type": isCollectionHub ? ["CollectionPage", "MedicalWebPage"] : "MedicalWebPage",
                     "@id": `${pageUrl}#webpage`,
                     "url": pageUrl,
                     "headline": cleanSeoTitle,
@@ -3458,6 +3537,8 @@ async function main() {
                             "cssSelector": "#paywall-container"
                         }
                     } : {}),
+                    ...(hasFreeAudio ? { "associatedMedia": { "@id": `${pageUrl}#audio` } } : {}),
+                    ...(isCollectionHub ? { "mainEntity": { "@id": `${pageUrl}#itemlist` } } : {}),
                     "datePublished": "2026-06-01",
                     "dateModified": dateISO,
                     "isPartOf": { "@id": `${SITE_URL}/#website` },
@@ -3467,6 +3548,30 @@ async function main() {
                     "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
                     "mainEntityOfPage": pageUrl
                 },
+                ...(hasFreeAudio ? [{
+                    "@type": "AudioObject",
+                    "@id": `${pageUrl}#audio`,
+                    "name": isEn ? `${chapter.title} — Audiobook Chapter` : `${chapter.title} — аудиоверсия главы`,
+                    "description": cleanDesc,
+                    "contentUrl": audioContentUrl,
+                    "encodingFormat": "audio/mpeg",
+                    ...(audioIsoDur ? { "duration": audioIsoDur } : {}),
+                    "inLanguage": isEn ? "en-US" : "ru",
+                    "isAccessibleForFree": true,
+                    "author": { "@id": `${SITE_URL}/#author` }
+                }] : []),
+                ...(isCollectionHub ? [{
+                    "@type": "ItemList",
+                    "@id": `${pageUrl}#itemlist`,
+                    "name": chapter.title,
+                    "numberOfItems": collectionItems.length,
+                    "itemListElement": collectionItems.map((it, idx) => ({
+                        "@type": "ListItem",
+                        "position": idx + 1,
+                        "name": it.title,
+                        "url": `${hubBaseUrl}${it.id}.html`
+                    }))
+                }] : []),
                 {
                     "@type": "BreadcrumbList",
                     "@id": `${pageUrl}#breadcrumb`,
@@ -3512,16 +3617,16 @@ async function main() {
             </div>
         `;
 
-        // Related chapters (Keyword-scored semantic clustering)
+        // Related chapters (Keyword-scored semantic clustering, excluding hub pages)
         const myWords = new Set(String(chapter.keywords || '').toLowerCase().split(/[,;\s]+/).filter(w => w.length > 3));
         const scoredCandidates = chaptersList
-            .filter(c => c.id !== chapter.id)
+            .filter(c => c.id !== chapter.id && c.id !== 'articles' && c.id !== 'audiobook')
             .map((c, idx) => {
                 const words = String(c.keywords || '').toLowerCase().split(/[,;\s]+/).filter(w => w.length > 3);
                 let score = 0;
                 words.forEach(w => { if (myWords.has(w)) score += 3; });
                 if (c.module && c.module === chapter.module && !c.hidden && !chapter.hidden) score += 4;
-                // Deterministic tie-breaker so links distribute evenly across all 90 pages
+                // Deterministic tie-breaker so links distribute evenly across all pages
                 score += ((idx + chapter.id.charCodeAt(0)) % 5) * 0.1;
                 return { ch: c, score };
             })
@@ -3534,8 +3639,9 @@ async function main() {
             onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">${ch.title}${ch.paid ? ' 🔒' : ''}</a>
         `).join('\n');
 
-        // Separate navigation sequences: Book chapters navigate strictly through book chapters; SEO guides through SEO guides
-        const navPool = chapter.hidden ? chaptersList.filter(c => c.hidden) : visibleChapters;
+        // Separate navigation sequences: Book chapters navigate strictly through book chapters; SEO guides through SEO guides; hub pages have no prev/next
+        const isHubPage = chapter.id === 'articles' || chapter.id === 'audiobook';
+        const navPool = isHubPage ? [] : (chapter.hidden ? chaptersList.filter(c => c.hidden && c.id !== 'articles' && c.id !== 'audiobook') : visibleChapters);
         const navIdx = navPool.findIndex(c => c.id === chapter.id);
         const prevChapter = navIdx > 0 ? navPool[navIdx - 1] : null;
         const nextChapter = (navIdx !== -1 && navIdx < navPool.length - 1) ? navPool[navIdx + 1] : null;
@@ -3641,7 +3747,7 @@ async function main() {
     <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-title-row">
-                <h2 class="sidebar-title"><a href="../" style="text-decoration:none;color:inherit;">${isEn ? 'Point of Support' : 'Точка Опоры'}</a></h2>
+                <div class="sidebar-title"><a href="../" style="text-decoration:none;color:inherit;">${isEn ? 'Point of Support' : 'Точка Опоры'}</a></div>
                 <span class="ny-season-chip" title="${isEn ? 'Happy New Year 2027!' : 'С наступающим 2027 годом!'}">❄ ’27</span>
             </div>
             <p class="sidebar-subtitle">${isEn ? 'Overcoming PPPD' : 'Выход из ПППГ'}</p>
@@ -3674,7 +3780,7 @@ async function main() {
             ${tocHTML}
         </nav>
         <div class="sidebar-footer">
-            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : '#article-offer'}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : `Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (все ${visibleBookCount} глав + PDF)`}">
+            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : (chapter.paid ? '#paywall-container' : '#article-offer')}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : `Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (все ${visibleBookCount} глав + PDF)`}">
                 <span class="sidebar-buy-book-left">
                     <span>🎄</span>
                     <span>${isEn ? `Full Book (${visibleBookCount} ch)` : 'Полная книга'}</span>
@@ -4062,7 +4168,7 @@ async function main() {
 
         // ── Encrypted Paid Audio Helpers (RU + EN, AES-256-GCM via WebCrypto) ──
         var ENC_M4B_PAYLOAD = '${isEn ? ENC_M4B_EN : ENC_M4B_RU}';
-        var M4B_DL_FILENAME = '${isEn ? 'Point_of_Support_Full_49_EN.m4b' : 'Tochka_Opory_Full_49_RU.m4b'}';
+        var M4B_DL_FILENAME = '${isEn ? `Point_of_Support_Full_${visibleBookCount}_EN.m4b` : `Tochka_Opory_Full_${visibleBookCount}_RU.m4b`}';
         var SILENT_WAV_PRIME = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         window.__abBlobCache = window.__abBlobCache || {};
         window.__decryptTextWithKey = async function(payload, password) {
@@ -5345,7 +5451,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
-                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first ${FREE_AUDIOBOOK_SET_EN.size} foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${visibleBookCountEn} online chapters, the always-updated full PDF edition, and the complete 11.4-hour studio audiobook (${visibleBookCountEn} chapters + M4B).</p>
+                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first ${FREE_AUDIOBOOK_SET_EN.size} foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${visibleBookCountEn} online chapters, the always-updated full PDF edition, and the complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}-hour studio audiobook (${visibleBookCountEn} chapters + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
@@ -5354,7 +5460,7 @@ async function main() {
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Complete 11.4h Audiobook (${visibleBookCountEn} ch + M4B)</span>
+                            <span>Complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook (${visibleBookCountEn} ch + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -5377,13 +5483,13 @@ async function main() {
                         <div class="paywall-tier featured">
                             <div>
                                 <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
-                                <div class="paywall-tier-name">Full Book + Live PDF + 11.4h Audiobook</div>
+                                <div class="paywall-tier-name">Full Book + Live PDF + ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
                                     <span class="paywall-tier-old">$149</span>
                                 </div>
                                 <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
-                                <p class="paywall-tier-desc">Personal access key to unlock all ${visibleBookCountEn} chapters online on any device, download every updated PDF edition, and listen to the complete 11.4-hour studio audiobook (screen-off playback + M4B download).</p>
+                                <p class="paywall-tier-desc">Personal access key to unlock all ${visibleBookCountEn} chapters online on any device, download every updated PDF edition, and listen to the complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}-hour studio audiobook (screen-off playback + M4B download).</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(true, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
@@ -5600,7 +5706,7 @@ async function main() {
         ...CHAPTERS_RU.map(ch => ({
             ruUrl: `${SITE_URL}/chapters/${ch.id}.html`,
             enUrl: `${SITE_URL}/en/chapters/${ch.id}.html`,
-            priority: ch.hidden ? '0.7' : (ch.id === '00_introduction' ? '0.9' : '0.8'),
+            priority: ch.id === '00_introduction' ? '0.9' : ((ch.id === 'articles' || ch.id === 'audiobook') ? '0.85' : (ch.hidden ? '0.7' : '0.8')),
             changefreq: ch.hidden ? 'weekly' : 'monthly',
         })),
     ];
