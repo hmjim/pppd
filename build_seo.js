@@ -681,7 +681,7 @@ async function main() {
             title: 'ПППГ после ковида',
             seoTitle: 'ПППГ после ковида — почему после COVID не проходит головокружение | Точка Опоры',
             description: 'Головокружение после ковида не проходит? Три механизма развития ПППГ после COVID-19: вестибулярный нерв, тревога и дисавтономия. Что делать и как лечить.',
-            keywords: 'ПППГ после ковида, головокружение после ковида, головокружение после ковида не проходит, PPPD COVID, постковидный синдром головокружение, шаткость после ковида, дисавтономия после ковида, POTS постковид',
+            keywords: 'ПППГ после ковида, головокружение после ковида, головокружение после ковида не проходит, PPPD COVID, постковидный синдром головокружение, шаткость после ковида, дисавтономия после ковида, тахикардия после ковида',
             module: 'Модуль 0: База',
             hidden: true,
         },
@@ -1586,7 +1586,7 @@ async function main() {
             title: 'PPPD After COVID',
             seoTitle: 'PPPD After COVID — Why Dizziness Persists After Coronavirus | Point of Support',
             description: 'Dizziness after COVID that won\'t go away? Three mechanisms of post-COVID PPPD: vestibular nerve, anxiety, and dysautonomia. What to do and how to recover.',
-            keywords: 'PPPD after COVID, dizziness after COVID, post-COVID dizziness, long COVID dizziness, post-COVID PPPD, POTS post-COVID, dysautonomia after COVID, chronic dizziness coronavirus',
+            keywords: 'PPPD after COVID, dizziness after COVID, post-COVID dizziness, long COVID dizziness, post-COVID PPPD, dysautonomia after COVID, chronic dizziness coronavirus',
             module: 'Module 0: Foundation',
             hidden: true,
         },
@@ -2239,7 +2239,7 @@ async function main() {
                 bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the Year-End VIP "Full E-Book + 60-Min 1-on-1 Mentoring" bundle ($199 instead of $299)${ctx}.`)}`,
                 bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($199) →' : 'Get Book + 1-on-1 Bundle ($199) →',
                 consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call at the Year-End price ($150 instead of $200)${ctx}.`)}`,
-                consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Point of Support — Access Key ($99) / VIP Bundle ($199) / 1-on-1 Call ($150)')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to get: `)}`
+                consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Point of Support — Access Key ($99) / 1-on-1 Call ($150)')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to get: `)}`
             };
         }
         return {
@@ -5132,8 +5132,8 @@ async function main() {
             if (!a) return;
             var href = a.getAttribute('href') || '';
             if (href.indexOf('web.tribute.tg') !== -1) { fireGoal('click_buy_tribute'); return; }
-            if (href.indexOf('max.ru/') !== -1) { fireGoal('click_buy_max'); return; }
-            if (${isEn ? 'false' : 'true'} && href.indexOf('https://t.me/Hmjim') === 0) {
+            if (href.indexOf('max.ru/') !== -1) { fireGoal('click_buy_max'); return; }${isEn ? '' : `
+            if (href.indexOf('https://t.me/Hmjim') === 0) {
                 e.preventDefault();
                 fireGoal('click_buy_tg');
                 var qIdx = href.indexOf('?text=');
@@ -5180,7 +5180,7 @@ async function main() {
                         }
                     });
                 }
-            }
+            }`}
         });
     })();
     </script>

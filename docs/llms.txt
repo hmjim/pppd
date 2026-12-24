@@ -7,7 +7,7 @@
 - **Название:** Точка Опоры
 - **Автор:** Максим — инженер, переболевший ДППГ → ПППГ и полностью выздоровевший
 - **Тематика:** ПППГ / PPPD (Persistent Postural-Perceptual Dizziness), вестибулярная реабилитация, тревожные расстройства, невроз, психосоматика
-- **Формат:** Онлайн-руководство, 49 глав в 5 модулях (первые 16 глав и 51 статья — бесплатно), 5 модулей
+- **Формат:** Онлайн-руководство, 51 глава в 5 модулях (первые 18 глав и 48 статей — бесплатно), полная аудиокнига (11,2 ч) и PDF
 - **Язык:** Русский
 - **Сайт:** https://pppd.tech/
 - **Telegram:** https://t.me/pppd_vertigo
@@ -61,19 +61,26 @@
 ## Структура книги
 
 ### Модуль 0: База
-- [Психосоматика](https://pppd.tech/chapters/41_psychosomatics.html)
+- [Вступление](https://pppd.tech/chapters/00_introduction.html)
+- [Психосоматика: универсальный ключ](https://pppd.tech/chapters/41_psychosomatics.html)
 - [Что такое ПППГ](https://pppd.tech/chapters/01_what_is_pppg.html)
-- [Какие обследования пройти](https://pppd.tech/chapters/02_medical_checkup.html)
-- [Тесты HADS и DHI](https://pppd.tech/chapters/03_baseline_tests.html)
+- [Закрываем дверь в поликлинику](https://pppd.tech/chapters/02_medical_checkup.html)
+- [Точка А и трекер динамики](https://pppd.tech/chapters/03_baseline_tests.html)
+- [Вторичные выгоды болезни](https://pppd.tech/chapters/57_secondary_gains.html)
+- [Страх смерти и безумия](https://pppd.tech/chapters/61_fear_of_death_insanity.html)
 
 ### Модуль 1: Тело
 - [Мышечный панцирь](https://pppd.tech/chapters/04_muscle_armor.html)
 - [Релаксация по Джекобсону](https://pppd.tech/chapters/05_relaxation.html)
 - [Вестибулярная гимнастика](https://pppd.tech/chapters/06_vestibular.html)
-- [Биофидбек](https://pppd.tech/chapters/06b_biofeedback.html)
-- [Нейрофизиология](https://pppd.tech/chapters/07_neurophysiology_basics.html)
+- [Тренажёры: перекалибровка мозга](https://pppd.tech/chapters/06b_biofeedback.html)
+- [Базовые настройки (нейрофизиология)](https://pppd.tech/chapters/07_neurophysiology_basics.html)
 - [Зрительная зависимость](https://pppd.tech/chapters/08_visual_dependence.html)
 - [Сон и ПППГ](https://pppd.tech/chapters/26_sleep.html)
+- [ПППГ лёжа: почему качает в кровати, как на волнах](https://pppd.tech/chapters/49_pppg_lying_down_rocking.html)
+- [Фокус внимания при тревоге](https://pppd.tech/chapters/44_attention_training.html)
+- [Медитация при ПППГ и тревоге](https://pppd.tech/chapters/47_meditation.html)
+- [Как быстро снять тревогу: аптечка первой помощи](https://pppd.tech/chapters/88_quick_anxiety_relief.html)
 
 ### Модуль 2: Мышление
 - [Адреналиновая петля](https://pppd.tech/chapters/09_adrenaline_loop.html)

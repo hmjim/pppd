@@ -1800,7 +1800,7 @@
             var href = a.getAttribute('href') || '';
             if (href.indexOf('web.tribute.tg') !== -1) { fireGoal('click_buy_tribute'); return; }
             if (href.indexOf('max.ru/') !== -1) { fireGoal('click_buy_max'); return; }
-            if (true && href.indexOf('https://t.me/Hmjim') === 0) {
+            if (href.indexOf('https://t.me/Hmjim') === 0) {
                 e.preventDefault();
                 fireGoal('click_buy_tg');
                 var qIdx = href.indexOf('?text=');

@@ -321,7 +321,7 @@
                                     <span>Pay by Card / Crypto ($99)</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                                 </a>
-                                <a href="mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%20VIP%20Bundle%20(%24199)%20%2F%201-on-1%20Call%20(%24150)&body=Hi%20Maxim%2C%0A%0AI%20am%20writing%20from%20pppd.tech%20(The%20Inner%20Child%20%26%20Somatic%20Safety).%20I%20would%20like%20to%20get%3A%20" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
+                                <a href="mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%201-on-1%20Call%20(%24150)&body=Hi%20Maxim%2C%0A%0AI%20am%20writing%20from%20pppd.tech%20(The%20Inner%20Child%20%26%20Somatic%20Safety).%20I%20would%20like%20to%20get%3A%20" class="paywall-tier-btn secondary">Questions? Contact via Email</a>
                             </div>
                         </div>
                     </div>
@@ -1657,7 +1657,7 @@
                 <span>Telegram</span>
             </a>
             
-            <a href="mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%20VIP%20Bundle%20(%24199)%20%2F%201-on-1%20Call%20(%24150)&body=Hi%20Maxim%2C%0A%0AI%20am%20writing%20from%20pppd.tech%20(The%20Inner%20Child%20%26%20Somatic%20Safety).%20I%20would%20like%20to%20get%3A%20" class="consult-toast-btn email">
+            <a href="mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%201-on-1%20Call%20(%24150)&body=Hi%20Maxim%2C%0A%0AI%20am%20writing%20from%20pppd.tech%20(The%20Inner%20Child%20%26%20Somatic%20Safety).%20I%20would%20like%20to%20get%3A%20" class="consult-toast-btn email">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <span>Email</span>
             </a>
@@ -1736,54 +1736,6 @@
             var href = a.getAttribute('href') || '';
             if (href.indexOf('web.tribute.tg') !== -1) { fireGoal('click_buy_tribute'); return; }
             if (href.indexOf('max.ru/') !== -1) { fireGoal('click_buy_max'); return; }
-            if (false && href.indexOf('https://t.me/Hmjim') === 0) {
-                e.preventDefault();
-                fireGoal('click_buy_tg');
-                var qIdx = href.indexOf('?text=');
-                var rawTextParam = qIdx !== -1 ? href.slice(qIdx + 6) : '';
-                var decodedMsg = '';
-                try { decodedMsg = rawTextParam ? decodeURIComponent(rawTextParam) : ''; } catch(_) {}
-                var tgDeep = 'tg://resolve?domain=Hmjim' + (rawTextParam ? ('&text=' + rawTextParam) : '');
-                try { window.location.href = tgDeep; } catch(_) {}
-                var oldM = document.getElementById('tg-direct-modal-overlay');
-                if (oldM) oldM.remove();
-                var modal = document.createElement('div');
-                modal.id = 'tg-direct-modal-overlay';
-                modal.className = 'tg-direct-modal-overlay';
-                modal.innerHTML =
-                    '<div class="tg-direct-modal">' +
-                        '<button type="button" class="tg-direct-modal-close" aria-label="Закрыть">✕</button>' +
-                        '<h3>⚡ Открываем чат с Максимом (@Hmjim)</h3>' +
-                        '<p>Если Telegram не открылся сам (мобильные операторы РФ без VPN часто блокируют ссылки <code>t.me</code>), используй любой мгновенный способ:</p>' +
-                        '<div class="tg-direct-actions">' +
-                            '<button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать @Hmjim и текст заявки</button>' +
-                            '<a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>' +
-                            '<a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>' +
-                            '<a href="mailto:fhmjim@gmail.com?subject=' + encodeURIComponent('Доступ к книге Точка Опоры (акция 5 000 ₽)') + '" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>' +
-                            '<a href="' + href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>' +
-                        '</div>' +
-                    '</div>';
-                document.body.appendChild(modal);
-                modal.querySelector('.tg-direct-modal-close').addEventListener('click', function() { modal.remove(); });
-                modal.addEventListener('click', function(ev) { if (ev.target === modal) modal.remove(); });
-                var cpBtn = document.getElementById('tg-copy-handle-btn');
-                if (cpBtn) {
-                    cpBtn.addEventListener('click', function() {
-                        var copyStr = '@Hmjim';
-                        try { navigator.clipboard.writeText(copyStr); } catch(_) {
-                            var ta = document.createElement('textarea'); ta.value = copyStr; ta.style.cssText = 'position:fixed;left:-9999px';
-                            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-                        }
-                        cpBtn.textContent = '✅ Ник @Hmjim скопирован — вставь в поиске Telegram!';
-                        if (decodedMsg) {
-                            var hint = document.createElement('div');
-                            hint.style.cssText = 'font-size:0.77rem;color:#9198a1;background:#0d1117;padding:8px 10px;border-radius:7px;border:1px solid #30363d;margin-top:4px;';
-                            hint.textContent = 'Текст заявки: ' + decodedMsg;
-                            cpBtn.insertAdjacentElement('afterend', hint);
-                        }
-                    });
-                }
-            }
         });
     })();
     </script>

@@ -32,23 +32,23 @@ In essence — it doesn't. The mechanism is the same: anxiety → body hyperscan
 
 There are nuances:
 
-- **Asthenia.** After COVID, weakness often persists for 2–3 months. You confuse it with "severe PPPD" — but these are different things. The weakness will pass; PPPD needs to be treated.
-- **POTS (postural tachycardia).** In some post-COVID patients, heart rate jumps by 30+ beats upon standing. This is not panic — this is dysautonomia. You need a cardiology consultation, possibly beta-blockers. POTS is treated in parallel with PPPD.
+- **Asthenia.** After COVID, weakness often persists for 2–3 months. You confuse it with "severe PPPD" — but these are different things. Post-viral fatigue fades on its own; PPPD needs active retraining.
+- **Standing heart rate spikes.** After a viral infection, the autonomic nervous system temporarily reacts more sharply to standing up and exertion. If your pulse consistently surges every time you stand, do one calm baseline check with a cardiologist or primary doctor to rule out structural issues—and stop feeding the "something is wrong with my heart" panic loop.
 - **Fear of COVID recurrence.** "What if I get sick again?" — this fear feeds anxiety. It needs to be addressed as a cognitive distortion (catastrophizing).
 
 ---
 
 ## What to Do Right Now
 
-**Step 1:** Make sure the hardware is fine. Brain MRI, audiogram, basic blood work (ferritin, TSH, vitamin D — deficiencies after COVID are real). If everything is normal — move to step 2.
+**Step 1:** Make sure the hardware is fine. Brain MRI, audiogram, basic blood work (ferritin, TSH, vitamin D — deficiencies after COVID are real), plus a basic ECG if heart rate worries you. Once structural issues are ruled out — close the clinic door and move to step 2.
 
-**Step 2:** Stop treating "long COVID effects." Start treating PPPD. The protocol is the same: vestibular exercises + muscle relaxation + exposure + anxiety work. COVID was the trigger, but it's long gone. What remains is a software bug, and we know how to fix it.
+**Step 2:** Stop treating "long COVID effects." Start working on PPPD. The protocol is the same: vestibular exercises + muscle relaxation + graded exposure + anxiety and attentional focus retraining. COVID was the trigger, but it's long gone. What remains is a software loop, and you can recalibrate it.
 
-**Step 3:** If you have POTS — see a cardiologist. This is not "anxiety," this is real dysautonomia, and it's treated with medication (ivabradine, propranolol, increased salt and fluid intake).
+**Step 3:** Rebuild physical tolerance gradually. Start with short walks at an easy pace, consistent sleep, and proper hydration—an overheated nervous system recovers through steady movement and rhythm, not by staying glued to the couch.
 
 ---
 
-*COVID was the match. But the fire is PPPD. And you need to put out the fire, not search for the match. The entire recovery system is described in the book "Point of Support" — start with the chapter "What Is PPPD."*
+*COVID was the match. But the fire is PPPD. And you need to put out the fire, not search for the match. The entire recovery system is described in the book "Point of Support" — start with the chapter [What Is PPPD](01_what_is_pppg.html).*
 
 ---
 

@@ -376,6 +376,11 @@
             <h3 style="font-family:var(--font-heading);margin-bottom:16px;color:var(--text-primary);">Читайте также</h3>
             <div style="display:grid;gap:8px;">
                 
+            <a href="73_pppd_after_covid.html" style="display:block;padding:12px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);text-decoration:none;font-size:0.92rem;transition:all 0.25s;"
+            onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateX(4px)'"
+            onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">ПППГ после ковида</a>
+        
+
             <a href="77_recovery_roadmap.html" style="display:block;padding:12px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);text-decoration:none;font-size:0.92rem;transition:all 0.25s;"
             onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateX(4px)'"
             onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">Маршрут выздоровления по месяцам</a>
@@ -389,11 +394,6 @@
             <a href="75_day_zero.html" style="display:block;padding:12px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);text-decoration:none;font-size:0.92rem;transition:all 0.25s;"
             onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateX(4px)'"
             onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">День ноль: первые 24 часа</a>
-        
-
-            <a href="38_pppg_mkb.html" style="display:block;padding:12px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);text-decoration:none;font-size:0.92rem;transition:all 0.25s;"
-            onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateX(4px)'"
-            onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">ПППГ МКБ-10 и МКБ-11</a>
         
             </div>
             <p style="margin-top:20px;text-align:center;">
@@ -1659,7 +1659,7 @@
             var href = a.getAttribute('href') || '';
             if (href.indexOf('web.tribute.tg') !== -1) { fireGoal('click_buy_tribute'); return; }
             if (href.indexOf('max.ru/') !== -1) { fireGoal('click_buy_max'); return; }
-            if (true && href.indexOf('https://t.me/Hmjim') === 0) {
+            if (href.indexOf('https://t.me/Hmjim') === 0) {
                 e.preventDefault();
                 fireGoal('click_buy_tg');
                 var qIdx = href.indexOf('?text=');
