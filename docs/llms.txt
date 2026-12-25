@@ -7,7 +7,7 @@
 - **Название:** Точка Опоры
 - **Автор:** Максим — инженер, переболевший ДППГ → ПППГ и полностью выздоровевший
 - **Тематика:** ПППГ / PPPD (Persistent Postural-Perceptual Dizziness), вестибулярная реабилитация, тревожные расстройства, невроз, психосоматика
-- **Формат:** Онлайн-руководство, 52 главы в 5 модулях (первые 18 глав и 47 статей — бесплатно), полная аудиокнига (11,5 ч) и PDF
+- **Формат:** Онлайн-руководство, 53 главы в 5 модулях (первые 18 глав и 46 статей — бесплатно), полная аудиокнига (11,8 ч) и PDF
 - **Язык:** Русский
 - **Сайт:** https://pppd.tech/
 - **Telegram:** https://t.me/pppd_vertigo
@@ -88,6 +88,7 @@
 - [Ипохондрия](https://pppd.tech/chapters/11_hypochondria.html)
 - [Экспозиция](https://pppd.tech/chapters/12_exposure.html)
 - [Магазин, метро и ТЦ: как вернуть себе эти места](https://pppd.tech/chapters/94_supermarket_metro.html)
+- [Агорафобия: как пойти одному (пошаговый протокол)](https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html)
 - [Спорт при ПППГ](https://pppd.tech/chapters/13_sport.html)
 - [Нейропластичность](https://pppd.tech/chapters/14_neuroplasticity.html)
 - [Метакогнитивная терапия](https://pppd.tech/chapters/15_metacognition.html)

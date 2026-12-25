@@ -27,6 +27,7 @@ const CHAPTERS_RU = [
     { id: '11_hypochondria',           title: 'Ипохондрия',                          module: 'Модуль 2: Батарейка', paid: true },
     { id: '12_exposure',               title: 'Экспозиция',                          module: 'Модуль 2: Батарейка', paid: true },
     { id: '94_supermarket_metro',      title: 'Магазин, метро и ТЦ: как вернуть себе эти места', module: 'Модуль 2: Батарейка', paid: true },
+    { id: '50_how_to_walk_alone_agoraphobia', title: 'Агорафобия: как пойти одному (пошаговый протокол)', module: 'Модуль 2: Батарейка', paid: true },
     { id: '59_safety_crutches',        title: 'Костыли безопасности',                module: 'Модуль 2: Батарейка', paid: true },
     { id: '13_sport',                  title: 'Спорт и перезагрузка',                module: 'Модуль 2: Батарейка', paid: true },
     { id: '42_vestibular_migraine',    title: 'Вестибулярная мигрень',               module: 'Модуль 2: Батарейка', paid: true },
@@ -153,7 +154,7 @@ const FREE_AUDIOBOOK_ORDER_EN = [
 ];
 const FREE_AUDIOBOOK_ORDER = isEn ? FREE_AUDIOBOOK_ORDER_EN : FREE_AUDIOBOOK_ORDER_RU;
 const FREE_AUDIOBOOK_CHAPTERS = new Set(FREE_AUDIOBOOK_ORDER);
-const AUDIO_DURS_RU = {"00_introduction":"09:28","41_psychosomatics":"24:07","01_what_is_pppg":"13:26","02_medical_checkup":"08:52","03_baseline_tests":"05:52","57_secondary_gains":"18:37","61_fear_of_death_insanity":"12:40","04_muscle_armor":"22:14","05_relaxation":"09:02","06_vestibular":"08:17","06b_biofeedback":"13:37","07_neurophysiology_basics":"09:18","08_visual_dependence":"07:06","26_sleep":"12:30","49_pppg_lying_down_rocking":"16:55","44_attention_training":"25:13","47_meditation":"20:15","88_quick_anxiety_relief":"20:07","09_adrenaline_loop":"09:29","10_cas_trap":"17:05","11_hypochondria":"09:10","12_exposure":"11:22","94_supermarket_metro":"18:47","59_safety_crutches":"11:09","13_sport":"14:00","42_vestibular_migraine":"21:05","27_depersonalization":"10:44","43_ptsd_emdr":"11:53","58_symptom_migration":"13:30","14_neuroplasticity":"09:53","15_metacognition":"09:40","16_cognitive_distortions":"12:03","17_root_causes":"12:12","18_ego":"09:20","19_inner_child":"08:13","28_suppressed_emotions":"14:03","46_victim_state":"23:18","45_shadow_work":"21:22","56_mental_boundaries":"10:42","60_good_person_syndrome":"12:14","95_codependency_pppd":"12:47","97_forgiveness_resentment":"10:21","20_setback_anatomy":"10:03","21_storm_strategy":"09:09","22_new_identity":"07:52","62_recovery_plateau":"10:14","98_sexuality_pppd":"11:01","99_return_to_work":"10:40","23_farewell":"21:54","29_loved_ones":"13:17","24_case_studies":"11:49","25_appendix":"10:56"};
+const AUDIO_DURS_RU = {"00_introduction":"09:28","41_psychosomatics":"24:07","01_what_is_pppg":"13:26","02_medical_checkup":"08:52","03_baseline_tests":"05:52","57_secondary_gains":"18:37","61_fear_of_death_insanity":"12:40","04_muscle_armor":"22:14","05_relaxation":"09:02","06_vestibular":"08:17","06b_biofeedback":"13:37","07_neurophysiology_basics":"09:18","08_visual_dependence":"07:06","26_sleep":"12:30","49_pppg_lying_down_rocking":"16:55","44_attention_training":"25:13","47_meditation":"20:15","88_quick_anxiety_relief":"20:07","09_adrenaline_loop":"09:29","10_cas_trap":"17:05","11_hypochondria":"09:10","12_exposure":"11:22","94_supermarket_metro":"18:47","50_how_to_walk_alone_agoraphobia":"17:29","59_safety_crutches":"11:09","13_sport":"14:00","42_vestibular_migraine":"21:05","27_depersonalization":"10:44","43_ptsd_emdr":"11:53","58_symptom_migration":"13:30","14_neuroplasticity":"09:53","15_metacognition":"09:40","16_cognitive_distortions":"12:03","17_root_causes":"12:12","18_ego":"09:20","19_inner_child":"08:13","28_suppressed_emotions":"14:03","46_victim_state":"23:18","45_shadow_work":"21:22","56_mental_boundaries":"10:42","60_good_person_syndrome":"12:14","95_codependency_pppd":"12:47","97_forgiveness_resentment":"10:21","20_setback_anatomy":"10:03","21_storm_strategy":"09:09","22_new_identity":"07:52","62_recovery_plateau":"10:14","98_sexuality_pppd":"11:01","99_return_to_work":"10:40","23_farewell":"21:54","29_loved_ones":"13:17","24_case_studies":"11:49","25_appendix":"10:56"};
 const AUDIO_DURS_EN = {"00_introduction":"10:51","41_psychosomatics":"26:50","01_what_is_pppg":"16:33","02_medical_checkup":"10:49","03_baseline_tests":"05:31","57_secondary_gains":"19:27","61_fear_of_death_insanity":"13:21","04_muscle_armor":"25:16","05_relaxation":"08:57","06_vestibular":"08:13","06b_biofeedback":"14:56","07_neurophysiology_basics":"09:18","08_visual_dependence":"07:36","26_sleep":"13:54","49_pppg_lying_down_rocking":"18:20","44_attention_training":"24:23","47_meditation":"21:37","88_quick_anxiety_relief":"20:57","09_adrenaline_loop":"10:38","10_cas_trap":"19:04","11_hypochondria":"09:55","12_exposure":"12:25","94_supermarket_metro":"19:59","59_safety_crutches":"10:02","13_sport":"14:47","42_vestibular_migraine":"24:37","27_depersonalization":"12:31","43_ptsd_emdr":"13:55","58_symptom_migration":"13:45","14_neuroplasticity":"10:36","15_metacognition":"10:39","16_cognitive_distortions":"13:29","17_root_causes":"12:29","18_ego":"10:23","19_inner_child":"09:10","28_suppressed_emotions":"16:48","46_victim_state":"26:44","45_shadow_work":"23:33","56_mental_boundaries":"11:28","60_good_person_syndrome":"11:53","95_codependency_pppd":"13:20","97_forgiveness_resentment":"11:10","20_setback_anatomy":"10:55","21_storm_strategy":"09:47","22_new_identity":"08:34","62_recovery_plateau":"10:18","98_sexuality_pppd":"12:23","99_return_to_work":"11:24","23_farewell":"23:14","29_loved_ones":"14:50","24_case_studies":"12:22","25_appendix":"11:18"};
 const AUDIO_DURS = isEn ? AUDIO_DURS_EN : AUDIO_DURS_RU;
 
@@ -875,7 +876,7 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
                     Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые ${FREE_AUDIOBOOK_ORDER.length} глав доступны <strong>бесплатно</strong>. 
-                    Получи <strong>бессрочный доступ</strong> ко всем ${CHAPTERS.length} главам, PDF-версии и полной 11.5-часовой студийной аудиокниге (онлайн + M4B).
+                    Получи <strong>бессрочный доступ</strong> ко всем ${CHAPTERS.length} главам, PDF-версии и полной 11.8-часовой студийной аудиокниге (онлайн + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
@@ -885,7 +886,7 @@ function renderPaywall(chapterEl, index) {
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Полная аудиокнига (${CHAPTERS.length} ${ruChWord(CHAPTERS.length)}, ~11.5 ч + M4B)</span>
+                        <span>Полная аудиокнига (${CHAPTERS.length} ${ruChWord(CHAPTERS.length)}, ~11.8 ч + M4B)</span>
                     </div>
                     <div class="paywall-benefit-item">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -912,8 +913,8 @@ function renderPaywall(chapterEl, index) {
                                 <span class="paywall-tier-price">5 000 ₽</span>
                                 <span class="paywall-tier-old">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11.5 ч аудио</div>
-                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${CHAPTERS.length} главам, актуальному PDF и полной 11.5-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 11.8 ч аудио</div>
+                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${CHAPTERS.length} главам, актуальному PDF и полной 11.8-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%207%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (TG) →</a>
@@ -929,7 +930,7 @@ function renderPaywall(chapterEl, index) {
                                 <span class="paywall-tier-old">14 900 ₽</span>
                             </div>
                             <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
-                            <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 11.5-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                            <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 11.8-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                         </div>
                         <div class="paywall-tier-actions">
                             <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20VIP-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0%20%2B%20%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%20%D1%87%D0%B0%D1%81%C2%BB%20%D0%B7%D0%B0%209%20900%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2014%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>

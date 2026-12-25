@@ -361,24 +361,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pppd.tech/chapters/51_medications_for_pppg.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/51_medications_for_pppg.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/51_medications_for_pppg.html"/>
@@ -1292,6 +1274,24 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/94_supermarket_metro.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/94_supermarket_metro.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/94_supermarket_metro.html"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/50_how_to_walk_alone_agoraphobia.html"/>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
