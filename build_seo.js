@@ -106,8 +106,8 @@ async function main() {
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
         return null;
     }
-    const ENC_M4B_RU = 'wBhetf1PagHDVtPL.gvpS415TkkYVsX98ko7ePf7IA7Wx3k4KZblv1Df7KA92ni6376FnYAGCnU9MawydpRbGLOF4WMl5wfBAmDaSyqYo9kPt4RiWa8oZ+LPGiWEYXHljKv8rRP5eMnP5xqKw7iHvo4JCRb6BNg==';
-    const ENC_M4B_EN = '5v7sb5+U2Jtwr+rW.kADw2aEcLNB1u0jepwXbjJimcBWtEmZODlFEDoxhCTnaWNNrOivB+DJAFW3nAH6ka8dLr7sAdxdKnzIfhyXYC5Gg49aNdcfj2NE6tNQ4TNFxuLrB/TO83LnwJFaZJV0jGY6ypXClvv5gHCI485s=';
+    const ENC_M4B_RU = 'CICLS1eJMoXQIDlp.B7n/ICkUSh8wJr2CJ+hZoMeIje8rThr3+A9k7d3bWuhxALlncn5u8M5BHtmFDlaRtRHi2tEwcLFslYv4+3EFExJi/LyjExWybt5oSkvEY3rINUS+s80shoHUa+jLeAniDD8+WBIRou7H+g==';
+    const ENC_M4B_EN = '9Eu4TnQVRpis8nKS.bqtWig+qoMp55zyYeHDvxLmGlzRQpivvKsEzY3BEbs8RLpMgQcBBkXCVzR+VGwFhn0rCk3fQ58S/wkVzyLpvgnfspFdpv/k8f78NaY6vfQLRJPH/vt8qnA6b2485u4ab/+Wl75XNVLSBIIZzLp4=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         const freeSet = getFreeAudioSet(isEnPage);
@@ -1762,15 +1762,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '94_supermarket_metro',
-            title: 'Dizziness in Supermarkets and Subways',
-            seoTitle: 'Dizziness in Supermarkets and Subways — Why It Happens There | Point of Support',
-            description: 'Why PPPD dizziness hits hardest in supermarkets, malls, and subways. Optokinetic overload, visual dependence, and step-by-step desensitization protocol.',
-            keywords: 'dizziness supermarket, dizziness subway, dizziness shopping mall, PPPD supermarket, visual dependence, optokinetic overload',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '04_muscle_armor',
             title: 'Muscle Armor',
             seoTitle: 'Suboccipital Muscle Armor & Cervical Tension in PPPD | Point of Support',
@@ -1892,6 +1883,15 @@ async function main() {
             seoTitle: 'Graded In-Vivo Exposure Therapy for PPPD | Point of Support',
             description: 'Graded exposure in PPPD: systematically returning to feared environments (supermarkets, public transit, crowds) to eliminate agoraphobia and avoidance.',
             keywords: 'graded exposure PPPD, in vivo exposure, overcoming avoidance, agoraphobia dizziness, SUDS scale exposure',
+            module: 'Module 2: The Battery',
+            paid: true,
+        },
+        {
+            id: '94_supermarket_metro',
+            title: 'Supermarkets, Subways, and Malls: How to Reclaim These Places',
+            seoTitle: 'Dizziness in Supermarkets, Subways & Malls with PPPD — Recovery Protocol | Point of Support',
+            description: 'Why PPPD dizziness flares in grocery stores, checkout lines, subway escalators, and shopping malls. The Forest Trail Paradox, 3-Minute Store Protocol, and 3 everyday exposure ladders.',
+            keywords: 'dizziness in supermarket PPPD, supermarket vertigo, subway dizziness escalator, shopping mall dizziness, checkout line swaying PPPD, visual dependence, optokinetic overload, graded exposure supermarket',
             module: 'Module 2: The Battery',
             paid: true,
         },
