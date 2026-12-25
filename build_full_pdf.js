@@ -99,6 +99,7 @@ async function buildPDFForLang(lang) {
         { id: '11_hypochondria', num: '12', title: 'Health Anxiety & Hypochondria', module: 'Module 2: The Battery' },
         { id: '12_exposure', num: '13', title: 'Graded Exposure Therapy', module: 'Module 2: The Battery' },
         { id: '94_supermarket_metro', num: '13a', title: 'Supermarkets, Subways, and Malls: How to Reclaim These Places', module: 'Module 2: The Battery' },
+        { id: '50_how_to_walk_alone_agoraphobia', num: '13ab', title: 'Agoraphobia: How to Walk Alone (Step-by-Step Protocol)', module: 'Module 2: The Battery' },
         { id: '59_safety_crutches', num: '13b', title: 'Safety Crutches & Subtle Avoidance', module: 'Module 2: The Battery' },
         { id: '13_sport', num: '14', title: 'Exercise & Cardiovascular Reset', module: 'Module 2: The Battery' },
         { id: '42_vestibular_migraine', num: '14b', title: 'Vestibular Migraine & PPPD', module: 'Module 2: The Battery' },

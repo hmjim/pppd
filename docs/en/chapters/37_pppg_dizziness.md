@@ -69,7 +69,7 @@ PPPD is a **fully reversible condition**. The dizziness goes away. Not in 3 days
 4. **Working with anxiety** — [metacognitive therapy](15_metacognition.html), [cognitive distortions](16_cognitive_distortions.html). Lower the anxiety — lower the unsteadiness.
 5. **[Exercise](13_sport.html)** — physical activity reduces cortisol and stimulates [neuroplasticity](14_neuroplasticity.html).
 
-A detailed [guide to PPPD treatment](30_treatment_overview.html). The complete step-by-step system — the "[Point of Support](../)" book. 52 chapters. The first 18 are free.
+A detailed [guide to PPPD treatment](30_treatment_overview.html). The complete step-by-step system — the "[Point of Support](../)" book. 53 chapters. The first 18 are free.
 
 ---
 

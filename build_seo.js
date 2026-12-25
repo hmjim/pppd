@@ -106,8 +106,8 @@ async function main() {
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
         return null;
     }
-    const ENC_M4B_RU = 'CICLS1eJMoXQIDlp.B7n/ICkUSh8wJr2CJ+hZoMeIje8rThr3+A9k7d3bWuhxALlncn5u8M5BHtmFDlaRtRHi2tEwcLFslYv4+3EFExJi/LyjExWybt5oSkvEY3rINUS+s80shoHUa+jLeAniDD8+WBIRou7H+g==';
-    const ENC_M4B_EN = '9Eu4TnQVRpis8nKS.bqtWig+qoMp55zyYeHDvxLmGlzRQpivvKsEzY3BEbs8RLpMgQcBBkXCVzR+VGwFhn0rCk3fQ58S/wkVzyLpvgnfspFdpv/k8f78NaY6vfQLRJPH/vt8qnA6b2485u4ab/+Wl75XNVLSBIIZzLp4=';
+    const ENC_M4B_RU = 'dBHb0Jm+9nO4dcyY.Eomhg0/lp8nDouGyzdUMwolssrFyq1MCqZQTj1+spJRClkR/5BDHLFG2QuwgkPDrAt4x/K+OwNkBPGzYC311qBcMUs8/XurHG0zyV93yT+IO1FlrdpEohxR8qAfsttqOeSvu7EMXUjcbRA==';
+    const ENC_M4B_EN = 'QvW+IYvIjRlxVcxY.VIb0u97HlvhRhOAdwgxuIGewdz2ypWHfLKQXSUc+9LJsud+q9AYeOQ3YdSJGdQj5bzyp3fWG9z3ug5wzHiSaFRSRFy9EwkYCW6604EowkCAQmKjh2KtJA+JUtXKcXe+wxrTk3kvE1o30o/LNsKY=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         const freeSet = getFreeAudioSet(isEnPage);
@@ -1438,15 +1438,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '50_how_to_walk_alone_agoraphobia',
-            title: 'Overcoming Agoraphobia and Walking Alone',
-            seoTitle: 'How to Overcome Fear and Walk Alone with PPPD | Point of Support',
-            description: 'How to overcome secondary agoraphobia and fear of walking alone with PPPD. Step-by-step graded exposure ladder, supermarkets, and crowded spaces.',
-            keywords: 'how to walk alone with PPPD, PPPD agoraphobia, supermarket dizziness, fear of walking alone, exposure therapy dizziness',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '51_medications_for_pppg',
             title: 'Medications for PPPD',
             seoTitle: 'Medications for PPPD — What Actually Works (SSRIs vs Suppressants) | Point of Support',
@@ -1892,6 +1883,15 @@ async function main() {
             seoTitle: 'Dizziness in Supermarkets, Subways & Malls with PPPD — Recovery Protocol | Point of Support',
             description: 'Why PPPD dizziness flares in grocery stores, checkout lines, subway escalators, and shopping malls. The Forest Trail Paradox, 3-Minute Store Protocol, and 3 everyday exposure ladders.',
             keywords: 'dizziness in supermarket PPPD, supermarket vertigo, subway dizziness escalator, shopping mall dizziness, checkout line swaying PPPD, visual dependence, optokinetic overload, graded exposure supermarket',
+            module: 'Module 2: The Battery',
+            paid: true,
+        },
+        {
+            id: '50_how_to_walk_alone_agoraphobia',
+            title: 'Agoraphobia: How to Walk Alone (Step-by-Step Protocol)',
+            seoTitle: 'Agoraphobia with PPPD: How to Walk Alone Again (Protocol) | Point of Support',
+            description: 'How to overcome agoraphobia and fear of walking alone with PPPD. The Invisible Leash effect, Rubber Band Protocol (+30 calm steps), 6-rung solo walking ladder, and 14-day companion detachment.',
+            keywords: 'agoraphobia PPPD, how to walk alone with PPPD, fear of walking alone dizziness, PPPD agoraphobia protocol, walking alone anxiety dizziness, rubber band turnaround exposure, safe person detachment',
             module: 'Module 2: The Battery',
             paid: true,
         },
