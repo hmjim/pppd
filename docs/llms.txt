@@ -7,7 +7,7 @@
 - **Название:** Точка Опоры
 - **Автор:** Максим — инженер, переболевший ДППГ → ПППГ и полностью выздоровевший
 - **Тематика:** ПППГ / PPPD (Persistent Postural-Perceptual Dizziness), вестибулярная реабилитация, тревожные расстройства, невроз, психосоматика
-- **Формат:** Онлайн-руководство, 51 глава в 5 модулях (первые 18 глав и 48 статей — бесплатно), полная аудиокнига (11,2 ч) и PDF
+- **Формат:** Онлайн-руководство, 52 главы в 5 модулях (первые 18 глав и 47 статей — бесплатно), полная аудиокнига (11,5 ч) и PDF
 - **Язык:** Русский
 - **Сайт:** https://pppd.tech/
 - **Telegram:** https://t.me/pppd_vertigo
@@ -87,6 +87,7 @@
 - [Ловушка CAS](https://pppd.tech/chapters/10_cas_trap.html)
 - [Ипохондрия](https://pppd.tech/chapters/11_hypochondria.html)
 - [Экспозиция](https://pppd.tech/chapters/12_exposure.html)
+- [Магазин, метро и ТЦ: как вернуть себе эти места](https://pppd.tech/chapters/94_supermarket_metro.html)
 - [Спорт при ПППГ](https://pppd.tech/chapters/13_sport.html)
 - [Нейропластичность](https://pppd.tech/chapters/14_neuroplasticity.html)
 - [Метакогнитивная терапия](https://pppd.tech/chapters/15_metacognition.html)
@@ -124,7 +125,6 @@
 - [ПППГ у детей и подростков](https://pppd.tech/chapters/91_children_teens_pppd.html)
 - [Гормоны и ПППГ](https://pppd.tech/chapters/92_hormones_pregnancy.html)
 - [Миф об остеохондрозе](https://pppd.tech/chapters/93_osteochondrosis_myth.html)
-- [Головокружение в супермаркете](https://pppd.tech/chapters/94_supermarket_metro.html)
 ### Методические материалы и клинические протоколы
 - [Клинический протокол: Вестибулярная гимнастика и шкала DHI при ПППГ (PDF, 285 КБ)](https://pppd.tech/metodichka-pppg.pdf)
 - [Клинический протокол (Markdown версия)](https://pppd.tech/metodichka-pppg.md)

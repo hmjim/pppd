@@ -42,6 +42,7 @@ async function buildPDFForLang(lang) {
         { id: '10_cas_trap', num: '11', title: 'Капкан CAS', module: 'Модуль 2: Батарейка' },
         { id: '11_hypochondria', num: '12', title: 'Ипохондрия', module: 'Модуль 2: Батарейка' },
         { id: '12_exposure', num: '13', title: 'Экспозиция', module: 'Модуль 2: Батарейка' },
+        { id: '94_supermarket_metro', num: '13a', title: 'Магазин, метро и ТЦ: как вернуть себе эти места', module: 'Модуль 2: Батарейка' },
         { id: '59_safety_crutches', num: '13b', title: 'Костыли безопасности: скрытое избегание', module: 'Модуль 2: Батарейка' },
         { id: '13_sport', num: '14', title: 'Спорт и перезагрузка', module: 'Модуль 2: Батарейка' },
         { id: '42_vestibular_migraine', num: '14b', title: 'Вестибулярная мигрень', module: 'Модуль 2: Батарейка' },
