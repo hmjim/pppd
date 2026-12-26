@@ -955,6 +955,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pppd.tech/chapters/100_flying_mdds_pppd.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/100_flying_mdds_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/100_flying_mdds_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/100_flying_mdds_pppd.html"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/100_flying_mdds_pppd.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/100_flying_mdds_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/100_flying_mdds_pppd.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/100_flying_mdds_pppd.html"/>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pppd.tech/chapters/04_muscle_armor.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/04_muscle_armor.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/04_muscle_armor.html"/>
