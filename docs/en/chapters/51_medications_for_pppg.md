@@ -87,7 +87,7 @@ If you saw neurologists in Eastern Europe or Central Asia—or browsed internati
 
 Without [vestibular exercises](06_vestibular.html), without [exposure](12_exposure.html), without addressing the [muscle armor](04_muscle_armor.html) and anxiety — pills will give you a temporary effect. Stop them — and everything comes back.
 
-Pills are scaffolding while you build a new foundation. The foundation is built through practice. Daily. No days off. The full protocol is in the book "[Point of Support](../)." 53 chapters. The first 18 are free.
+Pills are scaffolding while you build a new foundation. The foundation is built through practice. Daily. No days off. The full protocol is in the book "[Point of Support](../)." 55 chapters. The first 18 are free.
 
 ---
 

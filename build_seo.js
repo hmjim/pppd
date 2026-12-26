@@ -106,8 +106,8 @@ async function main() {
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
         return null;
     }
-    const ENC_M4B_RU = 'dBHb0Jm+9nO4dcyY.Eomhg0/lp8nDouGyzdUMwolssrFyq1MCqZQTj1+spJRClkR/5BDHLFG2QuwgkPDrAt4x/K+OwNkBPGzYC311qBcMUs8/XurHG0zyV93yT+IO1FlrdpEohxR8qAfsttqOeSvu7EMXUjcbRA==';
-    const ENC_M4B_EN = 'QvW+IYvIjRlxVcxY.VIb0u97HlvhRhOAdwgxuIGewdz2ypWHfLKQXSUc+9LJsud+q9AYeOQ3YdSJGdQj5bzyp3fWG9z3ug5wzHiSaFRSRFy9EwkYCW6604EowkCAQmKjh2KtJA+JUtXKcXe+wxrTk3kvE1o30o/LNsKY=';
+    const ENC_M4B_RU = 'G34iADj2Qpv4FFem.+AeyVSopTee39TML0BKU4WNvir/EfLolYcE2h2uTNg9/nAZryYa1OmHoUR1nVoF3mnpF+kgFUeE8GOybYg5Jm+DLCgTLLcdSu0fFBceiC9I+gfB3zuQBo8i3bpSAIxm1ilno/VsRXrmONg==';
+    const ENC_M4B_EN = 'N66yG9Al1Y2RuZPw.J6vGygHs7rwFO4jiekt9qWEpWhQgeluPlVACoSdNHje6LXHtOM0X5eXEaFGjSXJ2n1WNN6tYpJ0HvPAk0/cGPXPIm3otHPukc4AqPhw7Q0ebFObEVuU7Zo9+DoNL92X13Yqnw2WmVhU9bLpr1xk=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         const freeSet = getFreeAudioSet(isEnPage);
@@ -803,24 +803,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '89_tinnitus',
-            title: 'Шум и звон в ушах от нервов',
-            seoTitle: 'Шум в ушах (тиннитус) от нервов — психосоматика, причины и лечение | Точка Опоры',
-            description: 'Шум и звон в ушах от тревоги: почему тиннитус усиливается от стресса, связь с ПППГ и центральной сенситизацией. Как снизить восприятие звона.',
-            keywords: 'шум в ушах от нервов, тиннитус психосоматика, звон в ушах тревога, тиннитус и ПППГ, звон в ушах лечение, шум в ушах стресс',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
-            id: '90_driving_pppd',
-            title: 'Вождение автомобиля при ПППГ',
-            seoTitle: 'Вождение при ПППГ — как вернуться за руль без страха | Точка Опоры',
-            description: 'Как вернуться за руль при ПППГ: пошаговый протокол экспозиции для водителей, почему шаткость за рулём не опасна, работа со страхом аварии.',
-            keywords: 'вождение при ПППГ, ПППГ за рулём, головокружение за рулём, страх вождения, экспозиция вождение, ПППГ водить',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
             id: '91_children_teens_pppd',
             title: 'ПППГ у детей и подростков',
             seoTitle: 'ПППГ у детей и подростков — симптомы, диагностика и лечение | Точка Опоры',
@@ -991,6 +973,15 @@ async function main() {
             paid: true,
         },
         {
+            id: '90_driving_pppd',
+            title: 'Вождение при ПППГ: возвращение за руль',
+            seoTitle: 'Вождение при ПППГ: как вернуться за руль без страха — протокол | Точка Опоры',
+            description: 'Пошаговый протокол возвращения за руль при ПППГ: почему накрывает на светофоре и мосту, 4 действия прямо в потоке, 6-ступенчатая лестница от парковки до трассы и отказ от водительских костылей.',
+            keywords: 'вождение при ПППГ, головокружение за рулём, страх вождения при неврозе, накрывает на светофоре ПППГ, иллюзия отката машины, возвращение за руль протокол, оптический поток ПППГ',
+            module: 'Модуль 2: Батарейка',
+            paid: true,
+        },
+        {
             id: '59_safety_crutches',
             title: 'Костыли безопасности',
             seoTitle: 'Костыли безопасности при ПППГ — охранительное поведение и скрытое избегание | Точка Опоры',
@@ -1041,6 +1032,15 @@ async function main() {
             seoTitle: 'Миграция симптома при неврозе и ПППГ — ком в горле, экстрасистолы, СРК | Точка Опоры',
             description: 'Почему когда проходит головокружение и шаткость, появляется ком в горле, экстрасистолы в сердце, нехватка воздуха, звон в ушах или СРК. Нейробиология блуждающего нерва и протокол обнуления маски.',
             keywords: 'миграция симптома невроз, ком в горле и головокружение, экстрасистолы при неврозе, нехватка воздуха ВСД, блуждающий нерв симптомы, прошли головокружения началось другое',
+            module: 'Модуль 2: Батарейка',
+            paid: true,
+        },
+        {
+            id: '89_tinnitus',
+            title: 'Тиннитус (звон в ушах) при ПППГ и тревоге',
+            seoTitle: 'Тиннитус при ПППГ и тревоге: почему звенит в ушах и протокол габитуации | Точка Опоры',
+            description: 'Почему звенит в ушах при чистой аудиограмме и ПППГ: центральное усиление слуховой коры, мышечный панцирь челюсти и шеи, точка смешивания и 4-недельный протокол десенсибилизации к шуму.',
+            keywords: 'тиннитус при ПППГ, звон в ушах от нервов, писк в ушах тревога, шум в ушах при нормальном слухе, габитуация тиннитус, соматосенсорный тиннитус шея челюсть, протокол десенсибилизации шум в ушах',
             module: 'Модуль 2: Батарейка',
             paid: true,
         },
@@ -1708,24 +1708,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '89_tinnitus',
-            title: 'Tinnitus from Anxiety',
-            seoTitle: 'Tinnitus from Anxiety — Why Ears Ring Under Stress | Point of Support',
-            description: 'Tinnitus and anxiety: why ringing in the ears worsens under stress, the connection to PPPD and central sensitization. How to lower perceived tinnitus volume.',
-            keywords: 'tinnitus anxiety, ringing ears stress, tinnitus psychosomatic, tinnitus PPPD, nervous tinnitus, tinnitus central sensitization',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
-            id: '90_driving_pppd',
-            title: 'Driving with PPPD',
-            seoTitle: 'Driving with PPPD — How to Get Back Behind the Wheel | Point of Support',
-            description: 'How to return to driving with PPPD: step-by-step exposure protocol for drivers, why unsteadiness behind the wheel is not dangerous, overcoming driving fear.',
-            keywords: 'driving with PPPD, PPPD driving, dizziness while driving, fear of driving, driving exposure therapy, PPPD behind wheel',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '91_children_teens_pppd',
             title: 'PPPD in Children and Teenagers',
             seoTitle: 'PPPD in Children and Teenagers — Symptoms and Treatment | Point of Support',
@@ -1896,6 +1878,15 @@ async function main() {
             paid: true,
         },
         {
+            id: '90_driving_pppd',
+            title: 'Driving with PPPD: Returning Behind the Wheel',
+            seoTitle: 'Driving with PPPD: Step-by-Step Protocol to Drive Again | Point of Support',
+            description: 'How to return to driving with PPPD: why optic flow and red lights trigger waves, the 4-step in-traffic protocol, 6-rung driving ladder from parking lot to highway, and dropping driving crutches.',
+            keywords: 'driving with PPPD, dizziness while driving anxiety, red light illusion PPPD, optic flow vertigo driving, fear of driving bridges highway, graded driving exposure ladder, PPPD behind the wheel',
+            module: 'Module 2: The Battery',
+            paid: true,
+        },
+        {
             id: '59_safety_crutches',
             title: 'Safety Crutches',
             seoTitle: 'Safety Behaviors & Crutches in PPPD — Why the Final 20% Lingers | Point of Support',
@@ -1946,6 +1937,15 @@ async function main() {
             seoTitle: 'Symptom Migration in PPPD — Throat Tightness, Palpitations & IBS | Point of Support',
             description: 'Why receding dizziness gets replaced by skipped heartbeats, globus pharyngeus (lump in throat), air hunger, tinnitus, or IBS. Insular cortex, vagus nerve neurobiology, and the Mask Reset protocol.',
             keywords: 'symptom migration anxiety, somatic shifting PPPD, lump in throat dizziness, ectopic heartbeats anxiety, vagus nerve symptoms, air hunger',
+            module: 'Module 2: The Battery',
+            paid: true,
+        },
+        {
+            id: '89_tinnitus',
+            title: 'Tinnitus (Ringing in the Ears) with PPPD and Anxiety',
+            seoTitle: 'Tinnitus with PPPD & Anxiety: Phantom Signal & Habituation | Point of Support',
+            description: 'Why your ears ring despite a clean audiogram in PPPD: central auditory gain, somatosensory jaw/neck muscle armor, sound mixing point, and the 4-week tinnitus desensitization protocol.',
+            keywords: 'tinnitus PPPD, ringing in ears anxiety, tinnitus normal audiogram, central auditory gain, somatosensory tinnitus jaw neck, tinnitus habituation protocol, mixing point sound therapy',
             module: 'Module 2: The Battery',
             paid: true,
         },
