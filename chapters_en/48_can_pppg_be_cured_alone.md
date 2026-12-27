@@ -71,7 +71,7 @@ I won't sugarcoat it. It won't be quick.
 
 But the book only works if you **do the work**, not just read it. Knowledge without practice is like downloading a fitness app and hoping your muscles will grow just because the icon is on your screen.
 
-Ready to put in the work — [start here](../). The first 18 chapters are free.
+Ready to put in the work — [start here](../). 19 chapters are free.
 
 ---
 

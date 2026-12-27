@@ -59,7 +59,7 @@ const CHAPTERS_RU = [
     { id: '99_return_to_work',         title: 'Возвращение на работу',               module: 'Модуль 4: Выход', paid: true },
     { id: '23_farewell',               title: 'Выход в жизнь',                       module: 'Модуль 4: Выход', paid: true },
     { id: '29_loved_ones',             title: 'Близкие и ПППГ',                      module: 'Модуль 4: Выход', paid: true },
-    { id: '24_case_studies',           title: 'Истории выздоровления',               module: 'Кейсы', paid: true },
+    { id: '24_case_studies',           title: 'Истории выздоровления',               module: 'Кейсы' },
     { id: '25_appendix',              title: 'Приложения',                           module: 'Приложения', paid: true },
 ];
 
@@ -119,7 +119,7 @@ const CHAPTERS_EN = [
     { id: '99_return_to_work',         title: 'Returning to Work with PPPD',         module: 'Module 4: Recovery', paid: true },
     { id: '23_farewell',               title: 'Stepping Out Into the World',         module: 'Module 4: Recovery', paid: true },
     { id: '29_loved_ones',             title: 'Loved Ones & PPPD',                   module: 'Module 4: Recovery', paid: true },
-    { id: '24_case_studies',           title: 'Recovery Case Studies',               module: 'Case Studies', paid: true },
+    { id: '24_case_studies',           title: 'Recovery Case Studies',               module: 'Case Studies' },
     { id: '25_appendix',              title: 'Appendices & Scales',                 module: 'Appendices', paid: true },
 ];
 
@@ -151,7 +151,7 @@ const FREE_AUDIOBOOK_ORDER_RU = [
     '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
     '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
     '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation',
-    '88_quick_anxiety_relief'
+    '88_quick_anxiety_relief', '24_case_studies'
 ];
 const FREE_AUDIOBOOK_ORDER_EN = [
     '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
@@ -159,7 +159,7 @@ const FREE_AUDIOBOOK_ORDER_EN = [
     '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
     '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
     '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation',
-    '88_quick_anxiety_relief'
+    '88_quick_anxiety_relief', '24_case_studies'
 ];
 const FREE_AUDIOBOOK_ORDER = isEn ? FREE_AUDIOBOOK_ORDER_EN : FREE_AUDIOBOOK_ORDER_RU;
 const FREE_AUDIOBOOK_CHAPTERS = new Set(FREE_AUDIOBOOK_ORDER);
@@ -792,7 +792,7 @@ function renderPaywall(chapterEl, index) {
                 <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                 <p class="paywall-text">
                     The chapter "${ch.title || 'Protected Chapter'}" is part of Modules 2–4. 
-                    The first ${FREE_AUDIOBOOK_ORDER.length} foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${CHAPTERS.length} online chapters, the always-updated PDF edition, and the complete 14.1-hour studio audiobook (${CHAPTERS.length} chapters + M4B).
+                    ${FREE_AUDIOBOOK_ORDER.length} chapters (Modules 0–1 + Real Recovery Case Studies) &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${CHAPTERS.length} online chapters, the always-updated PDF edition, and the complete 14.1-hour studio audiobook (${CHAPTERS.length} chapters + M4B).
                 </p>
                 
                 <div class="paywall-benefits">
@@ -884,7 +884,7 @@ function renderPaywall(chapterEl, index) {
                 </div>
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
-                    Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. Первые ${FREE_AUDIOBOOK_ORDER.length} глав доступны <strong>бесплатно</strong>. 
+                    Глава «${ch.title || 'Закрытая глава'}» входит в платный блок. ${FREE_AUDIOBOOK_ORDER.length} глав (Модули 0–1 + Истории выздоровления) доступны <strong>бесплатно</strong>. 
                     Получи <strong>бессрочный доступ</strong> ко всем ${CHAPTERS.length} главам, PDF-версии и полной 13.1-часовой студийной аудиокниге (онлайн + M4B).
                 </p>
                 

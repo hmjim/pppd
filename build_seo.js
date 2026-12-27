@@ -45,7 +45,7 @@ async function main() {
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
         '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation',
-        '88_quick_anxiety_relief'
+        '88_quick_anxiety_relief', '24_case_studies'
     ]);
     const FREE_AUDIOBOOK_SET_EN = new Set([
         '00_introduction', '41_psychosomatics', '01_what_is_pppg', '02_medical_checkup',
@@ -53,7 +53,7 @@ async function main() {
         '04_muscle_armor', '05_relaxation', '06_vestibular', '06b_biofeedback',
         '07_neurophysiology_basics', '08_visual_dependence', '26_sleep',
         '49_pppg_lying_down_rocking', '44_attention_training', '47_meditation',
-        '88_quick_anxiety_relief'
+        '88_quick_anxiety_relief', '24_case_studies'
     ]);
     function getFreeAudioSet(isEnPage) { return isEnPage ? FREE_AUDIOBOOK_SET_EN : FREE_AUDIOBOOK_SET_RU; }
     const audioDurMap = { ru: {}, en: {} };
@@ -1245,11 +1245,10 @@ async function main() {
         {
             id: '24_case_studies',
             title: 'Истории выздоровления',
-            seoTitle: 'Истории выздоровления от ПППГ — реальные кейсы | Точка Опоры',
-            description: 'Реальные истории людей, победивших ПППГ: разные симптомы, разные пути, один результат — полное выздоровление.',
-            keywords: 'истории выздоровления ПППГ, кейсы ПППГ, победа над головокружением, отзывы ПППГ',
+            seoTitle: 'Истории выздоровления от ПППГ — 14 реальных кейсов с YouTube | Точка Опоры',
+            description: '14 реальных историй людей, победивших ПППГ и хроническую шаткость (10 интервью + 4 хроники год спустя с канала @_PPPD): триггеры, переломные моменты, ссылки на видео и бесплатное аудио.',
+            keywords: 'истории выздоровления ПППГ, кейсы ПППГ, победа над головокружением, отзывы ПППГ, кто вылечил ПППГ',
             module: 'Кейсы',
-            paid: true,
         },
         {
             id: '25_appendix',
@@ -2159,11 +2158,10 @@ async function main() {
         {
             id: '24_case_studies',
             title: 'Recovery Case Studies',
-            seoTitle: 'Real-World PPPD Recovery Case Studies | Point of Support',
-            description: 'Documented case studies of individuals who fully conquered severe PPPD, visual vertigo, agoraphobia, and health anxiety.',
-            keywords: 'PPPD recovery stories, case studies dizziness, success stories PPPD, full recovery reviews',
+            seoTitle: 'Real PPPD Recovery Stories — 14 Documented Case Studies | Point of Support',
+            description: '14 real recovery stories from the @_PPPD YouTube channel (10 full interviews + 4 one-year-later follow-ups): triggers, turning points, video links, and 34 min of free audio.',
+            keywords: 'PPPD recovery stories, case studies dizziness, success stories PPPD, full recovery reviews, recovered from PPPD',
             module: 'Case Studies',
-            paid: true,
         },
         {
             id: '25_appendix',
@@ -2178,7 +2176,7 @@ async function main() {
             id: 'audiobook',
             title: 'Free Audiobook',
             seoTitle: 'PPPD Audiobook “Point of Support” — Stream Free Chapters Online',
-            description: 'Stream the free “Point of Support” PPPD recovery audiobook online (3 hours 57 minutes). Evidence-based guide to overcoming chronic dizziness and anxiety.',
+            description: 'Stream the free “Point of Support” PPPD recovery audiobook online (19 free chapters, 5 hours 11 minutes, including real recovery stories). Evidence-based guide to overcoming chronic dizziness and anxiety.',
             keywords: 'PPPD audiobook, Point of Support audiobook, chronic dizziness audiobook free, psychosomatic recovery audio, vestibular rehab audiobook',
             module: 'Module 0: Foundation',
             hidden: true,
@@ -3314,20 +3312,25 @@ async function main() {
         const fullHoursDec = fmtHoursDec(sumDurSecs(lg, visibleBook.map(c => c.id)));
         const isAudiobookHub = chapter.id === 'audiobook';
         const isArticlesHub = chapter.id === 'articles';
+        const isCaseStudies = chapter.id === '24_case_studies';
         const isBookChapter = !chapter.hidden;
         if (isEn) {
             const offerTitle = isAudiobookHub
                 ? `Unlock All ${bookCount} Audiobook Chapters (${fullHoursDec}h + M4B)`
-                : (isBookChapter
-                    ? 'Ready for Modules 2–4? Unlock the Complete System'
-                    : 'Stop Piecing Articles Together — Follow the Step-by-Step Book');
+                : (isCaseStudies
+                    ? 'All 14 People Followed One System — Unlock the Full Protocol'
+                    : (isBookChapter
+                        ? 'Ready for Modules 2–4? Unlock the Complete System'
+                        : 'Stop Piecing Articles Together — Follow the Step-by-Step Book'));
             const offerLead = isAudiobookHub
-                ? `You have free access to the first ${freeCount} chapters. Unlock <strong>Modules 2–4</strong> to stream all ${bookCount} studio audiobook chapters online with screen-off playback or download the complete ${fullHoursDec}-hour M4B file — plus the full online book and always-updated PDF.`
-                : (isBookChapter
-                    ? `This chapter is part of your free start (Modules 0–1). In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`
-                    : (isArticlesHub
-                        ? `These articles answer individual symptom questions. In <strong>Modules 2–4</strong> of “Point of Support”, everything comes together into one structured self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`
-                        : `This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`));
+                ? `You have free access to ${freeCount} chapters (Modules 0–1 + Real Recovery Case Studies). Unlock <strong>Modules 2–4</strong> to stream all ${bookCount} studio audiobook chapters online with screen-off playback or download the complete ${fullHoursDec}-hour M4B file — plus the full online book and always-updated PDF.`
+                : (isCaseStudies
+                    ? `You just read 14 real recovery stories from our YouTube channel — this chapter is completely free. In <strong>Modules 2–4</strong> of “Point of Support”, you get the exact protocols they used to recover: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, step-by-step exposure ladders for supermarkets, agoraphobia, and driving, derealization reset, and setback defense.`
+                    : (isBookChapter
+                        ? `This chapter is part of your ${freeCount} free chapters (Modules 0–1 + Recovery Case Studies). In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`
+                        : (isArticlesHub
+                            ? `These articles answer individual symptom questions. In <strong>Modules 2–4</strong> of “Point of Support”, everything comes together into one structured self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`
+                            : `This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`)));
             return `
             <section id="article-offer" class="article-offer-box">
                 <div class="ny-promo-banner">
@@ -3366,16 +3369,20 @@ async function main() {
         }
         const ruOfferTitle = isAudiobookHub
             ? `Открой полную аудиокнигу (${bookCount} ${ruGlav(bookCount)}, ${fullHoursDec} ч + M4B)`
-            : (isBookChapter
-                ? 'Готов к Модулям 2–4? Забери полную систему до повышения цены'
-                : 'Хватит собирать пазл по кускам — забери всю систему до повышения цены');
+            : (isCaseStudies
+                ? 'Все эти люди прошли одну систему — забери её целиком'
+                : (isBookChapter
+                    ? 'Готов к Модулям 2–4? Забери полную систему до повышения цены'
+                    : 'Хватит собирать пазл по кускам — забери всю систему до повышения цены'));
         const ruOfferLead = isAudiobookHub
-            ? `Первые ${freeCount} глав доступны бесплатно прямо на сайте. Открой <strong>Модули 2–4</strong>, чтобы слушать полную аудиокнигу (${bookCount} ${ruGlav(bookCount)}) с выключенным экраном или скачать единый файл M4B (${fullHoursDec} ч) — вместе с полной книгой и актуальным PDF.`
-            : (isBookChapter
-                ? `Эта глава — часть бесплатного старта (Модули 0–1). В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана вся основная работа: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`
-                : (isArticlesHub
-                    ? `Статьи закрывают отдельные вопросы по симптомам. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» всё собрано в единую пошаговую систему: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции, снятие дереализации и защита от откатов.`
-                    : `Эта статья — только один элемент. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана полная пошаговая система: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`));
+            ? `${freeCount} глав (Модули 0–1 + реальные истории выздоровления) доступны бесплатно прямо на сайте. Открой <strong>Модули 2–4</strong>, чтобы слушать полную аудиокнигу (${bookCount} ${ruGlav(bookCount)}) с выключенным экраном или скачать единый файл M4B (${fullHoursDec} ч) — вместе с полной книгой и актуальным PDF.`
+            : (isCaseStudies
+                ? `Ты только что прочитал 14 реальных историй выхода с нашего YouTube-канала — эта глава открыта бесплатно. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собраны те самые протоколы, по которым они выходили: разрыв адреналиновой петли, снятие ипохондрии и капкана CAS, лестницы экспозиции для ТЦ, агорафобии и руля, выход из дереализации и защита от откатов.`
+                : (isBookChapter
+                    ? `Эта глава входит в ${freeCount} бесплатных глав (Модули 0–1 + Истории выздоровления). В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана вся основная работа: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`
+                    : (isArticlesHub
+                        ? `Статьи закрывают отдельные вопросы по симптомам. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» всё собрано в единую пошаговую систему: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции, снятие дереализации и защита от откатов.`
+                        : `Эта статья — только один элемент. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана полная пошаговая система: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`)));
         return `
         <section id="article-offer" class="article-offer-box">
             <div class="ny-promo-banner">
@@ -5238,7 +5245,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
-                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. Первые ${FREE_AUDIOBOOK_SET_RU.size} глав доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu} главам, PDF-версии и полной ${ruFullHoursDec}-часовой студийной аудиокниге (онлайн + M4B).</p>
+                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. ${FREE_AUDIOBOOK_SET_RU.size} глав (Модули 0–1 + Истории выздоровления) доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu} главам, PDF-версии и полной ${ruFullHoursDec}-часовой студийной аудиокниге (онлайн + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
@@ -5479,7 +5486,7 @@ async function main() {
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
-                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. The first ${FREE_AUDIOBOOK_SET_EN.size} foundational chapters &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${visibleBookCountEn} online chapters, the always-updated full PDF edition, and the complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}-hour studio audiobook (${visibleBookCountEn} chapters + M4B).</p>
+                    <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. ${FREE_AUDIOBOOK_SET_EN.size} chapters (Modules 0–1 + Recovery Case Studies) &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${visibleBookCountEn} online chapters, the always-updated full PDF edition, and the complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}-hour studio audiobook (${visibleBookCountEn} chapters + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
