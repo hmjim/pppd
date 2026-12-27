@@ -106,8 +106,8 @@ async function main() {
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
         return null;
     }
-    const ENC_M4B_RU = 'G34iADj2Qpv4FFem.+AeyVSopTee39TML0BKU4WNvir/EfLolYcE2h2uTNg9/nAZryYa1OmHoUR1nVoF3mnpF+kgFUeE8GOybYg5Jm+DLCgTLLcdSu0fFBceiC9I+gfB3zuQBo8i3bpSAIxm1ilno/VsRXrmONg==';
-    const ENC_M4B_EN = 'N66yG9Al1Y2RuZPw.J6vGygHs7rwFO4jiekt9qWEpWhQgeluPlVACoSdNHje6LXHtOM0X5eXEaFGjSXJ2n1WNN6tYpJ0HvPAk0/cGPXPIm3otHPukc4AqPhw7Q0ebFObEVuU7Zo9+DoNL92X13Yqnw2WmVhU9bLpr1xk=';
+    const ENC_M4B_RU = 'dWT/dtqSovQ8LtSb.5TmH+jLM+ZKquG807jqCZ+6gsJYlWG/8GBVQnVHwNYPvBO8OdQYQ27i5+q6PpvZme7ml0t81xS8HgJL+pYKRX/3d2nYnCaA8uynvT4TAYd1+BBUXYP7/UZE61py9mxuhy6pKiygy/L6MCg==';
+    const ENC_M4B_EN = '4gC74YeKdOl9S/mM.ISbUCZs7dsn/RL8q1riSGocj7ImTvBluJKm9Fob4YlWe7CVeMAfRBRTBs0hW135un7Os5swDwRjHjSMFWkwV0rZPGrt5LFVyg+SwIZeSVAKTOOcegnif12EnwIw7l+IODydNwAwRibFLQ19Wn+A=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         const freeSet = getFreeAudioSet(isEnPage);
@@ -731,15 +731,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '80_shame_of_illness',
-            title: 'Стыд болезни',
-            seoTitle: 'Стыд болезни — почему стыдно быть «не таким как все» при ПППГ | Точка Опоры',
-            description: 'Стыд ПППГ: почему стыдно болеть «невидимой» болезнью, как стыд активирует кортизол и ухудшает симптомы. Как перестать прятать головокружение и начать выздоравливать.',
-            keywords: 'стыд болезни, стыдно быть больным, ПППГ стыд, невидимая болезнь, психосоматика стыд, скрывать симптомы, стыд невроз',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
             id: '81_grief_healthy_life',
             title: 'Горе по здоровой жизни',
             seoTitle: 'Горе по здоровой жизни — как пережить потерю себя при ПППГ | Точка Опоры',
@@ -754,15 +745,6 @@ async function main() {
             seoTitle: 'Злость на врачей при ПППГ — как простить медицину и выздороветь | Точка Опоры',
             description: 'Злость на врачей при ПППГ: годы неправильных диагнозов, бесполезные лекарства, фраза «вы здоровы». Почему прощение врачей необходимо для выздоровления.',
             keywords: 'злость на врачей, врачи не помогают, неправильный диагноз, ВСД неправильный диагноз, ПППГ врачи, мексидол не помогает, обида на медицину',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
-            id: '83_obsessive_thoughts',
-            title: 'Навязчивые мысли при ПППГ',
-            seoTitle: 'Навязчивые мысли и ОКР при ПППГ — как остановить мыслительную жвачку | Точка Опоры',
-            description: 'Навязчивые мысли при ПППГ: «а вдруг это опухоль?», «а вдруг упаду?». Чем отличается ОКР от тревожной руминации. Метакогнитивные техники остановки мыслей.',
-            keywords: 'навязчивые мысли, ОКР здоровье, навязчивые мысли о здоровье, руминация, мыслительная жвачка, навязчивые мысли при тревоге, ипохондрия навязчивые мысли',
             module: 'Модуль 0: База',
             hidden: true,
         },
@@ -1072,6 +1054,15 @@ async function main() {
             paid: true,
         },
         {
+            id: '83_obsessive_thoughts',
+            title: 'Навязчивые мысли и ОКР при ПППГ',
+            seoTitle: 'Навязчивые мысли и ОКР при ПППГ — как разорвать петлю руминаций | Точка Опоры',
+            description: 'Тревожная руминация, сенсомоторное ОКР и 5 скрытых ментальных компульсий при ПППГ: почему «не думай об этом» усиливает шум и 4-шаговый протокол МКТ + ERP для выхода.',
+            keywords: 'навязчивые мысли при ПППГ, сенсомоторное ОКР, соматическое ОКР, ОКР здоровье, руминация и компульсии, ментальные ритуалы тревога, МКТ ERP протокол',
+            module: 'Модуль 3: Мышление',
+            paid: true,
+        },
+        {
             id: '16_cognitive_distortions',
             title: 'Когнитивные искажения',
             seoTitle: 'Когнитивные искажения при ПППГ — ловушки мышления | Точка Опоры',
@@ -1113,6 +1104,15 @@ async function main() {
             seoTitle: 'Подавленные эмоции и ПППГ — гнев, который стал головокружением | Точка Опоры',
             description: 'Как подавленный гнев, обида и стыд превращаются в мышечный спазм и головокружение при ПППГ. Техники безопасного сброса эмоций.',
             keywords: 'подавленные эмоции ПППГ, гнев головокружение, психосоматика гнев, мышечный спазм эмоции',
+            module: 'Модуль 3: Мышление',
+            paid: true,
+        },
+        {
+            id: '80_shame_of_illness',
+            title: 'Стыд болезни: почему ты прячешь своё головокружение',
+            seoTitle: 'Стыд болезни при ПППГ — почему ты прячешь головокружение | Точка Опоры',
+            description: 'Стыд болезни при ПППГ: почему невидимое головокружение при чистых анализах заставляет носить маску, как стыд усиливает шаткость через кортизол, 4 ловушки и 3 скрипта честного разговора.',
+            keywords: 'стыд болезни, стыдно быть больным, ПППГ стыд, невидимая болезнь, психосоматика стыд, скрывать симптомы, стыд невроз',
             module: 'Модуль 3: Мышление',
             paid: true,
         },
@@ -1645,15 +1645,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '80_shame_of_illness',
-            title: 'Shame of Illness',
-            seoTitle: 'Shame of Illness in PPPD — Why You Hide Your Dizziness | Point of Support',
-            description: 'Shame in PPPD: why invisible illness triggers shame, how shame raises cortisol and worsens symptoms. How to stop hiding dizziness and start recovering.',
-            keywords: 'shame of illness, invisible illness shame, PPPD shame, hiding symptoms, psychosomatic shame, chronic illness shame',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '81_grief_healthy_life',
             title: 'Grieving Your Healthy Life',
             seoTitle: 'Grieving Your Healthy Life — Processing Loss in PPPD | Point of Support',
@@ -1668,15 +1659,6 @@ async function main() {
             seoTitle: 'Anger at Doctors in PPPD — How to Forgive Medicine and Recover | Point of Support',
             description: 'Anger at doctors in PPPD: years of misdiagnosis, useless medications, "you are fine." Why forgiving doctors is necessary for your own recovery.',
             keywords: 'anger at doctors, doctors don\'t help, misdiagnosis, PPPD doctors, medical gaslighting, doctor dismissed symptoms, wrong diagnosis dizziness',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
-            id: '83_obsessive_thoughts',
-            title: 'Obsessive Thoughts in PPPD',
-            seoTitle: 'Obsessive Thoughts and Health OCD in PPPD — Stopping the Rumination Loop | Point of Support',
-            description: 'Obsessive health thoughts in PPPD: "what if it\'s a tumor?", "what if I faint?" How PPPD creates OCD-like rumination and metacognitive techniques to break free.',
-            keywords: 'obsessive thoughts health, health OCD, health anxiety intrusive thoughts, rumination, PPPD obsessive thoughts, hypochondria OCD, metacognitive therapy',
             module: 'Module 0: Foundation',
             hidden: true,
         },
@@ -1986,6 +1968,15 @@ async function main() {
             paid: true,
         },
         {
+            id: '83_obsessive_thoughts',
+            title: 'Obsessive Thoughts and OCD with PPPD',
+            seoTitle: 'Obsessive Thoughts & Sensorimotor OCD with PPPD — Breaking the Loop | Point of Support',
+            description: 'Health anxiety rumination, sensorimotor OCD, and 5 hidden mental compulsions in PPPD: why thought suppression backfires and the 4-step MCT + ERP protocol to shut down the loop.',
+            keywords: 'obsessive thoughts PPPD, sensorimotor OCD dizziness, somatic OCD balance, health OCD intrusive thoughts, mental compulsions reassurance, MCT ERP protocol PPPD',
+            module: 'Module 3: Mindset',
+            paid: true,
+        },
+        {
             id: '16_cognitive_distortions',
             title: 'Cognitive Distortions',
             seoTitle: 'Cognitive Distortions in Chronic Illness & Dizziness | Point of Support',
@@ -2027,6 +2018,15 @@ async function main() {
             seoTitle: 'Suppressed Emotions & Sarno\'s TMS in PPPD | Point of Support',
             description: 'How suppressed anger, grief, and shame convert into neuromuscular spasm and dizziness. Dr. John Sarno\'s TMS framework and uncensored writing.',
             keywords: 'suppressed emotions PPPD, John Sarno TMS, psychosomatic anger, somatic symptom release, emotional writing',
+            module: 'Module 3: Mindset',
+            paid: true,
+        },
+        {
+            id: '80_shame_of_illness',
+            title: 'The Shame of Illness: Why You Hide Your Dizziness',
+            seoTitle: 'The Shame of Illness in PPPD — Why You Hide Your Dizziness | Point of Support',
+            description: 'Shame in PPPD: why invisible dizziness alongside clean labs traps you in acting healthy, how shame amplifies swaying via cortisol, 4 traps, and 3 honest scripts.',
+            keywords: 'shame of illness, invisible illness shame, PPPD shame, hiding symptoms, psychosomatic shame, chronic illness shame',
             module: 'Module 3: Mindset',
             paid: true,
         },

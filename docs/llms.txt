@@ -7,7 +7,7 @@
 - **Название:** Точка Опоры
 - **Автор:** Максим — инженер, переболевший ДППГ → ПППГ и полностью выздоровевший
 - **Тематика:** ПППГ / PPPD (Persistent Postural-Perceptual Dizziness), вестибулярная реабилитация, тревожные расстройства, невроз, психосоматика
-- **Формат:** Онлайн-руководство, 55 глав в 5 модулях (первые 18 глав и 45 статей — бесплатно), полная аудиокнига (12,4 ч) и PDF
+- **Формат:** Онлайн-руководство, 57 глав в 5 модулях (первые 18 глав и 43 статьи — бесплатно), полная аудиокнига (13,1 ч) и PDF
 - **Язык:** Русский
 - **Сайт:** https://pppd.tech/
 - **Telegram:** https://t.me/pppd_vertigo
@@ -94,6 +94,7 @@
 - [Тиннитус (звон в ушах) при ПППГ и тревоге](https://pppd.tech/chapters/89_tinnitus.html)
 - [Нейропластичность](https://pppd.tech/chapters/14_neuroplasticity.html)
 - [Метакогнитивная терапия](https://pppd.tech/chapters/15_metacognition.html)
+- [Навязчивые мысли и ОКР при ПППГ](https://pppd.tech/chapters/83_obsessive_thoughts.html)
 - [Когнитивные искажения](https://pppd.tech/chapters/16_cognitive_distortions.html)
 
 ### Модуль 3: Корни
@@ -101,6 +102,7 @@
 - [Эго и невроз](https://pppd.tech/chapters/18_ego.html)
 - [Внутренний ребёнок](https://pppd.tech/chapters/19_inner_child.html)
 - [Подавленные эмоции](https://pppd.tech/chapters/28_suppressed_emotions.html)
+- [Стыд болезни: почему ты прячешь своё головокружение](https://pppd.tech/chapters/80_shame_of_illness.html)
 - [Теневая работа](https://pppd.tech/chapters/45_shadow_work.html)
 - [Состояние жертвы](https://pppd.tech/chapters/46_victim_state.html)
 
