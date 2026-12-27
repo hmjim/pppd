@@ -678,6 +678,7 @@
 
 
     </style>
+    <script>try{if(localStorage.getItem('point-of-support-license-key'))document.documentElement.classList.add('is-licensed');}catch(e){}</script>
 </head>
 
 <body>
@@ -1270,11 +1271,12 @@
         </div>
     </div>
 
-    <script src="../js/app.js?v=20261227b" defer></script>
+    <script src="../js/app.js?v=20261227c" defer></script>
     <script>
         // Gate PDF downloads behind license key
         (function () {
             if (localStorage.getItem('point-of-support-license-key')) {
+                document.documentElement.classList.add('is-licensed');
                 var pdfUrl = '/e_8b3a9c72d1f40e56.pdf?v=' + Date.now();
                 var s = document.getElementById('sidebar-pdf-link');
                 var c = document.getElementById('cta-pdf-link');

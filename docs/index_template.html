@@ -738,6 +738,7 @@
 
 
     </style>
+    <script>try{if(localStorage.getItem('tochka-opory-license-key'))document.documentElement.classList.add('is-licensed');}catch(e){}</script>
 </head>
 
 <body>
@@ -1480,7 +1481,7 @@
         </div>
     </div>
 
-    <script src="js/app.js?v=20261227b" defer></script>
+    <script src="js/app.js?v=20261227c" defer></script>
     <script>
         // Gate PDF downloads behind license key & prompt non-RU human visitors with English Edition link
         (function () {
@@ -1495,6 +1496,7 @@
                 }
             } catch (e) {}
             if (localStorage.getItem('tochka-opory-license-key')) {
+                document.documentElement.classList.add('is-licensed');
                 var pdfUrl = '/r_015744dc3f28b49e.pdf?v=' + Date.now();
                 var s = document.getElementById('sidebar-pdf-link');
                 var c = document.getElementById('cta-pdf-link');

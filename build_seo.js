@@ -148,20 +148,26 @@ async function main() {
 
     const TOC_HEADPHONE_SVG = `<svg class="toc-ic-hp" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
     const TOC_PAUSE_SVG = `<svg class="toc-ic-ps" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+    const TOC_LOCK_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
 
     function renderTocItemHTML(ch, chUrl, isActive, isEnToc) {
         const lg = isEnToc ? 'en' : 'ru';
-        const isPaidAudio = !!ch.paid && !!audioDurMap[lg][ch.id];
+        const isPaid = !!ch.paid;
+        const isPaidAudio = isPaid && !!audioDurMap[lg][ch.id];
         const hasAudio = getFreeAudioSet(isEnToc).has(ch.id) || isPaidAudio;
         const dur = audioDurMap[lg][ch.id] || '';
         const cleanTitle = String(ch.title || '').replace(/"/g, '&quot;');
         const tip = isEnToc
             ? `Play chapter audio${dur ? ' (' + dur + ')' : ''}`
             : `Включить озвучку главы${dur ? ' (' + dur + ')' : ''}`;
+        const lockTip = isEnToc ? 'Full access chapter (unlock with key)' : 'Закрытая глава (доступ по ключу)';
+        const lockIcon = isPaid
+            ? `<span class="toc-lock-ic" aria-hidden="true" title="${lockTip}">${TOC_LOCK_SVG}</span>`
+            : '';
         const btn = hasAudio
             ? `<span role="button" tabindex="0" class="toc-audio-btn" data-audio-ch="${ch.id}" data-audio-title="${cleanTitle}" data-audio-dur="${dur}"${isPaidAudio ? ' data-paid-audio="1"' : ''} title="${tip}" aria-label="${tip}">${TOC_HEADPHONE_SVG}${TOC_PAUSE_SVG}</span>`
             : '';
-        return `<a class="toc-item${isActive ? ' active' : ''}" href="${chUrl}"><span class="toc-item-title">${ch.title}</span>${btn}</a>`;
+        return `<a class="toc-item${isActive ? ' active' : ''}${isPaid ? ' toc-item-locked' : ''}" href="${chUrl}"><span class="toc-item-title">${ch.title}</span>${lockIcon}${btn}</a>`;
     }
 
     function buildArticlesHubHTML(isEnPage, chaptersList) {
@@ -3759,6 +3765,7 @@ async function main() {
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
     </noscript>
     <style>${minifiedCss}</style>
+    <script>try{if(localStorage.getItem('${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}'))document.documentElement.classList.add('is-licensed');}catch(e){}<\/script>
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -3983,6 +3990,7 @@ async function main() {
         // Show PDF download for licensed users, hide free-article offer card, & support 1-click #unlock=<KEY>
         var licenseKeyName = '${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}';
         function revealStaticLicensedUI() {
+            document.documentElement.classList.add('is-licensed');
             var pdfLink = document.getElementById('sidebar-pdf-link');
             if (pdfLink) {
                 pdfLink.href = '${pdfFileSrc}?v=' + Date.now();
@@ -5405,6 +5413,7 @@ async function main() {
                         renderUnlockedRu(md, savedKey, false);
                     }).catch(function() {
                         localStorage.removeItem('tochka-opory-license-key');
+                        document.documentElement.classList.remove('is-licensed');
                     });
                 }
                 document.getElementById('paywall-submit').addEventListener('click', async function() {
@@ -5641,6 +5650,7 @@ async function main() {
                         renderUnlockedEn(md, savedKey, false);
                     }).catch(function() {
                         localStorage.removeItem('point-of-support-license-key');
+                        document.documentElement.classList.remove('is-licensed');
                     });
                 }
                 document.getElementById('paywall-submit').addEventListener('click', async function() {

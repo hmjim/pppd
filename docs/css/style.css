@@ -2887,6 +2887,59 @@ body.light .toc-audio-btn:hover {
     box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.25);
 }
 
+/* ── Sidebar Locked Paid Chapter Indicator (Hidden Automatically When Licensed) ── */
+.toc-item-locked .toc-item-title {
+    color: var(--text-muted);
+}
+
+.toc-item-locked:hover .toc-item-title,
+.toc-item-locked.active .toc-item-title {
+    color: inherit;
+}
+
+.toc-lock-ic {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+    opacity: 0.72;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.toc-item-locked:hover .toc-lock-ic {
+    color: var(--text-secondary);
+    opacity: 0.95;
+}
+
+.toc-item-locked.active .toc-lock-ic {
+    color: var(--accent);
+    opacity: 0.95;
+}
+
+.toc-item-locked .toc-audio-btn {
+    opacity: 0.55;
+}
+
+.toc-item-locked:hover .toc-audio-btn,
+.toc-item-locked.active .toc-audio-btn {
+    opacity: 1;
+}
+
+html.is-licensed .toc-lock-ic {
+    display: none !important;
+}
+
+html.is-licensed .toc-item-locked .toc-item-title {
+    color: inherit;
+}
+
+html.is-licensed .toc-item-locked .toc-audio-btn {
+    opacity: 1;
+}
+
 .ab-all-link {
     font-size: 0.76rem;
     font-weight: 600;

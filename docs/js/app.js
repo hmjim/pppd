@@ -279,6 +279,7 @@ function updateLockScreenPosition(audioEl) {
 }
 
 function revealLicensedPdfLinks() {
+    document.documentElement.classList.add('is-licensed');
     const pdfFile = isEn ? '/e_8b3a9c72d1f40e56.pdf' : '/r_015744dc3f28b49e.pdf';
     const dlName = isEn ? 'Point_of_Support_Full_Book.pdf' : 'Точка_Опоры_Выход_из_ПППГ.pdf';
     const pdfUrl = pdfFile + '?v=' + Date.now();
@@ -700,11 +701,19 @@ function buildTOC() {
         }
 
         const link = document.createElement('a');
-        link.className = 'toc-item';
+        link.className = ch.paid ? 'toc-item toc-item-locked' : 'toc-item';
         const titleSpan = document.createElement('span');
         titleSpan.className = 'toc-item-title';
         titleSpan.textContent = ch.title;
         link.appendChild(titleSpan);
+        if (ch.paid) {
+            const lockSpan = document.createElement('span');
+            lockSpan.className = 'toc-lock-ic';
+            lockSpan.setAttribute('aria-hidden', 'true');
+            lockSpan.title = isEn ? 'Full access chapter (unlock with key)' : 'Закрытая глава (доступ по ключу)';
+            lockSpan.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+            link.appendChild(lockSpan);
+        }
         if (FREE_AUDIOBOOK_CHAPTERS.has(ch.id) || ch.paid) {
             const btn = document.createElement('span');
             btn.setAttribute('role', 'button');
@@ -1059,6 +1068,7 @@ async function loadChapter(index) {
                         md = await decryptContent(md, savedKey);
                     } catch (e) {
                         localStorage.removeItem(LICENSE_KEY_STORAGE);
+                        document.documentElement.classList.remove('is-licensed');
                         renderPaywall(chapterEl, index);
                         return;
                     }
