@@ -32,13 +32,13 @@ Elisabeth Kübler-Ross mapped five stages of grief. Most people connect them onl
 
 These stages never march in neat order. You can stall in anger for six months, touch acceptance for a week, and slide back into denial after one rough afternoon. That is not failure. It is how a living system updates its map of reality.
 
-## Three Traps Hidden Inside "Things Were Better Before"
+## Why the Past Looks Like Paradise
 
-**The first trap** is the most toxic myth about grief: believing acceptance means surrender—that stopping your war against reality means you lost. That is a lie. Acceptance is not a white flag; it is reallocating bandwidth. As long as all your energy goes into fighting what already happened, nothing remains to change what happens today. You become a developer spending an entire week cursing a messy spec instead of shipping working code.
+**The myth that acceptance means surrender.** The most damaging belief about grief is thinking that stopping your war against reality means you lost. That is a lie. Acceptance is not a white flag; it is reallocating bandwidth. As long as all your energy goes into fighting what already happened, nothing remains to change what happens today. You become a developer spending an entire week cursing a messy spec instead of shipping working code.
 
-**The second trap** is idealizing the past. You remember the "healthy you" as a person untouched by trouble. Be brutally honest: before PPPD, you already carried stress, exhaustion, poor boundaries, or chronic overload—the exact pressures that eventually pulled your body's emergency brake. Compared to dizziness, the past simply gets Photoshopped into paradise.
+**The Photoshopped past.** You remember the "healthy you" as a person untouched by trouble. Be brutally honest: before PPPD, you already carried stress, exhaustion, poor boundaries, or chronic overload—the exact pressures that eventually pulled your body's emergency brake. Compared to dizziness, old life simply gets airbrushed into perfection.
 
-**The third trap** is anniversary reactions. Many people notice symptoms subtly stirring every year around the exact month their dizziness originally began. You are not losing your mind and you have not relapsed to zero. That is implicit body memory: your brain remembers seasonal light, smells, and dates even when your conscious mind forgets, sending out an old test ping. Recognize it, and the wave loses its bite.
+**Anniversary reactions.** Many people notice symptoms subtly stirring every year around the exact month their dizziness originally began. You are not losing your mind and you have not relapsed to zero. That is body memory: your brain remembers seasonal light, smells, and dates even when your conscious mind forgets, sending out an old test signal. Spot it, and the wave loses its bite.
 
 ## Healthy Grief vs. Stuck Grief
 
@@ -58,7 +58,7 @@ The Japanese practice kintsugi—mending shattered pottery with lacquer dusted i
 
 ---
 
-## Frequently Asked Questions About Mourning Your Old Life
+## Frequently Asked Questions
 
 ### If I stop measuring myself against "how I used to feel," does that mean full recovery isn't possible?
 The exact opposite. Dropping constant comparisons with the past is one of the fastest accelerators of full recovery. As long as you audit every hour against a five-year-old benchmark, you keep your [internal symptom scanner](10_cas_trap.html) running at full power and keep PPPD alive. The moment you stop chasing the past and invest in today, symptoms fade fastest.

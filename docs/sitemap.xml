@@ -685,42 +685,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pppd.tech/chapters/76_daily_protocol.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/en/chapters/76_daily_protocol.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/chapters/77_recovery_roadmap.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/en/chapters/77_recovery_roadmap.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pppd.tech/chapters/78_shortness_of_breath.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/78_shortness_of_breath.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/78_shortness_of_breath.html"/>
@@ -752,24 +716,6 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/79_blood_pressure_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/79_blood_pressure_anxiety.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/chapters/81_grief_healthy_life.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pppd.tech/en/chapters/81_grief_healthy_life.html</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1567,6 +1513,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pppd.tech/chapters/81_grief_healthy_life.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/81_grief_healthy_life.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/81_grief_healthy_life.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/81_grief_healthy_life.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pppd.tech/chapters/46_victim_state.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/46_victim_state.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/46_victim_state.html"/>
@@ -1670,6 +1634,42 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/97_forgiveness_resentment.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/97_forgiveness_resentment.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/97_forgiveness_resentment.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/chapters/76_daily_protocol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/76_daily_protocol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/76_daily_protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/76_daily_protocol.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/chapters/77_recovery_roadmap.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pppd.tech/en/chapters/77_recovery_roadmap.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://pppd.tech/chapters/77_recovery_roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pppd.tech/en/chapters/77_recovery_roadmap.html"/>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

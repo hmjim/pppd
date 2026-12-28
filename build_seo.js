@@ -106,8 +106,8 @@ async function main() {
         if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) return `PT${parts[0]}M${parts[1]}S`;
         return null;
     }
-    const ENC_M4B_RU = 'dWT/dtqSovQ8LtSb.5TmH+jLM+ZKquG807jqCZ+6gsJYlWG/8GBVQnVHwNYPvBO8OdQYQ27i5+q6PpvZme7ml0t81xS8HgJL+pYKRX/3d2nYnCaA8uynvT4TAYd1+BBUXYP7/UZE61py9mxuhy6pKiygy/L6MCg==';
-    const ENC_M4B_EN = '4gC74YeKdOl9S/mM.ISbUCZs7dsn/RL8q1riSGocj7ImTvBluJKm9Fob4YlWe7CVeMAfRBRTBs0hW135un7Os5swDwRjHjSMFWkwV0rZPGrt5LFVyg+SwIZeSVAKTOOcegnif12EnwIw7l+IODydNwAwRibFLQ19Wn+A=';
+    const ENC_M4B_RU = 'QY15FfedwfRtGCCg.NDa6uBBtqJizaoNlmvaxrHSwEPey1b5+Vzh85ddTudWjYfoyAYEXm9UH+BVxXA98QRRJQxRVYAjGp1GUgZilYrwu1/s64rnBRrYrFkxEiWeIYXvm/2H9cveNsSFKktDQsoJewUWffowSoQ==';
+    const ENC_M4B_EN = 'X8FGBLAoy8fo8aih.nPXBl8/11PTrdjHbGn9T4MGWcvB0iA4V52GOBzUyQkU//EpadlBan3DfEGOL7tEuryOmHPfbJqZvWTc46CfGwWatDGJkdctZ0gZzxK0xSAPB6thPNiPKbSCVKafmM2e1thDvQ0qPPD2+lVN/TLE=';
 
     function injectAudiobookPlayerHTML(html, chapter, isEnPage) {
         const freeSet = getFreeAudioSet(isEnPage);
@@ -182,7 +182,7 @@ async function main() {
             <h1>${isEnPage ? 'PPPD & Psychosomatics Articles' : 'Статьи о ПППГ и психосоматике'}</h1>
             <p><em>${isEnPage
                 ? `${seoArticles.length} free clinical guides covering dizziness symptoms, psychosomatics, diagnostics, and recovery questions — curated separately from the core book chapters.`
-                : `${seoArticles.length} бесплатных разборов по симптомам, психосоматике, диагностике и частым вопросам о ПППГ — отдельно от основного оглавления книги.`}</em></p>
+                : `${seoArticles.length} ${(seoArticles.length % 10 === 1 && seoArticles.length % 100 !== 11) ? 'бесплатный разбор' : ((seoArticles.length % 10 >= 2 && seoArticles.length % 10 <= 4 && (seoArticles.length % 100 < 12 || seoArticles.length % 100 > 14)) ? 'бесплатных разбора' : 'бесплатных разборов')} по симптомам, психосоматике, диагностике и частым вопросам о ПППГ — отдельно от основного оглавления книги.`}</em></p>
             <div style="margin:18px 0 22px;">
                 <input type="search" id="art-hub-filter" placeholder="${isEnPage ? 'Filter articles by symptom or topic...' : 'Поиск по статьям (симптом, тема)...'}" style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:0.95rem;outline:none;">
             </div>
@@ -701,24 +701,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '76_daily_protocol',
-            title: 'Ежедневный протокол',
-            seoTitle: 'Ежедневный протокол при ПППГ — распорядок дня от подъёма до сна | Точка Опоры',
-            description: 'Собранный протокол дня при ПППГ: утренняя релаксация, прогулка-экспозиция, вестибулярная гимнастика, спорт, журнал, медитация. Конкретное расписание по часам.',
-            keywords: 'протокол ПППГ, распорядок дня ПППГ, что делать каждый день при ПППГ, режим дня при головокружении, ежедневные упражнения ПППГ',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
-            id: '77_recovery_roadmap',
-            title: 'Маршрут выздоровления по месяцам',
-            seoTitle: 'Маршрут выздоровления ПППГ — чего ждать на каждом месяце | Точка Опоры',
-            description: 'Дорожная карта выздоровления от ПППГ по месяцам: месяц 1 — хаос, месяц 2 — окна, месяц 3 — откат, месяц 4-5 — прорыв, месяц 6 — выход. DHI, статистика и чек-поинты.',
-            keywords: 'ПППГ сколько длится, сроки выздоровления ПППГ, когда пройдёт ПППГ, ПППГ прогноз, этапы выздоровления ПППГ, откат ПППГ, ПППГ выздоровление',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
             id: '78_shortness_of_breath',
             title: 'Одышка от нервов',
             seoTitle: 'Одышка от нервов — нехватка воздуха при тревоге и гипервентиляция | Точка Опоры',
@@ -733,15 +715,6 @@ async function main() {
             seoTitle: 'Давление скачет от нервов — почему тонометр врёт при тревоге | Точка Опоры',
             description: 'Скачки давления при тревоге: почему давление поднимается от стресса, гипертония белого халата, адреналиновая петля и тонометр. Когда это не гипертония и что делать.',
             keywords: 'давление от нервов, скачки давления стресс, давление при тревоге, гипертония белого халата, давление при панической атаке, давление от стресса, ВСД давление',
-            module: 'Модуль 0: База',
-            hidden: true,
-        },
-        {
-            id: '81_grief_healthy_life',
-            title: 'Горе по здоровой жизни',
-            seoTitle: 'Горе по здоровой жизни — как пережить потерю себя при ПППГ | Точка Опоры',
-            description: 'Горевание при ПППГ: 5 стадий принятия болезни, траур по прежнему «я», годовщинные реакции. Почему принятие — это не сдача, а начало выздоровления.',
-            keywords: 'горе болезнь, потеря здоровья, принятие болезни, 5 стадий горя, ПППГ принятие, траур здоровье, горевание невроз, принятие ПППГ',
             module: 'Модуль 0: База',
             hidden: true,
         },
@@ -1132,6 +1105,15 @@ async function main() {
             paid: true,
         },
         {
+            id: '81_grief_healthy_life',
+            title: 'Горе по здоровой жизни: как оплакать того, кем ты был',
+            seoTitle: 'Горе по здоровой жизни — как оплакать прошлое при ПППГ | Точка Опоры',
+            description: 'Горе по прошлой здоровой жизни при ПППГ: 5 стадий проживания потери, ловушка идеализации прошлого, отличие здорового горя от застрявшей жалости и письмо «до и после».',
+            keywords: 'горе болезнь, потеря здоровья, принятие болезни, 5 стадий горя, ПППГ принятие, траур здоровье, горевание невроз, принятие ПППГ',
+            module: 'Модуль 3: Мышление',
+            paid: true,
+        },
+        {
             id: '46_victim_state',
             title: 'Выход из позиции Жертвы',
             seoTitle: 'Синдром жертвы при неврозе и тревоге — как выйти из выученной беспомощности | Точка Опоры',
@@ -1183,6 +1165,24 @@ async function main() {
             description: 'Хроническая обида и ПППГ: как непрощённые обиды запускают кортизоловую петлю, блокируют выздоровление и что такое прощение на самом деле.',
             keywords: 'хроническая обида, обида и невроз, прощение психосоматика, обида головокружение, как простить и выздороветь',
             module: 'Модуль 3: Мышление',
+            paid: true,
+        },
+        {
+            id: '76_daily_protocol',
+            title: 'Твой день от подъёма до сна: собранный протокол',
+            seoTitle: 'Ежедневный протокол при ПППГ — распорядок дня от подъёма до сна | Точка Опоры',
+            description: 'Собранный протокол дня при ПППГ: утренняя релаксация по Джейкобсону, прогулка-экспозиция, вестибулярная гимнастика, тренировка, вечерний сброс и минимальный день на 15 минут.',
+            keywords: 'протокол ПППГ, распорядок дня ПППГ, что делать каждый день при ПППГ, режим дня при головокружении, ежедневные упражнения ПППГ',
+            module: 'Модуль 4: Выход',
+            paid: true,
+        },
+        {
+            id: '77_recovery_roadmap',
+            title: 'Маршрут выздоровления: чего ждать на каждом месяце',
+            seoTitle: 'Маршрут выздоровления ПППГ — чего ждать на каждом месяце | Точка Опоры',
+            description: 'Дорожная карта выздоровления от ПППГ по месяцам: от хаоса первого месяца и первых окон к откату третьего месяца, новой норме и полному выходу. Три честные метрики динамики.',
+            keywords: 'ПППГ сколько длится, сроки выздоровления ПППГ, когда пройдёт ПППГ, ПППГ прогноз, этапы выздоровления ПППГ, откат ПППГ, ПППГ выздоровление',
+            module: 'Модуль 4: Выход',
             paid: true,
         },
         {
@@ -1623,24 +1623,6 @@ async function main() {
             hidden: true,
         },
         {
-            id: '76_daily_protocol',
-            title: 'Daily Protocol',
-            seoTitle: 'Daily PPPD Protocol — From Morning to Night Routine | Point of Support',
-            description: 'Assembled daily protocol for PPPD: morning relaxation, exposure walk, vestibular exercises, sport, journaling, meditation. Concrete hour-by-hour schedule.',
-            keywords: 'PPPD daily protocol, PPPD daily routine, what to do every day PPPD, PPPD schedule, daily exercises PPPD, PPPD recovery routine',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
-            id: '77_recovery_roadmap',
-            title: 'Recovery Roadmap by Month',
-            seoTitle: 'PPPD Recovery Timeline — What to Expect Each Month | Point of Support',
-            description: 'PPPD recovery roadmap by month: month 1 chaos, month 2 windows, month 3 setback, months 4-5 breakthrough, month 6 exit. DHI scores, statistics, and checkpoints.',
-            keywords: 'PPPD recovery timeline, how long PPPD lasts, PPPD prognosis, PPPD recovery stages, PPPD setback, PPPD recovery time, when does PPPD go away',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
             id: '78_shortness_of_breath',
             title: 'Shortness of Breath from Anxiety',
             seoTitle: 'Shortness of Breath from Anxiety — Hyperventilation and Air Hunger | Point of Support',
@@ -1655,15 +1637,6 @@ async function main() {
             seoTitle: 'Blood Pressure Spikes from Anxiety — White Coat Hypertension | Point of Support',
             description: 'Blood pressure spikes from stress and anxiety: why the monitor lies, white coat hypertension, the adrenaline loop and your blood pressure cuff. When it\'s not real hypertension.',
             keywords: 'blood pressure anxiety, blood pressure spikes stress, white coat hypertension, high blood pressure anxiety, blood pressure panic attack, blood pressure from stress',
-            module: 'Module 0: Foundation',
-            hidden: true,
-        },
-        {
-            id: '81_grief_healthy_life',
-            title: 'Grieving Your Healthy Life',
-            seoTitle: 'Grieving Your Healthy Life — Processing Loss in PPPD | Point of Support',
-            description: 'Grief in PPPD: the 5 stages of accepting illness, mourning your former self, anniversary reactions. Why acceptance is not giving up — it is the start of recovery.',
-            keywords: 'grief chronic illness, loss of health, accepting illness, 5 stages grief PPPD, mourning health, chronic illness grief, PPPD acceptance',
             module: 'Module 0: Foundation',
             hidden: true,
         },
@@ -2054,6 +2027,15 @@ async function main() {
             paid: true,
         },
         {
+            id: '81_grief_healthy_life',
+            title: 'Grieving Your Healthy Life: How to Mourn the Person You Used to Be',
+            seoTitle: 'Grieving Your Healthy Life — Processing Loss in PPPD | Point of Support',
+            description: 'Grief in PPPD: the 5 stages of processing loss, why the past feels idealized, healthy grief vs. stuck self-pity, and the "Before and After" letter.',
+            keywords: 'grief chronic illness, loss of health, accepting illness, 5 stages grief PPPD, mourning health, chronic illness grief, PPPD acceptance',
+            module: 'Module 3: Mindset',
+            paid: true,
+        },
+        {
             id: '46_victim_state',
             title: 'Exiting the Victim State',
             seoTitle: 'Overcoming Learned Helplessness & The Victim State | Point of Support',
@@ -2105,6 +2087,24 @@ async function main() {
             description: 'Chronic resentment and PPPD: how unforgiven grudges trigger cortisol loops, block recovery, and what forgiveness actually means neurologically.',
             keywords: 'chronic resentment, resentment neurosis, forgiveness psychosomatics, resentment dizziness, how to forgive and heal',
             module: 'Module 3: Mindset',
+            paid: true,
+        },
+        {
+            id: '76_daily_protocol',
+            title: 'Your Day from Wake-Up to Sleep: The Complete Protocol',
+            seoTitle: 'Daily PPPD Protocol — From Morning to Night Routine | Point of Support',
+            description: 'Assembled daily protocol for PPPD: morning Jacobson release, exposure walk, vestibular drills, cardio, evening downshift, and the 15-minute Minimum Day.',
+            keywords: 'PPPD daily protocol, PPPD daily routine, what to do every day PPPD, PPPD schedule, daily exercises PPPD, PPPD recovery routine',
+            module: 'Module 4: Recovery',
+            paid: true,
+        },
+        {
+            id: '77_recovery_roadmap',
+            title: 'Recovery Roadmap: What to Expect Each Month',
+            seoTitle: 'PPPD Recovery Timeline — What to Expect Each Month | Point of Support',
+            description: 'PPPD recovery roadmap by month: from month-one chaos and month-two windows through the month-three setback, new normal, and full exit, with three honest progress metrics.',
+            keywords: 'PPPD recovery timeline, how long PPPD lasts, PPPD prognosis, PPPD recovery stages, PPPD setback, PPPD recovery time, when does PPPD go away',
+            module: 'Module 4: Recovery',
             paid: true,
         },
         {

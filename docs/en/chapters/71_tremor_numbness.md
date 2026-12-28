@@ -86,7 +86,7 @@ All of it stems from one overloaded nervous system. One mechanism. One treatment
 
 Tremor and numbness are among the most frightening — but also the most reversible — psychosomatic symptoms. They go away when your nervous system exits "red alert" mode.
 
-The complete system is in the book "[Point of Support](../)." 57 chapters. 19 chapters are free.
+The complete system is in the book "[Point of Support](../)." 60 chapters. 19 chapters are free.
 
 ---
 
