@@ -1371,7 +1371,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize non-intrusive consultation toast
     initConsultToast();
 
-    // Initialize landing 16-chapter audiobook playlist hub & sidebar headphone play buttons
+    // Initialize landing 19-chapter audiobook playlist hub & sidebar headphone play buttons
     initLandingAudiobookHub();
     initSidebarHeadphonePlay();
 });

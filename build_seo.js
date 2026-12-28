@@ -4757,7 +4757,7 @@ async function main() {
                 rows.forEach(function(r, i) { if (r.dataset.chId === initCh) initIdx = i; });
             }
             selectTrack(initIdx, !!urlPlay);
-            // Unlock full 50-chapter audiobook in studio if valid license key is saved (RU or EN)
+            // Unlock full 60-chapter audiobook in studio if valid license key is saved (RU or EN)
             var licStorageKey = '${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}';
             var paidWrap = document.getElementById('ab-paid-tracks');
             var unlockBar = document.getElementById('ab-unlock-bar');
