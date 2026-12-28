@@ -121,3 +121,4 @@ Separate physical fact from panic forecast: a panic surge in an airplane feels i
 - [PPPD Lying Down: Why You Feel Rocking Sensations in Bed](49_pppg_lying_down_rocking.html)
 - [Quick Anxiety Relief: First-Aid Kit (4 Physiological Tools in 2–3 Minutes)](88_quick_anxiety_relief.html)
 - [Driving with PPPD: Returning Behind the Wheel (Protocol)](90_driving_pppd.html)
+- [PPPD Mimics: MdDS, POTS & BVD — How to Tell Apart Without Panic](101_pppd_mimics.html)
