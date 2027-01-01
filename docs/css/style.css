@@ -1833,15 +1833,18 @@ body.sidebar-open {
         z-index: 1005;
         background: var(--bg-sidebar);
         border-right: 1px solid var(--border);
-        box-shadow: 12px 0 36px rgba(1, 4, 9, 0.85);
-    }
-
-    body.light .sidebar {
-        box-shadow: 8px 0 24px rgba(31, 35, 40, 0.15);
+        box-shadow: none;
+        pointer-events: none;
     }
 
     .sidebar.open {
         transform: translateX(0);
+        box-shadow: 12px 0 36px rgba(1, 4, 9, 0.85);
+        pointer-events: auto;
+    }
+
+    body.light .sidebar.open {
+        box-shadow: 8px 0 24px rgba(20, 28, 25, 0.14);
     }
 
     .sidebar-header {
