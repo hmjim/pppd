@@ -331,14 +331,16 @@
 
         .seo-landing a:not(.seo-toc-item):not(.seo-cta-btn):not(.seo-cta-social-btn):not(.seo-cta-pdf):not(.quiz-promo-banner):not(.paywall-tier-btn):not(.ab-hub-read-link) {
             color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
-            transition: color var(--transition), text-decoration-color var(--transition);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color var(--transition);
         }
 
         .seo-landing a:not(.seo-toc-item):not(.seo-cta-btn):not(.seo-cta-social-btn):not(.seo-cta-pdf):not(.quiz-promo-banner):not(.paywall-tier-btn):not(.ab-hub-read-link):hover {
-            text-decoration-color: currentColor;
+            color: var(--link-hover);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
         }
 
         .seo-toc {
@@ -1377,7 +1379,7 @@
         </div>
     </div>
 
-    <script src="js/app.js?v=20270101b" defer></script>
+    <script src="js/app.js?v=20270101c" defer></script>
     <script>
         // Gate PDF downloads behind license key & prompt non-RU human visitors with English Edition link
         (function () {

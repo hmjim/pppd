@@ -184,7 +184,7 @@ async function main() {
                 ? `${seoArticles.length} free clinical guides covering dizziness symptoms, psychosomatics, diagnostics, and recovery questions — curated separately from the core book chapters.`
                 : `${seoArticles.length} ${(seoArticles.length % 10 === 1 && seoArticles.length % 100 !== 11) ? 'бесплатный разбор' : ((seoArticles.length % 10 >= 2 && seoArticles.length % 10 <= 4 && (seoArticles.length % 100 < 12 || seoArticles.length % 100 > 14)) ? 'бесплатных разбора' : 'бесплатных разборов')} по симптомам, психосоматике, диагностике и частым вопросам о ПППГ — отдельно от основного оглавления книги.`}</em></p>
             <div style="margin:18px 0 22px;">
-                <input type="search" id="art-hub-filter" placeholder="${isEnPage ? 'Filter articles by symptom or topic...' : 'Поиск по статьям (симптом, тема)...'}" style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:0.95rem;outline:none;">
+                <input type="search" id="art-hub-filter" class="art-hub-search" placeholder="${isEnPage ? 'Filter articles by symptom or topic...' : 'Поиск по статьям (симптом, тема)...'}">
             </div>
             <div class="art-hub-grid" id="art-hub-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:28px;">
                 ${cards}
@@ -194,7 +194,7 @@ async function main() {
                 .art-hub-card:hover { border-color:var(--border-strong); background:var(--bg-hover); }
                 .art-hub-title { font-weight:600; font-size:0.97rem; letter-spacing:-0.015em; color:var(--text-primary); line-height:1.35; }
                 .art-hub-desc { font-size:0.85rem; color:var(--text-secondary); line-height:1.52; flex:1; }
-                .art-hub-more { font-size:0.82rem; color:var(--text-primary); font-weight:500; }
+                .art-hub-more { font-size:0.82rem; color:var(--accent); font-weight:500; }
             </style>
             <script>
             (function(){
@@ -259,17 +259,17 @@ async function main() {
             const baseIdx = freeList.length;
             const fullCount = freeList.length + paidList.length;
             paidTracksHTML = `<div id="ab-unlock-bar" class="ab-howto-note" style="margin:18px 0 8px;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--border);background:var(--bg-card);padding:16px;border-radius:var(--r-lg);">
-                <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-primary);">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <div style="display:flex;align-items:flex-start;gap:8px;font-weight:600;color:var(--text-primary);">
+                    <svg width="15" height="15" style="flex-shrink:0;margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     <span>${isEnPage
                         ? `Modules 2–4 (+${fmtHoursMins(paidSec, true)}) & full M4B audiobook (${fmtHoursMins(fullSec, true)}) unlock with your access key:`
                         : `Модули 2–4 (+${fmtHoursMins(paidSec, false)}) и полная аудиокнига M4B (${fmtHoursMins(fullSec, false)}) открываются ключом доступа:`}</span>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}" style="flex:1;min-width:180px;">
+                <div class="paywall-form-compact" style="max-width:none;margin:0;">
+                    <input type="text" id="ab-unlock-input" class="paywall-input-compact" placeholder="${isEnPage ? 'Enter access key...' : 'Ввести ключ доступа...'}">
                     <button type="button" id="ab-unlock-btn" class="paywall-btn-compact">${isEnPage ? `Unlock All ${fullCount} Chapters →` : `Открыть всю книгу (${fullCount} ${ruGlav(fullCount)}) →`}</button>
                 </div>
-                <div id="ab-unlock-err" style="display:none;color:#ff6b6b;font-size:0.82rem;"></div>
+                <div id="ab-unlock-err" style="display:none;color:var(--danger);font-size:0.82rem;"></div>
             </div>
             <div id="ab-paid-tracks" style="display:none;">` + paidList.map((ch, pIdx) => {
                 const idx = baseIdx + pIdx;
@@ -2611,21 +2611,21 @@ async function main() {
                 </div>
 
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0;">
-                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:14px;">
+                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;">
                         <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:4px;">DHI (${isEn ? 'Handicap' : 'Шаткость'})</div>
-                        <div id="sum-dhi" style="font-size:1.45rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;">— / 100</div>
+                        <div id="sum-dhi" style="font-size:1.45rem;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;">— / 100</div>
                     </div>
-                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:14px;">
+                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;">
                         <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:4px;">HADS-A (${isEn ? 'Anxiety' : 'Тревога'})</div>
-                        <div id="sum-hads-a" style="font-size:1.45rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;">— / 21</div>
+                        <div id="sum-hads-a" style="font-size:1.45rem;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;">— / 21</div>
                     </div>
-                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:14px;">
+                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;">
                         <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:4px;">HADS-D (${isEn ? 'Burnout' : 'Истощение'})</div>
-                        <div id="sum-hads-d" style="font-size:1.45rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;">— / 21</div>
+                        <div id="sum-hads-d" style="font-size:1.45rem;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;">— / 21</div>
                     </div>
-                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:14px;">
+                    <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:var(--r-md);padding:14px;">
                         <div style="font-size:0.75rem;color:var(--text-secondary);margin-bottom:4px;">NPQ (${isEn ? 'Niigata' : 'Ниигата'})</div>
-                        <div id="sum-npq" style="font-size:1.45rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;">— / 72</div>
+                        <div id="sum-npq" style="font-size:1.45rem;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;">— / 72</div>
                     </div>
                 </div>
 
@@ -3089,7 +3089,7 @@ async function main() {
             : ['Точка А (Старт)', '+30 дней', '+60 дней', '+90 дней'];
 
         const trackerWidgetHTML = `
-        <section id="point-a-tracker" class="pppd-quiz-box" style="border-color:var(--accent);">
+        <section id="point-a-tracker" class="pppd-quiz-box">
             <div class="pppd-quiz-header">
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
                     <div>
@@ -3097,7 +3097,7 @@ async function main() {
                         <h3>${isEn ? 'Interactive 90-Day Recovery Tracker' : 'Интерактивный 90-дневный трекер динамики'}</h3>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="button" id="import-diag-btn" class="diag-reset-btn" style="border-color:var(--accent);color:var(--accent);">${isEn ? '↓ Import Scores from Tests' : '↓ Подтянуть баллы из тестов'}</button>
+                        <button type="button" id="import-diag-btn" class="diag-reset-btn">${isEn ? '↓ Import Scores from Tests' : '↓ Подтянуть баллы из тестов'}</button>
                         <a href="52_dhi_hads_niigata_tests.html" class="diag-reset-btn" style="text-decoration:none;">${isEn ? 'Open Tests →' : 'Пройти тесты →'}</a>
                     </div>
                 </div>
@@ -3675,9 +3675,7 @@ async function main() {
 
         const related = scoredCandidates.slice(0, 4).map(x => x.ch);
         const relatedHTML = related.map(ch => `
-            <a href="${ch.id}.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text-primary);text-decoration:none;font-size:0.91rem;font-weight:500;transition:background var(--transition),border-color var(--transition);"
-            onmouseover="this.style.borderColor='var(--border-strong)';this.style.background='var(--bg-hover)'"
-            onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--bg-card)'"><span>${ch.title}</span>${ch.paid ? `<span style="font-size:0.70rem;color:var(--text-muted);font-weight:500;">${isEn ? 'Full access' : 'Полный доступ'}</span>` : ''}</a>
+            <a href="${ch.id}.html" class="related-card"><span>${ch.title}</span>${ch.paid ? `<span class="related-card-tag">${isEn ? 'Full access' : 'Полный доступ'}</span>` : ''}</a>
         `).join('\n');
 
         // Separate navigation sequences: Book chapters navigate strictly through book chapters; SEO guides through SEO guides; hub pages have no prev/next
@@ -3899,7 +3897,7 @@ async function main() {
                 ${relatedHTML}
             </div>
             <p style="margin-top:20px;text-align:center;">
-                <a href="../" style="color:var(--accent);text-decoration:none;font-weight:500;">← ${isEn ? 'All Chapters of Point of Support' : 'Все главы книги «Точка Опоры»'}</a>
+                <a href="../">← ${isEn ? 'All Chapters of Point of Support' : 'Все главы книги «Точка Опоры»'}</a>
             </p>
         </div>
 
@@ -4028,12 +4026,11 @@ async function main() {
                 document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
             }
             var ov = document.createElement('div');
-            ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
-            ov.innerHTML = '<div style="background:#1a1a2e;border-radius:16px;padding:28px 24px;max-width:340px;text-align:center;color:#fff;font-family:Inter,sans-serif;">' +
-                '<div style="font-size:40px;margin-bottom:12px;">✅</div>' +
-                '<div style="font-size:17px;font-weight:600;margin-bottom:16px;">${isEn ? 'Link Copied!' : 'Ссылка скопирована!'}</div>' +
-                '<div style="font-size:14px;line-height:1.6;color:#aab;margin-bottom:20px;">${isEn ? 'Telegram browser blocks PDF downloads.<br><br><strong style="color:#fff;">Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.' : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong style="color:#fff;">Открой Safari / Chrome</strong> и вставь ссылку — актуальный PDF книги скачается автоматически.'}</div>' +
-                '<button onclick="this.parentElement.parentElement.remove()" style="background:#4a6adf;color:#fff;border:none;border-radius:10px;padding:12px 32px;font-size:15px;font-weight:600;cursor:pointer;">OK</button></div>';
+            ov.className = 'tg-direct-modal-overlay';
+            ov.innerHTML = '<div class="tg-direct-modal" style="max-width:360px;text-align:center;">' +
+                '<h3 style="padding-right:0;margin-bottom:10px;">${isEn ? 'Link Copied' : 'Ссылка скопирована'}</h3>' +
+                '<p style="margin-bottom:18px;">${isEn ? 'Telegram browser blocks PDF downloads.<br><br><strong>Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.' : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong>Открой Safari / Chrome</strong> и вставь ссылку — актуальный PDF книги скачается автоматически.'}</p>' +
+                '<button onclick="this.closest(\'.tg-direct-modal-overlay\').remove()" class="tg-direct-btn copy">OK</button></div>';
             document.body.appendChild(ov);
             ov.addEventListener('click', function(e) { if (e.target === ov) ov.remove(); });
         };
@@ -5300,16 +5297,16 @@ async function main() {
                             <input type="text" id="paywall-key" class="paywall-input-compact" placeholder="Введи ключ доступа...">
                             <button id="paywall-submit" class="paywall-btn-compact">Активировать →</button>
                         </div>
-                        <p id="paywall-error" style="color:#ff6b6b;font-size:0.85rem;display:none;margin-top:8px;"></p>
+                        <p id="paywall-error" style="color:var(--danger);font-size:0.85rem;display:none;margin-top:8px;"></p>
                     </div>
                 </div>
                 <h3 style="margin-top:32px;">Бесплатные главы книги</h3>
                 <ul style="line-height:2;">
-                    <li><a href="00_introduction.html" style="color:var(--accent);">Вступление — история выздоровления</a></li>
-                    <li><a href="01_what_is_pppg.html" style="color:var(--accent);">Что такое ПППГ — симптомы, причины</a></li>
-                    <li><a href="02_medical_checkup.html" style="color:var(--accent);">Какие обследования пройти</a></li>
-                    <li><a href="06_vestibular.html" style="color:var(--accent);">Вестибулярная гимнастика — упражнения</a></li>
-                    <li><a href="07_neurophysiology_basics.html" style="color:var(--accent);">Нейрофизиология головокружения</a></li>
+                    <li><a href="00_introduction.html">Вступление — история выздоровления</a></li>
+                    <li><a href="01_what_is_pppg.html">Что такое ПППГ — симптомы, причины</a></li>
+                    <li><a href="02_medical_checkup.html">Какие обследования пройти</a></li>
+                    <li><a href="06_vestibular.html">Вестибулярная гимнастика — упражнения</a></li>
+                    <li><a href="07_neurophysiology_basics.html">Нейрофизиология головокружения</a></li>
                 </ul>
             </div>
             <div id="chapter-content" style="display:none;"></div>
@@ -5501,19 +5498,15 @@ async function main() {
                         </div>
                     </div>
                     <div class="paywall-methods-row" style="margin-bottom:16px;">
-                        <span class="paywall-method-badge" title="Visa">
-                            <svg width="34" height="11" viewBox="0 0 34 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 0.5L8.9 10.5H6.2L3.8 2.3C3.6 1.7 3.2 1.2 2.6 0.9C1.6 0.4 0.7 0.2 0 0.1L0.1 0.1H4.8C5.4 0.1 6 0.5 6.1 1.2L7.3 7.3L10.3 0.5H13.5ZM25.2 6.9C25.2 4.3 21.6 4.2 21.6 3C21.6 2.6 22 2.2 22.8 2.1C23.2 2.1 24.3 2 25.3 2.5L25.8 0.4C25.1 0.2 24.3 0 23.2 0C20.4 0 18.4 1.4 18.4 3.4C18.4 5 19.9 5.8 21 6.3C22.1 6.8 22.5 7.2 22.5 7.6C22.5 8.3 21.6 8.7 20.7 8.7C19.3 8.7 18.5 8.3 17.8 8L17.3 10.2C18 10.5 19.3 10.8 20.6 10.8C23.6 10.8 25.2 9.4 25.2 6.9ZM32.8 10.5H35.3L33.1 0.5H30.8C30.2 0.5 29.8 0.8 29.6 1.3L25.3 10.5H28.1L28.7 8.9H32.2L32.8 10.5ZM29.5 6.9L31 2.9L31.8 6.9H29.5ZM17.6 0.5L15.4 10.5H12.7L14.9 0.5H17.6Z" fill="#1A1F71"/></svg>
+                        <span class="paywall-method-badge paywall-method-clean" title="Visa">Visa</span>
+                        <span class="paywall-method-badge paywall-method-clean" title="Mastercard">
+                            <svg width="18" height="12" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
+                            <span>Mastercard</span>
                         </span>
-                        <span class="paywall-method-badge" title="Mastercard">
-                            <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
-                            <span style="color:#222;font-size:0.72rem;">Mastercard</span>
-                        </span>
-                        <span class="paywall-method-badge" title="Apple Pay / Google Pay">
-                            <span style="color:#111;font-size:0.72rem;font-weight:700;">Apple / Google Pay</span>
-                        </span>
-                        <span class="paywall-method-badge" title="USDT (TON / TRC20)">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
-                            <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
+                        <span class="paywall-method-badge paywall-method-clean" title="Apple Pay / Google Pay">Apple / Google Pay</span>
+                        <span class="paywall-method-badge paywall-method-clean" title="USDT (TON / TRC20)">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
+                            <span>USDT</span>
                         </span>
                     </div>
 
@@ -5523,7 +5516,7 @@ async function main() {
                             <input type="text" id="paywall-key" class="paywall-input-compact" placeholder="Enter access key...">
                             <button id="paywall-submit" class="paywall-btn-compact">Unlock →</button>
                         </div>
-                        <p id="paywall-error" style="color:#ff6b6b;font-size:0.85rem;display:none;margin-top:8px;"></p>
+                        <p id="paywall-error" style="color:var(--danger);font-size:0.85rem;display:none;margin-top:8px;"></p>
                     </div>
                     <div class="paywall-disclaimer">
                         Educational self-help book & personal lived-experience mentoring only. Not medical advice, clinical diagnosis, or medical treatment.
@@ -5531,11 +5524,11 @@ async function main() {
                 </div>
                 <h3 style="margin-top:32px;">Free Chapters</h3>
                 <ul style="line-height:2;">
-                    <li><a href="00_introduction.html" style="color:var(--accent);">Introduction — Maxim's Recovery Story</a></li>
-                    <li><a href="01_what_is_pppg.html" style="color:var(--accent);">What is PPPD — Diagnostic Criteria & Causes</a></li>
-                    <li><a href="02_medical_checkup.html" style="color:var(--accent);">Closing the Clinic Door — Medical Checklist</a></li>
-                    <li><a href="06_vestibular.html" style="color:var(--accent);">Vestibular Rehabilitation — Exercise Complex</a></li>
-                    <li><a href="07_neurophysiology_basics.html" style="color:var(--accent);">Neurophysiology of Dizziness</a></li>
+                    <li><a href="00_introduction.html">Introduction — Maxim's Recovery Story</a></li>
+                    <li><a href="01_what_is_pppg.html">What is PPPD — Diagnostic Criteria & Causes</a></li>
+                    <li><a href="02_medical_checkup.html">Closing the Clinic Door — Medical Checklist</a></li>
+                    <li><a href="06_vestibular.html">Vestibular Rehabilitation — Exercise Complex</a></li>
+                    <li><a href="07_neurophysiology_basics.html">Neurophysiology of Dizziness</a></li>
                 </ul>
             </div>
             <div id="chapter-content" style="display:none;"></div>

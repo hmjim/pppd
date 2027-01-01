@@ -335,17 +335,16 @@ function triggerFullBookPdfDownload(savedKey) {
         document.body.removeChild(ta);
     }
     const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;';
+    overlay.className = 'tg-direct-modal-overlay';
     overlay.innerHTML = `
-        <div style="background:#1a1a2e;border-radius:16px;padding:28px 24px;max-width:340px;text-align:center;color:#fff;font-family:Inter,sans-serif;">
-            <div style="font-size:40px;margin-bottom:12px;">✅</div>
-            <div style="font-size:17px;font-weight:600;margin-bottom:16px;">${isEn ? 'Link Copied!' : 'Ссылка скопирована!'}</div>
-            <div style="font-size:14px;line-height:1.6;color:#aab;margin-bottom:20px;">
+        <div class="tg-direct-modal" style="max-width:360px;text-align:center;">
+            <h3 style="padding-right:0;margin-bottom:10px;">${isEn ? 'Link Copied' : 'Ссылка скопирована'}</h3>
+            <p style="margin-bottom:18px;">
                 ${isEn
-                    ? 'Telegram in-app browser blocks direct PDF downloads.<br><br><strong style="color:#fff;">Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.'
-                    : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong style="color:#fff;">Открой Safari / Chrome</strong> и вставь скопированную ссылку — актуальный PDF книги скачается автоматически.'}
-            </div>
-            <button onclick="this.parentElement.parentElement.remove()" style="background:#4a6adf;color:#fff;border:none;border-radius:10px;padding:12px 32px;font-size:15px;font-weight:600;cursor:pointer;">OK</button>
+                    ? 'Telegram in-app browser blocks direct PDF downloads.<br><br><strong>Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.'
+                    : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong>Открой Safari / Chrome</strong> и вставь скопированную ссылку — актуальный PDF книги скачается автоматически.'}
+            </p>
+            <button onclick="this.closest('.tg-direct-modal-overlay').remove()" class="tg-direct-btn copy">OK</button>
         </div>
     `;
     document.body.appendChild(overlay);
@@ -847,19 +846,15 @@ function renderPaywall(chapterEl, index) {
                     </div>
                 </div>
                 <div class="paywall-methods-row" style="margin-bottom:16px;">
-                    <span class="paywall-method-badge" title="Visa">
-                        <svg width="34" height="11" viewBox="0 0 34 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 0.5L8.9 10.5H6.2L3.8 2.3C3.6 1.7 3.2 1.2 2.6 0.9C1.6 0.4 0.7 0.2 0 0.1L0.1 0.1H4.8C5.4 0.1 6 0.5 6.1 1.2L7.3 7.3L10.3 0.5H13.5ZM25.2 6.9C25.2 4.3 21.6 4.2 21.6 3C21.6 2.6 22 2.2 22.8 2.1C23.2 2.1 24.3 2 25.3 2.5L25.8 0.4C25.1 0.2 24.3 0 23.2 0C20.4 0 18.4 1.4 18.4 3.4C18.4 5 19.9 5.8 21 6.3C22.1 6.8 22.5 7.2 22.5 7.6C22.5 8.3 21.6 8.7 20.7 8.7C19.3 8.7 18.5 8.3 17.8 8L17.3 10.2C18 10.5 19.3 10.8 20.6 10.8C23.6 10.8 25.2 9.4 25.2 6.9ZM32.8 10.5H35.3L33.1 0.5H30.8C30.2 0.5 29.8 0.8 29.6 1.3L25.3 10.5H28.1L28.7 8.9H32.2L32.8 10.5ZM29.5 6.9L31 2.9L31.8 6.9H29.5ZM17.6 0.5L15.4 10.5H12.7L14.9 0.5H17.6Z" fill="#1A1F71"/></svg>
+                    <span class="paywall-method-badge paywall-method-clean" title="Visa">Visa</span>
+                    <span class="paywall-method-badge paywall-method-clean" title="Mastercard">
+                        <svg width="18" height="12" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
+                        <span>Mastercard</span>
                     </span>
-                    <span class="paywall-method-badge" title="Mastercard">
-                        <svg width="22" height="14" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7.5" cy="7.5" r="7.5" fill="#EB001B"/><circle cx="16.5" cy="7.5" r="7.5" fill="#F79E1B" fill-opacity="0.9"/><path d="M12 2.2a7.46 7.46 0 0 1 2.9 5.3 7.46 7.46 0 0 1-2.9 5.3 7.46 7.46 0 0 1-2.9-5.3A7.46 7.46 0 0 1 12 2.2z" fill="#FF5F00"/></svg>
-                        <span style="color:#222;font-size:0.72rem;">Mastercard</span>
-                    </span>
-                    <span class="paywall-method-badge" title="Apple Pay / Google Pay">
-                        <span style="color:#111;font-size:0.72rem;font-weight:700;">Apple / Google Pay</span>
-                    </span>
-                    <span class="paywall-method-badge" title="USDT (TON / TRC20)">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
-                        <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
+                    <span class="paywall-method-badge paywall-method-clean" title="Apple Pay / Google Pay">Apple / Google Pay</span>
+                    <span class="paywall-method-badge paywall-method-clean" title="USDT (TON / TRC20)">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
+                        <span>USDT</span>
                     </span>
                 </div>
 
@@ -869,7 +864,7 @@ function renderPaywall(chapterEl, index) {
                         <input type="text" id="paywall-key" class="paywall-input-compact" placeholder="Enter access key...">
                         <button id="paywall-submit" class="paywall-btn-compact">Unlock →</button>
                     </div>
-                    <p id="paywall-error" style="color:#ff6b6b;font-size:0.85rem;display:none;margin-top:8px;"></p>
+                    <p id="paywall-error" style="color:var(--danger);font-size:0.85rem;display:none;margin-top:8px;"></p>
                 </div>
                 <div class="paywall-disclaimer">
                     Educational self-help book & personal lived-experience mentoring only. Not medical advice, clinical diagnosis, or medical treatment.
@@ -954,7 +949,7 @@ function renderPaywall(chapterEl, index) {
                         <input type="text" id="paywall-key" class="paywall-input-compact" placeholder="Введи ключ доступа...">
                         <button id="paywall-submit" class="paywall-btn-compact">Активировать →</button>
                     </div>
-                    <p id="paywall-error" style="color:#ff6b6b;font-size:0.85rem;display:none;margin-top:8px;"></p>
+                    <p id="paywall-error" style="color:var(--danger);font-size:0.85rem;display:none;margin-top:8px;"></p>
                 </div>
             </div>
         `;
