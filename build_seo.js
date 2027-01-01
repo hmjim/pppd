@@ -3716,7 +3716,7 @@ async function main() {
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b0d11">
+    <meta name="theme-color" content="#0E1318">
     <meta name="color-scheme" content="dark light">
     <link rel="icon" href="${rootPath}/favicon.ico" sizes="any">
     <link rel="icon" href="${rootPath}/favicon.svg" type="image/svg+xml">
@@ -3759,7 +3759,7 @@ async function main() {
     <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
     <style>${minifiedCss}</style>
     <script>try{if(localStorage.getItem('${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}'))document.documentElement.classList.add('is-licensed');}catch(e){}<\/script>
 </head>

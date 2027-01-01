@@ -808,19 +808,19 @@ function renderPaywall(chapterEl, index) {
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>${CHAPTERS.length} Self-Help Chapters (Modules 0–4)</span>
                     </div>
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Complete 14.6h Audiobook (${CHAPTERS.length} ch + M4B)</span>
                     </div>
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Always-Updated Full PDF on Site</span>
                     </div>
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Lifetime Key &amp; All Future Updates</span>
                     </div>
                 </div>
@@ -886,19 +886,19 @@ function renderPaywall(chapterEl, index) {
                 
                 <div class="paywall-benefits">
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>${CHAPTERS.length} ${ruChWord(CHAPTERS.length)} книги (Модули 0–4)</span>
                     </div>
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Полная аудиокнига (${CHAPTERS.length} ${ruChWord(CHAPTERS.length)}, ~13.6 ч + M4B)</span>
                     </div>
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Актуальная PDF-версия + таблицы</span>
                     </div>
                     <div class="paywall-benefit-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Бессрочный доступ + обновления</span>
                     </div>
                 </div>
