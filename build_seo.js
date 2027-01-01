@@ -216,7 +216,7 @@ async function main() {
         const freeSet = getFreeAudioSet(isEnPage);
         const freeList = chaptersList.filter(c => !c.hidden && freeSet.has(c.id));
         const paidList = chaptersList.filter(c => !c.hidden && c.paid && audioDurMap[lg][c.id]);
-        const coverSrc = isEnPage ? '../../cover_en.png' : '../cover.png';
+        const coverSrc = isEnPage ? '../../cover_en.png?v=3' : '../cover.png?v=3';
         const audioBase = isEnPage ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/';
         const freeSec = sumDurSecs(lg, freeList.map(c => c.id));
         const paidSec = sumDurSecs(lg, paidList.map(c => c.id));
@@ -3718,11 +3718,11 @@ async function main() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0E1318">
     <meta name="color-scheme" content="dark light">
-    <link rel="icon" href="${rootPath}/favicon.ico" sizes="any">
-    <link rel="icon" href="${rootPath}/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="${rootPath}/favicon-32x32.png" type="image/png" sizes="32x32">
-    <link rel="icon" href="${rootPath}/favicon-16x16.png" type="image/png" sizes="16x16">
-    <link rel="apple-touch-icon" href="${rootPath}/apple-touch-icon.png">
+    <link rel="icon" href="${rootPath}/favicon.ico?v=3" sizes="any">
+    <link rel="icon" href="${rootPath}/favicon.svg?v=3" type="image/svg+xml">
+    <link rel="icon" href="${rootPath}/favicon-32x32.png?v=3" type="image/png" sizes="32x32">
+    <link rel="icon" href="${rootPath}/favicon-16x16.png?v=3" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="${rootPath}/apple-touch-icon.png?v=3">
 
     <!-- SEO Meta -->
     <title>${escAttr(cleanSeoTitle)}</title>
@@ -3740,7 +3740,7 @@ async function main() {
     <meta property="og:title" content="${escAttr(cleanSeoTitle)}">
     <meta property="og:description" content="${escAttr(cleanDesc)}">
     <meta property="og:url" content="${pageUrl}">
-    <meta property="og:image" content="${SITE_URL}/${isEn ? 'og-cover-en.jpg' : 'og-cover.jpg'}">
+    <meta property="og:image" content="${SITE_URL}/${isEn ? 'og-cover-en.jpg?v=3' : 'og-cover.jpg?v=3'}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="${siteTitle}">
@@ -3751,7 +3751,7 @@ async function main() {
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escAttr(cleanSeoTitle)}">
     <meta name="twitter:description" content="${escAttr(cleanDesc)}">
-    <meta name="twitter:image" content="${SITE_URL}/${isEn ? 'og-cover-en.jpg' : 'og-cover.jpg'}">
+    <meta name="twitter:image" content="${SITE_URL}/${isEn ? 'og-cover-en.jpg?v=3' : 'og-cover.jpg?v=3'}">
 
     <!-- Schema.org 2026 Connected Graph -->
     <script type="application/ld+json">${schemaGraph}</script>
@@ -4071,9 +4071,9 @@ async function main() {
         var AUDIO_BASE = '${isEn ? 'https://audio-en.pppd.tech/en-free/' : 'https://audio-ru.pppd.tech/ru-free/'}';
         var ORIGIN_ABS = (location.origin && location.origin !== 'null') ? location.origin : 'https://pppd.tech';
         var COVER_ARTWORK = [
-            { src: ORIGIN_ABS + '${isEn ? '/cover_en_256.jpg?v=2' : '/cover_256.jpg?v=2'}', sizes: '256x256', type: 'image/jpeg' },
-            { src: ORIGIN_ABS + '${isEn ? '/cover_en_512.jpg?v=2' : '/cover_512.jpg?v=2'}', sizes: '512x512', type: 'image/jpeg' },
-            { src: ORIGIN_ABS + '${isEn ? '/cover_en.png?v=2' : '/cover.png?v=2'}', sizes: '1024x1024', type: 'image/png' }
+            { src: ORIGIN_ABS + '${isEn ? '/cover_en_256.jpg?v=3' : '/cover_256.jpg?v=3'}', sizes: '256x256', type: 'image/jpeg' },
+            { src: ORIGIN_ABS + '${isEn ? '/cover_en_512.jpg?v=3' : '/cover_512.jpg?v=3'}', sizes: '512x512', type: 'image/jpeg' },
+            { src: ORIGIN_ABS + '${isEn ? '/cover_en.png?v=3' : '/cover.png?v=3'}', sizes: '1024x1024', type: 'image/png' }
         ];
         var BASE_DOC_TITLE = document.title;
         var FREE_ORDER = ${JSON.stringify(Array.from(getFreeAudioSet(isEn)))};

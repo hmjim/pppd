@@ -304,7 +304,7 @@ async function buildPDFForLang(lang) {
 
         body {
             font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 10.2pt;
+            font-size: 11pt;
             line-height: 1.66;
             color: #141C19;
             background: #FFFFFF;
@@ -361,14 +361,14 @@ async function buildPDFForLang(lang) {
 
         .cover-hero {
             margin: auto 0;
-            padding: 12mm 0;
+            padding: 8mm 0;
         }
 
-        .cover-accent-rule {
-            width: 44px;
-            height: 2.5px;
-            background: #7EB8A6;
-            margin-bottom: 22px;
+        .cover-emblem {
+            width: 112px;
+            height: 98px;
+            margin-bottom: 26px;
+            display: block;
         }
 
         .cover-title {
@@ -630,7 +630,7 @@ async function buildPDFForLang(lang) {
         }
 
         .pdf-chapter h1 + p {
-            font-size: 10.8pt;
+            font-size: 11.4pt;
             color: #36453F;
             line-height: 1.64;
             margin-bottom: 16px;
@@ -642,7 +642,7 @@ async function buildPDFForLang(lang) {
         }
 
         .pdf-chapter h2 {
-            font-size: 13.5pt;
+            font-size: 14.5pt;
             font-weight: 700;
             letter-spacing: -0.02em;
             color: #141C19;
@@ -652,7 +652,7 @@ async function buildPDFForLang(lang) {
         }
 
         .pdf-chapter h3 {
-            font-size: 11pt;
+            font-size: 11.6pt;
             font-weight: 700;
             letter-spacing: -0.012em;
             color: #1E6355;
@@ -662,7 +662,7 @@ async function buildPDFForLang(lang) {
         }
 
         .pdf-chapter p {
-            margin: 0 0 11px 0;
+            margin: 0 0 12px 0;
             text-align: left;
             orphans: 3;
             widows: 3;
@@ -800,7 +800,30 @@ async function buildPDFForLang(lang) {
         </div>
 
         <div class="cover-hero">
-            <div class="cover-accent-rule"></div>
+            <svg class="cover-emblem" viewBox="0 0 140 122" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <radialGradient id="covSphere" cx="38%" cy="28%" r="68%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="68%" stop-color="#E4ECEF"/>
+                        <stop offset="100%" stop-color="#AEBFC9"/>
+                    </radialGradient>
+                    <linearGradient id="covBeam" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#879AA8"/>
+                        <stop offset="50%" stop-color="#E1E8EE"/>
+                        <stop offset="100%" stop-color="#879AA8"/>
+                    </linearGradient>
+                    <linearGradient id="covTri" x1="0" y1="0" x2="0.15" y2="1">
+                        <stop offset="0%" stop-color="#90C7B5"/>
+                        <stop offset="100%" stop-color="#65A18E"/>
+                    </linearGradient>
+                </defs>
+                <!-- Balanced Porcelain Sphere -->
+                <circle cx="70" cy="31" r="26" fill="url(#covSphere)"/>
+                <!-- Brushed Silver-Mist Balance Beam -->
+                <rect x="8" y="60" width="124" height="6.5" rx="3.25" fill="url(#covBeam)"/>
+                <!-- Satin Sage Fulcrum Triangle -->
+                <path d="M70 69 L41 118 A2.5 2.5 0 0 0 43.2 121.5 L96.8 121.5 A2.5 2.5 0 0 0 99 118 Z" fill="url(#covTri)"/>
+            </svg>
             <h1 class="cover-title">${mainTitle}</h1>
             <p class="cover-subtitle">${subTitle}</p>
 
