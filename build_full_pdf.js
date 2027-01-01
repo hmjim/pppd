@@ -147,317 +147,698 @@ async function buildPDFForLang(lang) {
 
     const CHAPTER_FILES = isEn ? CHAPTER_FILES_EN : CHAPTER_FILES_RU;
 
+    // Pre-group chapters by module so divider pages can show their clean chapter index
+    const availableChapters = CHAPTER_FILES.filter(ch => {
+        const fp = path.join(CHAPTERS_DIR, `${ch.id}.md`);
+        if (!fs.existsSync(fp)) {
+            console.warn(`⚠️  Chapter file missing: ${fp}`);
+            return false;
+        }
+        return true;
+    });
+
+    const moduleGroups = [];
+    availableChapters.forEach((ch, idx) => {
+        const seqNum = String(idx + 1).padStart(2, '0');
+        const entry = { ...ch, seqNum };
+        let grp = moduleGroups.length ? moduleGroups[moduleGroups.length - 1] : null;
+        if (!grp || grp.name !== ch.module) {
+            grp = { name: ch.module, chapters: [] };
+            moduleGroups.push(grp);
+        }
+        grp.chapters.push(entry);
+    });
+
+    function parseModuleHeading(modName) {
+        const colonIdx = modName.indexOf(':');
+        if (colonIdx !== -1) {
+            return {
+                eyebrow: modName.slice(0, colonIdx).trim(),
+                title: modName.slice(colonIdx + 1).trim()
+            };
+        }
+        if (isEn) {
+            if (modName === 'Introduction') return { eyebrow: 'START HERE', title: 'Introduction' };
+            if (modName === 'Case Studies') return { eyebrow: 'REAL RECOVERY', title: 'Recovery Case Studies' };
+            if (modName === 'Appendices') return { eyebrow: 'REFERENCE', title: 'Appendices & Scales' };
+            return { eyebrow: 'SECTION', title: modName };
+        } else {
+            if (modName === 'Вводная часть') return { eyebrow: 'НАЧАЛО', title: 'Вводная часть' };
+            if (modName === 'Кейсы') return { eyebrow: 'РЕАЛЬНЫЕ ИСТОРИИ', title: 'Истории выздоровления' };
+            if (modName === 'Приложения') return { eyebrow: 'МАТЕРИАЛЫ', title: 'Приложения и шкалы' };
+            return { eyebrow: 'РАЗДЕЛ', title: modName };
+        }
+    }
+
     let tocListHTML = '';
     let chaptersHTML = '';
-    let currentModule = null;
-    let chapterCounter = 0;
+    const chapterCounter = availableChapters.length;
 
-    CHAPTER_FILES.forEach((ch) => {
-        const filePath = path.join(CHAPTERS_DIR, `${ch.id}.md`);
-        if (!fs.existsSync(filePath)) {
-            console.warn(`⚠️  Chapter file missing: ${filePath}`);
-            return;
-        }
+    moduleGroups.forEach((grp) => {
+        const { eyebrow, title } = parseModuleHeading(grp.name);
+        const modRowsToc = grp.chapters.map(ch =>
+            `<div class="toc-item-row"><span class="toc-num">${ch.seqNum}</span><span class="toc-title">${ch.title}</span></div>`
+        ).join('\n');
 
-        chapterCounter += 1;
-        let rawMd = fs.readFileSync(filePath, 'utf8');
-        rawMd = rawMd.replace(/МАТЕРИАЛЫ К КУРСУ[\s\S]*?(?=\n#|\n##|$)/gi, '');
+        tocListHTML += `
+            <div class="toc-module-block">
+                <div class="toc-module-heading">${grp.name}</div>
+                ${modRowsToc}
+            </div>
+        `;
 
-        if (ch.module && ch.module !== currentModule) {
-            currentModule = ch.module;
-            tocListHTML += `<div class="toc-module-heading">${currentModule}</div>\n`;
-            chaptersHTML += `
-                <div class="module-divider-page">
-                    <div class="module-tag">${currentModule}</div>
-                </div>
-            `;
-        }
-
-        tocListHTML += `<div class="toc-item-row"><span class="toc-num">•</span> <span class="toc-title">${ch.title}</span></div>\n`;
-
-        const parsedHTML = marked.parse(rawMd);
+        const dividerListHtml = grp.chapters.length > 1
+            ? `<div class="divider-list">${grp.chapters.map(ch =>
+                `<div class="divider-list-item"><span class="divider-list-num">${ch.seqNum}</span><span>${ch.title}</span></div>`
+            ).join('')}</div>`
+            : '';
 
         chaptersHTML += `
-            <article class="pdf-chapter">
-                ${parsedHTML}
-            </article>
+            <section class="module-divider-page">
+                <div class="divider-inner">
+                    <div class="divider-rule"></div>
+                    <div class="divider-eyebrow">${eyebrow}</div>
+                    <h2 class="divider-title">${title}</h2>
+                    ${dividerListHtml}
+                </div>
+            </section>
         `;
+
+        grp.chapters.forEach((ch) => {
+            const filePath = path.join(CHAPTERS_DIR, `${ch.id}.md`);
+            let rawMd = fs.readFileSync(filePath, 'utf8');
+            rawMd = rawMd.replace(/МАТЕРИАЛЫ К КУРСУ[\s\S]*?(?=\n#|\n##|$)/gi, '');
+            const parsedHTML = marked.parse(rawMd);
+
+            chaptersHTML += `
+                <article class="pdf-chapter">
+                    <div class="chapter-kicker">${grp.name} &nbsp;·&nbsp; ${isEn ? 'Chapter' : 'Глава'} ${ch.seqNum}</div>
+                    ${parsedHTML}
+                </article>
+            `;
+        });
     });
 
     const docTitle = isEn
         ? 'Point of Support — Comprehensive Guide for Overcoming PPPD'
         : 'Точка Опоры — Полное руководство по выходу из ПППГ';
 
-    const badgeText = isEn ? 'Clinical Manual & Recovery Protocol' : 'Практическое руководство';
+    const badgeText = isEn ? 'PRACTICAL CLINICAL MANUAL' : 'ПРАКТИЧЕСКОЕ РУКОВОДСТВО';
     const mainTitle = isEn ? 'Point of Support' : 'Точка Опоры';
     const subTitle = isEn
-        ? 'A Step-by-Step System for Overcoming PPPD (Persistent Postural-Perceptual Dizziness)'
-        : 'Пошаговая система выхода из ПППГ (персистирующего постурально-перцептивного головокружения)';
-    const authorText = isEn ? 'Author: Maxim' : 'Автор: Максим';
+        ? 'A step-by-step neuro-vestibular system for overcoming PPPD (Persistent Postural-Perceptual Dizziness), chronic unsteadiness, and health anxiety.'
+        : 'Пошаговая доказательная система выхода из ПППГ (персистирующего постурально-перцептивного головокружения), хронической шаткости и тревоги.';
+    const authorLabel = isEn ? 'Author' : 'Автор';
+    const authorName = isEn ? 'Maxim' : 'Максим';
     const ruChWord = (chapterCounter % 10 === 1 && chapterCounter % 100 !== 11)
         ? 'глава'
         : ((chapterCounter % 10 >= 2 && chapterCounter % 10 <= 4 && (chapterCounter % 100 < 12 || chapterCounter % 100 > 14)) ? 'главы' : 'глав');
-    const metaNote = isEn
-        ? `${chapterCounter} Chapters · 5 Modules · Evidence-Based Neuro-Vestibular Protocols`
-        : `${chapterCounter} ${ruChWord} · 5 модулей · Доказательная база и практика`;
     const tocTitle = isEn ? 'Table of Contents' : 'Оглавление';
+    const runningBrand = isEn ? 'Point of Support · pppd.tech/en' : 'Точка Опоры · pppd.tech';
 
     const fullBookHTML = `<!DOCTYPE html>
 <html lang="${isEn ? 'en' : 'ru'}">
 <head>
     <meta charset="UTF-8">
     <title>${docTitle}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
     <style>
         @page {
             size: A4;
-            margin: 20mm 15mm 20mm 15mm;
+            margin: 22mm 20mm 22mm 20mm;
+            @bottom-left {
+                content: "${runningBrand}";
+                font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                font-size: 8pt;
+                font-weight: 500;
+                color: #7C8D86;
+            }
+            @bottom-right {
+                content: counter(page);
+                font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                font-size: 8.5pt;
+                font-weight: 600;
+                color: #4E5E57;
+            }
+        }
+
+        @page cover {
+            margin: 0;
+            @bottom-left { content: none; }
+            @bottom-right { content: none; }
+        }
+
+        @page divider {
+            margin: 22mm 20mm 22mm 20mm;
+            @bottom-left { content: none; }
+            @bottom-right { content: none; }
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            font-size: 11pt;
-            line-height: 1.6;
-            color: #1f2937;
-            background: #ffffff;
+            font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 10.2pt;
+            line-height: 1.66;
+            color: #141C19;
+            background: #FFFFFF;
             margin: 0;
             padding: 0;
+            -webkit-font-smoothing: antialiased;
         }
 
+        /* ── Full-Bleed Architectural Nordic Fjord Cover ── */
         .cover-page {
-            height: 100vh;
+            page: cover;
+            width: 210mm;
+            height: 297mm;
+            background: #0E1318;
+            color: #ECF1F5;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+            justify-content: space-between;
+            padding: 24mm 22mm 22mm 22mm;
             page-break-after: always;
-            box-sizing: border-box;
-            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .cover-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            background: #eef2ff;
-            color: #4f46e5;
-            font-weight: 700;
-            font-size: 12pt;
-            border-radius: 20px;
+        .cover-page::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+            background: #7EB8A6;
+        }
+
+        .cover-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(236, 241, 245, 0.10);
+            font-size: 8.2pt;
+            font-weight: 600;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 24px;
+        }
+
+        .cover-kicker {
+            color: #7EB8A6;
+        }
+
+        .cover-domain {
+            color: #6E8090;
+        }
+
+        .cover-hero {
+            margin: auto 0;
+            padding: 12mm 0;
+        }
+
+        .cover-accent-rule {
+            width: 44px;
+            height: 2.5px;
+            background: #7EB8A6;
+            margin-bottom: 22px;
         }
 
         .cover-title {
-            font-size: 34pt;
-            font-weight: 800;
-            color: #111827;
-            line-height: 1.15;
-            margin: 0 0 16px 0;
+            font-size: 42pt;
+            font-weight: 700;
+            color: #ECF1F5;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            margin: 0 0 18px 0;
         }
 
         .cover-subtitle {
-            font-size: 16pt;
-            color: #4b5563;
-            max-width: 600px;
-            line-height: 1.5;
-            margin: 0 0 40px 0;
+            font-size: 13.5pt;
+            font-weight: 400;
+            color: #C4D0DB;
+            max-width: 148mm;
+            line-height: 1.58;
+            margin: 0 0 34px 0;
         }
 
-        .cover-meta {
-            font-size: 11pt;
-            color: #6b7280;
-            border-top: 2px solid #e5e7eb;
-            padding-top: 24px;
-            width: 80%;
-            max-width: 500px;
-            margin: 0 auto;
+        .cover-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid rgba(236, 241, 245, 0.11);
+            border-bottom: 1px solid rgba(236, 241, 245, 0.11);
+            padding: 16px 0;
+            max-width: 148mm;
+        }
+
+        .cover-stat {
+            padding: 0 16px;
+            border-right: 1px solid rgba(236, 241, 245, 0.11);
+        }
+
+        .cover-stat:first-child {
+            padding-left: 0;
+        }
+
+        .cover-stat:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .cover-stat-num {
+            font-size: 18pt;
+            font-weight: 700;
+            color: #ECF1F5;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cover-stat-lbl {
+            font-size: 8.5pt;
+            color: #9EADB9;
+            font-weight: 500;
+        }
+
+        .cover-footer {
+            padding-top: 16px;
+            border-top: 1px solid rgba(236, 241, 245, 0.10);
+        }
+
+        .cover-author-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 14px;
         }
 
         .cover-author {
-            font-size: 14pt;
+            font-size: 11.5pt;
             font-weight: 600;
-            color: #111827;
+            color: #ECF1F5;
+        }
+
+        .cover-author span {
+            color: #9EADB9;
+            font-weight: 400;
+            margin-right: 6px;
+        }
+
+        .cover-edition {
+            font-size: 8.5pt;
+            color: #7EB8A6;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .cover-disclaimer {
+            font-size: 8pt;
+            color: #6E8090;
+            line-height: 1.5;
+            border-left: 2px solid rgba(126, 184, 166, 0.35);
+            padding-left: 11px;
+        }
+
+        /* ── Editorial Table of Contents ── */
+        .toc-page {
+            page-break-after: always;
+        }
+
+        .toc-eyebrow {
+            font-size: 8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #1E6355;
             margin-bottom: 6px;
         }
 
-        .toc-page {
-            page-break-after: always;
-            padding-top: 20px;
+        .toc-heading {
+            font-size: 22pt;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #141C19;
+            border-bottom: 1px solid #DCE5DF;
+            padding-bottom: 12px;
+            margin: 0 0 20px 0;
         }
 
-        .toc-heading {
-            font-size: 24pt;
-            font-weight: 800;
-            color: #111827;
-            border-bottom: 3px solid #4f46e5;
-            padding-bottom: 12px;
-            margin-bottom: 28px;
+        .toc-module-block {
+            margin-bottom: 16px;
+            break-inside: avoid;
         }
 
         .toc-module-heading {
-            font-size: 13pt;
+            font-size: 8.5pt;
             font-weight: 700;
-            color: #4f46e5;
-            margin-top: 20px;
-            margin-bottom: 8px;
+            color: #1E6355;
+            margin: 0 0 6px 0;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 1px solid #e0e7ff;
+            letter-spacing: 0.11em;
             padding-bottom: 4px;
+            border-bottom: 1px solid #E1EAE4;
         }
 
         .toc-item-row {
             display: flex;
-            justify-content: space-between;
-            padding: 4px 0;
-            font-size: 10.5pt;
-            border-bottom: 1px dotted #e5e7eb;
+            align-items: baseline;
+            gap: 10px;
+            padding: 3.5px 0;
+            font-size: 9.6pt;
+            line-height: 1.4;
+            border-bottom: 1px solid #F1F5F2;
+        }
+
+        .toc-item-row:last-child {
+            border-bottom: none;
         }
 
         .toc-num {
+            flex-shrink: 0;
+            width: 22px;
+            font-size: 8.5pt;
             font-weight: 600;
-            color: #4f46e5;
-            margin-right: 8px;
+            color: #7C8D86;
+            font-variant-numeric: tabular-nums;
         }
 
         .toc-title {
-            color: #374151;
-            flex-grow: 1;
+            color: #141C19;
+            font-weight: 500;
+            flex: 1;
         }
 
+        /* ── Architectural Module Divider Pages ── */
         .module-divider-page {
-            height: 100vh;
+            page: divider;
+            min-height: 245mm;
             display: flex;
+            flex-direction: column;
             justify-content: center;
-            align-items: center;
             page-break-before: always;
             page-break-after: always;
-            text-align: center;
         }
 
-        .module-tag {
-            font-size: 28pt;
-            font-weight: 800;
-            color: #4f46e5;
-            border: 3px solid #4f46e5;
-            padding: 20px 40px;
-            border-radius: 16px;
-            background: #f5f3ff;
+        .divider-inner {
+            max-width: 145mm;
         }
 
+        .divider-rule {
+            width: 40px;
+            height: 2.5px;
+            background: #1E6355;
+            margin-bottom: 18px;
+        }
+
+        .divider-eyebrow {
+            font-size: 9pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #1E6355;
+            margin-bottom: 10px;
+        }
+
+        .divider-title {
+            font-size: 32pt;
+            font-weight: 700;
+            letter-spacing: -0.032em;
+            color: #141C19;
+            line-height: 1.12;
+            margin: 0 0 28px 0;
+        }
+
+        .divider-list {
+            border-top: 1px solid #DCE5DF;
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .divider-list-item {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-size: 9.5pt;
+            color: #4E5E57;
+            line-height: 1.4;
+        }
+
+        .divider-list-num {
+            flex-shrink: 0;
+            width: 22px;
+            font-size: 8.5pt;
+            font-weight: 600;
+            color: #1E6355;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ── Clean Editorial Chapter Pages ── */
         .pdf-chapter {
             page-break-before: always;
-            padding-top: 10px;
+        }
+
+        .chapter-kicker {
+            font-size: 8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #1E6355;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
         }
 
         .pdf-chapter h1 {
             font-size: 20pt;
-            font-weight: 800;
-            color: #111827;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.028em;
+            color: #141C19;
+            line-height: 1.2;
+            border-bottom: 1px solid #E1EAE4;
+            padding-bottom: 12px;
+            margin: 0 0 18px 0;
+            break-after: avoid;
+        }
+
+        .pdf-chapter h1 + p {
+            font-size: 10.8pt;
+            color: #36453F;
+            line-height: 1.64;
             margin-bottom: 16px;
-            page-break-after: avoid;
+        }
+
+        .pdf-chapter h1 + p em {
+            font-style: normal;
+            color: #36453F;
         }
 
         .pdf-chapter h2 {
-            font-size: 15pt;
+            font-size: 13.5pt;
             font-weight: 700;
-            color: #374151;
-            margin-top: 24px;
-            margin-bottom: 12px;
-            page-break-after: avoid;
+            letter-spacing: -0.02em;
+            color: #141C19;
+            margin: 24px 0 10px 0;
+            line-height: 1.3;
+            break-after: avoid;
         }
 
         .pdf-chapter h3 {
-            font-size: 12pt;
-            font-weight: 600;
-            color: #4b5563;
-            margin-top: 18px;
-            margin-bottom: 8px;
-            page-break-after: avoid;
+            font-size: 11pt;
+            font-weight: 700;
+            letter-spacing: -0.012em;
+            color: #1E6355;
+            margin: 18px 0 7px 0;
+            line-height: 1.35;
+            break-after: avoid;
         }
 
         .pdf-chapter p {
-            margin: 0 0 12px 0;
-            text-align: justify;
+            margin: 0 0 11px 0;
+            text-align: left;
+            orphans: 3;
+            widows: 3;
         }
 
-        .pdf-chapter ul, .pdf-chapter ol {
-            margin: 0 0 16px 0;
-            padding-left: 24px;
+        .pdf-chapter a {
+            color: #1E6355;
+            text-decoration: underline;
+            text-decoration-color: rgba(30, 99, 85, 0.35);
+            text-underline-offset: 2px;
+        }
+
+        .pdf-chapter ul,
+        .pdf-chapter ol {
+            margin: 0 0 14px 0;
+            padding-left: 20px;
         }
 
         .pdf-chapter li {
-            margin-bottom: 6px;
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+
+        .pdf-chapter li::marker {
+            color: #1E6355;
+            font-weight: 600;
         }
 
         .pdf-chapter blockquote {
             margin: 16px 0;
-            padding: 12px 20px;
-            background: #f8fafc;
-            border-left: 4px solid #4f46e5;
-            color: #475569;
-            font-style: italic;
+            padding: 12px 16px;
+            background: #F4F8F6;
+            border-left: 2.5px solid #1E6355;
+            border-radius: 0 6px 6px 0;
+            color: #24332E;
+            font-style: normal;
+            font-size: 9.8pt;
+            line-height: 1.6;
+            break-inside: avoid;
+        }
+
+        .pdf-chapter blockquote p:last-child {
+            margin-bottom: 0;
+        }
+
+        .pdf-chapter pre {
+            background: #F5F8F6;
+            border: 1px solid #E1EAE4;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 8.5pt;
+            line-height: 1.48;
+            color: #141C19;
+            white-space: pre-wrap;
+            word-break: break-word;
+            break-inside: avoid;
+        }
+
+        .pdf-chapter code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 9pt;
+            background: #EEF3F0;
+            color: #141C19;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .pdf-chapter pre code {
+            background: transparent;
+            padding: 0;
+            font-size: inherit;
         }
 
         .pdf-chapter table {
             width: 100%;
             border-collapse: collapse;
             margin: 16px 0;
-            font-size: 10pt;
+            font-size: 9.2pt;
+            line-height: 1.48;
+            font-variant-numeric: tabular-nums;
         }
 
-        .pdf-chapter th, .pdf-chapter td {
-            border: 1px solid #d1d5db;
-            padding: 8px 12px;
-            text-align: left;
+        .pdf-chapter thead {
+            display: table-header-group;
+        }
+
+        .pdf-chapter tr {
+            break-inside: avoid;
         }
 
         .pdf-chapter th {
-            background: #f3f4f6;
+            background: #EEF3F0;
+            color: #141C19;
             font-weight: 700;
+            font-size: 8.5pt;
+            padding: 8px 10px;
+            text-align: left;
+            border-top: 1px solid #C9D7CE;
+            border-bottom: 1px solid #C9D7CE;
+        }
+
+        .pdf-chapter td {
+            padding: 7.5px 10px;
+            text-align: left;
+            color: #141C19;
+            border-bottom: 1px solid #E1EAE4;
+            vertical-align: top;
         }
 
         .pdf-chapter hr {
             border: 0;
             height: 1px;
-            background: #e5e7eb;
-            margin: 24px 0;
+            background: #E1EAE4;
+            margin: 22px 0;
         }
 
         .pdf-chapter em {
-            color: #4b5563;
+            color: #36453F;
         }
 
         .pdf-chapter strong {
-            color: #111827;
+            color: #141C19;
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
     <!-- Cover -->
-    <div class="cover-page">
-        <div class="cover-badge">${badgeText}</div>
-        <h1 class="cover-title">${mainTitle}</h1>
-        <div class="cover-subtitle">${subTitle}</div>
-        <div class="cover-meta">
-            <div class="cover-author">${authorText}</div>
-            <div>${metaNote}</div>
-            <div style="margin-top:16px;font-size:9.5pt;color:#6b7280;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.45;">
+    <section class="cover-page">
+        <div class="cover-top-bar">
+            <span class="cover-kicker">${badgeText}</span>
+            <span class="cover-domain">${isEn ? 'PPPD.TECH / EN' : 'PPPD.TECH'}</span>
+        </div>
+
+        <div class="cover-hero">
+            <div class="cover-accent-rule"></div>
+            <h1 class="cover-title">${mainTitle}</h1>
+            <p class="cover-subtitle">${subTitle}</p>
+
+            <div class="cover-stats">
+                <div class="cover-stat">
+                    <div class="cover-stat-num">${chapterCounter}</div>
+                    <div class="cover-stat-lbl">${isEn ? 'book chapters' : `${ruChWord} книги`}</div>
+                </div>
+                <div class="cover-stat">
+                    <div class="cover-stat-num">5</div>
+                    <div class="cover-stat-lbl">${isEn ? 'recovery modules' : 'модулей системы'}</div>
+                </div>
+                <div class="cover-stat">
+                    <div class="cover-stat-num">2027</div>
+                    <div class="cover-stat-lbl">${isEn ? 'updated edition' : 'актуальная редакция'}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cover-footer">
+            <div class="cover-author-row">
+                <div class="cover-author"><span>${authorLabel}:</span>${authorName}</div>
+                <div class="cover-edition">${isEn ? 'VRT · CBT · MCT · Exposure' : 'VRT · КПТ · МКТ · Экспозиция'}</div>
+            </div>
+            <div class="cover-disclaimer">
                 ${isEn
-                    ? 'Disclaimer: Informational self-help guide based on personal lived experience — this is not a medical recommendation or clinical diagnosis. The product is not a medicine or medical service. Consultation with a doctor is necessary before use.'
+                    ? 'Disclaimer: Informational self-help edition based on personal lived experience — not a medical recommendation or clinical diagnosis. The product is not a medicine or medical service. Consultation with a doctor is necessary before use.'
                     : 'Отказ от ответственности: информационно-ознакомительное издание на основе личного опыта автора — не является медицинской рекомендацией или диагнозом. Продукт не является лекарственным средством или медицинской услугой. Перед применением необходима консультация с врачом.'}
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- TOC -->
-    <div class="toc-page">
+    <section class="toc-page">
+        <div class="toc-eyebrow">${mainTitle}</div>
         <h2 class="toc-heading">${tocTitle}</h2>
         ${tocListHTML}
-    </div>
+    </section>
 
     <!-- Content -->
     ${chaptersHTML}
@@ -467,14 +848,14 @@ async function buildPDFForLang(lang) {
     fs.writeFileSync(OUTPUT_HTML, fullBookHTML, 'utf8');
     console.log(`✅ Compiled full book HTML [${langLabel}]: ${OUTPUT_HTML}`);
 
-    // Convert HTML to PDF using MS Edge Headless
+    // Convert HTML to PDF using MS Edge Headless (with font load budget)
     const edgePath = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
     if (!fs.existsSync(edgePath)) {
         throw new Error(`Edge executable not found at ${edgePath}`);
     }
 
     console.log(`⏳ Rendering PDF via MS Edge [${langLabel}]...`);
-    const cmd = `"${edgePath}" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="${OUTPUT_PDF}" "file:///${OUTPUT_HTML.replace(/\\/g, '/')}"`;
+    const cmd = `"${edgePath}" --headless=new --disable-gpu --run-all-compositor-stages-before-draw --virtual-time-budget=5000 --no-pdf-header-footer --print-to-pdf="${OUTPUT_PDF}" "file:///${OUTPUT_HTML.replace(/\\/g, '/')}"`;
     execSync(cmd);
 
     const pdfStats = fs.statSync(OUTPUT_PDF);
@@ -482,7 +863,6 @@ async function buildPDFForLang(lang) {
     console.log(`   Path: ${OUTPUT_PDF}`);
     console.log(`   Size: ${(pdfStats.size / (1024 * 1024)).toFixed(2)} MB (${pdfStats.size} bytes)`);
 
-    // Clean up temporary HTML export
     if (fs.existsSync(OUTPUT_HTML)) {
         fs.unlinkSync(OUTPUT_HTML);
     }
