@@ -184,6 +184,17 @@ body.light a:hover {
     color: var(--link-hover);
 }
 
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--border-strong);
+    outline-offset: 2px;
+}
+
 /* ── Progress Bar ── */
 .progress-bar {
     position: fixed;
@@ -2817,11 +2828,31 @@ body.light .ab-label-badge {
         gap: 10px;
         padding: 12px 14px;
     }
+    .ab-player .ab-top-row {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+    .ab-player .ab-label {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow: visible;
+        row-gap: 3px;
+    }
+    .ab-player .ab-all-link {
+        margin-left: 0;
+    }
     .ab-controls {
         width: 100%;
         justify-content: flex-end;
         padding-left: 54px;
     }
+}
+
+.ab-dk-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* ── Landing Audiobook Hub & Sidebar Shortcut ── */
@@ -3484,16 +3515,18 @@ body.light .ab-dock {
 
 .unlocked-book-status {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
     font-weight: 600;
+    line-height: 1.4;
     color: var(--text-primary);
 }
 
 .unlocked-book-status-dot {
     width: 8px;
     height: 8px;
+    margin-top: 5px;
     border-radius: 50%;
     background: var(--success);
     flex-shrink: 0;

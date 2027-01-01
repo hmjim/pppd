@@ -3704,7 +3704,7 @@ async function main() {
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-6Z4JVYQE1S');
-      setTimeout(function(){
+      setTimeout(function(w,d){
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -3716,7 +3716,7 @@ async function main() {
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0e1a">
+    <meta name="theme-color" content="#0b0d11">
     <meta name="color-scheme" content="dark light">
     <link rel="icon" href="${rootPath}/favicon.ico" sizes="any">
     <link rel="icon" href="${rootPath}/favicon.svg" type="image/svg+xml">
@@ -4030,8 +4030,9 @@ async function main() {
             ov.innerHTML = '<div class="tg-direct-modal" style="max-width:360px;text-align:center;">' +
                 '<h3 style="padding-right:0;margin-bottom:10px;">${isEn ? 'Link Copied' : 'Ссылка скопирована'}</h3>' +
                 '<p style="margin-bottom:18px;">${isEn ? 'Telegram browser blocks PDF downloads.<br><br><strong>Open Safari / Chrome</strong> and paste the copied link — the latest full PDF book will download automatically.' : 'Встроенный браузер Telegram блокирует скачивание PDF.<br><br><strong>Открой Safari / Chrome</strong> и вставь ссылку — актуальный PDF книги скачается автоматически.'}</p>' +
-                '<button onclick="this.closest(\'.tg-direct-modal-overlay\').remove()" class="tg-direct-btn copy">OK</button></div>';
+                '<button type="button" class="tg-direct-btn copy" data-tg-pdf-ok="1">OK</button></div>';
             document.body.appendChild(ov);
+            ov.querySelector('[data-tg-pdf-ok]').addEventListener('click', function() { ov.remove(); });
             ov.addEventListener('click', function(e) { if (e.target === ov) ov.remove(); });
         };
 
@@ -4041,7 +4042,7 @@ async function main() {
 
         // Handle #unlock=<KEY> on any non-paywall static page (paywall pages handle & render immediately in their own block)
         if (!document.getElementById('paywall-screen') && location.hash && /^#unlock=/i.test(location.hash)) {
-            var um = location.hash.match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+            var um = location.hash.match(/^#unlock=([^&]+)(?:&dl=(\\d+))?/i);
             if (um) {
                 var cand = decodeURIComponent(um[1]).trim();
                 var autoDl = um[2] === '1';
@@ -5358,7 +5359,7 @@ async function main() {
                     el.insertBefore(bar, el.firstChild);
                     if (autoDl && window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
                 }
-                var hashUmRu = (location.hash || '').match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+                var hashUmRu = (location.hash || '').match(/^#unlock=([^&]+)(?:&dl=(\\d+))?/i);
                 var autoDlRu = false;
                 if (hashUmRu) {
                     var hKeyRu = decodeURIComponent(hashUmRu[1]).trim();
@@ -5580,7 +5581,7 @@ async function main() {
                     el.insertBefore(bar, el.firstChild);
                     if (autoDl && window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
                 }
-                var hashUmEn = (location.hash || '').match(/^#unlock=([^&]+)(?:&dl=(\d+))?/i);
+                var hashUmEn = (location.hash || '').match(/^#unlock=([^&]+)(?:&dl=(\\d+))?/i);
                 var autoDlEn = false;
                 if (hashUmEn) {
                     var hKeyEn = decodeURIComponent(hashUmEn[1]).trim();
