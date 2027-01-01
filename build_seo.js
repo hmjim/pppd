@@ -2276,18 +2276,18 @@ async function main() {
             return {
                 bookTg: EN_CHECKOUT_URLS.book || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want a lifetime license key to the "Point of Support" digital e-book ($99)${ctx}.`)}`,
                 bookBtnLabel: EN_CHECKOUT_URLS.book ? 'Pay by Card / Crypto ($99) →' : 'Get Access Key via Telegram →',
-                bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the Year-End VIP "Full E-Book + 60-Min 1-on-1 Mentoring" bundle ($199 instead of $299)${ctx}.`)}`,
-                bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call ($199) →' : 'Get Book + 1-on-1 Bundle ($199) →',
-                consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call at the Year-End price ($150 instead of $200)${ctx}.`)}`,
+                bundleTg: EN_CHECKOUT_URLS.bundle || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to purchase the "Full E-Book + 60-Min 1-on-1 Mentoring" bundle${ctx}.`)}`,
+                bundleBtnLabel: EN_CHECKOUT_URLS.bundle ? 'Buy Book + 1-on-1 Call →' : 'Get Book + 1-on-1 Bundle →',
+                consultTg: EN_CHECKOUT_URLS.call || `https://t.me/Hmjim?text=${encodeURIComponent(`Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring call ($150/hr)${ctx}.`)}`,
                 consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Point of Support — Access Key ($99) / 1-on-1 Call ($150)')}&body=${encodeURIComponent(`Hi Maxim,\n\nI am writing from pppd.tech${ctx}. I would like to get: `)}`
             };
         }
         return {
-            bookTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу забрать бессрочный доступ к книге «Точка Опоры» + PDF по новогодней цене 5 000 ₽ (вместо 7 500 ₽)${ctx}. Пришли реквизиты СБП.`)}`,
-            bundleTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу забрать новогодний VIP-пакет «Полная книга + Личный разбор 1 час» за 9 900 ₽ (вместо 14 900 ₽)${ctx}. Пришли реквизиты СБП.`)}`,
-            consultTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию по новогодней цене 7 500 ₽ / час (вместо 10 000 ₽)${ctx}.`)}`,
+            bookTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу забрать бессрочный доступ к книге «Точка Опоры» + PDF + аудио (7 500 ₽)${ctx}. Пришли реквизиты СБП.`)}`,
+            bundleTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу забрать пакет «Полная книга + Личный разбор 1 час» за 14 900 ₽${ctx}. Пришли реквизиты СБП.`)}`,
+            consultTg: `https://t.me/Hmjim?text=${encodeURIComponent(`Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию (10 000 ₽ / час)${ctx}.`)}`,
             maxUrl: 'https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0',
-            consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Точка Опоры — книга (5 000 ₽) / пакет (9 900 ₽) / консультация (7 500 ₽)')}&body=${encodeURIComponent(`Привет, Максим!\n\nПишу с сайта pppd.tech${ctx}. Хочу оплатить: `)}`
+            consultMail: `mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Точка Опоры — книга (7 500 ₽) / пакет (14 900 ₽) / консультация (10 000 ₽)')}&body=${encodeURIComponent(`Привет, Максим!\n\nПишу с сайта pppd.tech${ctx}. Хочу оплатить: `)}`
         };
     }
 
@@ -2640,13 +2640,12 @@ async function main() {
                 <div class="paywall-tiers" style="margin:0 auto;grid-template-columns:1fr;max-width:480px;">
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">YEAR-END PROMO · SAVE $50</span>
+                            <span class="paywall-tier-badge">LIFETIME ACCESS · ALL ${CHAPTERS_EN.filter(c => !c.hidden).length} CHAPTERS</span>
                             <div class="paywall-tier-name">Full Book + Live PDF + ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
-                                <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Until Dec 31 (Jan 1: $149) · All ${CHAPTERS_EN.filter(c => !c.hidden).length} chapters + PDF + M4B</div>
+                            <div class="paywall-tier-note">✓ One-time payment · All ${CHAPTERS_EN.filter(c => !c.hidden).length} chapters + PDF + M4B</div>
                             <p class="paywall-tier-desc">Step-by-step self-help guide for dismantling the Adrenaline Loop, CAS trap, visual dependence, and supermarket exposure — plus always-updated PDF and the complete studio audiobook (online + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -2663,37 +2662,35 @@ async function main() {
                         <div>
                             <div class="paywall-tier-name">Самостоятельный выход (Книга + PDF + Аудио)</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">5 000 ₽</span>
-                                <span class="paywall-tier-old">7 500 ₽</span>
+                                <span class="paywall-tier-price">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ До 31 декабря (с 1 янв — 7 500 ₽) · ${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)} + PDF + ${fmtHoursDec(sumDurSecs('ru', CHAPTERS_RU.filter(c => !c.hidden).map(c => c.id)))} ч аудио</div>
+                            <div class="paywall-tier-note">✓ Навсегда · ${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)} + PDF + ${fmtHoursDec(sumDurSecs('ru', CHAPTERS_RU.filter(c => !c.hidden).map(c => c.id)))} ч аудио</div>
                             <p class="paywall-tier-desc">Полная пошаговая система (Модули 0–4): разрыв адреналиновой петли, выход из капкана CAS, актуальный PDF, таблицы экспозиции и полная студийная аудиокнига (${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)}, онлайн + M4B).</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать книгу за 5 000 ₽ до НГ →</a>
+                            <a href="${cLinks.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Открыть книгу за 7 500 ₽ →</a>
                         </div>
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">ДО 31 ДЕКАБРЯ · ПЛАТНЫЙ РАЗБОР</span>
+                            <span class="paywall-tier-badge">ВЫГОДА В ПАКЕТЕ 2 600 ₽ · ПЛАТНЫЙ РАЗБОР</span>
                             <div class="paywall-tier-name">Платный личный разбор с Максимом</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">7 500 ₽</span>
-                                <span class="paywall-tier-old">10 000 ₽</span>
+                                <span class="paywall-tier-price">10 000 ₽</span>
                                 <span style="font-size:0.82rem;color:var(--text-secondary);">/ 60 минут</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Или VIP-пакет «Книга + Аудио + Разбор» за 9 900 ₽ вместо 14 900 ₽</div>
-                            <p class="paywall-tier-desc">Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода (с 1 января — 10 000 ₽).</p>
+                            <div class="paywall-tier-note">✓ Или пакет «Книга + Аудио + Разбор» за 14 900 ₽ вместо 17 500 ₽</div>
+                            <p class="paywall-tier-desc">Часовой личный созвон: разбор твоих баллов, МРТ/обследований, ошибок в практике и персональный маршрут выхода.</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Пакет «Книга + Разбор» (9 900 ₽) →</a>
-                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽</a>
+                            <a id="all-tg-bundle" href="${cLinks.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Пакет «Книга + Разбор» (14 900 ₽) →</a>
+                            <a id="all-tg-consult" href="${cLinks.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 10 000 ₽</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="diag-paid-notice">
-                    <strong>Важно:</strong> Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (до 31 декабря: 7 500 ₽ / час вместо 10 000 ₽, или пакет с книгой и аудиокнигой за 9 900 ₽ вместо 14 900 ₽). Бесплатных разборов в личке нет.
+                    <strong>Важно:</strong> Индивидуальный разбор результатов тестов, обследований и составление личного плана проводятся строго платно (10 000 ₽ / час, или пакет с книгой и аудиокнигой за 14 900 ₽ вместо 17 500 ₽). Бесплатных разборов в личке нет.
                 </div>`}
             </section>
         </div>
@@ -2965,11 +2962,11 @@ async function main() {
 
                 if (parts.length) {
                     var msgConsult = isEn
-                        ? 'Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring session ($150 instead of $200). My self-check scores: ' + parts.join('; ') + '.'
-                        : 'Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию по новогодней цене (7 500 ₽ вместо 10 000 ₽ / час). Мои баллы: ' + parts.join('; ') + '.';
+                        ? 'Hi Maxim! I want to book a 60-min 1-on-1 personal mentoring session ($150/hr). My self-check scores: ' + parts.join('; ') + '.'
+                        : 'Привет, Максим! Хочу записаться на ПЛАТНУЮ личную консультацию (10 000 ₽ / час). Мои баллы: ' + parts.join('; ') + '.';
                     var msgBundle = isEn
-                        ? 'Hi Maxim! I want to purchase the Year-End VIP Bundle: Full Book + 1h Mentoring Call ($199 instead of $299). My self-check scores: ' + parts.join('; ') + '.'
-                        : 'Привет, Максим! Хочу забрать новогодний VIP-пакет «Полная книга + Платный разбор 1 час» (9 900 ₽ вместо 14 900 ₽). Мои баллы: ' + parts.join('; ') + '.';
+                        ? 'Hi Maxim! I want to purchase the Full Book + 1h Mentoring Call bundle. My self-check scores: ' + parts.join('; ') + '.'
+                        : 'Привет, Максим! Хочу забрать пакет «Полная книга + Платный разбор 1 час» (14 900 ₽ вместо 17 500 ₽). Мои баллы: ' + parts.join('; ') + '.';
                     var elC = document.getElementById('all-tg-consult');
                     var elB = document.getElementById('all-tg-bundle');
                     if (elC && elC.href.indexOf('t.me/Hmjim') !== -1) elC.href = 'https://t.me/Hmjim?text=' + encodeURIComponent(msgConsult);
@@ -3306,20 +3303,24 @@ async function main() {
         return htmlContent + hrWidgetHTML + trackerWidgetHTML;
     }
 
-    // Mid-article New Year promo hook for free SEO articles & chapters
+    // Mid-article book CTA hook for free SEO articles & chapters
     function injectMidArticlePromoHTML(html, chapter, isEn) {
         if (!html || chapter.id === '52_dhi_hads_niigata_tests' || chapter.id === '03_baseline_tests') return html;
         const h2Matches = [...html.matchAll(/<h2[\s>]/gi)];
         if (h2Matches.length < 3) return html;
         const targetIdx = h2Matches[Math.min(2, Math.floor(h2Matches.length / 2))].index;
+        const enCount = CHAPTERS_EN.filter(c => !c.hidden).length;
+        const ruCount = CHAPTERS_RU.filter(c => !c.hidden).length;
+        const enHours = fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)));
+        const ruHours = fmtHoursDec(sumDurSecs('ru', CHAPTERS_RU.filter(c => !c.hidden).map(c => c.id)));
         const box = isEn
             ? `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">🎄 <strong>Year-End Price until Dec 31:</strong> Unlock all ${CHAPTERS_EN.filter(c => !c.hidden).length} structured chapters (Modules 0–4) + always-updated PDF for <strong>$99</strong> instead of <s>$149</s> (price increases Jan 1).</div>
+                <div class="mid-article-promo-text">📖 <strong>Complete System “Point of Support”:</strong> Unlock all ${enCount} structured chapters (Modules 0–4) + always-updated PDF + full ${enHours}h studio audiobook for <strong>$99</strong> (lifetime access).</div>
                 <a href="#article-offer" class="mid-article-promo-btn">Unlock Full Book ($99) →</a>
                </div>\n`
             : `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">🎄 <strong>До 31 декабря — 5 000 ₽ вместо <s>7 500 ₽</s>:</strong> с 1 января плановое повышение цены. Забери полную книгу «Точка Опоры» (${CHAPTERS_RU.filter(c => !c.hidden).length} ${ruGlav(CHAPTERS_RU.filter(c => !c.hidden).length)}) + актуальный PDF и таблицы экспозиции навсегда (дешевле одного приёма невролога).</div>
-                <a href="#article-offer" class="mid-article-promo-btn">Забрать за 5 000 ₽ до НГ →</a>
+                <div class="mid-article-promo-text">📖 <strong>Полная система «Точка Опоры»:</strong> все ${ruCount} ${ruGlav(ruCount)} (Модули 0–4), актуальный PDF, таблицы экспозиции и полная ${ruHours}-часовая студийная аудиокнига навсегда за <strong>7 500 ₽</strong>.</div>
+                <a href="#article-offer" class="mid-article-promo-btn">Открыть полную книгу (7 500 ₽) →</a>
                </div>\n`;
         return html.slice(0, targetIdx) + box + html.slice(targetIdx);
     }
@@ -3357,13 +3358,6 @@ async function main() {
                             : `This article covers one piece of the puzzle. In <strong>Modules 2–4</strong> of “Point of Support”, you get the complete practical self-help roadmap: breaking the Adrenaline Loop, dismantling CAS &amp; health anxiety, Supermarket Exposure ladders, Derealization reset, and Setback defense.`)));
             return `
             <section id="article-offer" class="article-offer-box">
-                <div class="ny-promo-banner">
-                    <span class="ny-promo-banner-left">
-                        <span class="ny-promo-pill">🎄 Year-End Promo</span>
-                        <span>Through Dec 31: Full Book Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
-                    </span>
-                    <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
-                </div>
                 <div class="article-offer-eyebrow">COMPLETE SELF-HELP E-BOOK</div>
                 <div class="article-offer-title">${offerTitle}</div>
                 <p class="article-offer-lead">${offerLead}</p>
@@ -3371,13 +3365,12 @@ async function main() {
                 <div class="paywall-tiers" style="margin:0 auto 8px;grid-template-columns:1fr;max-width:480px;">
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
+                            <span class="paywall-tier-badge">Lifetime Access · All ${bookCount} Chapters</span>
                             <div class="paywall-tier-name">Full Book + Live PDF + ${fullHoursDec}h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
-                                <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + all updates</div>
+                            <div class="paywall-tier-note">✓ One-time payment · Lifetime key + all updates</div>
                             <p class="paywall-tier-desc">Instant key to unlock all ${bookCount} chapters (Modules 0–4) online, download the always-updated full PDF edition, and stream or download the complete ${fullHoursDec}-hour studio audiobook (${bookCount} chapters + M4B) directly on pppd.tech.</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -3396,8 +3389,8 @@ async function main() {
             : (isCaseStudies
                 ? 'Все эти люди прошли одну систему — забери её целиком'
                 : (isBookChapter
-                    ? 'Готов к Модулям 2–4? Забери полную систему до повышения цены'
-                    : 'Хватит собирать пазл по кускам — забери всю систему до повышения цены'));
+                    ? 'Готов к Модулям 2–4? Открой полную систему выхода'
+                    : 'Хватит собирать пазл по кускам — забери всю систему целиком'));
         const ruOfferLead = isAudiobookHub
             ? `${freeCount} глав (Модули 0–1 + реальные истории выздоровления) доступны бесплатно прямо на сайте. Открой <strong>Модули 2–4</strong>, чтобы слушать полную аудиокнигу (${bookCount} ${ruGlav(bookCount)}) с выключенным экраном или скачать единый файл M4B (${fullHoursDec} ч) — вместе с полной книгой и актуальным PDF.`
             : (isCaseStudies
@@ -3409,13 +3402,6 @@ async function main() {
                         : `Эта статья — только один элемент. В закрытых <strong>Модулях 2–4</strong> книги «Точка Опоры» собрана полная пошаговая система: разрыв адреналиновой петли, выход из ипохондрии и капкана CAS, таблицы экспозиции для магазинов и улиц, снятие дереализации и защита от откатов.`)));
         return `
         <section id="article-offer" class="article-offer-box">
-            <div class="ny-promo-banner">
-                <span class="ny-promo-banner-left">
-                    <span class="ny-promo-pill">🎄 Акция до 31 декабря</span>
-                    <span>До Нового года цена полной книги <strong>5 000 ₽</strong> вместо <s>7 500 ₽</s> — с 1 января плановое повышение цен</span>
-                </span>
-                <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
-            </div>
             <div class="article-offer-eyebrow">СЛЕДУЮЩИЙ ШАГ К ВЫЗДОРОВЛЕНИЮ</div>
             <div class="article-offer-title">${ruOfferTitle}</div>
             <p class="article-offer-lead">${ruOfferLead}</p>
@@ -3425,31 +3411,30 @@ async function main() {
                     <div>
                         <div class="paywall-tier-name">Полная система (Книга + PDF + Аудио)</div>
                         <div class="paywall-tier-price-row">
-                            <span class="paywall-tier-price">5 000 ₽</span>
-                            <span class="paywall-tier-old">7 500 ₽</span>
+                            <span class="paywall-tier-price">7 500 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + ${fullHoursDec} ч аудио (M4B)</div>
-                        <p class="paywall-tier-desc">Полная книга (${bookCount} ${ruGlav(bookCount)}, Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и студийная аудиокнига целиком (${fullHoursDec} ч — слушать онлайн с выключенным экраном или скачать M4B). С 1 января — 7 500 ₽.</p>
+                        <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + ${fullHoursDec} ч аудио (M4B)</div>
+                        <p class="paywall-tier-desc">Полная книга (${bookCount} ${ruGlav(bookCount)}, Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и студийная аудиокнига целиком (${fullHoursDec} ч — слушать онлайн с выключенным экраном или скачать M4B).</p>
                     </div>
                     <div class="paywall-tier-actions">
-                        <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (Telegram) →</a>
+                        <a href="${links.bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">Открыть за 7 500 ₽ (Telegram) →</a>
                         <a href="${links.maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN) →</a>
                     </div>
                 </div>
                 <div class="paywall-tier featured">
                     <div>
-                        <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
+                        <span class="paywall-tier-badge">Выгода в пакете 2 600 ₽</span>
                         <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
                         <div class="paywall-tier-price-row">
-                            <span class="paywall-tier-price">9 900 ₽</span>
-                            <span class="paywall-tier-old">14 900 ₽</span>
+                            <span class="paywall-tier-price">14 900 ₽</span>
+                            <span class="paywall-tier-old">17 500 ₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
+                        <div class="paywall-tier-note">✓ Раздельно: книга 7 500 ₽ + разбор 10 000 ₽</div>
                         <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной ${fullHoursDec}-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
                     </div>
                     <div class="paywall-tier-actions">
-                        <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
-                        <a href="${links.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽ <s style="opacity:0.65;margin-left:3px;">10 000 ₽</s></a>
+                        <a href="${links.bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (14 900 ₽) →</a>
+                        <a href="${links.consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 10 000 ₽</a>
                     </div>
                 </div>
             </div>
@@ -3805,10 +3790,7 @@ async function main() {
     <!-- Sidebar / Table of Contents -->
     <aside id="sidebar" class="sidebar">
         <div class="sidebar-header">
-            <div class="sidebar-title-row">
-                <div class="sidebar-title"><a href="../" style="text-decoration:none;color:inherit;">${isEn ? 'Point of Support' : 'Точка Опоры'}</a></div>
-                <span class="ny-season-chip" title="${isEn ? 'Happy New Year 2027!' : 'С наступающим 2027 годом!'}">❄ ’27</span>
-            </div>
+            <div class="sidebar-title"><a href="../" style="text-decoration:none;color:inherit;">${isEn ? 'Point of Support' : 'Точка Опоры'}</a></div>
             <p class="sidebar-subtitle">${isEn ? 'Overcoming PPPD' : 'Выход из ПППГ'}</p>
             ${langSwitcherHTML}
         </div>
@@ -3839,19 +3821,19 @@ async function main() {
             ${tocHTML}
         </nav>
         <div class="sidebar-footer">
-            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : (chapter.paid ? '#paywall-container' : '#article-offer')}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? 'Year-End Offer until Dec 31: Full Book + Live PDF ($99 instead of $149)' : `Новогодняя цена до 31 декабря: 5 000 ₽ вместо 7 500 ₽ (полная книга: ${visibleBookCount} ${ruGlav(visibleBookCount)} + PDF)`}">
+            <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : (chapter.paid ? '#paywall-container' : '#article-offer')}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? `Full Book (${visibleBookCount} ch) + Live PDF + ${fullBookHm} Audiobook ($99)` : `Полная книга (${visibleBookCount} ${ruGlav(visibleBookCount)}) + PDF + аудиокнига (7 500 ₽)`}">
                 <span class="sidebar-buy-book-left">
-                    <span>🎄</span>
+                    <span>📖</span>
                     <span>${isEn ? `Full Book (${visibleBookCount} ch)` : 'Полная книга'}</span>
                 </span>
-                <span class="sidebar-buy-book-price">${isEn ? '$99' : '5 000 ₽'} <span class="sidebar-buy-book-old">${isEn ? '$149' : '7 500'}</span></span>
+                <span class="sidebar-buy-book-price">${isEn ? '$99' : '7 500 ₽'}</span>
             </a>
-            <button type="button" onclick="openConsultToast()" id="sidebar-consult-btn" class="sidebar-consult-btn" title="${isEn ? 'Year-End Price until Dec 31: $150/h instead of $200' : 'Новогодняя цена до 31 декабря: 7 500 ₽/ч вместо 10 000 ₽'}">
+            <button type="button" onclick="openConsultToast()" id="sidebar-consult-btn" class="sidebar-consult-btn" title="${isEn ? '1-on-1 Personal Mentoring Call ($150/hr)' : 'Личная консультация с автором (10 000 ₽ / час)'}">
                 <span class="sidebar-consult-label">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     <span>${isEn ? '1-on-1 Call' : 'Консультация'}</span>
                 </span>
-                <span class="sidebar-consult-price">${isEn ? '$150' : '7 500 ₽'} <span class="sidebar-buy-book-old">${isEn ? '$200' : '10 000'}</span></span>
+                <span class="sidebar-consult-price">${isEn ? '$150' : '10 000 ₽'}</span>
             </button>
             <a id="sidebar-pdf-link" class="sidebar-pdf" title="${isEn ? 'Download Book PDF' : 'Скачать всю книгу в PDF'}" style="display:none">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -4865,7 +4847,7 @@ async function main() {
                         '<button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>' +
                         '<button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>' +
                         '<a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>' +
-                        '<a href="audiobook.html" class="ab-ctrl-btn ab-dk-all" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All chapters' : 'Все главы'}">☰ ' + (hasKeyNow ? '49' : '16') + '</a>' +
+                        '<a href="audiobook.html" class="ab-ctrl-btn ab-dk-all" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All chapters' : 'Все главы'}">☰ ' + (hasKeyNow ? '${visibleBookCount}' : '${freeAudioCount}') + '</a>' +
                         '<button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>' +
                     '</div>';
                 document.body.appendChild(dockEl);
@@ -5093,11 +5075,11 @@ async function main() {
             </div>
             <div class="consult-toast-title-row">
                 <span class="consult-toast-title">${isEn ? 'Author Consultation' : 'Консультация с автором'}</span>
-                <span class="consult-toast-badge">${isEn ? '$150 <s style="opacity:0.65;margin:0 3px;font-weight:400;">$200</s> / hr' : '7 500 ₽ <s style="opacity:0.65;margin:0 3px;font-weight:400;">10 000</s> / ч'}</span>
+                <span class="consult-toast-badge">${isEn ? '$150 / hr' : '10 000 ₽ / ч'}</span>
             </div>
         </div>
         <p class="consult-toast-text">
-            ${isEn ? 'Year-End rate until Dec 31: $150/hr (Jan 1: $200). Book a session:' : 'Цена до 31 декабря: 7 500 ₽/час (с 1 января 10 000 ₽), или пакет с книгой и аудиокнигой за 9 900 ₽. Запись:'}
+            ${isEn ? 'Personal 60-min mentoring session based on lived recovery experience ($150/hr). Book a session:' : 'Личный разбор: 10 000 ₽/час, или пакет «Книга + Аудио + Разбор» за 14 900 ₽ (выгода 2 600 ₽). Запись:'}
         </p>
         <div class="consult-toast-links ${isEn ? 'en' : ''}">
             <a href="${contactLinks.consultTg}" target="_blank" rel="noopener" class="consult-toast-btn tg">
@@ -5144,21 +5126,8 @@ async function main() {
         var toast = document.getElementById('consultation-toast');
         if (toast) { toast.style.display = 'none'; localStorage.setItem('consult_toast_closed', '1'); }
     };
-    // Live New Year countdown, smooth sidebar offer scroll, Metrika goals & RU tg:// direct app bypass (avoids blocked t.me in Russia)
+    // Smooth sidebar offer scroll, Metrika goals & RU tg:// direct app bypass (avoids blocked t.me in Russia)
     (function() {
-        var nyEnd = new Date('2027-01-01T00:00:00').getTime();
-        var diffMs = nyEnd - Date.now();
-        var daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
-        document.querySelectorAll('[data-ny-timer]').forEach(function(el) {
-            var lg = el.getAttribute('data-ny-timer');
-            if (diffMs <= 0) {
-                el.textContent = lg === 'en' ? 'Offer extended' : 'Финальный день';
-            } else if (daysLeft <= 1) {
-                el.textContent = lg === 'en' ? '⏳ Final day!' : '⏳ Последний день до повышения!';
-            } else {
-                el.textContent = lg === 'en' ? ('⏳ ' + daysLeft + ' days left') : ('⏳ До повышения: ' + daysLeft + ' дн.');
-            }
-        });
         function fireGoal(g) { try { if (typeof window.ym === 'function') window.ym(109681708, 'reachGoal', g); } catch(_) {} }
         var sbBook = document.getElementById('sidebar-buy-book-link');
         if (sbBook && sbBook.getAttribute('href') === '#article-offer') {
@@ -5207,7 +5176,7 @@ async function main() {
                             '<button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать @Hmjim и текст заявки</button>' +
                             '<a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>' +
                             '<a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>' +
-                            '<a href="mailto:fhmjim@gmail.com?subject=' + encodeURIComponent('Доступ к книге Точка Опоры (акция 5 000 ₽)') + '" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>' +
+                            '<a href="mailto:fhmjim@gmail.com?subject=' + encodeURIComponent('Доступ к книге Точка Опоры (7 500 ₽)') + '" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>' +
                             '<a href="' + href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>' +
                         '</div>' +
                     '</div>';
@@ -5292,27 +5261,19 @@ async function main() {
                         </div>
                     </div>
 
-                    <div class="ny-promo-banner" style="text-align:left;">
-                        <span class="ny-promo-banner-left">
-                            <span class="ny-promo-pill">🎄 Акция до 31 декабря</span>
-                            <span>До Нового года цена полной книги <strong>5 000 ₽</strong> вместо <s>7 500 ₽</s> — с 1 января плановое повышение цен</span>
-                        </span>
-                        <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
-                    </div>
                     <div class="paywall-tiers">
                         <div class="paywall-tier">
                             <div>
                                 <div class="paywall-tier-name">Самостоятельный (Книга + PDF + Аудио)</div>
                                 <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">5 000 ₽</span>
-                                    <span class="paywall-tier-old">7 500 ₽</span>
+                                    <span class="paywall-tier-price">7 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + ${ruFullHoursDec} ч аудио</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu} главам, актуальному PDF и полной ${ruFullHoursDec}-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                                <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + ${ruFullHoursDec} ч аудио (M4B)</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu} главам, актуальному PDF и полной ${ruFullHoursDec}-часовой аудиокниге (онлайн с выключенным экраном + M4B) со всеми будущими обновлениями.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
-                                    <span>Забрать за 5 000 ₽ до НГ (TG)</span>
+                                    <span>Открыть за 7 500 ₽ (TG)</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                                 </a>
                                 <a href="${getContactLinks(false, chapter.title).maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN)</a>
@@ -5320,18 +5281,18 @@ async function main() {
                         </div>
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
+                                <span class="paywall-tier-badge">Выгода в пакете 2 600 ₽</span>
                                 <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
                                 <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">9 900 ₽</span>
-                                    <span class="paywall-tier-old">14 900 ₽</span>
+                                    <span class="paywall-tier-price">14 900 ₽</span>
+                                    <span class="paywall-tier-old">17 500 ₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
+                                <div class="paywall-tier-note">✓ Раздельно: книга 7 500 ₽ + разбор 10 000 ₽</div>
                                 <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной ${ruFullHoursDec}-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
-                                <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
-                                <a href="${getContactLinks(false, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽ <s style="opacity:0.65;margin-left:3px;">10 000 ₽</s></a>
+                                <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (14 900 ₽) →</a>
+                                <a href="${getContactLinks(false, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 10 000 ₽</a>
                             </div>
                         </div>
                     </div>
@@ -5534,23 +5495,15 @@ async function main() {
                         </div>
                     </div>
 
-                    <div class="ny-promo-banner" style="text-align:left;">
-                        <span class="ny-promo-banner-left">
-                            <span class="ny-promo-pill">🎄 Year-End Promo</span>
-                            <span>Through Dec 31: Full Book + Audiobook Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
-                        </span>
-                        <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
-                    </div>
                     <div class="paywall-tiers" style="grid-template-columns:1fr;max-width:480px;margin:0 auto 18px;">
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
+                                <span class="paywall-tier-badge">Lifetime Access · All ${visibleBookCountEn} Chapters</span>
                                 <div class="paywall-tier-name">Full Book + Live PDF + ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook</div>
                                 <div class="paywall-tier-price-row">
                                     <span class="paywall-tier-price">$99</span>
-                                    <span class="paywall-tier-old">$149</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
+                                <div class="paywall-tier-note">✓ One-time payment · Lifetime key + PDF + M4B</div>
                                 <p class="paywall-tier-desc">Personal access key to unlock all ${visibleBookCountEn} chapters online on any device, download every updated PDF edition, and listen to the complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}-hour studio audiobook (screen-off playback + M4B download).</p>
                             </div>
                             <div class="paywall-tier-actions">

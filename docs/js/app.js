@@ -144,10 +144,10 @@ function getEnOfferLinks() {
     return {
         bookUrl: EN_CHECKOUT_URLS.book || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20full%20lifetime%20access%20to%20the%20Point%20of%20Support%20e-book%20(%2499).',
         bookLabel: EN_CHECKOUT_URLS.book ? 'Pay by Card / Crypto ($99)' : 'Get Access Key via Telegram',
-        bundleUrl: EN_CHECKOUT_URLS.bundle || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20Year-End%20VIP%20Full%20E-Book%20%2B%2060-Min%201-on-1%20Mentoring%20bundle%20(%24199%20instead%20of%20%24299).',
-        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Pay by Card / Crypto ($199) →' : 'Get VIP Bundle ($199) →',
-        callUrl: EN_CHECKOUT_URLS.call || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%2060-min%201-on-1%20personal%20mentoring%20call%20(%24150%20instead%20of%20%24200).',
-        mailUrl: 'mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%20VIP%20Bundle%20(%24199)'
+        bundleUrl: EN_CHECKOUT_URLS.bundle || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20purchase%20the%20Full%20E-Book%20%2B%2060-Min%201-on-1%20Mentoring%20bundle.',
+        bundleLabel: EN_CHECKOUT_URLS.bundle ? 'Pay by Card / Crypto →' : 'Get Book + 1-on-1 Bundle →',
+        callUrl: EN_CHECKOUT_URLS.call || 'https://t.me/Hmjim?text=Hi%20Maxim!%20I%20want%20to%20book%20a%2060-min%201-on-1%20personal%20mentoring%20call%20(%24150%2Fhr).',
+        mailUrl: 'mailto:fhmjim@gmail.com?subject=Point%20of%20Support%20%E2%80%94%20Access%20Key%20(%2499)%20%2F%201-on-1%20Call%20(%24150)'
     };
 }
 
@@ -829,23 +829,15 @@ function renderPaywall(chapterEl, index) {
                     </div>
                 </div>
 
-                <div class="ny-promo-banner" style="text-align:left;">
-                    <span class="ny-promo-banner-left">
-                        <span class="ny-promo-pill">🎄 Year-End Promo</span>
-                        <span>Through Dec 31: Full Book + Audiobook Access Key is <strong>$99</strong> instead of <s>$149</s> — planned price increase on Jan 1</span>
-                    </span>
-                    <span class="ny-promo-timer" data-ny-timer="en">Until Dec 31</span>
-                </div>
                 <div class="paywall-tiers" style="grid-template-columns:1fr;max-width:480px;margin:0 auto 18px;">
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">Year-End Promo · Save $50</span>
+                            <span class="paywall-tier-badge">LIFETIME ACCESS · ALL 60 CHAPTERS</span>
                             <div class="paywall-tier-name">Full Book + Live PDF + 14.6h Audiobook</div>
                             <div class="paywall-tier-price-row">
                                 <span class="paywall-tier-price">$99</span>
-                                <span class="paywall-tier-old">$149</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Save $50 until Dec 31 · Lifetime key + PDF + M4B</div>
+                            <div class="paywall-tier-note">✓ One-time payment · Lifetime key + PDF + M4B</div>
                             <p class="paywall-tier-desc">Personal access key to unlock all ${CHAPTERS.length} chapters online on any device, download every updated PDF edition, and listen to the complete 14.6-hour studio audiobook (screen-off playback + M4B download).</p>
                         </div>
                         <div class="paywall-tier-actions">
@@ -922,43 +914,35 @@ function renderPaywall(chapterEl, index) {
                     </div>
                 </div>
 
-                <div class="ny-promo-banner" style="text-align:left;">
-                    <span class="ny-promo-banner-left">
-                        <span class="ny-promo-pill">🎄 Акция до 31 декабря</span>
-                        <span>До Нового года цена полной книги <strong>5 000 ₽</strong> вместо <s>7 500 ₽</s> — с 1 января плановое повышение цен</span>
-                    </span>
-                    <span class="ny-promo-timer" data-ny-timer="ru">до 31 декабря</span>
-                </div>
                 <div class="paywall-tiers">
                     <div class="paywall-tier">
                         <div>
                             <div class="paywall-tier-name">Самостоятельный (Книга + PDF + Аудио)</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">5 000 ₽</span>
-                                <span class="paywall-tier-old">7 500 ₽</span>
+                                <span class="paywall-tier-price">7 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Цена до 31 декабря · Навсегда + 13.6 ч аудио</div>
-                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${CHAPTERS.length} главам, актуальному PDF и полной 13.6-часовой аудиокниге (онлайн с выключенным экраном + M4B). С 1 января — 7 500 ₽.</p>
+                            <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + 13.6 ч аудио (M4B)</div>
+                            <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${CHAPTERS.length} главам, актуальному PDF и полной 13.6-часовой аудиокниге (онлайн с выключенным экраном + M4B) со всеми будущими обновлениями.</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%205%20000%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%207%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Забрать за 5 000 ₽ до НГ (TG) →</a>
+                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%C2%AB%D0%A2%D0%BE%D1%87%D0%BA%D0%B0%20%D0%9E%D0%BF%D0%BE%D1%80%D1%8B%C2%BB%20%2B%20PDF%20%2B%20%D0%B0%D1%83%D0%B4%D0%B8%D0%BE%20(7%20500%20%E2%82%BD).%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn primary">Открыть за 7 500 ₽ (TG) →</a>
                             <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN)</a>
                         </div>
                     </div>
                     <div class="paywall-tier featured">
                         <div>
-                            <span class="paywall-tier-badge">До 31 декабря · Выгода 5 000 ₽</span>
+                            <span class="paywall-tier-badge">Выгода в пакете 2 600 ₽</span>
                             <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
                             <div class="paywall-tier-price-row">
-                                <span class="paywall-tier-price">9 900 ₽</span>
-                                <span class="paywall-tier-old">14 900 ₽</span>
+                                <span class="paywall-tier-price">14 900 ₽</span>
+                                <span class="paywall-tier-old">17 500 ₽</span>
                             </div>
-                            <div class="paywall-tier-note">✓ Раздельно сейчас 12 500 ₽ · с 1.01 — 17 500 ₽</div>
+                            <div class="paywall-tier-note">✓ Раздельно: книга 7 500 ₽ + разбор 10 000 ₽</div>
                             <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной 13.6-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                         </div>
                         <div class="paywall-tier-actions">
-                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20VIP-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0%20%2B%20%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%20%D1%87%D0%B0%D1%81%C2%BB%20%D0%B7%D0%B0%209%20900%20%E2%82%BD%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2014%20900%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (9 900 ₽) →</a>
-                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%9F%D0%9B%D0%90%D0%A2%D0%9D%D0%A3%D0%AE%20%D0%BB%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B5%D0%B9%20%D1%86%D0%B5%D0%BD%D0%B5%207%20500%20%E2%82%BD%20%2F%20%D1%87%D0%B0%D1%81%20(%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BE%2010%20000%20%E2%82%BD)." target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 7 500 ₽ <s style="opacity:0.65;margin-left:3px;">10 000 ₽</s></a>
+                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0%20%2B%20%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%201%20%D1%87%D0%B0%D1%81%C2%BB%20%D0%B7%D0%B0%2014%20900%20%E2%82%BD.%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%20%D1%80%D0%B5%D0%BA%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D1%8B%20%D0%A1%D0%91%D0%9F." target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (14 900 ₽) →</a>
+                            <a href="https://t.me/Hmjim?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%9F%D0%9B%D0%90%D0%A2%D0%9D%D0%A3%D0%AE%20%D0%BB%D0%B8%D1%87%D0%BD%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20(10%20000%20%E2%82%BD%20%2F%20%D1%87%D0%B0%D1%81)." target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 10 000 ₽</a>
                         </div>
                     </div>
                 </div>
@@ -1856,25 +1840,8 @@ window.closeConsultToast = function() {
     }
 };
 
-// ── New Year Countdown, Sidebar Offer Scroll, Metrika Goals & RU tg:// Direct App Bypass ──
+// ── Sidebar Offer Scroll, Metrika Goals & RU tg:// Direct App Bypass ──
 (function initPromoAndTgBypass() {
-    function refreshNyTimers() {
-        const nyEnd = new Date('2027-01-01T00:00:00').getTime();
-        const diffMs = nyEnd - Date.now();
-        const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
-        document.querySelectorAll('[data-ny-timer]').forEach(el => {
-            const lg = el.getAttribute('data-ny-timer');
-            if (diffMs <= 0) {
-                el.textContent = lg === 'en' ? 'Offer extended' : 'Финальный день';
-            } else if (daysLeft <= 1) {
-                el.textContent = lg === 'en' ? '⏳ Final day!' : '⏳ Последний день до повышения!';
-            } else {
-                el.textContent = lg === 'en' ? `⏳ ${daysLeft} days left` : `⏳ До повышения: ${daysLeft} дн.`;
-            }
-        });
-    }
-    refreshNyTimers();
-
     function fireGoal(g) {
         try { if (typeof window.ym === 'function') window.ym(109681708, 'reachGoal', g); } catch (_) {}
     }
@@ -1895,7 +1862,6 @@ window.closeConsultToast = function() {
     }
 
     document.addEventListener('click', (e) => {
-        refreshNyTimers();
         const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
         if (!a) return;
         const href = a.getAttribute('href') || '';
@@ -1925,7 +1891,7 @@ window.closeConsultToast = function() {
                         <button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать ник @Hmjim для поиска в Telegram</button>
                         <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>
                         <a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>
-                        <a href="mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Доступ к книге Точка Опоры (акция 5 000 ₽)')}" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>
+                        <a href="mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Доступ к книге Точка Опоры (7 500 ₽)')}" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>
                         <a href="${href.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>
                     </div>
                 </div>
