@@ -497,7 +497,7 @@ function mountChapterAudioPlayer(chapterEl, ch, savedKey) {
         const tip = document.createElement('div');
         tip.className = 'ab-tg-webview-tip';
         tip.style.display = 'flex';
-        tip.innerHTML = `<span>📱</span><span>${isEn
+        tip.innerHTML = `<span>${isEn
             ? 'Listening with your screen locked? Tap <strong>⋯ → Open in Safari / Chrome</strong> for uninterrupted background audio.'
             : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы звук не прерывался при блокировке.'}</span>`;
         card.insertAdjacentElement('afterend', tip);
@@ -798,11 +798,8 @@ function renderPaywall(chapterEl, index) {
         chapterEl.innerHTML = `
             <div class="paywall-container">
                 <div class="paywall-badge-pill">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     FULL E-BOOK ACCESS
-                </div>
-                <div class="paywall-icon-glow">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                 </div>
                 <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                 <p class="paywall-text">
@@ -883,11 +880,8 @@ function renderPaywall(chapterEl, index) {
         chapterEl.innerHTML = `
             <div class="paywall-container">
                 <div class="paywall-badge-pill">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     ПОЛНЫЙ ДОСТУП К СИСТЕМЕ
-                </div>
-                <div class="paywall-icon-glow">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                 </div>
                 <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
                 <p class="paywall-text">
@@ -1084,12 +1078,8 @@ async function loadChapter(index) {
                             <span>Full Book Unlocked · Live Updated Edition</span>
                         </span>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button type="button" class="pdf-download-btn" data-dl-pdf="1">
-                                <span class="pdf-icon">📄</span> Download Full PDF
-                            </button>
-                            <button type="button" class="pdf-download-btn" data-dl-m4b="1">
-                                <span class="pdf-icon">🎧</span> Audiobook (M4B)
-                            </button>
+                            <button type="button" class="pdf-download-btn" data-dl-pdf="1">Download Full PDF</button>
+                            <button type="button" class="pdf-download-btn" data-dl-m4b="1">Audiobook (M4B)</button>
                         </div>
                     ` : `
                         <span class="unlocked-book-status">
@@ -1097,12 +1087,8 @@ async function loadChapter(index) {
                             <span>Полный доступ активен · Актуальная редакция</span>
                         </span>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button type="button" class="pdf-download-btn" data-dl-pdf="1">
-                                <span class="pdf-icon">📄</span> Скачать PDF
-                            </button>
-                            <button type="button" class="pdf-download-btn" data-dl-m4b="1">
-                                <span class="pdf-icon">🎧</span> Аудиокнига (M4B)
-                            </button>
+                            <button type="button" class="pdf-download-btn" data-dl-pdf="1">Скачать PDF</button>
+                            <button type="button" class="pdf-download-btn" data-dl-m4b="1">Аудиокнига (M4B)</button>
                         </div>
                     `;
                     bar.querySelector('[data-dl-pdf]').addEventListener('click', () => triggerFullBookPdfDownload(savedKey));
@@ -1188,8 +1174,6 @@ function initTheme() {
     const saved = localStorage.getItem('tochka-opory-theme');
     if (saved === 'light') {
         document.body.classList.add('light');
-        const icon = document.querySelector('.theme-icon');
-        if (icon) icon.textContent = '☀️';
     }
 
     const btn = document.getElementById('theme-toggle');
@@ -1197,8 +1181,6 @@ function initTheme() {
         btn.addEventListener('click', () => {
             document.body.classList.toggle('light');
             const isLight = document.body.classList.contains('light');
-            const icon = document.querySelector('.theme-icon');
-            if (icon) icon.textContent = isLight ? '☀️' : '🌙';
             localStorage.setItem('tochka-opory-theme', isLight ? 'light' : 'dark');
         });
     }
@@ -1391,7 +1373,7 @@ function initSidebarHeadphonePlay() {
                 </button>
                 <div class="ab-main">
                     <div class="ab-top-row">
-                        <span class="ab-label"><span class="ab-label-badge">🎧</span><span class="ab-dk-title"></span></span>
+                        <span class="ab-label"><span class="ab-label-badge">${isEn ? 'Audio' : 'Аудио'}</span><span class="ab-dk-title"></span></span>
                         <span class="ab-time ab-dk-time">00:00 / --:--</span>
                     </div>
                     <input type="range" class="ab-seek ab-dk-seek" min="0" max="1000" value="0">
@@ -1401,7 +1383,7 @@ function initSidebarHeadphonePlay() {
                     <button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>
                     <button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>
                     <a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>
-                    <a href="${abPageHref}" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? `All ${FREE_AUDIOBOOK_ORDER.length} chapters` : `Все ${FREE_AUDIOBOOK_ORDER.length} глав`}">☰ ${FREE_AUDIOBOOK_ORDER.length}</a>
+                    <a href="${abPageHref}" class="ab-ctrl-btn" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? `All ${FREE_AUDIOBOOK_ORDER.length} chapters` : `Все ${FREE_AUDIOBOOK_ORDER.length} глав`}">${FREE_AUDIOBOOK_ORDER.length}</a>
                     <button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>
                 </div>`;
             document.body.appendChild(dockEl);
@@ -1619,7 +1601,7 @@ function initLandingAudiobookHub() {
         const tip = document.createElement('div');
         tip.className = 'ab-tg-webview-tip';
         tip.style.display = 'flex';
-        tip.innerHTML = `<span>📱</span><span>${isEn
+        tip.innerHTML = `<span>${isEn
             ? 'Listening with your screen locked? Tap <strong>⋯ → Open in Safari / Chrome</strong> for uninterrupted background audio.'
             : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы звук не прерывался при блокировке.'}</span>`;
         card.insertAdjacentElement('afterend', tip);
@@ -1884,15 +1866,15 @@ window.closeConsultToast = function() {
             modal.className = 'tg-direct-modal-overlay';
             modal.innerHTML = `
                 <div class="tg-direct-modal">
-                    <button type="button" class="tg-direct-modal-close" aria-label="Закрыть">✕</button>
-                    <h3>⚡ Открываем чат с Максимом (@Hmjim)</h3>
-                    <p>Если Telegram не открылся сам (мобильные операторы РФ без VPN часто блокируют браузерные ссылки <code>t.me</code>), выбери удобный способ:</p>
+                    <button type="button" class="tg-direct-modal-close" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                    <h3>Чат с Максимом (@Hmjim)</h3>
+                    <p>Если Telegram не открылся автоматически (операторы РФ без VPN часто блокируют ссылки <code>t.me</code>), выбери удобный способ:</p>
                     <div class="tg-direct-actions">
-                        <button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать ник @Hmjim для поиска в Telegram</button>
-                        <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>
+                        <button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">Скопировать @Hmjim для поиска в Telegram</button>
+                        <a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">Написать в MAX (работает без VPN) →</a>
                         <a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>
                         <a href="mailto:fhmjim@gmail.com?subject=${encodeURIComponent('Доступ к книге Точка Опоры (7 500 ₽)')}" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>
-                        <a href="${href.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>
+                        <a href="${href.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:var(--text-muted);text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>
                     </div>
                 </div>
             `;
@@ -1912,10 +1894,10 @@ window.closeConsultToast = function() {
                         document.execCommand('copy');
                         document.body.removeChild(ta);
                     }
-                    cpBtn.textContent = '✅ Ник @Hmjim скопирован — вставь в поиске Telegram!';
+                    cpBtn.textContent = 'Ник @Hmjim скопирован — вставь в поиске Telegram';
                     if (decodedMsg) {
                         const hint = document.createElement('div');
-                        hint.style.cssText = 'font-size:0.77rem;color:#9198a1;background:#0d1117;padding:8px 10px;border-radius:7px;border:1px solid #30363d;margin-top:4px;';
+                        hint.style.cssText = 'font-size:0.77rem;color:var(--text-secondary);background:var(--bg-secondary);padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--border);margin-top:4px;';
                         hint.textContent = 'Текст заявки: ' + decodedMsg;
                         cpBtn.insertAdjacentElement('afterend', hint);
                     }

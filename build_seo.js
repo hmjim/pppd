@@ -190,11 +190,11 @@ async function main() {
                 ${cards}
             </div>
             <style>
-                .art-hub-card { display:flex; flex-direction:column; gap:8px; padding:16px 18px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); text-decoration:none !important; transition:border-color 0.2s, transform 0.2s; }
-                .art-hub-card:hover { border-color:var(--accent); transform:translateY(-2px); }
-                .art-hub-title { font-weight:600; font-size:1rem; color:var(--text-primary); line-height:1.35; }
-                .art-hub-desc { font-size:0.86rem; color:var(--text-secondary); line-height:1.5; flex:1; }
-                .art-hub-more { font-size:0.84rem; color:var(--accent); font-weight:500; }
+                .art-hub-card { display:flex; flex-direction:column; gap:8px; padding:18px; border-radius:var(--r-lg); border:1px solid var(--border); background:var(--bg-card); text-decoration:none !important; transition:border-color var(--transition), background var(--transition); }
+                .art-hub-card:hover { border-color:var(--border-strong); background:var(--bg-hover); }
+                .art-hub-title { font-weight:600; font-size:0.97rem; letter-spacing:-0.015em; color:var(--text-primary); line-height:1.35; }
+                .art-hub-desc { font-size:0.85rem; color:var(--text-secondary); line-height:1.52; flex:1; }
+                .art-hub-more { font-size:0.82rem; color:var(--text-primary); font-weight:500; }
             </style>
             <script>
             (function(){
@@ -258,9 +258,9 @@ async function main() {
             let lastPaidMod = '__INIT__';
             const baseIdx = freeList.length;
             const fullCount = freeList.length + paidList.length;
-            paidTracksHTML = `<div id="ab-unlock-bar" class="ab-howto-note" style="margin:18px 0 8px;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--border);background:var(--bg-card);padding:14px 16px;border-radius:10px;">
+            paidTracksHTML = `<div id="ab-unlock-bar" class="ab-howto-note" style="margin:18px 0 8px;flex-direction:column;align-items:stretch;gap:10px;border:1px solid var(--border);background:var(--bg-card);padding:16px;border-radius:var(--r-lg);">
                 <div style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--text-primary);">
-                    <span>🔒</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     <span>${isEnPage
                         ? `Modules 2–4 (+${fmtHoursMins(paidSec, true)}) & full M4B audiobook (${fmtHoursMins(fullSec, true)}) unlock with your access key:`
                         : `Модули 2–4 (+${fmtHoursMins(paidSec, false)}) и полная аудиокнига M4B (${fmtHoursMins(fullSec, false)}) открываются ключом доступа:`}</span>
@@ -316,9 +316,9 @@ async function main() {
                         </div>
                         <h2 class="ab-hero-now-title" id="ab-st-title">${firstCh.title}</h2>
                         <div class="ab-hero-links">
-                            <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">📖 ${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
-                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=7" download="${firstCh.id}.mp3" class="ab-hero-link">⬇ ${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
-                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? `Point_of_Support_Full_${freeList.length + paidList.length}_EN.m4b` : `Tochka_Opory_Full_${freeList.length + paidList.length}_RU.m4b`}">🎧 ${isEnPage ? 'Download Full Audiobook (M4B)' : 'Скачать всю книгу (M4B)'}</a>
+                            <a id="ab-st-read" href="${firstCh.id}.html" class="ab-hero-link">${isEnPage ? 'Read chapter text →' : 'Читать текст этой главы →'}</a>
+                            <a id="ab-st-dl" href="${audioBase}${firstCh.id}.mp3?v=7" download="${firstCh.id}.mp3" class="ab-hero-link">${isEnPage ? 'Download MP3' : 'Скачать MP3 главы'}</a>
+                            <a id="ab-st-m4b" href="#" class="ab-hero-link" style="display:none;" download="${isEnPage ? `Point_of_Support_Full_${freeList.length + paidList.length}_EN.m4b` : `Tochka_Opory_Full_${freeList.length + paidList.length}_RU.m4b`}">${isEnPage ? 'Download Full Audiobook (M4B)' : 'Скачать всю книгу (M4B)'}</a>
                         </div>
                         <div class="ab-hero-transport">
                             <button type="button" id="ab-st-play" class="ab-hero-play-pill">
@@ -345,13 +345,11 @@ async function main() {
                 </div>
 
                 <div class="ab-howto-note">
-                    <span>🎧</span>
                     <span>${isEnPage
                         ? 'Works with your phone screen locked & Bluetooth / AirPods controls. Click any chapter below to stream — chapters auto-advance in the background.'
                         : 'Работает с выключенным экраном телефона и с кнопок наушников. Нажми на любую главу ниже — следующие главы переключаются в фоне автоматически.'}</span>
                 </div>
                 <div class="ab-tg-webview-tip" id="ab-tg-tip">
-                    <span>📱</span>
                     <span>${isEnPage
                         ? 'Listening with your screen off? Tap <strong>⋯ → Open in Safari / Chrome</strong> so Telegram does not pause audio when locked.'
                         : 'Слушаешь с выключенным экраном? Нажми <strong>⋯ → Открыть в браузере (Safari / Chrome)</strong>, чтобы Telegram не ставил звук на паузу при блокировке.'}</span>
@@ -3315,11 +3313,11 @@ async function main() {
         const ruHours = fmtHoursDec(sumDurSecs('ru', CHAPTERS_RU.filter(c => !c.hidden).map(c => c.id)));
         const box = isEn
             ? `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">📖 <strong>Complete System “Point of Support”:</strong> Unlock all ${enCount} structured chapters (Modules 0–4) + always-updated PDF + full ${enHours}h studio audiobook for <strong>$99</strong> (lifetime access).</div>
+                <div class="mid-article-promo-text"><strong>Complete System “Point of Support”:</strong> Unlock all ${enCount} structured chapters (Modules 0–4) + always-updated PDF + full ${enHours}h studio audiobook for <strong>$99</strong> (lifetime access).</div>
                 <a href="#article-offer" class="mid-article-promo-btn">Unlock Full Book ($99) →</a>
                </div>\n`
             : `<div class="mid-article-promo">
-                <div class="mid-article-promo-text">📖 <strong>Полная система «Точка Опоры»:</strong> все ${ruCount} ${ruGlav(ruCount)} (Модули 0–4), актуальный PDF, таблицы экспозиции и полная ${ruHours}-часовая студийная аудиокнига навсегда за <strong>7 500 ₽</strong>.</div>
+                <div class="mid-article-promo-text"><strong>Полная система «Точка Опоры»:</strong> все ${ruCount} ${ruGlav(ruCount)} (Модули 0–4), актуальный PDF, таблицы экспозиции и полная ${ruHours}-часовая студийная аудиокнига навсегда за <strong>7 500 ₽</strong>.</div>
                 <a href="#article-offer" class="mid-article-promo-btn">Открыть полную книгу (7 500 ₽) →</a>
                </div>\n`;
         return html.slice(0, targetIdx) + box + html.slice(targetIdx);
@@ -3361,7 +3359,7 @@ async function main() {
                 <div class="article-offer-eyebrow">COMPLETE SELF-HELP E-BOOK</div>
                 <div class="article-offer-title">${offerTitle}</div>
                 <p class="article-offer-lead">${offerLead}</p>
-                ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Take the Interactive Self-Check Questionnaires →</a>` : ''}
+                ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">Take the Interactive Self-Check Questionnaires →</a>` : ''}
                 <div class="paywall-tiers" style="margin:0 auto 8px;grid-template-columns:1fr;max-width:480px;">
                     <div class="paywall-tier featured">
                         <div>
@@ -3405,15 +3403,15 @@ async function main() {
             <div class="article-offer-eyebrow">СЛЕДУЮЩИЙ ШАГ К ВЫЗДОРОВЛЕНИЮ</div>
             <div class="article-offer-title">${ruOfferTitle}</div>
             <p class="article-offer-lead">${ruOfferLead}</p>
-            ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">📊 Пройти онлайн-тесты DHI, HADS и опросник Ниигаты →</a>` : ''}
+            ${showQuizLink ? `<a href="52_dhi_hads_niigata_tests.html#pppd-quiz" class="article-offer-quiz-link">Пройти онлайн-тесты DHI, HADS и опросник Ниигаты →</a>` : ''}
             <div class="paywall-tiers" style="margin-bottom:8px;">
                 <div class="paywall-tier">
                     <div>
                         <div class="paywall-tier-name">Полная система (Книга + PDF + Аудио)</div>
                         <div class="paywall-tier-price-row">
-                            <span class="paywall-tier-price">7 500 ₽</span>
+                            <span class="paywall-tier-price">7&nbsp;500&nbsp;₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + ${fullHoursDec} ч аудио (M4B)</div>
+                        <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + ${fullHoursDec}&nbsp;ч аудио (M4B)</div>
                         <p class="paywall-tier-desc">Полная книга (${bookCount} ${ruGlav(bookCount)}, Модули 0–4), актуальный PDF, рабочие таблицы СМЭР и студийная аудиокнига целиком (${fullHoursDec} ч — слушать онлайн с выключенным экраном или скачать M4B).</p>
                     </div>
                     <div class="paywall-tier-actions">
@@ -3423,13 +3421,13 @@ async function main() {
                 </div>
                 <div class="paywall-tier featured">
                     <div>
-                        <span class="paywall-tier-badge">Выгода в пакете 2 600 ₽</span>
-                        <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
+                        <span class="paywall-tier-badge">Выгода в пакете 2&nbsp;600&nbsp;₽</span>
+                        <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1&nbsp;ч)</div>
                         <div class="paywall-tier-price-row">
-                            <span class="paywall-tier-price">14 900 ₽</span>
-                            <span class="paywall-tier-old">17 500 ₽</span>
+                            <span class="paywall-tier-price">14&nbsp;900&nbsp;₽</span>
+                            <span class="paywall-tier-old">17&nbsp;500&nbsp;₽</span>
                         </div>
-                        <div class="paywall-tier-note">✓ Раздельно: книга 7 500 ₽ + разбор 10 000 ₽</div>
+                        <div class="paywall-tier-note">✓ Раздельно: книга 7&nbsp;500&nbsp;₽ + разбор 10&nbsp;000&nbsp;₽</div>
                         <p class="paywall-tier-desc">Бессрочный доступ ко всей книге, PDF и полной ${fullHoursDec}-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, затыков и твой персональный план выхода.</p>
                     </div>
                     <div class="paywall-tier-actions">
@@ -3677,9 +3675,9 @@ async function main() {
 
         const related = scoredCandidates.slice(0, 4).map(x => x.ch);
         const relatedHTML = related.map(ch => `
-            <a href="${ch.id}.html" style="display:block;padding:12px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);text-decoration:none;font-size:0.92rem;transition:all 0.25s;"
-            onmouseover="this.style.borderColor='var(--accent)';this.style.transform='translateX(4px)'"
-            onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">${ch.title}${ch.paid ? ' 🔒' : ''}</a>
+            <a href="${ch.id}.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text-primary);text-decoration:none;font-size:0.91rem;font-weight:500;transition:background var(--transition),border-color var(--transition);"
+            onmouseover="this.style.borderColor='var(--border-strong)';this.style.background='var(--bg-hover)'"
+            onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--bg-card)'"><span>${ch.title}</span>${ch.paid ? `<span style="font-size:0.70rem;color:var(--text-muted);font-weight:500;">${isEn ? 'Full access' : 'Полный доступ'}</span>` : ''}</a>
         `).join('\n');
 
         // Separate navigation sequences: Book chapters navigate strictly through book chapters; SEO guides through SEO guides; hub pages have no prev/next
@@ -3693,7 +3691,7 @@ async function main() {
             ? `<a href="${prevChapter.id}.html" class="chapter-nav-btn prev">← ${isEn ? 'Previous: ' : 'Назад: '}${prevChapter.title}</a>` 
             : '<span></span>';
         const nextHTML = nextChapter 
-            ? `<a href="${nextChapter.id}.html" class="chapter-nav-btn next">${isEn ? 'Next: ' : 'Далее: '}${nextChapter.title}${nextChapter.paid ? ' 🔒' : ''} →</a>` 
+            ? `<a href="${nextChapter.id}.html" class="chapter-nav-btn next">${isEn ? 'Next: ' : 'Далее: '}${nextChapter.title} →</a>` 
             : '<span></span>';
 
         const pdfDownloadName = isEn ? 'Point_of_Support_PPPD_Guide.pdf' : 'Точка_Опоры_Выход_из_ПППГ.pdf';
@@ -3763,10 +3761,7 @@ async function main() {
     <!-- Fonts & Styles -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
-    </noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>${minifiedCss}</style>
     <script>try{if(localStorage.getItem('${isEn ? 'point-of-support-license-key' : 'tochka-opory-license-key'}'))document.documentElement.classList.add('is-licensed');}catch(e){}<\/script>
 </head>
@@ -3823,7 +3818,7 @@ async function main() {
         <div class="sidebar-footer">
             <a id="sidebar-buy-book-link" href="${isEn ? EN_CHECKOUT_URLS.book : (chapter.paid ? '#paywall-container' : '#article-offer')}" ${isEn ? 'target="_blank" rel="noopener"' : ''} class="sidebar-buy-book-btn" title="${isEn ? `Full Book (${visibleBookCount} ch) + Live PDF + ${fullBookHm} Audiobook ($99)` : `Полная книга (${visibleBookCount} ${ruGlav(visibleBookCount)}) + PDF + аудиокнига (7 500 ₽)`}">
                 <span class="sidebar-buy-book-left">
-                    <span>📖</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                     <span>${isEn ? `Full Book (${visibleBookCount} ch)` : 'Полная книга'}</span>
                 </span>
                 <span class="sidebar-buy-book-price">${isEn ? '$99' : '7 500 ₽'}</span>
@@ -3858,7 +3853,8 @@ async function main() {
                 </a>
             </div>
             <button id="theme-toggle" class="theme-toggle" aria-label="${isEn ? 'Toggle Theme' : 'Переключить тему'}">
-                <span class="theme-icon">🌙</span>
+                <svg class="theme-ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="theme-ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
             </button>
             <div class="book-progress">
                 <span id="progress-text">0%</span> ${isEn ? 'completed' : 'прочитано'}
@@ -3886,8 +3882,8 @@ async function main() {
 
         <aside class="medical-disclaimer-top" role="note">
             ${isEn
-                ? '⚠️ <strong>Disclaimer:</strong> Informational self-help material based on personal lived experience — <strong>this is not a medical recommendation</strong> or clinical diagnosis. <strong>The product is not a medicine</strong> or medical service; where medications or exercises are mentioned, <strong>consultation with a doctor is necessary before use</strong>.'
-                : '⚠️ <strong>Отказ от ответственности:</strong> Информационный материал (личный опыт автора) — <strong>не является медицинской рекомендацией</strong> или диагнозом. <strong>Продукт не является лекарственным средством</strong> или медуслугой; в связи с наличием справочной информации о медикаментах и упражнениях <strong>перед применением необходима консультация с врачом</strong>.'}
+                ? '<strong>Disclaimer:</strong> Informational self-help material based on personal lived experience — <strong>this is not a medical recommendation</strong> or clinical diagnosis. <strong>The product is not a medicine</strong> or medical service; where medications or exercises are mentioned, <strong>consultation with a doctor is necessary before use</strong>.'
+                : '<strong>Отказ от ответственности:</strong> Информационный материал (личный опыт автора) — <strong>не является медицинской рекомендацией</strong> или диагнозом. <strong>Продукт не является лекарственным средством</strong> или медуслугой; в связи с наличием справочной информации о медикаментах и упражнениях <strong>перед применением необходима консультация с врачом</strong>.'}
         </aside>
 
         <article class="chapter" itemscope itemtype="https://schema.org/Article">
@@ -3920,12 +3916,10 @@ async function main() {
         const saved = localStorage.getItem('tochka-opory-theme');
         if (saved === 'light') {
             document.body.classList.add('light');
-            document.querySelector('.theme-icon').textContent = '☀️';
         }
         document.getElementById('theme-toggle').addEventListener('click', function() {
             document.body.classList.toggle('light');
             const isLight = document.body.classList.contains('light');
-            document.querySelector('.theme-icon').textContent = isLight ? '☀️' : '🌙';
             localStorage.setItem('tochka-opory-theme', isLight ? 'light' : 'dark');
         });
         const toggle = document.getElementById('menu-toggle');
@@ -4837,7 +4831,7 @@ async function main() {
                     '</button>' +
                     '<div class="ab-main">' +
                         '<div class="ab-top-row">' +
-                            '<span class="ab-label"><span class="ab-label-badge">🎧</span><span class="ab-dk-title"></span></span>' +
+                            '<span class="ab-label"><span class="ab-label-badge">${isEn ? 'Audio' : 'Аудио'}</span><span class="ab-dk-title"></span></span>' +
                             '<span class="ab-time ab-dk-time">00:00 / --:--</span>' +
                         '</div>' +
                         '<input type="range" class="ab-seek ab-dk-seek" min="0" max="1000" value="0">' +
@@ -4847,7 +4841,7 @@ async function main() {
                         '<button type="button" class="ab-ctrl-btn ab-dk-f15">+15${isEn ? 's' : 'с'}</button>' +
                         '<button type="button" class="ab-ctrl-btn ab-dk-spd">1×</button>' +
                         '<a class="ab-ctrl-btn ab-dk-read" style="display:inline-flex;align-items:center;text-decoration:none;">${isEn ? 'Text' : 'Текст'}</a>' +
-                        '<a href="audiobook.html" class="ab-ctrl-btn ab-dk-all" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All chapters' : 'Все главы'}">☰ ' + (hasKeyNow ? '${visibleBookCount}' : '${freeAudioCount}') + '</a>' +
+                        '<a href="audiobook.html" class="ab-ctrl-btn ab-dk-all" style="display:inline-flex;align-items:center;text-decoration:none;" title="${isEn ? 'All chapters' : 'Все главы'}">' + (hasKeyNow ? '${visibleBookCount}' : '${freeAudioCount}') + '</a>' +
                         '<button type="button" class="ab-dock-close ab-dk-close" title="${isEn ? 'Close player' : 'Закрыть плеер'}">✕</button>' +
                     '</div>';
                 document.body.appendChild(dockEl);
@@ -4970,7 +4964,7 @@ async function main() {
             dockEl.querySelector('.ab-dk-read').href = targetChId + '.html';
             dockEl.querySelector('.ab-dk-spd').textContent = getSavedSpd() + '×';
             var dkAll = dockEl.querySelector('.ab-dk-all');
-            if (dkAll) dkAll.textContent = '☰ ' + (licKey ? '${visibleBookCount}' : '${freeAudioCount}');
+            if (dkAll) dkAll.textContent = (licKey ? '${visibleBookCount}' : '${freeAudioCount}');
             if (isPaidTrack && licKey) {
                 var encUrl = 'https://${isEn ? 'audio-en' : 'audio-ru'}.pppd.tech/' + LG + '/' + targetChId + '.bin';
                 dockEl.querySelector('.ab-dk-time').textContent = '${isEn ? 'Loading...' : 'Загрузка...'}';
@@ -5066,20 +5060,19 @@ async function main() {
             setTimeout(initYM, 3500);
         })();
     </script>
-    <!-- Non-Intrusive Floating Consultation Toast -->
+    <!-- Non-Intrusive Floating Consultation Card -->
     <div id="consultation-toast" class="consult-toast" style="display:none;">
-        <button class="consult-toast-close" onclick="closeConsultToast()" aria-label="${isEn ? 'Close' : 'Закрыть'}">✕</button>
+        <button class="consult-toast-close" onclick="closeConsultToast()" aria-label="${isEn ? 'Close' : 'Закрыть'}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
         <div class="consult-toast-header">
-            <div class="consult-toast-icon-wrap">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
             <div class="consult-toast-title-row">
-                <span class="consult-toast-title">${isEn ? 'Author Consultation' : 'Консультация с автором'}</span>
-                <span class="consult-toast-badge">${isEn ? '$150 / hr' : '10 000 ₽ / ч'}</span>
+                <span class="consult-toast-title">${isEn ? '1-on-1 Author Mentoring' : 'Личный разбор с автором'}</span>
+                <span class="consult-toast-badge">${isEn ? '$150 · 60 min' : '10 000 ₽ · 60 мин'}</span>
             </div>
         </div>
         <p class="consult-toast-text">
-            ${isEn ? 'Personal 60-min mentoring session based on lived recovery experience ($150/hr). Book a session:' : 'Личный разбор: 10 000 ₽/час, или пакет «Книга + Аудио + Разбор» за 14 900 ₽ (выгода 2 600 ₽). Запись:'}
+            ${isEn ? 'Private 60-min session based on lived recovery experience to build your daily recovery plan.' : 'Разберём обследования, ошибки в практике и соберём личный план выхода. В пакете с книгой — 14&nbsp;900&nbsp;₽.'}
         </p>
         <div class="consult-toast-links ${isEn ? 'en' : ''}">
             <a href="${contactLinks.consultTg}" target="_blank" rel="noopener" class="consult-toast-btn tg">
@@ -5169,15 +5162,15 @@ async function main() {
                 modal.className = 'tg-direct-modal-overlay';
                 modal.innerHTML =
                     '<div class="tg-direct-modal">' +
-                        '<button type="button" class="tg-direct-modal-close" aria-label="Закрыть">✕</button>' +
-                        '<h3>⚡ Открываем чат с Максимом (@Hmjim)</h3>' +
-                        '<p>Если Telegram не открылся сам (мобильные операторы РФ без VPN часто блокируют ссылки <code>t.me</code>), используй любой мгновенный способ:</p>' +
+                        '<button type="button" class="tg-direct-modal-close" aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+                        '<h3>Чат с Максимом (@Hmjim)</h3>' +
+                        '<p>Если Telegram не открылся автоматически (операторы РФ без VPN часто блокируют ссылки <code>t.me</code>), используй любой удобный способ:</p>' +
                         '<div class="tg-direct-actions">' +
-                            '<button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">📋 Скопировать @Hmjim и текст заявки</button>' +
-                            '<a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">💬 Написать и оплатить в MAX (работает без VPN) →</a>' +
+                            '<button type="button" class="tg-direct-btn copy" id="tg-copy-handle-btn">Скопировать @Hmjim для поиска в Telegram</button>' +
+                            '<a href="https://max.ru/u/f9LHodD0cOK99TnsJAEXE_g24SCeGsQlkAfccI-5wA5uxzDMTHnJ-WOPDw0" target="_blank" rel="noopener" class="tg-direct-btn max">Написать в MAX (работает без VPN) →</a>' +
                             '<a href="https://vk.ru/pppd_vertigo" target="_blank" rel="noopener" class="tg-direct-btn alt">Написать ВКонтакте (сообщения группы)</a>' +
                             '<a href="mailto:fhmjim@gmail.com?subject=' + encodeURIComponent('Доступ к книге Точка Опоры (7 500 ₽)') + '" class="tg-direct-btn alt">Написать на Email (fhmjim@gmail.com)</a>' +
-                            '<a href="' + href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:#8b949e;text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>' +
+                            '<a href="' + href.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" style="margin-top:4px;font-size:0.76rem;color:var(--text-muted);text-align:center;">Открыть обычную ссылку t.me (если включён VPN) →</a>' +
                         '</div>' +
                     '</div>';
                 document.body.appendChild(modal);
@@ -5191,10 +5184,10 @@ async function main() {
                             var ta = document.createElement('textarea'); ta.value = copyStr; ta.style.cssText = 'position:fixed;left:-9999px';
                             document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
                         }
-                        cpBtn.textContent = '✅ Ник @Hmjim скопирован — вставь в поиске Telegram!';
+                        cpBtn.textContent = 'Ник @Hmjim скопирован — вставь в поиске Telegram';
                         if (decodedMsg) {
                             var hint = document.createElement('div');
-                            hint.style.cssText = 'font-size:0.77rem;color:#9198a1;background:#0d1117;padding:8px 10px;border-radius:7px;border:1px solid #30363d;margin-top:4px;';
+                            hint.style.cssText = 'font-size:0.77rem;color:var(--text-secondary);background:var(--bg-secondary);padding:8px 10px;border-radius:var(--r-sm);border:1px solid var(--border);margin-top:4px;';
                             hint.textContent = 'Текст заявки: ' + decodedMsg;
                             cpBtn.insertAdjacentElement('afterend', hint);
                         }
@@ -5233,30 +5226,27 @@ async function main() {
                 </div>
                 <div id="paywall-container" class="paywall-container" style="position:relative;z-index:5;margin-top:-60px;">
                     <div class="paywall-badge-pill">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         ПОЛНЫЙ ДОСТУП К СИСТЕМЕ
                     </div>
-                    <div class="paywall-icon-glow">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-                    </div>
                     <h2 class="paywall-title">Открыть полную систему выздоровления</h2>
-                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. ${FREE_AUDIOBOOK_SET_RU.size} глав (Модули 0–1 + Истории выздоровления) доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu} главам, PDF-версии и полной ${ruFullHoursDec}-часовой студийной аудиокниге (онлайн + M4B).</p>
+                    <p class="paywall-text">Глава «${chapter.title}» входит в ${chapter.module}. ${FREE_AUDIOBOOK_SET_RU.size}&nbsp;глав (Модули 0–1 + Истории выздоровления) доступны <strong>бесплатно</strong>. Получи <strong>бессрочный доступ</strong> ко всем ${visibleBookCountRu}&nbsp;главам, PDF-версии и полной ${ruFullHoursDec}-часовой студийной аудиокниге (онлайн + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>${visibleBookCountRu} ${ruGlav(visibleBookCountRu)} книги (Модули 0–4)</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>${visibleBookCountRu}&nbsp;${ruGlav(visibleBookCountRu)} книги (Модули 0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Полная аудиокнига (${visibleBookCountRu} ${ruGlav(visibleBookCountRu)}, ~${ruFullHoursDec} ч + M4B)</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>Полная аудиокнига (~${ruFullHoursDec}&nbsp;ч + M4B)</span>
                         </div>
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                             <span>Актуальная PDF-версия + таблицы</span>
                         </div>
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                             <span>Бессрочный доступ + обновления</span>
                         </div>
                     </div>
@@ -5266,14 +5256,14 @@ async function main() {
                             <div>
                                 <div class="paywall-tier-name">Самостоятельный (Книга + PDF + Аудио)</div>
                                 <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">7 500 ₽</span>
+                                    <span class="paywall-tier-price">7&nbsp;500&nbsp;₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + ${ruFullHoursDec} ч аудио (M4B)</div>
-                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu} главам, актуальному PDF и полной ${ruFullHoursDec}-часовой аудиокниге (онлайн с выключенным экраном + M4B) со всеми будущими обновлениями.</p>
+                                <div class="paywall-tier-note">✓ Бессрочный ключ · Навсегда + ${ruFullHoursDec}&nbsp;ч аудио (M4B)</div>
+                                <p class="paywall-tier-desc">Мгновенная выдача ключа ко всем ${visibleBookCountRu}&nbsp;главам, актуальному PDF и полной ${ruFullHoursDec}-часовой аудиокниге (онлайн с выключенным экраном + M4B) со всеми будущими обновлениями.</p>
                             </div>
                             <div class="paywall-tier-actions">
                                 <a href="${getContactLinks(false, chapter.title).bookTg}" target="_blank" rel="noopener" class="paywall-tier-btn primary">
-                                    <span>Открыть за 7 500 ₽ (TG)</span>
+                                    <span>Открыть за 7&nbsp;500&nbsp;₽ (TG)</span>
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
                                 </a>
                                 <a href="${getContactLinks(false, chapter.title).maxUrl}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Оплатить через MAX (без VPN)</a>
@@ -5281,18 +5271,18 @@ async function main() {
                         </div>
                         <div class="paywall-tier featured">
                             <div>
-                                <span class="paywall-tier-badge">Выгода в пакете 2 600 ₽</span>
-                                <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1 ч)</div>
+                                <span class="paywall-tier-badge">Выгода в пакете 2&nbsp;600&nbsp;₽</span>
+                                <div class="paywall-tier-name">Книга + Аудио + Личный разбор (1&nbsp;ч)</div>
                                 <div class="paywall-tier-price-row">
-                                    <span class="paywall-tier-price">14 900 ₽</span>
-                                    <span class="paywall-tier-old">17 500 ₽</span>
+                                    <span class="paywall-tier-price">14&nbsp;900&nbsp;₽</span>
+                                    <span class="paywall-tier-old">17&nbsp;500&nbsp;₽</span>
                                 </div>
-                                <div class="paywall-tier-note">✓ Раздельно: книга 7 500 ₽ + разбор 10 000 ₽</div>
-                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной ${ruFullHoursDec}-часовой аудиокниге + 60 минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
+                                <div class="paywall-tier-note">✓ Раздельно: книга 7&nbsp;500&nbsp;₽ + разбор 10&nbsp;000&nbsp;₽</div>
+                                <p class="paywall-tier-desc">Полный доступ к книге, PDF и полной ${ruFullHoursDec}-часовой аудиокниге + 60&nbsp;минут созвона с Максимом: разбор обследований, ошибок и твой персональный план.</p>
                             </div>
                             <div class="paywall-tier-actions">
-                                <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (14 900 ₽) →</a>
-                                <a href="${getContactLinks(false, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 10 000 ₽</a>
+                                <a href="${getContactLinks(false, chapter.title).bundleTg}" target="_blank" rel="noopener" class="paywall-tier-btn accent">Забрать пакет (14&nbsp;900&nbsp;₽) →</a>
+                                <a href="${getContactLinks(false, chapter.title).consultTg}" target="_blank" rel="noopener" class="paywall-tier-btn secondary">Только консультация — 10&nbsp;000&nbsp;₽</a>
                             </div>
                         </div>
                     </div>
@@ -5361,8 +5351,8 @@ async function main() {
                     bar.className = 'unlocked-book-bar';
                     bar.innerHTML = '<span class="unlocked-book-status"><span class="unlocked-book-status-dot"></span><span>Полный доступ активен · Актуальная редакция</span></span>' +
                         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-                        '<button type="button" class="pdf-download-btn" data-dl-pdf="1"><span class="pdf-icon">📄</span> Скачать PDF</button>' +
-                        '<button type="button" class="pdf-download-btn" data-dl-m4b="1"><span class="pdf-icon">🎧</span> Аудиокнига (M4B)</button>' +
+                        '<button type="button" class="pdf-download-btn" data-dl-pdf="1">Скачать PDF</button>' +
+                        '<button type="button" class="pdf-download-btn" data-dl-m4b="1">Аудиокнига (M4B)</button>' +
                         '</div>';
                     bar.querySelector('[data-dl-pdf]').addEventListener('click', function() {
                         if (window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
@@ -5467,30 +5457,27 @@ async function main() {
                 </div>
                 <div id="paywall-container" class="paywall-container" style="position:relative;z-index:5;margin-top:-60px;">
                     <div class="paywall-badge-pill">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         FULL E-BOOK ACCESS
-                    </div>
-                    <div class="paywall-icon-glow">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                     </div>
                     <h2 class="paywall-title">Unlock the Complete “Point of Support” Book</h2>
                     <p class="paywall-text">The chapter “${chapter.title}” is part of ${chapter.module}. ${FREE_AUDIOBOOK_SET_EN.size} chapters (Modules 0–1 + Recovery Case Studies) &amp; audiobook are <strong>completely free</strong>. Get your <strong>lifetime license key</strong> to unlock all ${visibleBookCountEn} online chapters, the always-updated full PDF edition, and the complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}-hour studio audiobook (${visibleBookCountEn} chapters + M4B).</p>
                     
                     <div class="paywall-benefits">
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>${visibleBookCountEn} Self-Help Chapters (Modules 0–4)</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>${visibleBookCountEn} Chapters (Modules&nbsp;0–4)</span>
                         </div>
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span>Complete ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook (${visibleBookCountEn} ch + M4B)</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>Full ${fmtHoursDec(sumDurSecs('en', CHAPTERS_EN.filter(c => !c.hidden).map(c => c.id)))}h Audiobook + M4B</span>
                         </div>
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                             <span>Always-Updated Full PDF on Site</span>
                         </div>
                         <div class="paywall-benefit-item">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                             <span>Lifetime Key &amp; All Future Updates</span>
                         </div>
                     </div>
@@ -5590,8 +5577,8 @@ async function main() {
                     bar.className = 'unlocked-book-bar';
                     bar.innerHTML = '<span class="unlocked-book-status"><span class="unlocked-book-status-dot"></span><span>Full Book Unlocked · Live Updated Edition</span></span>' +
                         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-                        '<button type="button" class="pdf-download-btn" data-dl-pdf="1"><span class="pdf-icon">📄</span> Download Full PDF</button>' +
-                        '<button type="button" class="pdf-download-btn" data-dl-m4b="1"><span class="pdf-icon">🎧</span> Audiobook (M4B)</button>' +
+                        '<button type="button" class="pdf-download-btn" data-dl-pdf="1">Download Full PDF</button>' +
+                        '<button type="button" class="pdf-download-btn" data-dl-m4b="1">Audiobook (M4B)</button>' +
                         '</div>';
                     bar.querySelector('[data-dl-pdf]').addEventListener('click', function() {
                         if (window.__triggerFullBookPdfDownload) window.__triggerFullBookPdfDownload(usedKey);
