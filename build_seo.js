@@ -3870,7 +3870,7 @@ async function main() {
                 </a>
                 <meta itemprop="position" content="1" />
             </span>
-            <span class="breadcrumb-separator">→</span>
+            <span class="breadcrumb-separator">/</span>
             <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                 <span itemprop="name" style="color:var(--text-secondary);">${chapter.title}</span>
                 <link itemprop="item" href="${pageUrl}" />
@@ -5302,7 +5302,7 @@ async function main() {
                     </div>
                 </div>
                 <h3 style="margin-top:32px;">Бесплатные главы книги</h3>
-                <ul style="line-height:2;">
+                <ul class="paywall-free-list">
                     <li><a href="00_introduction.html">Вступление — история выздоровления</a></li>
                     <li><a href="01_what_is_pppg.html">Что такое ПППГ — симптомы, причины</a></li>
                     <li><a href="02_medical_checkup.html">Какие обследования пройти</a></li>
@@ -5524,7 +5524,7 @@ async function main() {
                     </div>
                 </div>
                 <h3 style="margin-top:32px;">Free Chapters</h3>
-                <ul style="line-height:2;">
+                <ul class="paywall-free-list">
                     <li><a href="00_introduction.html">Introduction — Maxim's Recovery Story</a></li>
                     <li><a href="01_what_is_pppg.html">What is PPPD — Diagnostic Criteria & Causes</a></li>
                     <li><a href="02_medical_checkup.html">Closing the Clinic Door — Medical Checklist</a></li>
