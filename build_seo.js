@@ -5287,12 +5287,10 @@ async function main() {
                         </div>
                     </div>
                     <div class="paywall-methods-row" style="margin-bottom:16px;">
-                        <span class="paywall-method-badge" title="СБП"><span style="color:#000;font-size:0.75rem;font-weight:800;">СБП</span></span>
-                        <span class="paywall-method-badge" title="МИР"><span style="color:#008b45;font-size:0.75rem;font-weight:800;">МИР</span></span>
-                        <span class="paywall-method-badge" title="Банковская карта"><span style="color:#1a1a2e;font-size:0.72rem;">Карты РФ</span></span>
-                        <span class="paywall-method-badge" title="USDT">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
-                            <span style="color:#26A17B;font-size:0.72rem;">USDT</span>
+                        <span class="paywall-method-badge paywall-method-clean" title="СБП">СБП</span>
+                        <span class="paywall-method-badge paywall-method-clean" title="USDT">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="12" fill="#26A17B"/><path d="M13.2 8.4V6.5h3.6V5H7.2v1.5h3.6v1.9c-3.1.2-5.4.9-5.4 1.8 0 .9 2.3 1.6 5.4 1.8v5.8h2.4V12c3.1-.2 5.4-.9 5.4-1.8 0-.9-2.3-1.6-5.4-1.8zm0 2.6c-2.3.1-4-.3-4-.8s1.7-.9 4-.9 4 .4 4 .9c0 .5-1.7.9-4 .8z" fill="#FFF"/></svg>
+                            <span>USDT</span>
                         </span>
                     </div>
 
